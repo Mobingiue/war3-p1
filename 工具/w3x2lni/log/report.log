@@ -1,0 +1,30 @@
+输入路径：C:/Users/MOBING~1/AppData/Local/Temp/w3t/val/val.w3x
+输出路径：C:/Users/MOBING~1/AppData/Local/Temp/w3t/val/proj
+输入格式：Mpq
+输出模式：lni
+结果：2 个错误，1 条警告
+用时：1.480 秒
+==========================
+严重错误 (2)
+==========================
+还有-67个文件没有读取 - 这些文件被丢弃了,请包含完整(listfile)
+读取(316/249)个文件
+
+==========================
+警告 (1)
+==========================
+没有转换触发器 - 请设置YDWE关联地图
+stack traceback:
+	[C]: in function 'error'
+	.\core\slk/frontend_trg.lua:86: in method 'frontend_trg'
+	.\core\slk/frontend_wtg.lua:448: in method 'frontend_wtg'
+	.\core\slk/backend.lua:56: in function <.\core\slk/backend.lua:55>
+	[C]: in function 'xpcall'
+	.\core\slk/backend.lua:55: in upvalue 'convert_wtg'
+	.\core\slk/backend.lua:393: in method 'backend'
+	.\backend\convert.lua:141: in function 'backend.convert'
+	.\backend\cli\lni.lua:4: in function 'backend.cli.lni'
+	.\backend\init.lua:12: in main chunk
+	[C]: in function 'require'
+	...Mobingiue\Desktop\war3_p1\工具\w3x2lni\script\main.lua:2: in main chunk
+	[C]: in ?

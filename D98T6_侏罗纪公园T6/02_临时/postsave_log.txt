@@ -1,0 +1,4 @@
+removed=(attributes)
+removed=war3map.j
+add=war3map.j:true
+has_j=true
