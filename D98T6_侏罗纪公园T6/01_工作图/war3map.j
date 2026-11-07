@@ -1,10 +1,4 @@
-//任何懂弄的人 也可以来弄弄看 不过最好也先通知一下我=w=" ([CJB]_00900)
-//联络方式 :
-// QQ号 : 2487968173
-// QQ群 : 95897002
-// RC群 : 26323971
-// RC号 : x00900(vlan丶KYO)
-// GGC帐号 : a407414708丶as8140100
+//侏罗纪公园-始祖复苏
 globals
 trigger gg_trg_kuangbao= null
 integer tkz_akkect_count=0
@@ -270,6 +264,7 @@ trigger tkz_unit_issued_order=CreateTrigger()
 trigger tkz_Dinosaur_mode_trigger=null
 trigger tkz_move_attack_unit=CreateTrigger()
 trigger tkz_unit_pickup_item=CreateTrigger()
+trigger JPX_biglumber_trigger=CreateTrigger()
 trigger tkz_unit_drop_item=CreateTrigger()
 trigger tkz_unit_research_finish=CreateTrigger()
 trigger tkz_unit_loaded=CreateTrigger()
@@ -315,6 +310,7 @@ group BuildingGroup=CreateGroup()
 location tkz_location_lead=null
 unit tkz_userespawn_unit=null
 unit array tkz_player_selected_unit
+unit tkz_grow_last=null //test mode: last evolved unit
 unit array tkz_unit_lead_lock
 boolean array tkz_gamemode
 boolean tkz_day_or_night=false
@@ -1937,6 +1933,127 @@ group Tka_Z14=null
 force Tka_Z24=null
 force Tka_Z58z=null
 boolexpr Tka_Z34=null
+texttag array tkz_bounty_tag
+group tkz_forage_meat
+group tkz_forage_tree
+group tkz_forage_keep
+group tkz_forage_tmp
+hashtable tkz_forage_hash
+boolexpr tkz_forage_corpse_cond
+real tkz_forage_clock=0.0
+real tkz_forage_cx=0.0
+real tkz_forage_cy=0.0
+real tkz_forage_rad=0.0
+real tkz_forage_best=0.0
+destructable tkz_forage_best_d=null
+trigger tkz_forage_order=null
+trigger tkz_forage_timer=null
+trigger tkz_forage_spell=null
+trigger tkz_cage_drop_trigger=null
+trigger tkz_cage_dest_trigger=null
+group tkz_mine_group
+group tkz_mine_tmp
+hashtable tkz_mine_hash
+trigger tkz_mine_order_trigger=null
+trigger tkz_mine_timer_trigger=null
+trigger tkz_mine_scan_trigger=null
+integer tkz_mine_return_id=852020
+integer tkz_mine_harvest_id=852018
+integer tkz_mine_resume_id=852017
+boolexpr tkz_mine_bool=null
+unit tkz_venom_cur=null
+rect tkz_venom_rect=null
+boolean tkz_rage_guard=false
+trigger tkz_rage_dmg_trig=null
+timer MoZ_eat_timer=null
+unit MoZ_eat_u=null
+player MoZ_eat_p=null
+integer MoZ_eat_left=0
+integer MoZ_eat_done=0
+group tkz_fort_group
+group tkz_fort_aggro
+group tkz_fort_aggro_tmp
+trigger tkz_fort_tick=null
+timer tkz_rad_timer=null
+trigger tkz_burn_bomb_trigger=null
+group tkz_spk_group
+group tkz_spk_tmp
+hashtable tkz_spk_hash
+trigger tkz_fort_trigger=null
+trigger tkz_spk_trigger=null
+trigger tkz_spk_timer=null
+integer array tkz_spk_ab
+integer array tkz_spk_bit
+group tkz_fire_group
+group tkz_fire_tmp
+group tkz_fire_scan_g
+boolexpr tkz_fire_bool=null
+integer tkz_fire_clock=0
+group tkz_night_owl
+group tkz_night_scan
+group tkz_night_dst
+boolexpr tkz_night_bool=null
+boolexpr tkz_night_bool2=null
+unit tkz_night_src=null
+unit tkz_night_tmpu=null
+integer tkz_crit_pool=0
+integer array tkz_crit_item
+integer array tkz_crit_weight
+integer array tkz_crit_start
+integer array tkz_crit_count
+//==== 始祖复苏系统全局变量 ====
+boolean JPX_Enabled=false
+boolean JPX_GameEnded=false
+boolean JPX_DebugSpawn=false
+boolean JPX_DebugAll=false
+integer JPX_FilterMode=0
+boolexpr JPX_filter=null
+hashtable JPX_hash=null
+trigger JPX_deathTrig=null
+trigger JPX_dmgTrig=null
+trigger JPX_debuffTrig=null
+timer JPX_Tick=CreateTimer()
+timer JPX_EggTimer=CreateTimer()
+unit JPX_EggUnit=null
+boolean JPX_EggHatched=false
+boolean JPX_EggFinal=false
+integer JPX_EggCount=0
+real JPX_NextEggAt=1860.0
+real JPX_EggHatchAt=0.0
+location JPX_PlayerBase=null
+unit array JPX_BossUnit
+integer array JPX_BossType
+boolean array JPX_BossFinal
+boolean array JPX_BossPhase
+boolean array JPX_BossUsed
+integer array JPX_BossMana
+real array JPX_BossT1
+real array JPX_BossT2
+real array JPX_BossT3
+real array JPX_BossFearT
+real array JPX_BossBurnT
+real array JPX_BossSlowT
+group array JPX_BossCtrlG
+group array JPX_BossCtrlG2
+group array JPX_BossFearG
+group array JPX_BossSlowG
+group array JPX_BossBurnG
+effect array JPX_BossAura
+trigger JPX_hormTrig=null
+trigger JPX_clearTrig=null
+trigger JPX_tentTrig=null
+trigger JPX_meatTrig=null
+trigger JPX_dbagTrig=null
+item array JPX_DbagItems
+integer JPX_DbagN=0
+integer array JPX_HormUses
+integer array JPX_HormWaves
+real array JPX_HormNext
+real array JPX_HormLastUse
+unit array JPX_HormTarget
+boolean array JPX_HormActive
+boolean JPX_FinalDefeated=false
+boolean JPX_FinalSpawned=false
 endglobals
 native UnitAlive takes unit u returns boolean
 function tkz_DBUG takes string tkz_Z63Z returns nothing
@@ -2381,6 +2498,7 @@ set BBB[0]=(GetUnitTypeId(GetOrderTargetUnit())=='o00V')
 set BBB[1]=(GetUnitTypeId(GetOrderTargetUnit())=='o00I')
 set BBB[2]=(GetUnitTypeId(GetOrderTargetUnit())=='o003')
 set BBB[3]=(GetUnitTypeId(GetOrderTargetUnit())=='o02O')
+set BBB[8]=(GetUnitTypeId(GetOrderTargetUnit())=='o0RF')//修复:反恐龙堡垒也允许复制人进驻
 set BBB[4]=(GetUnitTypeId(GetTriggerUnit())=='h000')
 set BBB[5]=(GetUnitTypeId(GetTriggerUnit())=='h00P')
 set BBB[6]=(GetUnitTypeId(GetTriggerUnit())=='h01R')
@@ -2388,7 +2506,7 @@ set BBB[7]=(GetUnitTypeId(GetTriggerUnit())=='h041')
 if(GetOrderTargetUnit()!=null)then
 if(GetTriggerPlayer()==GetOwningPlayer(GetOrderTargetUnit()))then
 if((GetIssuedOrderId()==851971)and((BBB[4])or(BBB[5])or(BBB[6])or(BBB[7])))then
-if(((BBB[0])or(BBB[1])or(BBB[2])or(BBB[3]))and(GetPlayerId(GetOwningPlayer(GetOrderTargetUnit()))<7))then
+if(((BBB[0])or(BBB[1])or(BBB[2])or(BBB[3])or(BBB[8]))and(GetPlayerId(GetOwningPlayer(GetOrderTargetUnit()))<7))then
 call UnitRemoveAbility(GetOrderTargetUnit(),1093681480)
 call UnitRemoveAbility(GetOrderTargetUnit(),1093682745)
 call UnitRemoveAbility(GetOrderTargetUnit(),1093683001)
@@ -11327,6 +11445,1666 @@ call SetSoundParamsFromLabel(gg_snd_GoodJob,"GoodJob")
 call SetSoundDuration(gg_snd_GoodJob,2548)
 call SetSoundChannel(gg_snd_GoodJob,0)
 endfunction
+//物品掉落暴击:70%概率连锁,最多连续10次,每次额外掉落同池1件
+function tkz_CritText takes string tkz_s,real tkz_x,real tkz_y returns nothing
+local texttag tkz_tt=CreateTextTag()
+call SetTextTagText(tkz_tt,tkz_s,0.028)
+call SetTextTagPos(tkz_tt,tkz_x,tkz_y,96.0)
+call SetTextTagColor(tkz_tt,255,64,0,255)
+call SetTextTagVelocity(tkz_tt,0.0,0.035)
+call SetTextTagFadepoint(tkz_tt,2.0)
+call SetTextTagLifespan(tkz_tt,3.0)
+call SetTextTagPermanent(tkz_tt,false)
+set tkz_tt=null
+endfunction
+function tkz_CritRun takes nothing returns nothing
+local widget tkz_w=bj_lastDyingWidget
+local integer tkz_i=1
+local integer tkz_roll=0
+local integer tkz_total=0
+local integer tkz_k=0
+local integer tkz_idx=0
+local real tkz_x=0.0
+local real tkz_y=0.0
+local string tkz_s=""
+if(tkz_w==null)then
+set tkz_w=GetTriggerWidget()
+endif
+if(tkz_w==null)then
+return
+endif
+set tkz_x=GetWidgetX(tkz_w)
+set tkz_y=GetWidgetY(tkz_w)
+set tkz_k=0
+loop
+exitwhen tkz_k>=tkz_crit_count[tkz_crit_pool]
+set tkz_total=tkz_total+tkz_crit_weight[tkz_crit_start[tkz_crit_pool]+tkz_k]
+set tkz_k=tkz_k+1
+endloop
+loop
+exitwhen tkz_i>10
+if(GetRandomInt(1,100)>70)then
+exitwhen true
+endif
+set tkz_roll=GetRandomInt(1,tkz_total)
+set tkz_k=0
+set tkz_idx=tkz_crit_start[tkz_crit_pool]
+loop
+exitwhen tkz_k>=tkz_crit_count[tkz_crit_pool]
+set tkz_roll=tkz_roll-tkz_crit_weight[tkz_idx]
+if(tkz_roll<=0)then
+exitwhen true
+endif
+set tkz_idx=tkz_idx+1
+set tkz_k=tkz_k+1
+endloop
+call CreateItem(tkz_crit_item[tkz_idx],tkz_x+GetRandomReal(-48.0,48.0),tkz_y+GetRandomReal(-48.0,48.0))
+set tkz_s=tkz_s+"暴击！"
+set tkz_i=tkz_i+1
+endloop
+if(tkz_s!="")then
+call tkz_CritText(tkz_s,tkz_x,tkz_y)
+call DisplayTextToPlayer(GetLocalPlayer(),0,0,"|cffff8000"+tkz_s+"|r")
+endif
+set tkz_w=null
+endfunction
+function tkz_Crit0 takes nothing returns nothing
+set tkz_crit_pool=0
+call tkz_CritRun()
+endfunction
+function tkz_Crit1 takes nothing returns nothing
+set tkz_crit_pool=1
+call tkz_CritRun()
+endfunction
+function tkz_Crit2 takes nothing returns nothing
+set tkz_crit_pool=2
+call tkz_CritRun()
+endfunction
+function tkz_Crit3 takes nothing returns nothing
+set tkz_crit_pool=3
+call tkz_CritRun()
+endfunction
+function tkz_Crit4 takes nothing returns nothing
+set tkz_crit_pool=4
+call tkz_CritRun()
+endfunction
+function tkz_Crit5 takes nothing returns nothing
+set tkz_crit_pool=5
+call tkz_CritRun()
+endfunction
+function tkz_Crit6 takes nothing returns nothing
+set tkz_crit_pool=6
+call tkz_CritRun()
+endfunction
+function tkz_Crit7 takes nothing returns nothing
+set tkz_crit_pool=7
+call tkz_CritRun()
+endfunction
+function tkz_Crit8 takes nothing returns nothing
+set tkz_crit_pool=8
+call tkz_CritRun()
+endfunction
+function tkz_Crit9 takes nothing returns nothing
+set tkz_crit_pool=9
+call tkz_CritRun()
+endfunction
+function tkz_Crit10 takes nothing returns nothing
+set tkz_crit_pool=10
+call tkz_CritRun()
+endfunction
+function tkz_Crit11 takes nothing returns nothing
+set tkz_crit_pool=11
+call tkz_CritRun()
+endfunction
+function tkz_Crit12 takes nothing returns nothing
+set tkz_crit_pool=12
+call tkz_CritRun()
+endfunction
+function tkz_Crit13 takes nothing returns nothing
+set tkz_crit_pool=13
+call tkz_CritRun()
+endfunction
+function tkz_Crit14 takes nothing returns nothing
+set tkz_crit_pool=14
+call tkz_CritRun()
+endfunction
+function tkz_Crit15 takes nothing returns nothing
+set tkz_crit_pool=15
+call tkz_CritRun()
+endfunction
+function tkz_Crit16 takes nothing returns nothing
+set tkz_crit_pool=16
+call tkz_CritRun()
+endfunction
+function tkz_Crit17 takes nothing returns nothing
+set tkz_crit_pool=17
+call tkz_CritRun()
+endfunction
+function tkz_Crit18 takes nothing returns nothing
+set tkz_crit_pool=18
+call tkz_CritRun()
+endfunction
+function tkz_Crit19 takes nothing returns nothing
+set tkz_crit_pool=19
+call tkz_CritRun()
+endfunction
+function tkz_Crit20 takes nothing returns nothing
+set tkz_crit_pool=20
+call tkz_CritRun()
+endfunction
+function tkz_Crit21 takes nothing returns nothing
+set tkz_crit_pool=21
+call tkz_CritRun()
+endfunction
+function tkz_Crit22 takes nothing returns nothing
+set tkz_crit_pool=22
+call tkz_CritRun()
+endfunction
+function tkz_Crit23 takes nothing returns nothing
+set tkz_crit_pool=23
+call tkz_CritRun()
+endfunction
+function tkz_Crit24 takes nothing returns nothing
+set tkz_crit_pool=24
+call tkz_CritRun()
+endfunction
+function tkz_Crit25 takes nothing returns nothing
+set tkz_crit_pool=25
+call tkz_CritRun()
+endfunction
+function tkz_Crit26 takes nothing returns nothing
+set tkz_crit_pool=26
+call tkz_CritRun()
+endfunction
+function tkz_Crit27 takes nothing returns nothing
+set tkz_crit_pool=27
+call tkz_CritRun()
+endfunction
+function tkz_Crit28 takes nothing returns nothing
+set tkz_crit_pool=28
+call tkz_CritRun()
+endfunction
+function tkz_Crit29 takes nothing returns nothing
+set tkz_crit_pool=29
+call tkz_CritRun()
+endfunction
+function tkz_Crit30 takes nothing returns nothing
+set tkz_crit_pool=30
+call tkz_CritRun()
+endfunction
+function tkz_Crit31 takes nothing returns nothing
+set tkz_crit_pool=31
+call tkz_CritRun()
+endfunction
+function tkz_Crit32 takes nothing returns nothing
+set tkz_crit_pool=32
+call tkz_CritRun()
+endfunction
+function tkz_Crit33 takes nothing returns nothing
+set tkz_crit_pool=33
+call tkz_CritRun()
+endfunction
+function tkz_Crit34 takes nothing returns nothing
+set tkz_crit_pool=34
+call tkz_CritRun()
+endfunction
+function tkz_Crit35 takes nothing returns nothing
+set tkz_crit_pool=35
+call tkz_CritRun()
+endfunction
+function tkz_Crit36 takes nothing returns nothing
+set tkz_crit_pool=36
+call tkz_CritRun()
+endfunction
+function tkz_Crit37 takes nothing returns nothing
+set tkz_crit_pool=37
+call tkz_CritRun()
+endfunction
+function tkz_Crit38 takes nothing returns nothing
+set tkz_crit_pool=38
+call tkz_CritRun()
+endfunction
+function tkz_Crit39 takes nothing returns nothing
+set tkz_crit_pool=39
+call tkz_CritRun()
+endfunction
+function tkz_Crit40 takes nothing returns nothing
+set tkz_crit_pool=40
+call tkz_CritRun()
+endfunction
+function tkz_Crit41 takes nothing returns nothing
+set tkz_crit_pool=41
+call tkz_CritRun()
+endfunction
+function tkz_Crit42 takes nothing returns nothing
+set tkz_crit_pool=42
+call tkz_CritRun()
+endfunction
+function tkz_Crit43 takes nothing returns nothing
+set tkz_crit_pool=43
+call tkz_CritRun()
+endfunction
+function tkz_Crit44 takes nothing returns nothing
+set tkz_crit_pool=44
+call tkz_CritRun()
+endfunction
+function tkz_Crit45 takes nothing returns nothing
+set tkz_crit_pool=45
+call tkz_CritRun()
+endfunction
+function tkz_Crit46 takes nothing returns nothing
+set tkz_crit_pool=46
+call tkz_CritRun()
+endfunction
+function tkz_Crit47 takes nothing returns nothing
+set tkz_crit_pool=47
+call tkz_CritRun()
+endfunction
+function tkz_CritPoolInit takes nothing returns nothing
+set tkz_crit_start[0]=0
+set tkz_crit_count[0]=31
+set tkz_crit_item[0]='I029'
+set tkz_crit_weight[0]=5
+set tkz_crit_item[1]='I05V'
+set tkz_crit_weight[1]=3
+set tkz_crit_item[2]='I00Y'
+set tkz_crit_weight[2]=10
+set tkz_crit_item[3]='I004'
+set tkz_crit_weight[3]=10
+set tkz_crit_item[4]='I00A'
+set tkz_crit_weight[4]=18
+set tkz_crit_item[5]='I002'
+set tkz_crit_weight[5]=18
+set tkz_crit_item[6]='I00M'
+set tkz_crit_weight[6]=19
+set tkz_crit_item[7]='I00L'
+set tkz_crit_weight[7]=20
+set tkz_crit_item[8]='I01E'
+set tkz_crit_weight[8]=10
+set tkz_crit_item[9]='I01F'
+set tkz_crit_weight[9]=22
+set tkz_crit_item[10]='I04A'
+set tkz_crit_weight[10]=4
+set tkz_crit_item[11]='I040'
+set tkz_crit_weight[11]=1
+set tkz_crit_item[12]='I03Z'
+set tkz_crit_weight[12]=1
+set tkz_crit_item[13]='I04N'
+set tkz_crit_weight[13]=1
+set tkz_crit_item[14]='I02M'
+set tkz_crit_weight[14]=5
+set tkz_crit_item[15]='I02D'
+set tkz_crit_weight[15]=12
+set tkz_crit_item[16]='I00J'
+set tkz_crit_weight[16]=24
+set tkz_crit_item[17]='I02I'
+set tkz_crit_weight[17]=1
+set tkz_crit_item[18]='I01I'
+set tkz_crit_weight[18]=1
+set tkz_crit_item[19]='I008'
+set tkz_crit_weight[19]=15
+set tkz_crit_item[20]='fgun'
+set tkz_crit_weight[20]=7
+set tkz_crit_item[21]='I05N'
+set tkz_crit_weight[21]=25
+set tkz_crit_item[22]='I001'
+set tkz_crit_weight[22]=33
+set tkz_crit_item[23]='I018'
+set tkz_crit_weight[23]=3
+set tkz_crit_item[24]='I024'
+set tkz_crit_weight[24]=3
+set tkz_crit_item[25]='I04B'
+set tkz_crit_weight[25]=2
+set tkz_crit_item[26]='I048'
+set tkz_crit_weight[26]=3
+set tkz_crit_item[27]='I04I'
+set tkz_crit_weight[27]=3
+set tkz_crit_item[28]='I049'
+set tkz_crit_weight[28]=3
+set tkz_crit_item[29]='I04C'
+set tkz_crit_weight[29]=3
+set tkz_crit_item[30]='I08B'
+set tkz_crit_weight[30]=1
+set tkz_crit_start[1]=31
+set tkz_crit_count[1]=13
+set tkz_crit_item[31]='I02L'
+set tkz_crit_weight[31]=1
+set tkz_crit_item[32]='I058'
+set tkz_crit_weight[32]=5
+set tkz_crit_item[33]='I052'
+set tkz_crit_weight[33]=1
+set tkz_crit_item[34]='I03D'
+set tkz_crit_weight[34]=1
+set tkz_crit_item[35]='I04B'
+set tkz_crit_weight[35]=2
+set tkz_crit_item[36]='I034'
+set tkz_crit_weight[36]=1
+set tkz_crit_item[37]='I05M'
+set tkz_crit_weight[37]=1
+set tkz_crit_item[38]='I03N'
+set tkz_crit_weight[38]=1
+set tkz_crit_item[39]='I038'
+set tkz_crit_weight[39]=1
+set tkz_crit_item[40]='I004'
+set tkz_crit_weight[40]=8
+set tkz_crit_item[41]='I027'
+set tkz_crit_weight[41]=8
+set tkz_crit_item[42]='I048'
+set tkz_crit_weight[42]=3
+set tkz_crit_item[43]='I03U'
+set tkz_crit_weight[43]=1
+set tkz_crit_start[2]=44
+set tkz_crit_count[2]=31
+set tkz_crit_item[44]='I029'
+set tkz_crit_weight[44]=5
+set tkz_crit_item[45]='I025'
+set tkz_crit_weight[45]=3
+set tkz_crit_item[46]='I00Y'
+set tkz_crit_weight[46]=10
+set tkz_crit_item[47]='I004'
+set tkz_crit_weight[47]=10
+set tkz_crit_item[48]='I00A'
+set tkz_crit_weight[48]=18
+set tkz_crit_item[49]='I002'
+set tkz_crit_weight[49]=18
+set tkz_crit_item[50]='I00M'
+set tkz_crit_weight[50]=19
+set tkz_crit_item[51]='I00L'
+set tkz_crit_weight[51]=20
+set tkz_crit_item[52]='I01E'
+set tkz_crit_weight[52]=10
+set tkz_crit_item[53]='I01F'
+set tkz_crit_weight[53]=22
+set tkz_crit_item[54]='I04A'
+set tkz_crit_weight[54]=4
+set tkz_crit_item[55]='I040'
+set tkz_crit_weight[55]=1
+set tkz_crit_item[56]='I03Z'
+set tkz_crit_weight[56]=1
+set tkz_crit_item[57]='I04N'
+set tkz_crit_weight[57]=1
+set tkz_crit_item[58]='I02M'
+set tkz_crit_weight[58]=5
+set tkz_crit_item[59]='I02D'
+set tkz_crit_weight[59]=12
+set tkz_crit_item[60]='I00J'
+set tkz_crit_weight[60]=24
+set tkz_crit_item[61]='I02I'
+set tkz_crit_weight[61]=1
+set tkz_crit_item[62]='I02X'
+set tkz_crit_weight[62]=1
+set tkz_crit_item[63]='I008'
+set tkz_crit_weight[63]=15
+set tkz_crit_item[64]='fgun'
+set tkz_crit_weight[64]=7
+set tkz_crit_item[65]='I05D'
+set tkz_crit_weight[65]=25
+set tkz_crit_item[66]='I001'
+set tkz_crit_weight[66]=33
+set tkz_crit_item[67]='I018'
+set tkz_crit_weight[67]=3
+set tkz_crit_item[68]='I024'
+set tkz_crit_weight[68]=3
+set tkz_crit_item[69]='I04B'
+set tkz_crit_weight[69]=4
+set tkz_crit_item[70]='I048'
+set tkz_crit_weight[70]=3
+set tkz_crit_item[71]='I04I'
+set tkz_crit_weight[71]=3
+set tkz_crit_item[72]='I049'
+set tkz_crit_weight[72]=3
+set tkz_crit_item[73]='I04C'
+set tkz_crit_weight[73]=3
+set tkz_crit_item[74]='I08B'
+set tkz_crit_weight[74]=1
+set tkz_crit_start[3]=75
+set tkz_crit_count[3]=30
+set tkz_crit_item[75]='I029'
+set tkz_crit_weight[75]=5
+set tkz_crit_item[76]='I025'
+set tkz_crit_weight[76]=3
+set tkz_crit_item[77]='I00Y'
+set tkz_crit_weight[77]=10
+set tkz_crit_item[78]='I004'
+set tkz_crit_weight[78]=10
+set tkz_crit_item[79]='I00A'
+set tkz_crit_weight[79]=18
+set tkz_crit_item[80]='I002'
+set tkz_crit_weight[80]=18
+set tkz_crit_item[81]='I00M'
+set tkz_crit_weight[81]=19
+set tkz_crit_item[82]='I00L'
+set tkz_crit_weight[82]=20
+set tkz_crit_item[83]='I01E'
+set tkz_crit_weight[83]=10
+set tkz_crit_item[84]='I01F'
+set tkz_crit_weight[84]=22
+set tkz_crit_item[85]='I04A'
+set tkz_crit_weight[85]=4
+set tkz_crit_item[86]='I040'
+set tkz_crit_weight[86]=1
+set tkz_crit_item[87]='I03Z'
+set tkz_crit_weight[87]=1
+set tkz_crit_item[88]='I04N'
+set tkz_crit_weight[88]=1
+set tkz_crit_item[89]='I02M'
+set tkz_crit_weight[89]=5
+set tkz_crit_item[90]='I02D'
+set tkz_crit_weight[90]=12
+set tkz_crit_item[91]='I00J'
+set tkz_crit_weight[91]=24
+set tkz_crit_item[92]='I02I'
+set tkz_crit_weight[92]=1
+set tkz_crit_item[93]='I02X'
+set tkz_crit_weight[93]=1
+set tkz_crit_item[94]='I008'
+set tkz_crit_weight[94]=15
+set tkz_crit_item[95]='fgun'
+set tkz_crit_weight[95]=7
+set tkz_crit_item[96]='I05N'
+set tkz_crit_weight[96]=25
+set tkz_crit_item[97]='I001'
+set tkz_crit_weight[97]=33
+set tkz_crit_item[98]='I018'
+set tkz_crit_weight[98]=3
+set tkz_crit_item[99]='I024'
+set tkz_crit_weight[99]=3
+set tkz_crit_item[100]='I04B'
+set tkz_crit_weight[100]=2
+set tkz_crit_item[101]='I048'
+set tkz_crit_weight[101]=3
+set tkz_crit_item[102]='I04I'
+set tkz_crit_weight[102]=3
+set tkz_crit_item[103]='I049'
+set tkz_crit_weight[103]=3
+set tkz_crit_item[104]='I04C'
+set tkz_crit_weight[104]=3
+set tkz_crit_start[4]=105
+set tkz_crit_count[4]=3
+set tkz_crit_item[105]='I01D'
+set tkz_crit_weight[105]=34
+set tkz_crit_item[106]='I004'
+set tkz_crit_weight[106]=33
+set tkz_crit_item[107]='I008'
+set tkz_crit_weight[107]=33
+set tkz_crit_start[5]=108
+set tkz_crit_count[5]=10
+set tkz_crit_item[108]='I01I'
+set tkz_crit_weight[108]=2
+set tkz_crit_item[109]='I00U'
+set tkz_crit_weight[109]=2
+set tkz_crit_item[110]='I00F'
+set tkz_crit_weight[110]=2
+set tkz_crit_item[111]='I00Z'
+set tkz_crit_weight[111]=2
+set tkz_crit_item[112]='I01X'
+set tkz_crit_weight[112]=2
+set tkz_crit_item[113]='I00M'
+set tkz_crit_weight[113]=2
+set tkz_crit_item[114]='I01D'
+set tkz_crit_weight[114]=2
+set tkz_crit_item[115]='I025'
+set tkz_crit_weight[115]=2
+set tkz_crit_item[116]='I01J'
+set tkz_crit_weight[116]=2
+set tkz_crit_item[117]='I008'
+set tkz_crit_weight[117]=2
+set tkz_crit_start[6]=118
+set tkz_crit_count[6]=2
+set tkz_crit_item[118]='I01D'
+set tkz_crit_weight[118]=34
+set tkz_crit_item[119]='I00I'
+set tkz_crit_weight[119]=33
+set tkz_crit_start[7]=120
+set tkz_crit_count[7]=7
+set tkz_crit_item[120]='I01G'
+set tkz_crit_weight[120]=6
+set tkz_crit_item[121]='I01G'
+set tkz_crit_weight[121]=1
+set tkz_crit_item[122]='I004'
+set tkz_crit_weight[122]=8
+set tkz_crit_item[123]='I004'
+set tkz_crit_weight[123]=2
+set tkz_crit_item[124]='I03R'
+set tkz_crit_weight[124]=20
+set tkz_crit_item[125]='I02C'
+set tkz_crit_weight[125]=15
+set tkz_crit_item[126]='I04U'
+set tkz_crit_weight[126]=10
+set tkz_crit_start[8]=127
+set tkz_crit_count[8]=30
+set tkz_crit_item[127]='I029'
+set tkz_crit_weight[127]=5
+set tkz_crit_item[128]='I025'
+set tkz_crit_weight[128]=3
+set tkz_crit_item[129]='I00Y'
+set tkz_crit_weight[129]=10
+set tkz_crit_item[130]='I004'
+set tkz_crit_weight[130]=10
+set tkz_crit_item[131]='I00A'
+set tkz_crit_weight[131]=18
+set tkz_crit_item[132]='I002'
+set tkz_crit_weight[132]=18
+set tkz_crit_item[133]='I00M'
+set tkz_crit_weight[133]=19
+set tkz_crit_item[134]='I00L'
+set tkz_crit_weight[134]=20
+set tkz_crit_item[135]='I01E'
+set tkz_crit_weight[135]=10
+set tkz_crit_item[136]='I01F'
+set tkz_crit_weight[136]=22
+set tkz_crit_item[137]='I04A'
+set tkz_crit_weight[137]=4
+set tkz_crit_item[138]='I040'
+set tkz_crit_weight[138]=1
+set tkz_crit_item[139]='I03Z'
+set tkz_crit_weight[139]=1
+set tkz_crit_item[140]='I04N'
+set tkz_crit_weight[140]=1
+set tkz_crit_item[141]='I02M'
+set tkz_crit_weight[141]=5
+set tkz_crit_item[142]='I02D'
+set tkz_crit_weight[142]=12
+set tkz_crit_item[143]='I00J'
+set tkz_crit_weight[143]=24
+set tkz_crit_item[144]='I02I'
+set tkz_crit_weight[144]=1
+set tkz_crit_item[145]='I02X'
+set tkz_crit_weight[145]=1
+set tkz_crit_item[146]='I008'
+set tkz_crit_weight[146]=15
+set tkz_crit_item[147]='fgun'
+set tkz_crit_weight[147]=7
+set tkz_crit_item[148]='I05N'
+set tkz_crit_weight[148]=25
+set tkz_crit_item[149]='I001'
+set tkz_crit_weight[149]=33
+set tkz_crit_item[150]='I018'
+set tkz_crit_weight[150]=3
+set tkz_crit_item[151]='I024'
+set tkz_crit_weight[151]=3
+set tkz_crit_item[152]='I04B'
+set tkz_crit_weight[152]=2
+set tkz_crit_item[153]='I048'
+set tkz_crit_weight[153]=3
+set tkz_crit_item[154]='I04I'
+set tkz_crit_weight[154]=3
+set tkz_crit_item[155]='I049'
+set tkz_crit_weight[155]=3
+set tkz_crit_item[156]='I04C'
+set tkz_crit_weight[156]=3
+set tkz_crit_start[9]=157
+set tkz_crit_count[9]=3
+set tkz_crit_item[157]='I00C'
+set tkz_crit_weight[157]=34
+set tkz_crit_item[158]='I00K'
+set tkz_crit_weight[158]=33
+set tkz_crit_item[159]='I00X'
+set tkz_crit_weight[159]=33
+set tkz_crit_start[10]=160
+set tkz_crit_count[10]=10
+set tkz_crit_item[160]='I04A'
+set tkz_crit_weight[160]=10
+set tkz_crit_item[161]='I057'
+set tkz_crit_weight[161]=10
+set tkz_crit_item[162]='I04U'
+set tkz_crit_weight[162]=7
+set tkz_crit_item[163]='I05V'
+set tkz_crit_weight[163]=5
+set tkz_crit_item[164]='I005'
+set tkz_crit_weight[164]=5
+set tkz_crit_item[165]='I05D'
+set tkz_crit_weight[165]=5
+set tkz_crit_item[166]='I00M'
+set tkz_crit_weight[166]=2
+set tkz_crit_item[167]='I034'
+set tkz_crit_weight[167]=1
+set tkz_crit_item[168]='I049'
+set tkz_crit_weight[168]=1
+set tkz_crit_item[169]='I05N'
+set tkz_crit_weight[169]=4
+set tkz_crit_start[11]=170
+set tkz_crit_count[11]=4
+set tkz_crit_item[170]='I01Z'
+set tkz_crit_weight[170]=25
+set tkz_crit_item[171]='I00C'
+set tkz_crit_weight[171]=50
+set tkz_crit_item[172]='I00M'
+set tkz_crit_weight[172]=50
+set tkz_crit_item[173]='I002'
+set tkz_crit_weight[173]=50
+set tkz_crit_start[12]=174
+set tkz_crit_count[12]=30
+set tkz_crit_item[174]='I029'
+set tkz_crit_weight[174]=5
+set tkz_crit_item[175]='I025'
+set tkz_crit_weight[175]=3
+set tkz_crit_item[176]='I00Y'
+set tkz_crit_weight[176]=10
+set tkz_crit_item[177]='I004'
+set tkz_crit_weight[177]=10
+set tkz_crit_item[178]='I00A'
+set tkz_crit_weight[178]=18
+set tkz_crit_item[179]='I002'
+set tkz_crit_weight[179]=18
+set tkz_crit_item[180]='I00M'
+set tkz_crit_weight[180]=19
+set tkz_crit_item[181]='I00L'
+set tkz_crit_weight[181]=20
+set tkz_crit_item[182]='I01E'
+set tkz_crit_weight[182]=10
+set tkz_crit_item[183]='I01F'
+set tkz_crit_weight[183]=22
+set tkz_crit_item[184]='I04A'
+set tkz_crit_weight[184]=4
+set tkz_crit_item[185]='I040'
+set tkz_crit_weight[185]=1
+set tkz_crit_item[186]='I03Z'
+set tkz_crit_weight[186]=1
+set tkz_crit_item[187]='I04N'
+set tkz_crit_weight[187]=1
+set tkz_crit_item[188]='I02M'
+set tkz_crit_weight[188]=5
+set tkz_crit_item[189]='I02D'
+set tkz_crit_weight[189]=12
+set tkz_crit_item[190]='I00J'
+set tkz_crit_weight[190]=24
+set tkz_crit_item[191]='I02I'
+set tkz_crit_weight[191]=1
+set tkz_crit_item[192]='I02X'
+set tkz_crit_weight[192]=1
+set tkz_crit_item[193]='I008'
+set tkz_crit_weight[193]=15
+set tkz_crit_item[194]='fgun'
+set tkz_crit_weight[194]=7
+set tkz_crit_item[195]='I05N'
+set tkz_crit_weight[195]=25
+set tkz_crit_item[196]='I001'
+set tkz_crit_weight[196]=33
+set tkz_crit_item[197]='I018'
+set tkz_crit_weight[197]=3
+set tkz_crit_item[198]='I024'
+set tkz_crit_weight[198]=3
+set tkz_crit_item[199]='I04B'
+set tkz_crit_weight[199]=2
+set tkz_crit_item[200]='I048'
+set tkz_crit_weight[200]=3
+set tkz_crit_item[201]='I04I'
+set tkz_crit_weight[201]=3
+set tkz_crit_item[202]='I049'
+set tkz_crit_weight[202]=3
+set tkz_crit_item[203]='I04C'
+set tkz_crit_weight[203]=3
+set tkz_crit_start[13]=204
+set tkz_crit_count[13]=30
+set tkz_crit_item[204]='I029'
+set tkz_crit_weight[204]=5
+set tkz_crit_item[205]='I025'
+set tkz_crit_weight[205]=3
+set tkz_crit_item[206]='I00Y'
+set tkz_crit_weight[206]=10
+set tkz_crit_item[207]='I004'
+set tkz_crit_weight[207]=10
+set tkz_crit_item[208]='I00A'
+set tkz_crit_weight[208]=18
+set tkz_crit_item[209]='I002'
+set tkz_crit_weight[209]=18
+set tkz_crit_item[210]='I00M'
+set tkz_crit_weight[210]=19
+set tkz_crit_item[211]='I00L'
+set tkz_crit_weight[211]=20
+set tkz_crit_item[212]='I01E'
+set tkz_crit_weight[212]=10
+set tkz_crit_item[213]='I01F'
+set tkz_crit_weight[213]=22
+set tkz_crit_item[214]='I04A'
+set tkz_crit_weight[214]=4
+set tkz_crit_item[215]='I040'
+set tkz_crit_weight[215]=1
+set tkz_crit_item[216]='I03Z'
+set tkz_crit_weight[216]=1
+set tkz_crit_item[217]='I04N'
+set tkz_crit_weight[217]=1
+set tkz_crit_item[218]='I02M'
+set tkz_crit_weight[218]=5
+set tkz_crit_item[219]='I02D'
+set tkz_crit_weight[219]=12
+set tkz_crit_item[220]='I00J'
+set tkz_crit_weight[220]=24
+set tkz_crit_item[221]='I02I'
+set tkz_crit_weight[221]=1
+set tkz_crit_item[222]='I02X'
+set tkz_crit_weight[222]=1
+set tkz_crit_item[223]='I008'
+set tkz_crit_weight[223]=15
+set tkz_crit_item[224]='fgun'
+set tkz_crit_weight[224]=7
+set tkz_crit_item[225]='I05N'
+set tkz_crit_weight[225]=25
+set tkz_crit_item[226]='I001'
+set tkz_crit_weight[226]=33
+set tkz_crit_item[227]='I018'
+set tkz_crit_weight[227]=3
+set tkz_crit_item[228]='I024'
+set tkz_crit_weight[228]=3
+set tkz_crit_item[229]='I04B'
+set tkz_crit_weight[229]=4
+set tkz_crit_item[230]='I048'
+set tkz_crit_weight[230]=3
+set tkz_crit_item[231]='I04I'
+set tkz_crit_weight[231]=3
+set tkz_crit_item[232]='I049'
+set tkz_crit_weight[232]=3
+set tkz_crit_item[233]='I04C'
+set tkz_crit_weight[233]=3
+set tkz_crit_start[14]=234
+set tkz_crit_count[14]=30
+set tkz_crit_item[234]='I029'
+set tkz_crit_weight[234]=5
+set tkz_crit_item[235]='I025'
+set tkz_crit_weight[235]=3
+set tkz_crit_item[236]='I00Y'
+set tkz_crit_weight[236]=10
+set tkz_crit_item[237]='I004'
+set tkz_crit_weight[237]=10
+set tkz_crit_item[238]='I00A'
+set tkz_crit_weight[238]=18
+set tkz_crit_item[239]='I002'
+set tkz_crit_weight[239]=18
+set tkz_crit_item[240]='I00M'
+set tkz_crit_weight[240]=19
+set tkz_crit_item[241]='I00L'
+set tkz_crit_weight[241]=20
+set tkz_crit_item[242]='I01E'
+set tkz_crit_weight[242]=10
+set tkz_crit_item[243]='I01F'
+set tkz_crit_weight[243]=22
+set tkz_crit_item[244]='I04A'
+set tkz_crit_weight[244]=4
+set tkz_crit_item[245]='I040'
+set tkz_crit_weight[245]=1
+set tkz_crit_item[246]='I03Z'
+set tkz_crit_weight[246]=1
+set tkz_crit_item[247]='I04N'
+set tkz_crit_weight[247]=1
+set tkz_crit_item[248]='I02M'
+set tkz_crit_weight[248]=5
+set tkz_crit_item[249]='I02D'
+set tkz_crit_weight[249]=12
+set tkz_crit_item[250]='I00J'
+set tkz_crit_weight[250]=24
+set tkz_crit_item[251]='I02I'
+set tkz_crit_weight[251]=1
+set tkz_crit_item[252]='I02X'
+set tkz_crit_weight[252]=1
+set tkz_crit_item[253]='I008'
+set tkz_crit_weight[253]=15
+set tkz_crit_item[254]='fgun'
+set tkz_crit_weight[254]=7
+set tkz_crit_item[255]='I05N'
+set tkz_crit_weight[255]=25
+set tkz_crit_item[256]='I001'
+set tkz_crit_weight[256]=33
+set tkz_crit_item[257]='I018'
+set tkz_crit_weight[257]=3
+set tkz_crit_item[258]='I024'
+set tkz_crit_weight[258]=3
+set tkz_crit_item[259]='I04B'
+set tkz_crit_weight[259]=2
+set tkz_crit_item[260]='I048'
+set tkz_crit_weight[260]=3
+set tkz_crit_item[261]='I04I'
+set tkz_crit_weight[261]=3
+set tkz_crit_item[262]='I049'
+set tkz_crit_weight[262]=3
+set tkz_crit_item[263]='I04C'
+set tkz_crit_weight[263]=3
+set tkz_crit_start[15]=264
+set tkz_crit_count[15]=1
+set tkz_crit_item[264]='I004'
+set tkz_crit_weight[264]=33
+set tkz_crit_start[16]=265
+set tkz_crit_count[16]=5
+set tkz_crit_item[265]='I01Z'
+set tkz_crit_weight[265]=3
+set tkz_crit_item[266]='I00C'
+set tkz_crit_weight[266]=2
+set tkz_crit_item[267]='I01F'
+set tkz_crit_weight[267]=2
+set tkz_crit_item[268]='I012'
+set tkz_crit_weight[268]=1
+set tkz_crit_item[269]='I00G'
+set tkz_crit_weight[269]=2
+set tkz_crit_start[17]=270
+set tkz_crit_count[17]=30
+set tkz_crit_item[270]='I029'
+set tkz_crit_weight[270]=5
+set tkz_crit_item[271]='I04U'
+set tkz_crit_weight[271]=3
+set tkz_crit_item[272]='I00Y'
+set tkz_crit_weight[272]=10
+set tkz_crit_item[273]='I004'
+set tkz_crit_weight[273]=10
+set tkz_crit_item[274]='I00A'
+set tkz_crit_weight[274]=18
+set tkz_crit_item[275]='I002'
+set tkz_crit_weight[275]=18
+set tkz_crit_item[276]='I00M'
+set tkz_crit_weight[276]=19
+set tkz_crit_item[277]='I00L'
+set tkz_crit_weight[277]=20
+set tkz_crit_item[278]='I01E'
+set tkz_crit_weight[278]=10
+set tkz_crit_item[279]='I01F'
+set tkz_crit_weight[279]=22
+set tkz_crit_item[280]='I04A'
+set tkz_crit_weight[280]=4
+set tkz_crit_item[281]='I040'
+set tkz_crit_weight[281]=1
+set tkz_crit_item[282]='I03Z'
+set tkz_crit_weight[282]=1
+set tkz_crit_item[283]='I04N'
+set tkz_crit_weight[283]=1
+set tkz_crit_item[284]='I02M'
+set tkz_crit_weight[284]=16
+set tkz_crit_item[285]='I02D'
+set tkz_crit_weight[285]=12
+set tkz_crit_item[286]='I00J'
+set tkz_crit_weight[286]=24
+set tkz_crit_item[287]='I02I'
+set tkz_crit_weight[287]=1
+set tkz_crit_item[288]='I02X'
+set tkz_crit_weight[288]=1
+set tkz_crit_item[289]='I008'
+set tkz_crit_weight[289]=15
+set tkz_crit_item[290]='fgun'
+set tkz_crit_weight[290]=7
+set tkz_crit_item[291]='I05N'
+set tkz_crit_weight[291]=25
+set tkz_crit_item[292]='I001'
+set tkz_crit_weight[292]=33
+set tkz_crit_item[293]='I018'
+set tkz_crit_weight[293]=3
+set tkz_crit_item[294]='I024'
+set tkz_crit_weight[294]=3
+set tkz_crit_item[295]='I04B'
+set tkz_crit_weight[295]=2
+set tkz_crit_item[296]='I048'
+set tkz_crit_weight[296]=3
+set tkz_crit_item[297]='I04I'
+set tkz_crit_weight[297]=3
+set tkz_crit_item[298]='I049'
+set tkz_crit_weight[298]=3
+set tkz_crit_item[299]='I04C'
+set tkz_crit_weight[299]=3
+set tkz_crit_start[18]=300
+set tkz_crit_count[18]=30
+set tkz_crit_item[300]='I029'
+set tkz_crit_weight[300]=5
+set tkz_crit_item[301]='I04U'
+set tkz_crit_weight[301]=3
+set tkz_crit_item[302]='I00Y'
+set tkz_crit_weight[302]=10
+set tkz_crit_item[303]='I004'
+set tkz_crit_weight[303]=10
+set tkz_crit_item[304]='I00A'
+set tkz_crit_weight[304]=18
+set tkz_crit_item[305]='I002'
+set tkz_crit_weight[305]=18
+set tkz_crit_item[306]='I00M'
+set tkz_crit_weight[306]=19
+set tkz_crit_item[307]='I00L'
+set tkz_crit_weight[307]=20
+set tkz_crit_item[308]='I01E'
+set tkz_crit_weight[308]=10
+set tkz_crit_item[309]='I01F'
+set tkz_crit_weight[309]=22
+set tkz_crit_item[310]='I04A'
+set tkz_crit_weight[310]=4
+set tkz_crit_item[311]='I040'
+set tkz_crit_weight[311]=1
+set tkz_crit_item[312]='I03Z'
+set tkz_crit_weight[312]=1
+set tkz_crit_item[313]='I04N'
+set tkz_crit_weight[313]=1
+set tkz_crit_item[314]='I02M'
+set tkz_crit_weight[314]=16
+set tkz_crit_item[315]='I02D'
+set tkz_crit_weight[315]=12
+set tkz_crit_item[316]='I00J'
+set tkz_crit_weight[316]=24
+set tkz_crit_item[317]='I02I'
+set tkz_crit_weight[317]=1
+set tkz_crit_item[318]='I02X'
+set tkz_crit_weight[318]=1
+set tkz_crit_item[319]='I008'
+set tkz_crit_weight[319]=15
+set tkz_crit_item[320]='fgun'
+set tkz_crit_weight[320]=7
+set tkz_crit_item[321]='I05N'
+set tkz_crit_weight[321]=25
+set tkz_crit_item[322]='I001'
+set tkz_crit_weight[322]=33
+set tkz_crit_item[323]='I018'
+set tkz_crit_weight[323]=3
+set tkz_crit_item[324]='I024'
+set tkz_crit_weight[324]=3
+set tkz_crit_item[325]='I04B'
+set tkz_crit_weight[325]=2
+set tkz_crit_item[326]='I048'
+set tkz_crit_weight[326]=3
+set tkz_crit_item[327]='I04I'
+set tkz_crit_weight[327]=3
+set tkz_crit_item[328]='I049'
+set tkz_crit_weight[328]=3
+set tkz_crit_item[329]='I04C'
+set tkz_crit_weight[329]=3
+set tkz_crit_start[19]=330
+set tkz_crit_count[19]=30
+set tkz_crit_item[330]='I029'
+set tkz_crit_weight[330]=5
+set tkz_crit_item[331]='I025'
+set tkz_crit_weight[331]=3
+set tkz_crit_item[332]='I00Y'
+set tkz_crit_weight[332]=10
+set tkz_crit_item[333]='I004'
+set tkz_crit_weight[333]=10
+set tkz_crit_item[334]='I00A'
+set tkz_crit_weight[334]=18
+set tkz_crit_item[335]='I002'
+set tkz_crit_weight[335]=18
+set tkz_crit_item[336]='I00M'
+set tkz_crit_weight[336]=19
+set tkz_crit_item[337]='I00L'
+set tkz_crit_weight[337]=20
+set tkz_crit_item[338]='I01E'
+set tkz_crit_weight[338]=10
+set tkz_crit_item[339]='I01F'
+set tkz_crit_weight[339]=22
+set tkz_crit_item[340]='I04A'
+set tkz_crit_weight[340]=4
+set tkz_crit_item[341]='I040'
+set tkz_crit_weight[341]=1
+set tkz_crit_item[342]='I03Z'
+set tkz_crit_weight[342]=1
+set tkz_crit_item[343]='I04N'
+set tkz_crit_weight[343]=1
+set tkz_crit_item[344]='I02M'
+set tkz_crit_weight[344]=5
+set tkz_crit_item[345]='I02D'
+set tkz_crit_weight[345]=12
+set tkz_crit_item[346]='I00J'
+set tkz_crit_weight[346]=24
+set tkz_crit_item[347]='I02I'
+set tkz_crit_weight[347]=1
+set tkz_crit_item[348]='I02X'
+set tkz_crit_weight[348]=1
+set tkz_crit_item[349]='I008'
+set tkz_crit_weight[349]=15
+set tkz_crit_item[350]='fgun'
+set tkz_crit_weight[350]=7
+set tkz_crit_item[351]='I05N'
+set tkz_crit_weight[351]=25
+set tkz_crit_item[352]='I001'
+set tkz_crit_weight[352]=33
+set tkz_crit_item[353]='I018'
+set tkz_crit_weight[353]=3
+set tkz_crit_item[354]='I024'
+set tkz_crit_weight[354]=3
+set tkz_crit_item[355]='I04B'
+set tkz_crit_weight[355]=2
+set tkz_crit_item[356]='I048'
+set tkz_crit_weight[356]=3
+set tkz_crit_item[357]='I04I'
+set tkz_crit_weight[357]=3
+set tkz_crit_item[358]='I049'
+set tkz_crit_weight[358]=3
+set tkz_crit_item[359]='I04C'
+set tkz_crit_weight[359]=3
+set tkz_crit_start[20]=360
+set tkz_crit_count[20]=30
+set tkz_crit_item[360]='I029'
+set tkz_crit_weight[360]=5
+set tkz_crit_item[361]='I04U'
+set tkz_crit_weight[361]=3
+set tkz_crit_item[362]='I00Y'
+set tkz_crit_weight[362]=10
+set tkz_crit_item[363]='I004'
+set tkz_crit_weight[363]=10
+set tkz_crit_item[364]='I00A'
+set tkz_crit_weight[364]=18
+set tkz_crit_item[365]='I002'
+set tkz_crit_weight[365]=18
+set tkz_crit_item[366]='I00M'
+set tkz_crit_weight[366]=19
+set tkz_crit_item[367]='I00L'
+set tkz_crit_weight[367]=20
+set tkz_crit_item[368]='I01E'
+set tkz_crit_weight[368]=10
+set tkz_crit_item[369]='I01F'
+set tkz_crit_weight[369]=22
+set tkz_crit_item[370]='I04A'
+set tkz_crit_weight[370]=4
+set tkz_crit_item[371]='I040'
+set tkz_crit_weight[371]=1
+set tkz_crit_item[372]='I03Z'
+set tkz_crit_weight[372]=1
+set tkz_crit_item[373]='I04N'
+set tkz_crit_weight[373]=1
+set tkz_crit_item[374]='I02M'
+set tkz_crit_weight[374]=16
+set tkz_crit_item[375]='I02D'
+set tkz_crit_weight[375]=12
+set tkz_crit_item[376]='I00J'
+set tkz_crit_weight[376]=24
+set tkz_crit_item[377]='I02I'
+set tkz_crit_weight[377]=1
+set tkz_crit_item[378]='I02X'
+set tkz_crit_weight[378]=1
+set tkz_crit_item[379]='I008'
+set tkz_crit_weight[379]=15
+set tkz_crit_item[380]='fgun'
+set tkz_crit_weight[380]=7
+set tkz_crit_item[381]='I05N'
+set tkz_crit_weight[381]=25
+set tkz_crit_item[382]='I001'
+set tkz_crit_weight[382]=33
+set tkz_crit_item[383]='I018'
+set tkz_crit_weight[383]=3
+set tkz_crit_item[384]='I024'
+set tkz_crit_weight[384]=3
+set tkz_crit_item[385]='I04B'
+set tkz_crit_weight[385]=2
+set tkz_crit_item[386]='I048'
+set tkz_crit_weight[386]=3
+set tkz_crit_item[387]='I04I'
+set tkz_crit_weight[387]=3
+set tkz_crit_item[388]='I049'
+set tkz_crit_weight[388]=3
+set tkz_crit_item[389]='I04C'
+set tkz_crit_weight[389]=3
+set tkz_crit_start[21]=390
+set tkz_crit_count[21]=2
+set tkz_crit_item[390]='I00M'
+set tkz_crit_weight[390]=1
+set tkz_crit_item[391]='I004'
+set tkz_crit_weight[391]=1
+set tkz_crit_start[22]=392
+set tkz_crit_count[22]=1
+set tkz_crit_item[392]='I004'
+set tkz_crit_weight[392]=20
+set tkz_crit_start[23]=393
+set tkz_crit_count[23]=5
+set tkz_crit_item[393]='I01Z'
+set tkz_crit_weight[393]=3
+set tkz_crit_item[394]='I00C'
+set tkz_crit_weight[394]=2
+set tkz_crit_item[395]='I01F'
+set tkz_crit_weight[395]=2
+set tkz_crit_item[396]='I012'
+set tkz_crit_weight[396]=1
+set tkz_crit_item[397]='I00G'
+set tkz_crit_weight[397]=2
+set tkz_crit_start[24]=398
+set tkz_crit_count[24]=4
+set tkz_crit_item[398]='I001'
+set tkz_crit_weight[398]=50
+set tkz_crit_item[399]='I01V'
+set tkz_crit_weight[399]=50
+set tkz_crit_item[400]='I00K'
+set tkz_crit_weight[400]=25
+set tkz_crit_item[401]='I005'
+set tkz_crit_weight[401]=50
+set tkz_crit_start[25]=402
+set tkz_crit_count[25]=8
+set tkz_crit_item[402]='I00Z'
+set tkz_crit_weight[402]=1
+set tkz_crit_item[403]='I00I'
+set tkz_crit_weight[403]=1
+set tkz_crit_item[404]='I00X'
+set tkz_crit_weight[404]=1
+set tkz_crit_item[405]='I00C'
+set tkz_crit_weight[405]=1
+set tkz_crit_item[406]='I01F'
+set tkz_crit_weight[406]=1
+set tkz_crit_item[407]='I00R'
+set tkz_crit_weight[407]=1
+set tkz_crit_item[408]='I00B'
+set tkz_crit_weight[408]=1
+set tkz_crit_item[409]='I001'
+set tkz_crit_weight[409]=1
+set tkz_crit_start[26]=410
+set tkz_crit_count[26]=5
+set tkz_crit_item[410]='I01Z'
+set tkz_crit_weight[410]=3
+set tkz_crit_item[411]='I00C'
+set tkz_crit_weight[411]=2
+set tkz_crit_item[412]='I01F'
+set tkz_crit_weight[412]=2
+set tkz_crit_item[413]='I012'
+set tkz_crit_weight[413]=1
+set tkz_crit_item[414]='I00G'
+set tkz_crit_weight[414]=2
+set tkz_crit_start[27]=415
+set tkz_crit_count[27]=7
+set tkz_crit_item[415]='I03R'
+set tkz_crit_weight[415]=15
+set tkz_crit_item[416]='I004'
+set tkz_crit_weight[416]=4
+set tkz_crit_item[417]='I004'
+set tkz_crit_weight[417]=5
+set tkz_crit_item[418]='I01G'
+set tkz_crit_weight[418]=3
+set tkz_crit_item[419]='I01G'
+set tkz_crit_weight[419]=4
+set tkz_crit_item[420]='I04U'
+set tkz_crit_weight[420]=20
+set tkz_crit_item[421]='I005'
+set tkz_crit_weight[421]=15
+set tkz_crit_start[28]=422
+set tkz_crit_count[28]=4
+set tkz_crit_item[422]='I025'
+set tkz_crit_weight[422]=50
+set tkz_crit_item[423]='I006'
+set tkz_crit_weight[423]=25
+set tkz_crit_item[424]='I01J'
+set tkz_crit_weight[424]=50
+set tkz_crit_item[425]='I01H'
+set tkz_crit_weight[425]=50
+set tkz_crit_start[29]=426
+set tkz_crit_count[29]=8
+set tkz_crit_item[426]='I00Z'
+set tkz_crit_weight[426]=1
+set tkz_crit_item[427]='I00I'
+set tkz_crit_weight[427]=1
+set tkz_crit_item[428]='I00X'
+set tkz_crit_weight[428]=1
+set tkz_crit_item[429]='I00C'
+set tkz_crit_weight[429]=1
+set tkz_crit_item[430]='I01F'
+set tkz_crit_weight[430]=1
+set tkz_crit_item[431]='I00R'
+set tkz_crit_weight[431]=1
+set tkz_crit_item[432]='I00B'
+set tkz_crit_weight[432]=1
+set tkz_crit_item[433]='I001'
+set tkz_crit_weight[433]=1
+set tkz_crit_start[30]=434
+set tkz_crit_count[30]=5
+set tkz_crit_item[434]='I01Z'
+set tkz_crit_weight[434]=3
+set tkz_crit_item[435]='I00C'
+set tkz_crit_weight[435]=2
+set tkz_crit_item[436]='I01F'
+set tkz_crit_weight[436]=2
+set tkz_crit_item[437]='I012'
+set tkz_crit_weight[437]=1
+set tkz_crit_item[438]='I00G'
+set tkz_crit_weight[438]=2
+set tkz_crit_start[31]=439
+set tkz_crit_count[31]=4
+set tkz_crit_item[439]='I00N'
+set tkz_crit_weight[439]=50
+set tkz_crit_item[440]='I01S'
+set tkz_crit_weight[440]=50
+set tkz_crit_item[441]='I01F'
+set tkz_crit_weight[441]=25
+set tkz_crit_item[442]='I029'
+set tkz_crit_weight[442]=25
+set tkz_crit_start[32]=443
+set tkz_crit_count[32]=10
+set tkz_crit_item[443]='I01I'
+set tkz_crit_weight[443]=2
+set tkz_crit_item[444]='I00U'
+set tkz_crit_weight[444]=2
+set tkz_crit_item[445]='I00F'
+set tkz_crit_weight[445]=2
+set tkz_crit_item[446]='I00Z'
+set tkz_crit_weight[446]=2
+set tkz_crit_item[447]='I01X'
+set tkz_crit_weight[447]=2
+set tkz_crit_item[448]='I00M'
+set tkz_crit_weight[448]=2
+set tkz_crit_item[449]='I01D'
+set tkz_crit_weight[449]=2
+set tkz_crit_item[450]='I025'
+set tkz_crit_weight[450]=2
+set tkz_crit_item[451]='I01J'
+set tkz_crit_weight[451]=2
+set tkz_crit_item[452]='I008'
+set tkz_crit_weight[452]=2
+set tkz_crit_start[33]=453
+set tkz_crit_count[33]=4
+set tkz_crit_item[453]='I01Z'
+set tkz_crit_weight[453]=25
+set tkz_crit_item[454]='I00C'
+set tkz_crit_weight[454]=50
+set tkz_crit_item[455]='I00M'
+set tkz_crit_weight[455]=50
+set tkz_crit_item[456]='I002'
+set tkz_crit_weight[456]=50
+set tkz_crit_start[34]=457
+set tkz_crit_count[34]=30
+set tkz_crit_item[457]='I029'
+set tkz_crit_weight[457]=5
+set tkz_crit_item[458]='I025'
+set tkz_crit_weight[458]=3
+set tkz_crit_item[459]='I00Y'
+set tkz_crit_weight[459]=10
+set tkz_crit_item[460]='I004'
+set tkz_crit_weight[460]=10
+set tkz_crit_item[461]='I00A'
+set tkz_crit_weight[461]=24
+set tkz_crit_item[462]='I002'
+set tkz_crit_weight[462]=18
+set tkz_crit_item[463]='I00M'
+set tkz_crit_weight[463]=19
+set tkz_crit_item[464]='I00L'
+set tkz_crit_weight[464]=36
+set tkz_crit_item[465]='I01E'
+set tkz_crit_weight[465]=10
+set tkz_crit_item[466]='I01F'
+set tkz_crit_weight[466]=22
+set tkz_crit_item[467]='I04A'
+set tkz_crit_weight[467]=4
+set tkz_crit_item[468]='I040'
+set tkz_crit_weight[468]=1
+set tkz_crit_item[469]='I03Z'
+set tkz_crit_weight[469]=1
+set tkz_crit_item[470]='I04N'
+set tkz_crit_weight[470]=1
+set tkz_crit_item[471]='I02M'
+set tkz_crit_weight[471]=5
+set tkz_crit_item[472]='I02D'
+set tkz_crit_weight[472]=12
+set tkz_crit_item[473]='I00J'
+set tkz_crit_weight[473]=24
+set tkz_crit_item[474]='I02I'
+set tkz_crit_weight[474]=1
+set tkz_crit_item[475]='I02X'
+set tkz_crit_weight[475]=1
+set tkz_crit_item[476]='I008'
+set tkz_crit_weight[476]=15
+set tkz_crit_item[477]='fgun'
+set tkz_crit_weight[477]=7
+set tkz_crit_item[478]='I05N'
+set tkz_crit_weight[478]=28
+set tkz_crit_item[479]='I001'
+set tkz_crit_weight[479]=33
+set tkz_crit_item[480]='I018'
+set tkz_crit_weight[480]=3
+set tkz_crit_item[481]='I024'
+set tkz_crit_weight[481]=3
+set tkz_crit_item[482]='I04B'
+set tkz_crit_weight[482]=4
+set tkz_crit_item[483]='I048'
+set tkz_crit_weight[483]=3
+set tkz_crit_item[484]='I04I'
+set tkz_crit_weight[484]=3
+set tkz_crit_item[485]='I049'
+set tkz_crit_weight[485]=3
+set tkz_crit_item[486]='I04C'
+set tkz_crit_weight[486]=3
+set tkz_crit_start[35]=487
+set tkz_crit_count[35]=30
+set tkz_crit_item[487]='I029'
+set tkz_crit_weight[487]=5
+set tkz_crit_item[488]='I025'
+set tkz_crit_weight[488]=3
+set tkz_crit_item[489]='I00Y'
+set tkz_crit_weight[489]=10
+set tkz_crit_item[490]='I004'
+set tkz_crit_weight[490]=10
+set tkz_crit_item[491]='I00A'
+set tkz_crit_weight[491]=18
+set tkz_crit_item[492]='I002'
+set tkz_crit_weight[492]=18
+set tkz_crit_item[493]='I00M'
+set tkz_crit_weight[493]=19
+set tkz_crit_item[494]='I00L'
+set tkz_crit_weight[494]=20
+set tkz_crit_item[495]='I01E'
+set tkz_crit_weight[495]=10
+set tkz_crit_item[496]='I01F'
+set tkz_crit_weight[496]=22
+set tkz_crit_item[497]='I04A'
+set tkz_crit_weight[497]=4
+set tkz_crit_item[498]='I040'
+set tkz_crit_weight[498]=1
+set tkz_crit_item[499]='I03Z'
+set tkz_crit_weight[499]=1
+set tkz_crit_item[500]='I04N'
+set tkz_crit_weight[500]=1
+set tkz_crit_item[501]='I02M'
+set tkz_crit_weight[501]=5
+set tkz_crit_item[502]='I02D'
+set tkz_crit_weight[502]=12
+set tkz_crit_item[503]='I00J'
+set tkz_crit_weight[503]=24
+set tkz_crit_item[504]='I02I'
+set tkz_crit_weight[504]=1
+set tkz_crit_item[505]='I02X'
+set tkz_crit_weight[505]=1
+set tkz_crit_item[506]='I008'
+set tkz_crit_weight[506]=15
+set tkz_crit_item[507]='fgun'
+set tkz_crit_weight[507]=7
+set tkz_crit_item[508]='I05N'
+set tkz_crit_weight[508]=25
+set tkz_crit_item[509]='I001'
+set tkz_crit_weight[509]=33
+set tkz_crit_item[510]='I018'
+set tkz_crit_weight[510]=3
+set tkz_crit_item[511]='I024'
+set tkz_crit_weight[511]=3
+set tkz_crit_item[512]='I04B'
+set tkz_crit_weight[512]=2
+set tkz_crit_item[513]='I048'
+set tkz_crit_weight[513]=3
+set tkz_crit_item[514]='I04I'
+set tkz_crit_weight[514]=3
+set tkz_crit_item[515]='I049'
+set tkz_crit_weight[515]=3
+set tkz_crit_item[516]='I04C'
+set tkz_crit_weight[516]=3
+set tkz_crit_start[36]=517
+set tkz_crit_count[36]=8
+set tkz_crit_item[517]='I00Z'
+set tkz_crit_weight[517]=1
+set tkz_crit_item[518]='I00I'
+set tkz_crit_weight[518]=1
+set tkz_crit_item[519]='I00X'
+set tkz_crit_weight[519]=1
+set tkz_crit_item[520]='I00C'
+set tkz_crit_weight[520]=1
+set tkz_crit_item[521]='I01F'
+set tkz_crit_weight[521]=1
+set tkz_crit_item[522]='I00R'
+set tkz_crit_weight[522]=1
+set tkz_crit_item[523]='I00B'
+set tkz_crit_weight[523]=1
+set tkz_crit_item[524]='I001'
+set tkz_crit_weight[524]=1
+set tkz_crit_start[37]=525
+set tkz_crit_count[37]=3
+set tkz_crit_item[525]='I00Y'
+set tkz_crit_weight[525]=5
+set tkz_crit_item[526]='I004'
+set tkz_crit_weight[526]=9
+set tkz_crit_item[527]='I001'
+set tkz_crit_weight[527]=7
+set tkz_crit_start[38]=528
+set tkz_crit_count[38]=7
+set tkz_crit_item[528]='I04U'
+set tkz_crit_weight[528]=25
+set tkz_crit_item[529]='I00L'
+set tkz_crit_weight[529]=15
+set tkz_crit_item[530]='I03A'
+set tkz_crit_weight[530]=5
+set tkz_crit_item[531]='I01J'
+set tkz_crit_weight[531]=15
+set tkz_crit_item[532]='I00K'
+set tkz_crit_weight[532]=8
+set tkz_crit_item[533]='I048'
+set tkz_crit_weight[533]=6
+set tkz_crit_item[534]='I04I'
+set tkz_crit_weight[534]=5
+set tkz_crit_start[39]=535
+set tkz_crit_count[39]=7
+set tkz_crit_item[535]='I04U'
+set tkz_crit_weight[535]=25
+set tkz_crit_item[536]='I00L'
+set tkz_crit_weight[536]=15
+set tkz_crit_item[537]='I03A'
+set tkz_crit_weight[537]=5
+set tkz_crit_item[538]='I01J'
+set tkz_crit_weight[538]=15
+set tkz_crit_item[539]='I00K'
+set tkz_crit_weight[539]=8
+set tkz_crit_item[540]='I048'
+set tkz_crit_weight[540]=6
+set tkz_crit_item[541]='I04I'
+set tkz_crit_weight[541]=5
+set tkz_crit_start[40]=542
+set tkz_crit_count[40]=3
+set tkz_crit_item[542]='I02F'
+set tkz_crit_weight[542]=1
+set tkz_crit_item[543]='I048'
+set tkz_crit_weight[543]=1
+set tkz_crit_item[544]='I021'
+set tkz_crit_weight[544]=1
+set tkz_crit_start[41]=545
+set tkz_crit_count[41]=2
+set tkz_crit_item[545]='I000'
+set tkz_crit_weight[545]=50
+set tkz_crit_item[546]='I01D'
+set tkz_crit_weight[546]=50
+set tkz_crit_start[42]=547
+set tkz_crit_count[42]=4
+set tkz_crit_item[547]='I01F'
+set tkz_crit_weight[547]=50
+set tkz_crit_item[548]='I02D'
+set tkz_crit_weight[548]=50
+set tkz_crit_item[549]='I01Z'
+set tkz_crit_weight[549]=25
+set tkz_crit_item[550]='I025'
+set tkz_crit_weight[550]=25
+set tkz_crit_start[43]=551
+set tkz_crit_count[43]=1
+set tkz_crit_item[551]='I00K'
+set tkz_crit_weight[551]=10
+set tkz_crit_start[44]=552
+set tkz_crit_count[44]=2
+set tkz_crit_item[552]='I00M'
+set tkz_crit_weight[552]=1
+set tkz_crit_item[553]='I004'
+set tkz_crit_weight[553]=1
+set tkz_crit_start[45]=554
+set tkz_crit_count[45]=7
+set tkz_crit_item[554]='I04U'
+set tkz_crit_weight[554]=25
+set tkz_crit_item[555]='I00L'
+set tkz_crit_weight[555]=15
+set tkz_crit_item[556]='I03A'
+set tkz_crit_weight[556]=5
+set tkz_crit_item[557]='I01J'
+set tkz_crit_weight[557]=15
+set tkz_crit_item[558]='I00K'
+set tkz_crit_weight[558]=8
+set tkz_crit_item[559]='I048'
+set tkz_crit_weight[559]=6
+set tkz_crit_item[560]='I04I'
+set tkz_crit_weight[560]=5
+set tkz_crit_start[46]=561
+set tkz_crit_count[46]=33
+set tkz_crit_item[561]='I029'
+set tkz_crit_weight[561]=5
+set tkz_crit_item[562]='I025'
+set tkz_crit_weight[562]=3
+set tkz_crit_item[563]='I00Y'
+set tkz_crit_weight[563]=10
+set tkz_crit_item[564]='I004'
+set tkz_crit_weight[564]=10
+set tkz_crit_item[565]='I00A'
+set tkz_crit_weight[565]=18
+set tkz_crit_item[566]='I002'
+set tkz_crit_weight[566]=18
+set tkz_crit_item[567]='I00M'
+set tkz_crit_weight[567]=19
+set tkz_crit_item[568]='I00L'
+set tkz_crit_weight[568]=20
+set tkz_crit_item[569]='I01E'
+set tkz_crit_weight[569]=10
+set tkz_crit_item[570]='I01F'
+set tkz_crit_weight[570]=22
+set tkz_crit_item[571]='I04A'
+set tkz_crit_weight[571]=4
+set tkz_crit_item[572]='I040'
+set tkz_crit_weight[572]=1
+set tkz_crit_item[573]='I03Z'
+set tkz_crit_weight[573]=1
+set tkz_crit_item[574]='I04N'
+set tkz_crit_weight[574]=1
+set tkz_crit_item[575]='I02M'
+set tkz_crit_weight[575]=5
+set tkz_crit_item[576]='I02D'
+set tkz_crit_weight[576]=12
+set tkz_crit_item[577]='I00J'
+set tkz_crit_weight[577]=24
+set tkz_crit_item[578]='I02I'
+set tkz_crit_weight[578]=1
+set tkz_crit_item[579]='I02X'
+set tkz_crit_weight[579]=1
+set tkz_crit_item[580]='I008'
+set tkz_crit_weight[580]=15
+set tkz_crit_item[581]='fgun'
+set tkz_crit_weight[581]=7
+set tkz_crit_item[582]='I05D'
+set tkz_crit_weight[582]=25
+set tkz_crit_item[583]='I001'
+set tkz_crit_weight[583]=33
+set tkz_crit_item[584]='I018'
+set tkz_crit_weight[584]=3
+set tkz_crit_item[585]='I024'
+set tkz_crit_weight[585]=3
+set tkz_crit_item[586]='I04B'
+set tkz_crit_weight[586]=4
+set tkz_crit_item[587]='I048'
+set tkz_crit_weight[587]=3
+set tkz_crit_item[588]='I04I'
+set tkz_crit_weight[588]=3
+set tkz_crit_item[589]='I049'
+set tkz_crit_weight[589]=3
+set tkz_crit_item[590]='I04C'
+set tkz_crit_weight[590]=3
+set tkz_crit_item[591]='I034'
+set tkz_crit_weight[591]=10
+set tkz_crit_item[592]='I05S'
+set tkz_crit_weight[592]=7
+set tkz_crit_item[593]='I08B'
+set tkz_crit_weight[593]=3
+set tkz_crit_start[47]=594
+set tkz_crit_count[47]=32
+set tkz_crit_item[594]='I029'
+set tkz_crit_weight[594]=5
+set tkz_crit_item[595]='I025'
+set tkz_crit_weight[595]=3
+set tkz_crit_item[596]='I00Y'
+set tkz_crit_weight[596]=10
+set tkz_crit_item[597]='I004'
+set tkz_crit_weight[597]=10
+set tkz_crit_item[598]='I00A'
+set tkz_crit_weight[598]=18
+set tkz_crit_item[599]='I002'
+set tkz_crit_weight[599]=18
+set tkz_crit_item[600]='I00M'
+set tkz_crit_weight[600]=19
+set tkz_crit_item[601]='I00L'
+set tkz_crit_weight[601]=20
+set tkz_crit_item[602]='I01E'
+set tkz_crit_weight[602]=10
+set tkz_crit_item[603]='I01F'
+set tkz_crit_weight[603]=22
+set tkz_crit_item[604]='I04A'
+set tkz_crit_weight[604]=4
+set tkz_crit_item[605]='I040'
+set tkz_crit_weight[605]=1
+set tkz_crit_item[606]='I03Z'
+set tkz_crit_weight[606]=1
+set tkz_crit_item[607]='I04N'
+set tkz_crit_weight[607]=1
+set tkz_crit_item[608]='I02M'
+set tkz_crit_weight[608]=5
+set tkz_crit_item[609]='I02D'
+set tkz_crit_weight[609]=12
+set tkz_crit_item[610]='I00J'
+set tkz_crit_weight[610]=24
+set tkz_crit_item[611]='I02I'
+set tkz_crit_weight[611]=1
+set tkz_crit_item[612]='I02X'
+set tkz_crit_weight[612]=1
+set tkz_crit_item[613]='I008'
+set tkz_crit_weight[613]=15
+set tkz_crit_item[614]='fgun'
+set tkz_crit_weight[614]=7
+set tkz_crit_item[615]='I05T'
+set tkz_crit_weight[615]=25
+set tkz_crit_item[616]='I001'
+set tkz_crit_weight[616]=33
+set tkz_crit_item[617]='I018'
+set tkz_crit_weight[617]=3
+set tkz_crit_item[618]='I024'
+set tkz_crit_weight[618]=3
+set tkz_crit_item[619]='I04B'
+set tkz_crit_weight[619]=4
+set tkz_crit_item[620]='I048'
+set tkz_crit_weight[620]=3
+set tkz_crit_item[621]='I04I'
+set tkz_crit_weight[621]=3
+set tkz_crit_item[622]='I049'
+set tkz_crit_weight[622]=3
+set tkz_crit_item[623]='I04C'
+set tkz_crit_weight[623]=3
+set tkz_crit_item[624]='I005'
+set tkz_crit_weight[624]=20
+set tkz_crit_item[625]='I08B'
+set tkz_crit_weight[625]=1
+endfunction
+function JPX_LootBonus takes nothing returns nothing
+local widget tkz_w=bj_lastDyingWidget
+local integer tkz_r=0
+local integer tkz_id=0
+local real tkz_x=0.0
+local real tkz_y=0.0
+if(tkz_w==null)then
+set tkz_w=GetTriggerWidget()
+endif
+if(tkz_w==null)then
+return
+endif
+set tkz_x=GetWidgetX(tkz_w)
+set tkz_y=GetWidgetY(tkz_w)
+//防御塔建造工具组：每个 1%
+if(GetRandomInt(1,100)==1)then
+call CreateItem('I05W',tkz_x+GetRandomReal(-48.0,48.0),tkz_y+GetRandomReal(-48.0,48.0))
+endif
+if(GetRandomInt(1,100)==1)then
+call CreateItem('I061',tkz_x+GetRandomReal(-48.0,48.0),tkz_y+GetRandomReal(-48.0,48.0))
+endif
+if(GetRandomInt(1,100)==1)then
+call CreateItem('I04G',tkz_x+GetRandomReal(-48.0,48.0),tkz_y+GetRandomReal(-48.0,48.0))
+endif
+if(GetRandomInt(1,100)==1)then
+call CreateItem('I04F',tkz_x+GetRandomReal(-48.0,48.0),tkz_y+GetRandomReal(-48.0,48.0))
+endif
+if(GetRandomInt(1,100)==1)then
+call CreateItem('I04E',tkz_x+GetRandomReal(-48.0,48.0),tkz_y+GetRandomReal(-48.0,48.0))
+endif
+//其余物品合计 1%，依次降低
+set tkz_r=GetRandomInt(1,10000)
+if(tkz_r<=30)then
+set tkz_id='ratc'
+elseif(tkz_r<=52)then
+set tkz_id='I04L'
+elseif(tkz_r<=67)then
+set tkz_id='I04P'
+elseif(tkz_r<=79)then
+set tkz_id='I04O'
+elseif(tkz_r<=87)then
+set tkz_id='I063'
+elseif(tkz_r<=93)then
+set tkz_id='I05Z'
+elseif(tkz_r<=97)then
+set tkz_id='I05O'
+elseif(tkz_r<=100)then
+set tkz_id='I045'
+endif
+if(tkz_id!=0)then
+call CreateItem(tkz_id,tkz_x+GetRandomReal(-48.0,48.0),tkz_y+GetRandomReal(-48.0,48.0))
+endif
+set tkz_w=null
+endfunction
+
 function CreateAllDestructables takes nothing returns nothing
 local destructable d
 local trigger t
@@ -11337,27 +13115,32 @@ call SetDestructableLife(gg_dest_ATt0_2224,0.05*life)
 set t=CreateTrigger()
 call TriggerRegisterDeathEvent(t,gg_dest_ATt0_2224)
 call TriggerAddAction(t,function SaveDyingWidget)
+call TriggerAddAction(t,function tkz_Crit27)
 call TriggerAddAction(t,function Doodad002933_DropItems)
 set gg_dest_ATt1_1716=CreateDestructable('ATt1',-7040.0,-768.0,0.000,1.000,0)
 set t=CreateTrigger()
 call TriggerRegisterDeathEvent(t,gg_dest_ATt1_1716)
 call TriggerAddAction(t,function SaveDyingWidget)
+call TriggerAddAction(t,function tkz_Crit7)
 call TriggerAddAction(t,function Doodad000667_DropItems)
 set gg_dest_B003_3610=CreateDestructable('B003',7232.0,-5568.0,180.000,1.000,0)
 set t=CreateTrigger()
 call TriggerRegisterDeathEvent(t,gg_dest_B003_3610)
 call TriggerAddAction(t,function SaveDyingWidget)
+call TriggerAddAction(t,function tkz_Crit37)
 call TriggerAddAction(t,function Doodad004598_DropItems)
 set gg_dest_DTg1_0191=CreateDestructable('DTg1',5056.0,-2816.0,270.000,0.900,0)
 set gg_dest_DTg5_0635=CreateDestructable('DTg5',1600.0,8384.0,270.000,0.900,0)
 set t=CreateTrigger()
 call TriggerRegisterDeathEvent(t,gg_dest_DTg5_0635)
 call TriggerAddAction(t,function SaveDyingWidget)
+call TriggerAddAction(t,function tkz_Crit15)
 call TriggerAddAction(t,function Doodad001256_DropItems)
 set d=CreateDestructable('ITig',4096.0,-5760.0,131.410,1.000,0)
 set t=CreateTrigger()
 call TriggerRegisterDeathEvent(t,d)
 call TriggerAddAction(t,function SaveDyingWidget)
+call TriggerAddAction(t,function tkz_Crit10)
 call TriggerAddAction(t,function Doodad001106_DropItems)
 set gg_dest_ITtc_1809=CreateDestructable('ITtc',2144.0,-6368.0,270.000,1.039,2)
 set life=GetDestructableLife(gg_dest_ITtc_1809)
@@ -11367,91 +13150,127 @@ set gg_dest_LOcg_0272=CreateDestructable('LOcg',-6080.0,5376.0,268.730,1.019,0)
 set t=CreateTrigger()
 call TriggerRegisterDeathEvent(t,gg_dest_LOcg_0272)
 call TriggerAddAction(t,function SaveDyingWidget)
+call TriggerAddAction(t,function tkz_Crit5)
+call TriggerAddAction(t,function JPX_LootBonus)
 call TriggerAddAction(t,function Doodad000155_DropItems)
 set gg_dest_LOcg_4048=CreateDestructable('LOcg',-4032.0,8256.0,284.070,1.059,0)
 set t=CreateTrigger()
 call TriggerRegisterDeathEvent(t,gg_dest_LOcg_4048)
 call TriggerAddAction(t,function SaveDyingWidget)
+call TriggerAddAction(t,function tkz_Crit46)
+call TriggerAddAction(t,function JPX_LootBonus)
 call TriggerAddAction(t,function Doodad005611_DropItems)
 set gg_dest_LOcg_1954=CreateDestructable('LOcg',-7232.0,-7104.0,272.200,1.000,0)
 set t=CreateTrigger()
 call TriggerRegisterDeathEvent(t,gg_dest_LOcg_1954)
 call TriggerAddAction(t,function SaveDyingWidget)
+call TriggerAddAction(t,function tkz_Crit40)
+call TriggerAddAction(t,function JPX_LootBonus)
 call TriggerAddAction(t,function Doodad004824_DropItems)
 set gg_dest_LOcg_0271=CreateDestructable('LOcg',-2624.0,-4992.0,268.730,1.019,0)
 set t=CreateTrigger()
 call TriggerRegisterDeathEvent(t,gg_dest_LOcg_0271)
 call TriggerAddAction(t,function SaveDyingWidget)
+call TriggerAddAction(t,function tkz_Crit32)
+call TriggerAddAction(t,function JPX_LootBonus)
 call TriggerAddAction(t,function Doodad003866_DropItems)
 set gg_dest_LOcg_3312=CreateDestructable('LOcg',6592.0,7744.0,41.292,1.059,0)
 set t=CreateTrigger()
 call TriggerRegisterDeathEvent(t,gg_dest_LOcg_3312)
 call TriggerAddAction(t,function SaveDyingWidget)
+call TriggerAddAction(t,function tkz_Crit13)
+call TriggerAddAction(t,function JPX_LootBonus)
 call TriggerAddAction(t,function Doodad001242_DropItems)
 set gg_dest_LOcg_1564=CreateDestructable('LOcg',5248.0,-2560.0,197.580,1.059,0)
 set t=CreateTrigger()
 call TriggerRegisterDeathEvent(t,gg_dest_LOcg_1564)
 call TriggerAddAction(t,function SaveDyingWidget)
+call TriggerAddAction(t,function tkz_Crit2)
+call TriggerAddAction(t,function JPX_LootBonus)
 call TriggerAddAction(t,function Doodad000305_DropItems)
 set d=CreateDestructable('LOcg',704.0,8384.0,179.180,1.059,0)
 set t=CreateTrigger()
 call TriggerRegisterDeathEvent(t,d)
 call TriggerAddAction(t,function SaveDyingWidget)
+call TriggerAddAction(t,function tkz_Crit34)
+call TriggerAddAction(t,function JPX_LootBonus)
 call TriggerAddAction(t,function Doodad004136_DropItems)
 set gg_dest_LOcg_0198=CreateDestructable('LOcg',4864.0,-2560.0,300.640,1.059,0)
 set t=CreateTrigger()
 call TriggerRegisterDeathEvent(t,gg_dest_LOcg_0198)
 call TriggerAddAction(t,function SaveDyingWidget)
+call TriggerAddAction(t,function tkz_Crit47)
+call TriggerAddAction(t,function JPX_LootBonus)
 call TriggerAddAction(t,function Doodad005612_DropItems)
 set gg_dest_LTba_1824=CreateDestructable('LTba',-7104.0,-7104.0,91.491,1.200,0)
 set t=CreateTrigger()
 call TriggerRegisterDeathEvent(t,gg_dest_LTba_1824)
 call TriggerAddAction(t,function SaveDyingWidget)
+call TriggerAddAction(t,function tkz_Crit44)
+call TriggerAddAction(t,function JPX_LootBonus)
 call TriggerAddAction(t,function Doodad005383_DropItems)
 set gg_dest_LTba_1822=CreateDestructable('LTba',-6976.0,-7104.0,94.503,0.950,1)
 set t=CreateTrigger()
 call TriggerRegisterDeathEvent(t,gg_dest_LTba_1822)
 call TriggerAddAction(t,function SaveDyingWidget)
+call TriggerAddAction(t,function tkz_Crit21)
+call TriggerAddAction(t,function JPX_LootBonus)
 call TriggerAddAction(t,function Doodad002402_DropItems)
 set d=CreateDestructable('LTbr',-6432.0,-9568.0,252.000,1.399,0)
 set t=CreateTrigger()
 call TriggerRegisterDeathEvent(t,d)
 call TriggerAddAction(t,function SaveDyingWidget)
+call TriggerAddAction(t,function tkz_Crit39)
+call TriggerAddAction(t,function JPX_LootBonus)
 call TriggerAddAction(t,function Doodad004656_DropItems)
 set d=CreateDestructable('LTbr',-6368.0,8288.0,13.000,1.299,0)
 set t=CreateTrigger()
 call TriggerRegisterDeathEvent(t,d)
 call TriggerAddAction(t,function SaveDyingWidget)
+call TriggerAddAction(t,function tkz_Crit11)
+call TriggerAddAction(t,function JPX_LootBonus)
 call TriggerAddAction(t,function Doodad001181_DropItems)
 set d=CreateDestructable('LTbr',-2400.0,-9696.0,106.000,1.321,0)
 set t=CreateTrigger()
 call TriggerRegisterDeathEvent(t,d)
 call TriggerAddAction(t,function SaveDyingWidget)
+call TriggerAddAction(t,function tkz_Crit6)
+call TriggerAddAction(t,function JPX_LootBonus)
 call TriggerAddAction(t,function Doodad000641_DropItems)
 set d=CreateDestructable('LTbr',480.0,-10016.0,289.000,1.497,0)
 set t=CreateTrigger()
 call TriggerRegisterDeathEvent(t,d)
 call TriggerAddAction(t,function SaveDyingWidget)
+call TriggerAddAction(t,function tkz_Crit9)
+call TriggerAddAction(t,function JPX_LootBonus)
 call TriggerAddAction(t,function Doodad000995_DropItems)
 set d=CreateDestructable('LTbr',-2912.0,7904.0,259.000,1.300,0)
 set t=CreateTrigger()
 call TriggerRegisterDeathEvent(t,d)
 call TriggerAddAction(t,function SaveDyingWidget)
+call TriggerAddAction(t,function tkz_Crit19)
+call TriggerAddAction(t,function JPX_LootBonus)
 call TriggerAddAction(t,function Doodad002010_DropItems)
 set gg_dest_LTbr_2769=CreateDestructable('LTbr',7392.0,8032.0,259.000,1.300,0)
 set t=CreateTrigger()
 call TriggerRegisterDeathEvent(t,gg_dest_LTbr_2769)
 call TriggerAddAction(t,function SaveDyingWidget)
+call TriggerAddAction(t,function tkz_Crit12)
+call TriggerAddAction(t,function JPX_LootBonus)
 call TriggerAddAction(t,function Doodad001240_DropItems)
 set gg_dest_LTbr_4914=CreateDestructable('LTbr',-7264.0,8224.0,13.000,1.299,0)
 set t=CreateTrigger()
 call TriggerRegisterDeathEvent(t,gg_dest_LTbr_4914)
 call TriggerAddAction(t,function SaveDyingWidget)
+call TriggerAddAction(t,function tkz_Crit33)
+call TriggerAddAction(t,function JPX_LootBonus)
 call TriggerAddAction(t,function Doodad004106_DropItems)
 set gg_dest_LTbs_1573=CreateDestructable('LTbs',1568.0,-5792.0,250.000,1.103,0)
 set t=CreateTrigger()
 call TriggerRegisterDeathEvent(t,gg_dest_LTbs_1573)
 call TriggerAddAction(t,function SaveDyingWidget)
+call TriggerAddAction(t,function tkz_Crit41)
+call TriggerAddAction(t,function JPX_LootBonus)
 call TriggerAddAction(t,function Doodad004968_DropItems)
 set d=CreateDestructable('LTbx',-7200.0,8288.0,153.000,1.188,0)
 set life=GetDestructableLife(d)
@@ -11459,81 +13278,113 @@ call SetDestructableLife(d,0.20*life)
 set t=CreateTrigger()
 call TriggerRegisterDeathEvent(t,d)
 call TriggerAddAction(t,function SaveDyingWidget)
+call TriggerAddAction(t,function tkz_Crit24)
+call TriggerAddAction(t,function JPX_LootBonus)
 call TriggerAddAction(t,function Doodad002916_DropItems)
 set d=CreateDestructable('LTbx',-1056.0,8352.0,58.000,1.249,0)
 set t=CreateTrigger()
 call TriggerRegisterDeathEvent(t,d)
 call TriggerAddAction(t,function SaveDyingWidget)
+call TriggerAddAction(t,function tkz_Crit3)
+call TriggerAddAction(t,function JPX_LootBonus)
 call TriggerAddAction(t,function Doodad004133_DropItems)
 set d=CreateDestructable('LTbx',-800.0,7648.0,58.000,1.249,0)
 set t=CreateTrigger()
 call TriggerRegisterDeathEvent(t,d)
 call TriggerAddAction(t,function SaveDyingWidget)
+call TriggerAddAction(t,function tkz_Crit35)
+call TriggerAddAction(t,function JPX_LootBonus)
 call TriggerAddAction(t,function Doodad004141_DropItems)
 set gg_dest_LTbx_4888=CreateDestructable('LTbx',-7264.0,8288.0,153.000,1.188,0)
 set t=CreateTrigger()
 call TriggerRegisterDeathEvent(t,gg_dest_LTbx_4888)
 call TriggerAddAction(t,function SaveDyingWidget)
+call TriggerAddAction(t,function tkz_Crit28)
+call TriggerAddAction(t,function JPX_LootBonus)
 call TriggerAddAction(t,function Doodad003312_DropItems)
 set gg_dest_LTbx_1566=CreateDestructable('LTbx',1504.0,-5792.0,353.000,1.340,0)
 set t=CreateTrigger()
 call TriggerRegisterDeathEvent(t,gg_dest_LTbx_1566)
 call TriggerAddAction(t,function SaveDyingWidget)
+call TriggerAddAction(t,function tkz_Crit4)
+call TriggerAddAction(t,function JPX_LootBonus)
 call TriggerAddAction(t,function Doodad004977_DropItems)
 set d=CreateDestructable('LTbx',-6496.0,-10080.0,170.140,1.244,0)
 set t=CreateTrigger()
 call TriggerRegisterDeathEvent(t,d)
 call TriggerAddAction(t,function SaveDyingWidget)
+call TriggerAddAction(t,function tkz_Crit38)
+call TriggerAddAction(t,function JPX_LootBonus)
 call TriggerAddAction(t,function Doodad004655_DropItems)
 set gg_dest_LTbx_2772=CreateDestructable('LTbx',7328.0,8032.0,58.000,1.249,0)
 set t=CreateTrigger()
 call TriggerRegisterDeathEvent(t,gg_dest_LTbx_2772)
 call TriggerAddAction(t,function SaveDyingWidget)
+call TriggerAddAction(t,function tkz_Crit8)
+call TriggerAddAction(t,function JPX_LootBonus)
 call TriggerAddAction(t,function Doodad000925_DropItems)
 set d=CreateDestructable('LTbx',-6496.0,-9632.0,63.000,1.244,0)
 set t=CreateTrigger()
 call TriggerRegisterDeathEvent(t,d)
 call TriggerAddAction(t,function SaveDyingWidget)
+call TriggerAddAction(t,function tkz_Crit45)
+call TriggerAddAction(t,function JPX_LootBonus)
 call TriggerAddAction(t,function Doodad005524_DropItems)
 set gg_dest_LTcr_4961=CreateDestructable('LTcr',-6464.0,8256.0,18.000,1.043,0)
 set t=CreateTrigger()
 call TriggerRegisterDeathEvent(t,gg_dest_LTcr_4961)
 call TriggerAddAction(t,function SaveDyingWidget)
+call TriggerAddAction(t,function tkz_Crit42)
+call TriggerAddAction(t,function JPX_LootBonus)
 call TriggerAddAction(t,function Doodad004972_DropItems)
 set d=CreateDestructable('LTcr',-1920.0,8192.0,68.480,0.800,1)
 set t=CreateTrigger()
 call TriggerRegisterDeathEvent(t,d)
 call TriggerAddAction(t,function SaveDyingWidget)
+call TriggerAddAction(t,function tkz_Crit17)
+call TriggerAddAction(t,function JPX_LootBonus)
 call TriggerAddAction(t,function Doodad001999_DropItems)
 set d=CreateDestructable('LTcr',-2816.0,8000.0,68.480,1.160,0)
 set t=CreateTrigger()
 call TriggerRegisterDeathEvent(t,d)
 call TriggerAddAction(t,function SaveDyingWidget)
+call TriggerAddAction(t,function tkz_Crit18)
+call TriggerAddAction(t,function JPX_LootBonus)
 call TriggerAddAction(t,function Doodad002002_DropItems)
 set d=CreateDestructable('LTcr',5056.0,-2432.0,345.000,1.160,0)
 set t=CreateTrigger()
 call TriggerRegisterDeathEvent(t,d)
 call TriggerAddAction(t,function SaveDyingWidget)
+call TriggerAddAction(t,function tkz_Crit0)
+call TriggerAddAction(t,function JPX_LootBonus)
 call TriggerAddAction(t,function Doodad003916_DropItems)
 set gg_dest_LTcr_3311=CreateDestructable('LTcr',6848.0,7680.0,345.000,1.160,0)
 set t=CreateTrigger()
 call TriggerRegisterDeathEvent(t,gg_dest_LTcr_3311)
 call TriggerAddAction(t,function SaveDyingWidget)
+call TriggerAddAction(t,function tkz_Crit14)
+call TriggerAddAction(t,function JPX_LootBonus)
 call TriggerAddAction(t,function Doodad001244_DropItems)
 set d=CreateDestructable('LTcr',-6400.0,8384.0,18.000,1.043,1)
 set t=CreateTrigger()
 call TriggerRegisterDeathEvent(t,d)
 call TriggerAddAction(t,function SaveDyingWidget)
+call TriggerAddAction(t,function tkz_Crit31)
+call TriggerAddAction(t,function JPX_LootBonus)
 call TriggerAddAction(t,function Doodad003668_DropItems)
 set d=CreateDestructable('LTcr',-1344.0,7872.0,68.480,0.800,0)
 set t=CreateTrigger()
 call TriggerRegisterDeathEvent(t,d)
 call TriggerAddAction(t,function SaveDyingWidget)
+call TriggerAddAction(t,function tkz_Crit20)
+call TriggerAddAction(t,function JPX_LootBonus)
 call TriggerAddAction(t,function Doodad002018_DropItems)
 set d=CreateDestructable('LTcr',-2368.0,-10112.0,88.000,1.182,1)
 set t=CreateTrigger()
 call TriggerRegisterDeathEvent(t,d)
 call TriggerAddAction(t,function SaveDyingWidget)
+call TriggerAddAction(t,function tkz_Crit1)
+call TriggerAddAction(t,function JPX_LootBonus)
 call TriggerAddAction(t,function Doodad003071_DropItems)
 set gg_dest_LTex_1692=CreateDestructable('LTex',-5664.0,-10208.0,124.000,1.274,0)
 set life=GetDestructableLife(gg_dest_LTex_1692)
@@ -11551,11 +13402,13 @@ set gg_dest_LTrc_4734=CreateDestructable('LTrc',-7040.0,8384.0,333.000,1.000,1)
 set t=CreateTrigger()
 call TriggerRegisterDeathEvent(t,gg_dest_LTrc_4734)
 call TriggerAddAction(t,function SaveDyingWidget)
+call TriggerAddAction(t,function tkz_Crit30)
 call TriggerAddAction(t,function Doodad003488_DropItems)
 set gg_dest_LTrc_4708=CreateDestructable('LTrc',-6912.0,8384.0,359.000,1.000,3)
 set t=CreateTrigger()
 call TriggerRegisterDeathEvent(t,gg_dest_LTrc_4708)
 call TriggerAddAction(t,function SaveDyingWidget)
+call TriggerAddAction(t,function tkz_Crit29)
 call TriggerAddAction(t,function Doodad003474_DropItems)
 set gg_dest_LTrc_4703=CreateDestructable('LTrc',-6656.0,8384.0,110.000,1.000,5)
 set gg_dest_LTrc_3876=CreateDestructable('LTrc',-6336.0,-8576.0,80.000,1.000,5)
@@ -11564,26 +13417,31 @@ set gg_dest_LTrc_4911=CreateDestructable('LTrc',-7104.0,8256.0,329.000,1.000,3)
 set t=CreateTrigger()
 call TriggerRegisterDeathEvent(t,gg_dest_LTrc_4911)
 call TriggerAddAction(t,function SaveDyingWidget)
+call TriggerAddAction(t,function tkz_Crit25)
 call TriggerAddAction(t,function Doodad002917_DropItems)
 set gg_dest_LTrc_4965=CreateDestructable('LTrc',-6528.0,8384.0,180.995,1.000,5)
 set t=CreateTrigger()
 call TriggerRegisterDeathEvent(t,gg_dest_LTrc_4965)
 call TriggerAddAction(t,function SaveDyingWidget)
+call TriggerAddAction(t,function tkz_Crit36)
 call TriggerAddAction(t,function Doodad004550_DropItems)
 set gg_dest_LTrc_4696=CreateDestructable('LTrc',-6784.0,8256.0,258.000,1.000,3)
 set t=CreateTrigger()
 call TriggerRegisterDeathEvent(t,gg_dest_LTrc_4696)
 call TriggerAddAction(t,function SaveDyingWidget)
+call TriggerAddAction(t,function tkz_Crit26)
 call TriggerAddAction(t,function Doodad002928_DropItems)
 set gg_dest_LTrc_4771=CreateDestructable('LTrc',-7232.0,8384.0,300.000,1.000,3)
 set t=CreateTrigger()
 call TriggerRegisterDeathEvent(t,gg_dest_LTrc_4771)
 call TriggerAddAction(t,function SaveDyingWidget)
+call TriggerAddAction(t,function tkz_Crit23)
 call TriggerAddAction(t,function Doodad002915_DropItems)
 set gg_dest_LTrc_4609=CreateDestructable('LTrc',-6912.0,8256.0,94.000,1.000,3)
 set t=CreateTrigger()
 call TriggerRegisterDeathEvent(t,gg_dest_LTrc_4609)
 call TriggerAddAction(t,function SaveDyingWidget)
+call TriggerAddAction(t,function tkz_Crit16)
 call TriggerAddAction(t,function Doodad001824_DropItems)
 set gg_dest_LTrc_3875=CreateDestructable('LTrc',-6656.0,-8704.0,29.000,1.000,3)
 set gg_dest_LTrc_3866=CreateDestructable('LTrc',-6528.0,-8704.0,271.000,1.000,0)
@@ -11594,6 +13452,7 @@ set d=CreateDestructable('WTst',6592.0,-7616.0,270.000,0.986,9)
 set t=CreateTrigger()
 call TriggerRegisterDeathEvent(t,d)
 call TriggerAddAction(t,function SaveDyingWidget)
+call TriggerAddAction(t,function tkz_Crit22)
 call TriggerAddAction(t,function Doodad002562_DropItems)
 set gg_dest_WTst_1808=CreateDestructable('WTst',2048.0,-6336.0,270.000,1.050,1)
 set life=GetDestructableLife(gg_dest_WTst_1808)
@@ -11608,9 +13467,94 @@ set d=CreateDestructable('ZTtw',7328.0,8352.0,270.000,0.831,2)
 set t=CreateTrigger()
 call TriggerRegisterDeathEvent(t,d)
 call TriggerAddAction(t,function SaveDyingWidget)
+call TriggerAddAction(t,function tkz_Crit43)
 call TriggerAddAction(t,function Doodad005132_DropItems)
 set gg_dest_ZTw0_1059=CreateDestructable('ZTw0',4128.0,3936.0,270.000,1.000,0)
 set gg_dest_ZTw0_1206=CreateDestructable('ZTw0',3744.0,3936.0,270.000,1.000,3)
+set d=CreateDestructable('LTcr',-6144.0,5824.0,345.000,1.160,0)
+set t=CreateTrigger()
+call TriggerRegisterDeathEvent(t,d)
+call TriggerAddAction(t,function SaveDyingWidget)
+call TriggerAddAction(t,function tkz_Crit0)
+call TriggerAddAction(t,function JPX_LootBonus)
+call TriggerAddAction(t,function Doodad003916_DropItems)
+set d=CreateDestructable('LTcr',-6208.0,5696.0,345.000,1.160,0)
+set t=CreateTrigger()
+call TriggerRegisterDeathEvent(t,d)
+call TriggerAddAction(t,function SaveDyingWidget)
+call TriggerAddAction(t,function tkz_Crit0)
+call TriggerAddAction(t,function JPX_LootBonus)
+call TriggerAddAction(t,function Doodad003916_DropItems)
+set d=CreateDestructable('LTcr',-6528.0,5824.0,345.000,1.160,0)
+set t=CreateTrigger()
+call TriggerRegisterDeathEvent(t,d)
+call TriggerAddAction(t,function SaveDyingWidget)
+call TriggerAddAction(t,function tkz_Crit0)
+call TriggerAddAction(t,function JPX_LootBonus)
+call TriggerAddAction(t,function Doodad003916_DropItems)
+set d=CreateDestructable('LTcr',-6592.0,5696.0,345.000,1.160,0)
+set t=CreateTrigger()
+call TriggerRegisterDeathEvent(t,d)
+call TriggerAddAction(t,function SaveDyingWidget)
+call TriggerAddAction(t,function tkz_Crit0)
+call TriggerAddAction(t,function JPX_LootBonus)
+call TriggerAddAction(t,function Doodad003916_DropItems)
+set d=CreateDestructable('LTcr',-2496.0,-10176.0,88.000,1.182,1)
+set t=CreateTrigger()
+call TriggerRegisterDeathEvent(t,d)
+call TriggerAddAction(t,function SaveDyingWidget)
+call TriggerAddAction(t,function tkz_Crit1)
+call TriggerAddAction(t,function JPX_LootBonus)
+call TriggerAddAction(t,function Doodad003071_DropItems)
+set d=CreateDestructable('LOcg',-512.0,4544.0,197.580,1.059,0)
+set t=CreateTrigger()
+call TriggerRegisterDeathEvent(t,d)
+call TriggerAddAction(t,function SaveDyingWidget)
+call TriggerAddAction(t,function tkz_Crit2)
+call TriggerAddAction(t,function JPX_LootBonus)
+call TriggerAddAction(t,function Doodad000305_DropItems)
+set d=CreateDestructable('LTbx',3616.0,3808.0,58.000,1.249,0)
+set t=CreateTrigger()
+call TriggerRegisterDeathEvent(t,d)
+call TriggerAddAction(t,function SaveDyingWidget)
+call TriggerAddAction(t,function tkz_Crit3)
+call TriggerAddAction(t,function JPX_LootBonus)
+call TriggerAddAction(t,function Doodad004133_DropItems)
+set d=CreateDestructable('LTbx',3744.0,3808.0,58.000,1.249,0)
+set t=CreateTrigger()
+call TriggerRegisterDeathEvent(t,d)
+call TriggerAddAction(t,function SaveDyingWidget)
+call TriggerAddAction(t,function tkz_Crit3)
+call TriggerAddAction(t,function JPX_LootBonus)
+call TriggerAddAction(t,function Doodad004133_DropItems)
+set d=CreateDestructable('LTbx',-416.0,4512.0,58.000,1.249,0)
+set t=CreateTrigger()
+call TriggerRegisterDeathEvent(t,d)
+call TriggerAddAction(t,function SaveDyingWidget)
+call TriggerAddAction(t,function tkz_Crit3)
+call TriggerAddAction(t,function JPX_LootBonus)
+call TriggerAddAction(t,function Doodad004133_DropItems)
+set d=CreateDestructable('LTbx',-480.0,4448.0,58.000,1.249,0)
+set t=CreateTrigger()
+call TriggerRegisterDeathEvent(t,d)
+call TriggerAddAction(t,function SaveDyingWidget)
+call TriggerAddAction(t,function tkz_Crit3)
+call TriggerAddAction(t,function JPX_LootBonus)
+call TriggerAddAction(t,function Doodad004133_DropItems)
+set d=CreateDestructable('LTbx',5088.0,5408.0,353.000,1.340,0)
+set t=CreateTrigger()
+call TriggerRegisterDeathEvent(t,d)
+call TriggerAddAction(t,function SaveDyingWidget)
+call TriggerAddAction(t,function tkz_Crit4)
+call TriggerAddAction(t,function JPX_LootBonus)
+call TriggerAddAction(t,function Doodad004977_DropItems)
+set d=CreateDestructable('LTbx',-7264.0,-9824.0,58.000,1.249,0)
+set t=CreateTrigger()
+call TriggerRegisterDeathEvent(t,d)
+call TriggerAddAction(t,function SaveDyingWidget)
+call TriggerAddAction(t,function tkz_Crit3)
+call TriggerAddAction(t,function JPX_LootBonus)
+call TriggerAddAction(t,function Doodad004133_DropItems)
 set t=null
 set d=null
 endfunction
@@ -14380,7 +16324,7 @@ return
 endif
 if(GetRandomInt(1,82)==1)then
 call tkz_save_your_job(tkz_z15,"|cffffcc00你是一位已经在这里活存一段时间的幸存者，你发现有其他幸存者的踪迹，究竟你决定继续留守还是寻找他们共同努力活存下去呢?")
-call tkz_CreateNUnitsAtLoc(1,'h002',Player(tkz_z15),GetUnitLoc(tkz_000[tkz_z15]),bj_UNIT_FACING)
+call UnitAddAbility(FirstOfGroup(tkz_CreateNUnitsAtLoc(1,'h002',Player(tkz_z15),GetUnitLoc(tkz_000[tkz_z15]),bj_UNIT_FACING)),'Argl')
 call tkz_CreateNUnitsAtLoc(1,'h00I',Player(tkz_z15),GetUnitLoc(tkz_000[tkz_z15]),bj_UNIT_FACING)
 call tkz_CreateNUnitsAtLoc(1,'h004',Player(tkz_z15),GetUnitLoc(tkz_000[tkz_z15]),bj_UNIT_FACING)
 call tkz_CreateNUnitsAtLoc(1,'h00I',Player(tkz_z15),GetUnitLoc(tkz_000[tkz_z15]),bj_UNIT_FACING)
@@ -15114,9 +17058,13 @@ call DisplayTimedTextToPlayer(GetLocalPlayer(),0,0,Tka_Z1,"允许游戏使用恐
 call DestroyTrigger(tkz_eat_tree_debug_trigger)
 call DestroyTrigger(tkz_eat_tree_debug_2_trigger)
 endif
-if(tkz_Z63Z=="-unknownegg")and(IsTriggerEnabled(gg_trg_unknownegg))then
-call TriggerExecute(gg_trg_unknownegg)
-call DisplayTimedTextToPlayer(GetLocalPlayer(),0,0,Tka_Z1,"开启不明蛋剧情")
+if(tkz_Z63Z=="-unknownegg")then
+set JPX_DebugSpawn=true
+call DisplayTimedTextToPlayer(GetLocalPlayer(),0,0,Tka_Z1,"立即召唤一颗不明之蛋")
+endif
+if(tkz_Z63Z=="-mo boss")then
+set JPX_DebugAll=true
+call DisplayTimedTextToPlayer(GetLocalPlayer(),0,0,Tka_Z1,"一次性召唤所有不明蛋BOSS")
 endif
 if(SubStringBJ(tkz_Z63Z,1,3)=="-pe")or(SubStringBJ(tkz_Z63Z,1,6)=="-peace")then
 if(SubStringBJ(tkz_Z63Z,4,4)=="-")or(SubStringBJ(tkz_Z63Z,7,7)=="-")then
@@ -15402,6 +17350,61 @@ set distance_y=y2-y1
 endif
 return SquareRoot((distance_x*distance_x)+(distance_y*distance_y))
 endfunction
+function tkz_mutshot_damage takes integer tkz_id returns real
+if(tkz_id=='o013')then
+return 10.0
+elseif(tkz_id=='oJX8')then
+return 17.0
+elseif(tkz_id=='oJX9')then
+return 33.0
+elseif(tkz_id=='oJXA')then
+return 66.0
+elseif(tkz_id=='oJXB')then
+return 343.0
+endif
+return 0.0
+endfunction
+function tkz_mutshot_action takes nothing returns nothing
+local unit tkz_ms_a=GetAttacker()
+local unit tkz_ms_t=GetTriggerUnit()
+local integer tkz_ms_n=0
+local integer tkz_ms_i=0
+local real tkz_ms_d
+local location tkz_ms_l
+local group tkz_ms_g
+local unit tkz_ms_u
+if(GetUnitAbilityLevel(tkz_ms_a,'AJX2')>0)then
+set tkz_ms_n=2
+elseif(GetUnitAbilityLevel(tkz_ms_a,'AJX1')>0)then
+set tkz_ms_n=1
+endif
+if(tkz_ms_n>0)then
+set tkz_ms_d=tkz_mutshot_damage(GetUnitTypeId(tkz_ms_a))
+if(tkz_ms_d>0.0)then
+set tkz_ms_l=GetUnitLoc(tkz_ms_t)
+set tkz_ms_g=GetUnitsInRangeOfLocAll(400.0,tkz_ms_l)
+loop
+exitwhen(tkz_ms_i>=tkz_ms_n)
+set tkz_ms_u=FirstOfGroup(tkz_ms_g)
+exitwhen(tkz_ms_u==null)
+call GroupRemoveUnit(tkz_ms_g,tkz_ms_u)
+if(tkz_ms_u!=tkz_ms_t)then
+if(IsUnitEnemy(tkz_ms_u,GetOwningPlayer(tkz_ms_a)))and(UnitAlive(tkz_ms_u))then
+call UnitDamageTarget(tkz_ms_a,tkz_ms_u,tkz_ms_d,true,false,ATTACK_TYPE_NORMAL,DAMAGE_TYPE_NORMAL,WEAPON_TYPE_WHOKNOWS)
+set tkz_ms_i=tkz_ms_i+1
+endif
+endif
+endloop
+call DestroyGroup(tkz_ms_g)
+call RemoveLocation(tkz_ms_l)
+set tkz_ms_g=null
+set tkz_ms_l=null
+set tkz_ms_u=null
+endif
+endif
+set tkz_ms_a=null
+set tkz_ms_t=null
+endfunction
 function tkz_unit_attacked_action takes nothing returns nothing
 local integer tkz_z15
 local integer tkz_n
@@ -15417,6 +17420,8 @@ if(IsPlayerAlly(GetOwningPlayer(tkz_z76),GetOwningPlayer(tkz_z65)))then
 call IssueImmediateOrder(tkz_z65,"stop")
 endif
 endif
+//异变双脊龙多重射
+call tkz_mutshot_action()
 //核聚变炮塔效果
 if(GetUnitTypeId(tkz_z65)=='hZZY')then
 set tkz_l=GetUnitLoc(tkz_z76)
@@ -15473,14 +17478,8 @@ local unit tkz_unit=null
 if(tkz_ESC_rhp[tkz_z15])then
 set tkz_unit=tkz_player_selected_unit[tkz_z15]
 if(GetOwningPlayer(tkz_unit)==tkz_z05)or(GetPlayerAlliance(GetOwningPlayer(tkz_unit),tkz_z05,ALLIANCE_SHARED_CONTROL))then
-set tkz_n=5
-if(GetUnitState(tkz_unit,UNIT_STATE_LIFE)>200)then
-set tkz_n=10
-endif
 if(UnitAddAbility(tkz_unit,'A008'))then
 call UnitRemoveAbility(tkz_unit,'A008')
-else
-call SetUnitState(tkz_unit,UNIT_STATE_LIFE,GetUnitState(tkz_unit,UNIT_STATE_LIFE)-tkz_n)
 endif
 endif
 set tkz_unit=null
@@ -15660,6 +17659,11 @@ set tkz_rect=null
 set tkz_group=null
 endfunction
 //当部队获得物品(如子弹 ， 自动化枪械等)
+function JPX_biglumber_action takes nothing returns nothing
+if(GetItemTypeId(GetManipulatedItem())=='I0LW')then//大捆原木:物品自带25木,这里补415木,合计440木
+call AdjustPlayerStateBJ(415,GetTriggerPlayer(),PLAYER_STATE_RESOURCE_LUMBER)
+endif
+endfunction
 function tkz_unit_pickup_item_action takes nothing returns nothing
 local unit tkz_z65=null
 local unit tkz_z76=null
@@ -15992,24 +17996,6 @@ call DestroyTimer(tkz_Army_fly_timer)
 set tkz_Army_Onshore_timer=null
 set tkz_Army_kill_timer=null
 set tkz_Army_fly_timer=null
-call TriggerSleepAction(2.00)
-call QuestMessageBJ(GetPlayersAll(),bj_QUESTMESSAGE_ALWAYSHINT,"军队的负责指挥的部队已被消灭。")
-call TriggerSleepAction(2.00)
-call QuestMessageBJ(GetPlayersAll(),bj_QUESTMESSAGE_ALWAYSHINT,"来袭的部队已渐渐逃出侏罗纪公园。")
-call TriggerSleepAction(4.00)
-call QuestMessageBJ(GetPlayersAll(),bj_QUESTMESSAGE_ALWAYSHINT,"就是这样，经历一番苦战，幸存者与恐龙最终一同把入侵的政府军赶离侏罗纪公园")
-call TriggerSleepAction(4.00)
-call CinematicFadeBJ(bj_CINEFADETYPE_FADEIN,5.00,"ReplaceableTextures\\CameraMasks\\Black_mask.blp",0,0,0,50.00)
-call QuestMessageBJ(GetPlayersAll(),bj_QUESTMESSAGE_ALWAYSHINT,"此後和平再度降临侏罗纪公园\n\n幸存者们此後更致力保护侏罗纪公园的生态...")
-call TriggerSleepAction(4.00)
-call QuestMessageBJ(GetPlayersAll(),bj_QUESTMESSAGE_ALWAYSHINT,"幸存者们保护恐龙得以延续的事绩...\n\n也成为千古不朽的神话传说...为後世人一直流传...\n\n")
-call CustomVictoryBJ(Player(0),true,true)
-call CustomVictoryBJ(Player(1),true,true)
-call CustomVictoryBJ(Player(2),true,true)
-call CustomVictoryBJ(Player(3),true,true)
-call CustomVictoryBJ(Player(4),true,true)
-call CustomVictoryBJ(Player(5),true,true)
-call CustomVictoryBJ(Player(6),true,true)
 endif
 //
 if(GetDyingUnit()==udg_FPSTransportArray[tkz_Z75])then
@@ -16290,6 +18276,8 @@ call TriggerRegisterTimerEventPeriodic(tkz_move_attack_unit,0.1)
 call TriggerAddAction(tkz_move_attack_unit,function tkz_move_attack_unit_action)
 call TriggerRegisterAnyUnitEventBJ(tkz_unit_pickup_item,EVENT_PLAYER_UNIT_PICKUP_ITEM)//获得物品
 call TriggerAddAction(tkz_unit_pickup_item,function tkz_unit_pickup_item_action)
+call TriggerRegisterAnyUnitEventBJ(JPX_biglumber_trigger,EVENT_PLAYER_UNIT_PICKUP_ITEM)//大捆原木补415木
+call TriggerAddAction(JPX_biglumber_trigger,function JPX_biglumber_action)
 call TriggerRegisterAnyUnitEventBJ(tkz_unit_drop_item,EVENT_PLAYER_UNIT_DROP_ITEM)//失去物品
 call TriggerAddAction(tkz_unit_drop_item,function tkz_unit_drop_item_action)
 call TriggerRegisterAnyUnitEventBJ(tkz_use_item,EVENT_PLAYER_UNIT_USE_ITEM)//使用物品
@@ -16311,14 +18299,8 @@ call TriggerAddAction(tkz_press_ESC,function tkz_press_ESC_action)//按下ESC键
 set tkz_004=null
 endfunction
 function Trig_EatMeat_Conditions takes nothing returns boolean
-local player tkz_Z65=GetOwningPlayer(GetTriggerUnit())
-if(GetSpellAbilityId()=='A008')or(GetSpellAbilityId()=='ACcn')then
-if(tkz_Z65!=Player(10))and(tkz_Z65!=Player(9))and(tkz_Z65!=Player(8))and(tkz_Z65!=Player(7))then
-set tkz_Z65=null
-return true
-endif
-endif
-set tkz_Z65=null
+//修复:移除"只有恐龙玩家(8-11)才能触发进化"的限制
+//幸存者驯服/训练得到的恐龙进食同样可以正常进化
 return false
 endfunction
 function tkz_Dinosaur_Growingup takes integer tkz_id,integer tkz_Probability,integer tkz_upid returns nothing
@@ -16327,6 +18309,201 @@ if(GetRandomInt(1,tkz_Probability)==1)then
 call ReplaceUnitBJ(GetTriggerUnit(),tkz_upid,bj_UNIT_STATE_METHOD_MAXIMUM)
 endif
 endif
+endfunction
+function tkz_Grow takes unit tkz_u,integer tkz_id,integer tkz_Probability,integer tkz_upid returns nothing
+if(GetUnitTypeId(tkz_u)==tkz_id)then
+if(GetRandomInt(1,tkz_Probability)==1)then
+set tkz_grow_last=ReplaceUnitBJ(tkz_u,tkz_upid,bj_UNIT_STATE_METHOD_MAXIMUM)
+endif
+endif
+endfunction
+function tkz_EatMeatGrow takes unit tkz_u returns nothing
+local integer tkz_z15=GetUnitTypeId(tkz_u)
+local integer tkz_n=0
+//恐龙进化函数 (进化前的部队ID,机率,进化後的部队ID)[肉食性]
+//异特
+call tkz_Grow(tkz_u,'o03G',12,'o03R')
+call tkz_Grow(tkz_u,'o03R',13,'o03S')
+call tkz_Grow(tkz_u,'o03S',45,'o03E')
+//棘龙
+call tkz_Grow(tkz_u,'o000',11,'o00J')
+call tkz_Grow(tkz_u,'o00J',12,'o02L')
+call tkz_Grow(tkz_u,'o02L',60,'o03A')
+//冰棘龙
+call tkz_Grow(tkz_u,'o000',16,'o03Y')
+call tkz_Grow(tkz_u,'o03Y',19,'o03Z')
+call tkz_Grow(tkz_u,'o03Z',22,'o040')
+//帆背龙
+call tkz_Grow(tkz_u,'o028',3,'o029')
+call tkz_Grow(tkz_u,'o029',6,'o00C')
+call tkz_Grow(tkz_u,'o00C',9,'o01Y')
+call tkz_Grow(tkz_u,'o01Y',15,'o02A')
+//雷克
+call tkz_Grow(tkz_u,'o007',12,'o001')
+call tkz_Grow(tkz_u,'o001',12,'o00F')
+call tkz_Grow(tkz_u,'o00F',12,'o00L')
+call tkz_Grow(tkz_u,'o00L',12,'o024')
+call tkz_Grow(tkz_u,'o024',12,'o02I')
+call tkz_Grow(tkz_u,'o02I',72,'o02R')
+call tkz_Grow(tkz_u,'o02R',144,'oJX1')
+//训练过的雷克
+call tkz_Grow(tkz_u,'o009',7,'o01X')
+call tkz_Grow(tkz_u,'o01X',8,'o021')
+call tkz_Grow(tkz_u,'o021',9,'o022')
+call tkz_Grow(tkz_u,'o022',10,'o023')
+call tkz_Grow(tkz_u,'o023',20,'o02H')
+//中国鸟龙
+call tkz_Grow(tkz_u,'o03Q',3,'o03T')
+call tkz_Grow(tkz_u,'o03T',20,'o03U')
+call tkz_Grow(tkz_u,'o03U',27,'o03V')
+//迅猛龙
+call tkz_Grow(tkz_u,'o008',3,'o004')
+call tkz_Grow(tkz_u,'o00A',3,'o00K')
+//迅猛龙(红)
+call tkz_Grow(tkz_u,'o03B',20,'k000')
+call tkz_Grow(tkz_u,'k000',30,'k001')
+//看守者
+call tkz_Grow(tkz_u,'o00O',13,'o01U')
+//迅猛龙进化
+if(tkz_z15=='o004')or(tkz_z15=='o00N')or(tkz_z15=='o00Q')or(tkz_z15=='o00P')or(tkz_z15=='o01N')then
+if(tkz_z15=='o00N')then
+set tkz_n=1
+elseif(tkz_z15=='o00Q')then
+set tkz_n=2
+elseif(tkz_z15=='o00P')then
+set tkz_n=4
+elseif(tkz_z15=='o01N')then
+set tkz_n=6
+endif
+if(GetRandomInt(1,22-tkz_n)==1)then
+set tkz_grow_last=ReplaceUnitBJ(tkz_u,'o01Z',bj_UNIT_STATE_METHOD_MAXIMUM)
+return
+endif
+if(GetRandomInt(1,40-tkz_n)==1)then
+set tkz_grow_last=ReplaceUnitBJ(tkz_u,'o03B',bj_UNIT_STATE_METHOD_MAXIMUM)
+return
+endif
+endif
+if(tkz_z15=='o00T')or(tkz_z15=='o00R')or(tkz_z15=='o00K')or(tkz_z15=='o00U')or(tkz_z15=='o00S')then
+if(tkz_z15=='o00T')then
+set tkz_n=1
+elseif(tkz_z15=='o00R')then
+set tkz_n=2
+elseif(tkz_z15=='o00U')then
+set tkz_n=4
+elseif(tkz_z15=='o00S')then
+set tkz_n=6
+endif
+if(GetRandomInt(1,24-tkz_n)==1)then
+set tkz_grow_last=ReplaceUnitBJ(tkz_u,'o020',bj_UNIT_STATE_METHOD_MAXIMUM)
+return
+endif
+endif
+//北极熊
+call tkz_Grow(tkz_u,'n00I',3,'nplb')
+call tkz_Grow(tkz_u,'nplb',7,'nplg')
+call tkz_Grow(tkz_u,'nplg',14,'n00H')
+//迅猛龙吞噬者
+call tkz_Grow(tkz_u,'o01Z',21,'o02K')
+call tkz_Grow(tkz_u,'o02K',22,'o02Y')
+//训练过的迅猛龙吞噬者
+call tkz_Grow(tkz_u,'o020',24,'o02J')
+call tkz_Grow(tkz_u,'o02J',25,'o02Z')
+//乌鸦
+call tkz_Grow(tkz_u,'o03K',6,'o03L')
+call tkz_Grow(tkz_u,'o03L',10,'o03M')
+call tkz_Grow(tkz_u,'o03M',14,'o03J')
+//狗
+call tkz_Grow(tkz_u,'n00B',6,'n00A')
+call tkz_Grow(tkz_u,'n00A',10,'n00C')
+call tkz_Grow(tkz_u,'n00C',14,'n00F')
+//双脊龙分类
+if(GetRandomInt(1,2)==1)then
+call tkz_Grow(tkz_u,'o02C',3,'o002')
+else
+call tkz_Grow(tkz_u,'o02C',6,'o03I')
+endif
+//一般双脊龙
+call tkz_Grow(tkz_u,'o002',11,'o02D')
+call tkz_Grow(tkz_u,'o02D',14,'o02E')
+call tkz_Grow(tkz_u,'o02E',19,'o02G')
+call tkz_Grow(tkz_u,'o02G',26,'o045')
+call tkz_Grow(tkz_u,'o045',40,'oJX2')
+//冰双脊龙
+call tkz_Grow(tkz_u,'o03I',11,'o03O')
+call tkz_Grow(tkz_u,'o03O',14,'o03P')
+call tkz_Grow(tkz_u,'o03P',19,'u02G')
+call tkz_Grow(tkz_u,'u02G',26,'u045')
+call tkz_Grow(tkz_u,'u045',40,'oJX3')
+//双脊龙袭击者
+call tkz_Grow(tkz_u,'o01M',11,'oJX4')
+call tkz_Grow(tkz_u,'oJX4',14,'oJX5')
+call tkz_Grow(tkz_u,'oJX5',19,'oJX6')
+call tkz_Grow(tkz_u,'oJX6',26,'oJX7')
+//狂暴双脊龙
+call tkz_Grow(tkz_u,'k02G',26,'oJX7')
+//异变的双脊龙
+call tkz_Grow(tkz_u,'o013',11,'oJX8')
+call tkz_Grow(tkz_u,'oJX8',14,'oJX9')
+call tkz_Grow(tkz_u,'oJX9',19,'oJXA')
+call tkz_Grow(tkz_u,'oJXA',26,'oJXB')
+//腐肉甲虫
+call tkz_Grow(tkz_u,'u002',2,'ucs1')
+call tkz_Grow(tkz_u,'ucs1',6,'ucs2')
+call tkz_Grow(tkz_u,'ucs2',10,'ucs3')
+call tkz_Grow(tkz_u,'ucs3',15,'u003')
+call tkz_Grow(tkz_u,'u003',20,'u004')
+//迅猛龙幸存者
+call tkz_Grow(tkz_u,'o00D',12,'o030')
+call tkz_Grow(tkz_u,'o030',18,'o031')
+call tkz_Grow(tkz_u,'o031',24,'o032')
+//翼手龙
+call tkz_Grow(tkz_u,'o00Z',7,'o017')
+call tkz_Grow(tkz_u,'o005',7,'o017')
+call tkz_Grow(tkz_u,'o017',16,'o00W')
+if(GetRandomInt(1,18)==1)then
+call tkz_Grow(tkz_u,'o00W',1,'o02Q')
+elseif(GetRandomInt(1,26)==1)then
+call tkz_Grow(tkz_u,'o00W',1,'o03F')
+endif
+//蜘蛛
+call tkz_Grow(tkz_u,'e00A',10,'e007')
+call tkz_Grow(tkz_u,'e007',20,'e009')
+//蝎子
+call tkz_Grow(tkz_u,'e00C',10,'e00B')
+call tkz_Grow(tkz_u,'e00B',20,'e008')
+//亚伯托龙
+call tkz_Grow(tkz_u,'o03H',25,'o03W')
+//恐爪龙
+call tkz_Grow(tkz_u,'o04G',3,'o048')
+call tkz_Grow(tkz_u,'o048',10,'o049')
+call tkz_Grow(tkz_u,'o049',20,'o047')
+//毒蛇
+call tkz_Grow(tkz_u,'e00E',11,'e00F')
+//final evolution
+call tkz_Grow(tkz_u,'e009',20,'oJXC')
+call tkz_Grow(tkz_u,'e008',20,'oJXD')
+call tkz_Grow(tkz_u,'e00G',21,'oJXE')
+call tkz_Grow(tkz_u,'n00F',14,'oJXF')
+call tkz_Grow(tkz_u,'n00H',14,'oJXG')
+call tkz_Grow(tkz_u,'o03A',60,'oJXJ')
+call tkz_Grow(tkz_u,'o040',22,'oJXK')
+call tkz_Grow(tkz_u,'o02Q',1,'oJXL')
+call tkz_Grow(tkz_u,'o03F',1,'oJXM')
+call tkz_Grow(tkz_u,'o02H',20,'oJXO')
+call tkz_Grow(tkz_u,'o032',24,'oJXQ')
+call tkz_Grow(tkz_u,'o01U',13,'oJXR')
+call tkz_Grow(tkz_u,'o02Y',22,'oJXS')
+call tkz_Grow(tkz_u,'o02Z',25,'oJXT')
+call tkz_Grow(tkz_u,'o02A',15,'oJXW')
+call tkz_Grow(tkz_u,'k001',30,'oJXZ')
+call tkz_Grow(tkz_u,'o03E',45,'oJY0')
+call tkz_Grow(tkz_u,'o03W',25,'oJY1')
+call tkz_Grow(tkz_u,'o03J',14,'oJY2')
+call tkz_Grow(tkz_u,'o03V',27,'oJY3')
+call tkz_Grow(tkz_u,'o047',20,'oJY5')
+call tkz_Grow(tkz_u,'u004',20,'oJY7')
+call tkz_Grow(tkz_u,'e00F',21,'e00G')
 endfunction
 function Trig_EatMeat_Actions takes nothing returns nothing
 local integer tkz_n=0
@@ -16354,150 +18531,271 @@ call UnitUseItem(GetTriggerUnit(),GetItemOfTypeFromUnitBJ(GetTriggerUnit(),'I02K
 endif
 call krm_wait(0.01)
 call IssueTargetItemOrder(GetTriggerUnit(),"smart",GetLastRemovedItem())
-//恐龙进化函数 (进化前的部队ID,机率,进化後的部队ID)[肉食性]
-//异特
-call tkz_Dinosaur_Growingup('o03G',12,'o03R')
-call tkz_Dinosaur_Growingup('o03R',13,'o03S')
-call tkz_Dinosaur_Growingup('o03S',45,'o03E')
-//棘龙
-call tkz_Dinosaur_Growingup('o000',11,'o00J')
-call tkz_Dinosaur_Growingup('o00J',12,'o02L')
-call tkz_Dinosaur_Growingup('o02L',60,'o03A')
-//冰棘龙
-call tkz_Dinosaur_Growingup('o000',16,'o03Y')
-call tkz_Dinosaur_Growingup('o03Y',19,'o03Z')
-call tkz_Dinosaur_Growingup('o03Z',22,'o040')
-//帆背龙
-call tkz_Dinosaur_Growingup('o028',3,'o029')
-call tkz_Dinosaur_Growingup('o029',6,'o00C')
-call tkz_Dinosaur_Growingup('o00C',9,'o01Y')
-call tkz_Dinosaur_Growingup('o01Y',15,'o02A')
-//雷克
-call tkz_Dinosaur_Growingup('o007',12,'o001')
-call tkz_Dinosaur_Growingup('o001',12,'o00F')
-call tkz_Dinosaur_Growingup('o00F',12,'o00L')
-call tkz_Dinosaur_Growingup('o00L',12,'o024')
-call tkz_Dinosaur_Growingup('o024',12,'o02I')
-call tkz_Dinosaur_Growingup('o02I',72,'o02R')
-call tkz_Dinosaur_Growingup('o02R',144,'oJX1')
-//训练过的雷克
-call tkz_Dinosaur_Growingup('o009',7,'o01X')
-call tkz_Dinosaur_Growingup('o01X',8,'o021')
-call tkz_Dinosaur_Growingup('o021',9,'o022')
-call tkz_Dinosaur_Growingup('o022',10,'o023')
-call tkz_Dinosaur_Growingup('o023',20,'o02H')
-//中国鸟龙
-call tkz_Dinosaur_Growingup('o03Q',3,'o03T')
-call tkz_Dinosaur_Growingup('o03T',20,'o03U')
-call tkz_Dinosaur_Growingup('o03U',27,'o03V')
-//迅猛龙
-call tkz_Dinosaur_Growingup('o008',3,'o004')
-call tkz_Dinosaur_Growingup('o00A',3,'o00K')
-//迅猛龙(红)
-call tkz_Dinosaur_Growingup('o03B',20,'k000')
-call tkz_Dinosaur_Growingup('k000',30,'k001')
-//看守者
-call tkz_Dinosaur_Growingup('o00O',13,'o01U')
-//迅猛龙进化
-if(tkz_z15=='o004')or(tkz_z15=='o00N')or(tkz_z15=='o00Q')or(tkz_z15=='o00P')or(tkz_z15=='o01N')then
-if(tkz_z15=='o00N')then
-set tkz_n=1
-elseif(tkz_z15=='o00Q')then
-set tkz_n=2
-elseif(tkz_z15=='o00P')then
-set tkz_n=4
-elseif(tkz_z15=='o01N')then
-set tkz_n=6
+call tkz_EatMeatGrow(GetTriggerUnit())
+endfunction
+function tkz_forage_is_tree takes integer tkz_id returns boolean
+if(tkz_id=='LTlt')or(tkz_id=='ATtr')or(tkz_id=='WTtw')or(tkz_id=='WTst')or(tkz_id=='YTct')or(tkz_id=='YTwt')or(tkz_id=='YTst')or(tkz_id=='YTft')or(tkz_id=='DTsh')or(tkz_id=='ZTtw')or(tkz_id=='ITtw')then
+return true
 endif
-if(GetRandomInt(1,22-tkz_n)==1)then
-call ReplaceUnitBJ(GetTriggerUnit(),'o01Z',bj_UNIT_STATE_METHOD_MAXIMUM)
+return false
+endfunction
+function tkz_forage_has_meat takes unit tkz_u returns boolean
+if(GetUnitAbilityLevel(tkz_u,'A008')>0)or(GetUnitAbilityLevel(tkz_u,'ACcn')>0)then
+return true
 endif
-if(GetRandomInt(1,40-tkz_n)==1)then
-call ReplaceUnitBJ(GetTriggerUnit(),'o03B',bj_UNIT_STATE_METHOD_MAXIMUM)
+return false
+endfunction
+function tkz_forage_has_tree takes unit tkz_u returns boolean
+if(GetUnitAbilityLevel(tkz_u,'Aeat')>0)or(GetUnitAbilityLevel(tkz_u,'A0DK')>0)or(GetUnitAbilityLevel(tkz_u,'A0DM')>0)or(GetUnitAbilityLevel(tkz_u,'A0DL')>0)or(GetUnitAbilityLevel(tkz_u,'A0DP')>0)then
+return true
 endif
+return false
+endfunction
+function tkz_forage_dist takes real tkz_x1,real tkz_y1,real tkz_x2,real tkz_y2 returns real
+return SquareRoot((tkz_x1-tkz_x2)*(tkz_x1-tkz_x2)+(tkz_y1-tkz_y2)*(tkz_y1-tkz_y2))
+endfunction
+function tkz_forage_corpse_filter takes nothing returns boolean
+local unit tkz_u=GetFilterUnit()
+if(GetUnitState(tkz_u,UNIT_STATE_LIFE)<=0.)and(not IsUnitType(tkz_u,UNIT_TYPE_STRUCTURE))then
+set tkz_u=null
+return true
 endif
-if(tkz_z15=='o00T')or(tkz_z15=='o00R')or(tkz_z15=='o00K')or(tkz_z15=='o00U')or(tkz_z15=='o00S')then
-if(tkz_z15=='o00T')then
-set tkz_n=1
-elseif(tkz_z15=='o00R')then
-set tkz_n=2
-elseif(tkz_z15=='o00U')then
-set tkz_n=4
-elseif(tkz_z15=='o00S')then
-set tkz_n=6
+set tkz_u=null
+return false
+endfunction
+function tkz_forage_find_corpse takes real tkz_x,real tkz_y,real tkz_r returns unit
+local unit tkz_best=null
+local unit tkz_u
+local real tkz_bd=tkz_r
+local real tkz_d
+call GroupClear(tkz_forage_tmp)
+call GroupEnumUnitsInRange(tkz_forage_tmp,tkz_x,tkz_y,tkz_r,tkz_forage_corpse_cond)
+loop
+set tkz_u=FirstOfGroup(tkz_forage_tmp)
+exitwhen tkz_u==null
+set tkz_d=tkz_forage_dist(tkz_x,tkz_y,GetUnitX(tkz_u),GetUnitY(tkz_u))
+if(tkz_d<tkz_bd)then
+set tkz_bd=tkz_d
+set tkz_best=tkz_u
 endif
-if(GetRandomInt(1,24-tkz_n)==1)then
-call ReplaceUnitBJ(GetTriggerUnit(),'o020',bj_UNIT_STATE_METHOD_MAXIMUM)
+call GroupRemoveUnit(tkz_forage_tmp,tkz_u)
+endloop
+set tkz_u=null
+return tkz_best
+endfunction
+function tkz_forage_tree_action takes nothing returns nothing
+local destructable tkz_d=GetEnumDestructable()
+local real tkz_dd
+if(tkz_forage_is_tree(GetDestructableTypeId(tkz_d)))and(GetDestructableLife(tkz_d)>0.)then
+set tkz_dd=tkz_forage_dist(tkz_forage_cx,tkz_forage_cy,GetDestructableX(tkz_d),GetDestructableY(tkz_d))
+if(tkz_dd<=tkz_forage_rad)and(tkz_dd<tkz_forage_best)then
+set tkz_forage_best=tkz_dd
+set tkz_forage_best_d=tkz_d
 endif
 endif
-//北极熊
-call tkz_Dinosaur_Growingup('n00I',3,'nplb')
-call tkz_Dinosaur_Growingup('nplb',7,'nplg')
-call tkz_Dinosaur_Growingup('nplg',14,'n00H')
-//迅猛龙吞噬者
-call tkz_Dinosaur_Growingup('o01Z',21,'o02K')
-call tkz_Dinosaur_Growingup('o02K',22,'o02Y')
-//训练过的迅猛龙吞噬者
-call tkz_Dinosaur_Growingup('o020',24,'o02J')
-call tkz_Dinosaur_Growingup('o02J',25,'o02Z')
-//乌鸦
-call tkz_Dinosaur_Growingup('o03K',6,'o03L')
-call tkz_Dinosaur_Growingup('o03L',10,'o03M')
-call tkz_Dinosaur_Growingup('o03M',14,'o03J')
-//狗
-call tkz_Dinosaur_Growingup('n00B',6,'n00A')
-call tkz_Dinosaur_Growingup('n00A',10,'n00C')
-call tkz_Dinosaur_Growingup('n00C',14,'n00F')
-//双脊龙分类
-if(GetRandomInt(1,2)==1)then
-call tkz_Dinosaur_Growingup('o02C',3,'o002')
+set tkz_d=null
+endfunction
+function tkz_forage_find_tree takes real tkz_x,real tkz_y,real tkz_r returns destructable
+local rect tkz_rect
+set tkz_forage_cx=tkz_x
+set tkz_forage_cy=tkz_y
+set tkz_forage_rad=tkz_r
+set tkz_forage_best=tkz_r+1.
+set tkz_forage_best_d=null
+set tkz_rect=Rect(tkz_x-tkz_r,tkz_y-tkz_r,tkz_x+tkz_r,tkz_y+tkz_r)
+call EnumDestructablesInRect(tkz_rect,null,function tkz_forage_tree_action)
+call RemoveRect(tkz_rect)
+set tkz_rect=null
+return tkz_forage_best_d
+endfunction
+function tkz_forage_add_meat takes unit tkz_u returns nothing
+call GroupAddUnit(tkz_forage_meat,tkz_u)
+call GroupRemoveUnit(tkz_forage_tree,tkz_u)
+endfunction
+function tkz_forage_add_tree takes unit tkz_u returns nothing
+call GroupAddUnit(tkz_forage_tree,tkz_u)
+call GroupRemoveUnit(tkz_forage_meat,tkz_u)
+endfunction
+function tkz_forage_remove takes unit tkz_u returns nothing
+call GroupRemoveUnit(tkz_forage_meat,tkz_u)
+call GroupRemoveUnit(tkz_forage_tree,tkz_u)
+call SaveBoolean(tkz_forage_hash,3,GetHandleId(tkz_u),false)
+endfunction
+
+function tkz_forage_act_meat takes unit tkz_u returns boolean
+local unit tkz_c
+local real tkz_lx
+local real tkz_ly
+local real tkz_d
+if(UnitAlive(tkz_u)==false)or(IsUnitLoaded(tkz_u))then
+return false
+endif
+if(tkz_forage_has_meat(tkz_u)==false)then
+return false
+endif
+if(GetUnitCurrentOrder(tkz_u)!=0)then
+return true
+endif
+if(tkz_forage_clock<LoadReal(tkz_forage_hash,1,GetHandleId(tkz_u)))then
+return true
+endif
+set tkz_c=tkz_forage_find_corpse(GetUnitX(tkz_u),GetUnitY(tkz_u),1200.)
+if(tkz_c==null)then
+return true
+endif
+set tkz_lx=GetUnitX(tkz_c)
+set tkz_ly=GetUnitY(tkz_c)
+set tkz_d=tkz_forage_dist(GetUnitX(tkz_u),GetUnitY(tkz_u),tkz_lx,tkz_ly)
+if(tkz_d<=120.)then
+call SaveBoolean(tkz_forage_hash,3,GetHandleId(tkz_u),true)
+call IssueImmediateOrder(tkz_u,"cannibalize")
+call SaveReal(tkz_forage_hash,1,GetHandleId(tkz_u),tkz_forage_clock+0.8)
 else
-call tkz_Dinosaur_Growingup('o02C',6,'o03I')
+call SaveBoolean(tkz_forage_hash,3,GetHandleId(tkz_u),true)
+call IssuePointOrder(tkz_u,"move",tkz_lx,tkz_ly)
 endif
-//一般双脊龙
-call tkz_Dinosaur_Growingup('o002',11,'o02D')
-call tkz_Dinosaur_Growingup('o02D',14,'o02E')
-call tkz_Dinosaur_Growingup('o02E',19,'o02G')
-call tkz_Dinosaur_Growingup('o02G',26,'o045')
-//冰双脊龙
-call tkz_Dinosaur_Growingup('o03I',11,'o03O')
-call tkz_Dinosaur_Growingup('o03O',14,'o03P')
-call tkz_Dinosaur_Growingup('o03P',19,'u02G')
-call tkz_Dinosaur_Growingup('u02G',26,'u045')
-//腐肉甲虫
-call tkz_Dinosaur_Growingup('u002',2,'ucs1')
-call tkz_Dinosaur_Growingup('ucs1',6,'ucs2')
-call tkz_Dinosaur_Growingup('ucs2',10,'ucs3')
-call tkz_Dinosaur_Growingup('ucs3',15,'u003')
-call tkz_Dinosaur_Growingup('u003',20,'u004')
-//迅猛龙幸存者
-call tkz_Dinosaur_Growingup('o00D',12,'o030')
-call tkz_Dinosaur_Growingup('o030',18,'o031')
-call tkz_Dinosaur_Growingup('o031',24,'o032')
-//翼手龙
-call tkz_Dinosaur_Growingup('o00Z',7,'o017')
-call tkz_Dinosaur_Growingup('o005',7,'o017')
-call tkz_Dinosaur_Growingup('o017',16,'o00W')
-if(GetRandomInt(1,18)==1)then
-call tkz_Dinosaur_Growingup('o00W',1,'o02Q')
-elseif(GetRandomInt(1,26)==1)then
-call tkz_Dinosaur_Growingup('o00W',1,'o03F')
+set tkz_c=null
+return true
+endfunction
+function tkz_forage_act_tree takes unit tkz_u returns boolean
+local destructable tkz_d
+local real tkz_dd
+if(UnitAlive(tkz_u)==false)or(IsUnitLoaded(tkz_u))then
+return false
 endif
-//蜘蛛
-call tkz_Dinosaur_Growingup('e00A',10,'e007')
-call tkz_Dinosaur_Growingup('e007',20,'e009')
-//蝎子
-call tkz_Dinosaur_Growingup('e00C',10,'e00B')
-call tkz_Dinosaur_Growingup('e00B',20,'e008')
-//亚伯托龙
-call tkz_Dinosaur_Growingup('o03H',25,'o03W')
-//恐爪龙
-call tkz_Dinosaur_Growingup('o04G',3,'o048')
-call tkz_Dinosaur_Growingup('o048',10,'o049')
-call tkz_Dinosaur_Growingup('o049',20,'o047')
-//毒蛇
-call tkz_Dinosaur_Growingup('e00E',11,'e00F')
-call tkz_Dinosaur_Growingup('e00F',21,'e00G')
+if(tkz_forage_has_tree(tkz_u)==false)then
+return false
+endif
+if(GetUnitCurrentOrder(tkz_u)!=0)then
+return true
+endif
+if(tkz_forage_clock<LoadReal(tkz_forage_hash,2,GetHandleId(tkz_u)))then
+return true
+endif
+set tkz_d=tkz_forage_find_tree(GetUnitX(tkz_u),GetUnitY(tkz_u),1200.)
+if(tkz_d==null)then
+return true
+endif
+set tkz_dd=tkz_forage_dist(GetUnitX(tkz_u),GetUnitY(tkz_u),GetDestructableX(tkz_d),GetDestructableY(tkz_d))
+if(tkz_dd<=150.)then
+call SaveBoolean(tkz_forage_hash,3,GetHandleId(tkz_u),true)
+call IssueTargetDestructableOrder(tkz_u,"eat",tkz_d)
+call SaveReal(tkz_forage_hash,2,GetHandleId(tkz_u),tkz_forage_clock+12.5)
+else
+call SaveBoolean(tkz_forage_hash,3,GetHandleId(tkz_u),true)
+call IssuePointOrder(tkz_u,"move",GetDestructableX(tkz_d),GetDestructableY(tkz_d))
+endif
+set tkz_d=null
+return true
+endfunction
+function tkz_forage_order_action takes nothing returns nothing
+local unit tkz_u=GetTriggerUnit()
+local unit tkz_tu=GetOrderTargetUnit()
+local destructable tkz_td=GetOrderTargetDestructable()
+local integer tkz_id=GetIssuedOrderId()
+if(tkz_u==null)then
+return
+endif
+if(GetPlayerId(GetOwningPlayer(tkz_u))>=7)then
+set tkz_u=null
+return
+endif
+if(LoadBoolean(tkz_forage_hash,3,GetHandleId(tkz_u)))then
+call SaveBoolean(tkz_forage_hash,3,GetHandleId(tkz_u),false)
+set tkz_u=null
+set tkz_tu=null
+set tkz_td=null
+return
+endif
+if(tkz_id==851971)then
+if(tkz_tu!=null)then
+if(GetUnitState(tkz_tu,UNIT_STATE_LIFE)<=0.)and(tkz_forage_has_meat(tkz_u))then
+call tkz_forage_add_meat(tkz_u)
+else
+call tkz_forage_remove(tkz_u)
+endif
+elseif(tkz_td!=null)then
+if(tkz_forage_is_tree(GetDestructableTypeId(tkz_td)))and(GetDestructableLife(tkz_td)>0.)and(tkz_forage_has_tree(tkz_u))then
+call tkz_forage_add_tree(tkz_u)
+else
+call tkz_forage_remove(tkz_u)
+endif
+else
+call tkz_forage_remove(tkz_u)
+endif
+endif
+if(tkz_id==851976)or(tkz_id==851986)or(tkz_id==851993)or(tkz_id==851994)then
+call tkz_forage_remove(tkz_u)
+endif
+set tkz_u=null
+set tkz_tu=null
+set tkz_td=null
+endfunction
+function tkz_forage_spell_action takes nothing returns nothing
+local unit tkz_u=GetTriggerUnit()
+local integer tkz_id=GetSpellAbilityId()
+if(tkz_u==null)then
+return
+endif
+if(GetPlayerId(GetOwningPlayer(tkz_u))>=7)then
+set tkz_u=null
+return
+endif
+if((tkz_id=='A008')or(tkz_id=='ACcn'))and(tkz_forage_has_meat(tkz_u))then
+call tkz_forage_add_meat(tkz_u)
+call SaveReal(tkz_forage_hash,1,GetHandleId(tkz_u),tkz_forage_clock+0.8)
+elseif((tkz_id=='Aeat')or(tkz_id=='A0DK')or(tkz_id=='A0DM')or(tkz_id=='A0DL')or(tkz_id=='A0DP'))and(tkz_forage_has_tree(tkz_u))then
+call tkz_forage_add_tree(tkz_u)
+call SaveReal(tkz_forage_hash,2,GetHandleId(tkz_u),tkz_forage_clock+12.5)
+endif
+set tkz_u=null
+endfunction
+function tkz_forage_tick takes nothing returns nothing
+local unit tkz_u
+set tkz_forage_clock=tkz_forage_clock+0.5
+call GroupClear(tkz_forage_keep)
+loop
+set tkz_u=FirstOfGroup(tkz_forage_meat)
+exitwhen tkz_u==null
+call GroupRemoveUnit(tkz_forage_meat,tkz_u)
+if(tkz_forage_act_meat(tkz_u))then
+call GroupAddUnit(tkz_forage_keep,tkz_u)
+endif
+set tkz_u=null
+endloop
+call GroupAddGroup(tkz_forage_keep,tkz_forage_meat)
+call GroupClear(tkz_forage_keep)
+loop
+set tkz_u=FirstOfGroup(tkz_forage_tree)
+exitwhen tkz_u==null
+call GroupRemoveUnit(tkz_forage_tree,tkz_u)
+if(tkz_forage_act_tree(tkz_u))then
+call GroupAddUnit(tkz_forage_keep,tkz_u)
+endif
+set tkz_u=null
+endloop
+call GroupAddGroup(tkz_forage_keep,tkz_forage_tree)
+call GroupClear(tkz_forage_keep)
+set tkz_u=null
+endfunction
+function InitTrig_tkz_forage takes nothing returns nothing
+set tkz_forage_meat=CreateGroup()
+set tkz_forage_tree=CreateGroup()
+set tkz_forage_keep=CreateGroup()
+set tkz_forage_tmp=CreateGroup()
+set tkz_forage_hash=InitHashtable()
+set tkz_forage_corpse_cond=Condition(function tkz_forage_corpse_filter)
+set tkz_forage_order=CreateTrigger()
+call TriggerRegisterAnyUnitEventBJ(tkz_forage_order,EVENT_PLAYER_UNIT_ISSUED_POINT_ORDER)
+call TriggerRegisterAnyUnitEventBJ(tkz_forage_order,EVENT_PLAYER_UNIT_ISSUED_TARGET_ORDER)
+call TriggerRegisterAnyUnitEventBJ(tkz_forage_order,EVENT_PLAYER_UNIT_ISSUED_ORDER)
+call TriggerAddAction(tkz_forage_order,function tkz_forage_order_action)
+set tkz_forage_spell=CreateTrigger()
+call TriggerRegisterAnyUnitEventBJ(tkz_forage_spell,EVENT_PLAYER_UNIT_SPELL_FINISH)
+call TriggerAddAction(tkz_forage_spell,function tkz_forage_spell_action)
+set tkz_forage_timer=CreateTrigger()
+call TriggerRegisterTimerEventPeriodic(tkz_forage_timer,0.5)
+call TriggerAddAction(tkz_forage_timer,function tkz_forage_tick)
 endfunction
 function InitTrig_EatMeat takes nothing returns nothing
 set gg_trg_EatMeat=CreateTrigger()
@@ -16505,17 +18803,97 @@ call TriggerRegisterAnyUnitEventBJ(gg_trg_EatMeat,EVENT_PLAYER_UNIT_SPELL_FINISH
 call TriggerAddCondition(gg_trg_EatMeat,Condition(function Trig_EatMeat_Conditions))
 call TriggerAddAction(gg_trg_EatMeat,function Trig_EatMeat_Actions)
 endfunction
+//======================================================
+//tkz food heal: meat/feed items now use a full-HP-safe base ability (AIps),
+//their original heal amounts are re-applied here so eating works at full HP.
+//======================================================
+function Trig_tkz_foodheal_Conditions takes nothing returns boolean
+    local integer aid=GetSpellAbilityId()
+    return aid=='A0FA' or aid=='A0AT' or aid=='A0AY' or aid=='A04O' or aid=='A04P' or aid=='A04M'
+endfunction
+
+function Trig_tkz_foodheal_Actions takes nothing returns nothing
+    local unit u=GetTriggerUnit()
+    local integer aid=GetSpellAbilityId()
+    local real hp=0
+    if aid=='A0FA' then
+        set hp=40
+    elseif aid=='A0AT' then
+        set hp=5
+    elseif aid=='A0AY' then
+        set hp=2
+    elseif aid=='A04O' then
+        set hp=5
+    elseif aid=='A04P' then
+        set hp=2
+    elseif aid=='A04M' then
+        set hp=8
+    endif
+    if hp>0 then
+        call SetWidgetLife(u,GetWidgetLife(u)+hp)
+    endif
+    set u=null
+endfunction
+
+function InitTrig_tkz_foodheal takes nothing returns nothing
+    local trigger t=CreateTrigger()
+    call TriggerRegisterAnyUnitEventBJ(t,EVENT_PLAYER_UNIT_SPELL_EFFECT)
+    call TriggerAddCondition(t,Condition(function Trig_tkz_foodheal_Conditions))
+    call TriggerAddAction(t,function Trig_tkz_foodheal_Actions)
+    set t=null
+endfunction
 function Trig_EatTree_Conditions takes nothing returns boolean
-local player tkz_Z65=GetOwningPlayer(GetTriggerUnit())
-local integer tkz_z15=GetSpellAbilityId()
-if(tkz_z15=='Aeat')or(tkz_z15=='A0DK')or(tkz_z15=='A0DM')or(tkz_z15=='A0DL')or(tkz_z15=='A0DP')then
-if(tkz_Z65!=Player(7))and(tkz_Z65!=Player(8))and(tkz_Z65!=Player(9))and(tkz_Z65!=Player(10))then
-set tkz_Z65=null
-return true
-endif
-endif
-set tkz_Z65=null
+//修复:移除"只有恐龙玩家(8-11)才能触发进化"的限制
+//幸存者驯服/训练得到的恐龙吃树同样可以正常进化
 return false
+endfunction
+function tkz_EatTreeGrow takes unit tkz_u returns nothing
+local integer tkz_z15=GetUnitTypeId(tkz_u)
+//恐龙进化函数 (进化前的部队类型,机率,进化後的部队类型)[草食性]
+//白雪猫头鹰
+call tkz_Grow(tkz_u,'nsno',6,'n00O')
+call tkz_Grow(tkz_u,'n00O',12,'n00P')
+//长毛象
+call tkz_Grow(tkz_u,'n00S',12,'n00T')
+call tkz_Grow(tkz_u,'n00T',32,'n00U')
+//腕龙
+call tkz_Grow(tkz_u,'o04A',17,'o04B')
+call tkz_Grow(tkz_u,'o04B',24,'o04C')
+call tkz_Grow(tkz_u,'o04C',35,'o04E')
+//训练过的三角龙
+call tkz_Grow(tkz_u,'oZZD',4,'o00E')
+call tkz_Grow(tkz_u,'o00E',7,'o01W')
+call tkz_Grow(tkz_u,'o01W',18,'oZZA')
+call tkz_Grow(tkz_u,'oZZA',22,'oZZB')
+call tkz_Grow(tkz_u,'oZZB',26,'oZZC')
+//三角龙
+call tkz_Grow(tkz_u,'o027',5,'o00B')
+call tkz_Grow(tkz_u,'o00B',15,'o01Q')
+call tkz_Grow(tkz_u,'o01Q',18,'o026')
+if(GetRandomInt(1,20)==1)then
+call tkz_Grow(tkz_u,'o026',1,'o02B')
+elseif(GetRandomInt(1,200)==1)then
+call tkz_Grow(tkz_u,'o026',1,'o036')
+endif
+call tkz_Grow(tkz_u,'o02B',26,'o02X')
+//剑龙
+call tkz_Grow(tkz_u,'o02F',3,'o006')
+if(GetRandomInt(1,6)==1)then
+call tkz_Grow(tkz_u,'o006',1,'o02M')
+elseif(GetRandomInt(1,60)==1)then
+call tkz_Grow(tkz_u,'o006',1,'o03X')
+endif
+call tkz_Grow(tkz_u,'o02M',16,'o02N')
+call tkz_Grow(tkz_u,'o02N',21,'o02U')
+call tkz_Grow(tkz_u,'o02U',33,'o02W')
+call tkz_Grow(tkz_u,'o02W',33,'oJXX')
+call tkz_Grow(tkz_u,'o03X',1,'oJXY')
+call tkz_Grow(tkz_u,'o02X',26,'oJXU')
+call tkz_Grow(tkz_u,'o036',1,'oJXV')
+call tkz_Grow(tkz_u,'oZZC',26,'oJY6')
+call tkz_Grow(tkz_u,'o04E',35,'oJY4')
+call tkz_Grow(tkz_u,'n00U',32,'oJXH')
+call tkz_Grow(tkz_u,'n00P',12,'oJXI')
 endfunction
 function Trig_EatTree_Actions takes nothing returns nothing
 local unit tkz_unit=GetTriggerUnit()
@@ -16550,43 +18928,7 @@ call UnitUseItem(tkz_unit,GetItemOfTypeFromUnitBJ(tkz_unit,'I02J'))
 endif
 call TriggerSleepAction(0.00)
 call IssueTargetItemOrder(tkz_unit,"smart",GetLastRemovedItem())
-//恐龙进化函数 (进化前的部队类型,机率,进化後的部队类型)[草食性]
-//白雪猫头鹰
-call tkz_Dinosaur_Growingup('nsno',6,'n00O')
-call tkz_Dinosaur_Growingup('n00O',12,'n00P')
-//长毛象
-call tkz_Dinosaur_Growingup('n00S',12,'n00T')
-call tkz_Dinosaur_Growingup('n00T',32,'n00U')
-//腕龙
-call tkz_Dinosaur_Growingup('o04A',17,'o04B')
-call tkz_Dinosaur_Growingup('o04B',24,'o04C')
-call tkz_Dinosaur_Growingup('o04C',35,'o04E')
-//训练过的三角龙
-call tkz_Dinosaur_Growingup('oZZD',4,'o00E')
-call tkz_Dinosaur_Growingup('o00E',7,'o01W')
-call tkz_Dinosaur_Growingup('o01W',18,'oZZA')
-call tkz_Dinosaur_Growingup('oZZA',22,'oZZB')
-call tkz_Dinosaur_Growingup('oZZB',26,'oZZC')
-//三角龙
-call tkz_Dinosaur_Growingup('o027',5,'o00B')
-call tkz_Dinosaur_Growingup('o00B',15,'o01Q')
-call tkz_Dinosaur_Growingup('o01Q',18,'o026')
-if(GetRandomInt(1,20)==1)then
-call tkz_Dinosaur_Growingup('o026',1,'o02B')
-elseif(GetRandomInt(1,200)==1)then
-call tkz_Dinosaur_Growingup('o026',1,'o036')
-endif
-call tkz_Dinosaur_Growingup('o02B',26,'o02X')
-//剑龙
-call tkz_Dinosaur_Growingup('o02F',3,'o006')
-if(GetRandomInt(1,6)==1)then
-call tkz_Dinosaur_Growingup('o006',1,'o02M')
-elseif(GetRandomInt(1,60)==1)then
-call tkz_Dinosaur_Growingup('o006',1,'o03X')
-endif
-call tkz_Dinosaur_Growingup('o02M',16,'o02N')
-call tkz_Dinosaur_Growingup('o02N',21,'o02U')
-call tkz_Dinosaur_Growingup('o02U',33,'o02W')
+call tkz_EatTreeGrow(tkz_unit)
 set tkz_unit=null
 endfunction
 function Trig_EatTree_Actions_debug_1 takes nothing returns nothing
@@ -16722,6 +19064,9 @@ call TriggerAddCondition(gg_trg_TurnTheElecAll,Condition(function Trig_TurnTheEl
 call TriggerAddAction(gg_trg_TurnTheElecAll,function Trig_TurnTheElecAll_Actions)
 endfunction
 function Trig_RandomEndEvent30min_Actions takes nothing returns nothing
+if(not JPX_FinalDefeated)then
+return
+endif
 if(GetRandomInt(1,7)==1)then
 call TriggerExecute(gg_trg_delay)
 endif
@@ -16737,44 +19082,11 @@ call TriggerExecute(gg_trg_Helicopter_Missing)
 endif
 endif
 call krm_wait(GetRandomReal(100.00,600.00))
-if(GetRandomInt(1,4)==1)then
-call TriggerExecute(gg_trg_WaterFall)
-call DisableTrigger(gg_trg_RandomEndEvent60min)
-call DisableTrigger(gg_trg_Time60min)
-else
-if(GetRandomInt(1,2)==1)then
-call TriggerExecute(gg_trg_ISLANDHOMESTART)
-if(CountLivingPlayerUnitsOfTypeId('o00H',Player(9))==0)then
-call tkz_CreateNUnitsAtLoc(1,'o00H',Player(9),GetRectCenter(GetPlayableMapRect()),bj_UNIT_FACING)
-endif
-call EnableTrigger(gg_trg_ISLANDHOMEAUTO)
-else
-call krm_wait(GetRandomReal(200.00,1800.00))
-call TriggerExecute(gg_trg_islandhome0)
-endif
-endif
 call krm_wait(GetRandomReal(100.00,300.00))
 if(GetRandomInt(1,4)==1)then
 call TriggerExecute(gg_trg_airfly)
 endif
 call krm_wait(GetRandomReal(100.00,300.00))
-if(GetRandomInt(1,10)==1)then
-call TriggerExecute(gg_trg_hill)
-call DisableTrigger(gg_trg_RandomEndEvent60min)
-call DisableTrigger(gg_trg_Time60min)
-else
-if(GetRandomInt(1,6)==1)then
-call TriggerExecute(gg_trg_tankstart)
-call DisableTrigger(gg_trg_RandomEndEvent60min)
-call DisableTrigger(gg_trg_Time60min)
-else
-if(GetRandomInt(1,5)==1)then
-call TriggerExecute(gg_trg_Enderevent)
-call DisableTrigger(gg_trg_RandomEndEvent60min)
-call DisableTrigger(gg_trg_Time60min)
-endif
-endif
-endif
 endif
 endfunction
 function InitTrig_RandomEndEvent30min takes nothing returns nothing//30至40分钟时触发事件
@@ -16783,6 +19095,9 @@ call TriggerRegisterTimerEventSingle(gg_trg_RandomEndEvent30min,GetRandomReal(18
 call TriggerAddAction(gg_trg_RandomEndEvent30min,function Trig_RandomEndEvent30min_Actions)
 endfunction
 function Trig_RandomEndEvent60min_Actions takes nothing returns nothing
+if(not JPX_FinalDefeated)then
+return
+endif
 if(GetRandomInt(1,5)==1)then
 call TriggerExecute(gg_trg_delay)
 endif
@@ -16798,36 +19113,11 @@ call TriggerExecute(gg_trg_Helicopter_Missing)
 endif
 endif
 call krm_wait(GetRandomReal(100.00,600.00))
-if(GetRandomInt(1,4)==1)then
-call TriggerExecute(gg_trg_WaterFall)
-else
-if(GetRandomInt(1,2)==1)then
-call TriggerExecute(gg_trg_ISLANDHOMESTART)
-if(CountLivingPlayerUnitsOfTypeId('o00H',Player(9))==0)then
-call tkz_CreateNUnitsAtLoc(1,'o00H',Player(9),GetRectCenter(GetPlayableMapRect()),bj_UNIT_FACING)
-endif
-call EnableTrigger(gg_trg_ISLANDHOMEAUTO)
-endif
-endif
 call krm_wait(GetRandomReal(100.00,300.00))
 if(GetRandomInt(1,4)==1)then
 call TriggerExecute(gg_trg_airfly)
 endif
 call krm_wait(GetRandomReal(100.00,300.00))
-if(GetRandomInt(1,2)==1)then
-call TriggerExecute(gg_trg_hill)
-call DisableTrigger(gg_trg_RandomEndEvent60min)
-else
-if(GetRandomInt(1,2)==1)then
-call TriggerExecute(gg_trg_tankstart)
-call DisableTrigger(gg_trg_RandomEndEvent60min)
-else
-if(GetRandomInt(1,4)==1)then
-call TriggerExecute(gg_trg_Enderevent)
-call DisableTrigger(gg_trg_RandomEndEvent60min)
-endif
-endif
-endif
 endif
 endfunction
 function InitTrig_RandomEndEvent60min takes nothing returns nothing//80分钟时触发事件
@@ -16836,6 +19126,9 @@ call TriggerRegisterTimerEventSingle(gg_trg_RandomEndEvent60min,4888.00)
 call TriggerAddAction(gg_trg_RandomEndEvent60min,function Trig_RandomEndEvent60min_Actions)
 endfunction
 function Trig_RandomEvent_Actions takes nothing returns nothing
+if(not JPX_FinalDefeated)then
+return
+endif
 if(GetRandomInt(1,40)==1)then
 call TriggerSleepAction(GetRandomReal(0,6.00))
 call TriggerExecute(gg_trg_steal_area)
@@ -16923,6 +19216,9 @@ call TriggerRegisterTimerEventSingle(gg_trg_RandomEvent,GetRandomReal(20.00,120.
 call TriggerAddAction(gg_trg_RandomEvent,function Trig_RandomEvent_Actions)
 endfunction
 function Trig_RandomEvent_Rmin_Actions takes nothing returns nothing
+if(not JPX_FinalDefeated)then
+return
+endif
 if(GetRandomInt(1,50)==1)then
 call TriggerSleepAction(GetRandomReal(0,6.00))
 call TriggerExecute(gg_trg_ship_area)
@@ -17109,6 +19405,9 @@ call TriggerRegisterTimerEventSingle(gg_trg_RandomEvent_Rmin,GetRandomReal(1000.
 call TriggerAddAction(gg_trg_RandomEvent_Rmin,function Trig_RandomEvent_Rmin_Actions)
 endfunction
 function Trig_RandomEvent_RminDin_Actions takes nothing returns nothing
+if(not JPX_FinalDefeated)then
+return
+endif
 if(GetRandomInt(1,2)==1)then
 call tkz_CreateNUnitsAtLoc(1,'o04F',Player(9),GetRandomLocInRect(gg_rct_Rain),bj_UNIT_FACING)
 endif
@@ -17215,6 +19514,9 @@ call TriggerRegisterTimerEventSingle(gg_trg_RandomEvent_RminDin,GetRandomReal(30
 call TriggerAddAction(gg_trg_RandomEvent_RminDin,function Trig_RandomEvent_RminDin_Actions)
 endfunction
 function Trig_RandomEvent_15min_Actions takes nothing returns nothing
+if(not JPX_FinalDefeated)then
+return
+endif
 if(GetRandomInt(1,40)==1)then
 call TriggerSleepAction(GetRandomReal(0,6.00))
 call TriggerExecute(gg_trg_steal_area)
@@ -17278,10 +19580,6 @@ endif
 if(GetRandomInt(1,5)==1)then
 call TriggerSleepAction(GetRandomReal(0,6.00))
 call TriggerExecute(gg_trg_T1TRAP)
-endif
-if(GetRandomInt(1,20)==1)then
-call TriggerSleepAction(GetRandomReal(0,6.00))
-call TriggerExecute(gg_trg_unknownegg)
 endif
 if(GetRandomInt(1,45)==1)then
 call TriggerSleepAction(GetRandomReal(0,6.00))
@@ -17385,6 +19683,9 @@ call TriggerRegisterTimerEventSingle(gg_trg_RandomEvent_15min,GetRandomReal(700.
 call TriggerAddAction(gg_trg_RandomEvent_15min,function Trig_RandomEvent_15min_Actions)
 endfunction
 function Trig_RandomEvent_30min_Actions takes nothing returns nothing
+if(not JPX_FinalDefeated)then
+return
+endif
 if(GetRandomInt(1,10)==1)then
 call TriggerSleepAction(GetRandomReal(0,6.00))
 call TriggerExecute(gg_trg_Incomingnearbaby)
@@ -17464,10 +19765,6 @@ endif
 if(GetRandomInt(1,20)==1)then
 call TriggerSleepAction(GetRandomReal(0,6.00))
 call TriggerExecute(gg_trg_T1TRAP_2)
-endif
-if(GetRandomInt(1,10)==1)then
-call TriggerSleepAction(GetRandomReal(0,6.00))
-call TriggerExecute(gg_trg_unknownegg)
 endif
 if(GetRandomInt(1,45)==1)then
 call TriggerSleepAction(GetRandomReal(0,6.00))
@@ -17605,6 +19902,9 @@ call TriggerRegisterTimerEventSingle(gg_trg_RandomEvent_30min,GetRandomReal(1600
 call TriggerAddAction(gg_trg_RandomEvent_30min,function Trig_RandomEvent_30min_Actions)
 endfunction
 function Trig_RandomEvent_45min_Actions takes nothing returns nothing
+if(not JPX_FinalDefeated)then
+return
+endif
 if(GetRandomInt(1,10)==1)then
 call TriggerSleepAction(GetRandomReal(0,6.00))
 call TriggerExecute(gg_trg_Incomingnearbaby)
@@ -17688,10 +19988,6 @@ endif
 if(GetRandomInt(1,15)==1)then
 call TriggerSleepAction(GetRandomReal(0,6.00))
 call TriggerExecute(gg_trg_incomemusic4)
-endif
-if(GetRandomInt(1,4)==1)then
-call TriggerSleepAction(GetRandomReal(0,6.00))
-call TriggerExecute(gg_trg_unknownegg)
 endif
 if(GetRandomInt(1,45)==1)then
 call TriggerSleepAction(GetRandomReal(0,6.00))
@@ -18078,6 +20374,9 @@ endif
 return true
 endfunction
 function Trig_RandomEvent_60min_Actions takes nothing returns nothing
+if(not JPX_FinalDefeated)then
+return
+endif
 if(Trig_RandomEvent_60min_Func003C())then
 call TriggerSleepAction(GetRandomReal(0,6.00))
 call TriggerExecute(gg_trg_Incomingnearbaby)
@@ -18534,13 +20833,6 @@ call QuestMessageBJ(GetPlayersAll(),bj_QUESTMESSAGE_ALWAYSHINT,"你们已经确�
 call TriggerSleepAction(6.00)
 call QuestMessageBJ(GetPlayersAll(),bj_QUESTMESSAGE_ALWAYSHINT,"你们熬过了诸多的巨变与灾难...\n\n似乎已经没有任何威胁可以击倒你们了...\n\n从此你们建立了真正侏罗纪公园...并定居在这里...")
 call TriggerSleepAction(12.00)
-call CustomVictoryBJ(Player(0),true,true)
-call CustomVictoryBJ(Player(1),true,true)
-call CustomVictoryBJ(Player(2),true,true)
-call CustomVictoryBJ(Player(3),true,true)
-call CustomVictoryBJ(Player(4),true,true)
-call CustomVictoryBJ(Player(5),true,true)
-call CustomVictoryBJ(Player(6),true,true)
 endfunction
 function InitTrig_EndereventEnd takes nothing returns nothing
 set gg_trg_EndereventEnd=CreateTrigger()
@@ -18754,13 +21046,6 @@ call QuestMessageBJ(GetPlayersAll(),bj_QUESTMESSAGE_ALWAYSHINT,"你们已经确�
 call TriggerSleepAction(5.00)
 call QuestMessageBJ(GetPlayersAll(),bj_QUESTMESSAGE_ALWAYSHINT,"从此你们建立了真正侏罗纪公园...并定居在这里...")
 call TriggerSleepAction(12.00)
-call CustomVictoryBJ(Player(0),true,true)
-call CustomVictoryBJ(Player(1),true,true)
-call CustomVictoryBJ(Player(2),true,true)
-call CustomVictoryBJ(Player(3),true,true)
-call CustomVictoryBJ(Player(4),true,true)
-call CustomVictoryBJ(Player(5),true,true)
-call CustomVictoryBJ(Player(6),true,true)
 endfunction
 function InitTrig_ISLANDHOME takes nothing returns nothing
 set gg_trg_ISLANDHOME=CreateTrigger()
@@ -18953,13 +21238,6 @@ call QuestMessageBJ(GetPlayersAll(),bj_QUESTMESSAGE_ALWAYSHINT,"渐渐成效浮�
 call TriggerSleepAction(3.00)
 call QuestMessageBJ(GetPlayersAll(),bj_QUESTMESSAGE_ALWAYSHINT,"幸存者终於达成目的，\n\n消灭大患的他们接下来只需在最短时间内逃脱..")
 call TriggerSleepAction(10.00)
-call CustomVictoryBJ(Player(0),true,true)
-call CustomVictoryBJ(Player(1),true,true)
-call CustomVictoryBJ(Player(2),true,true)
-call CustomVictoryBJ(Player(3),true,true)
-call CustomVictoryBJ(Player(4),true,true)
-call CustomVictoryBJ(Player(5),true,true)
-call CustomVictoryBJ(Player(6),true,true)
 endfunction
 function InitTrig_WaterFall2 takes nothing returns nothing
 set gg_trg_WaterFall2=CreateTrigger()
@@ -20337,13 +22615,6 @@ call CameraClearNoiseForPlayer(Player(6))
 call QuestMessageBJ(GetPlayersAll(),bj_QUESTMESSAGE_ALWAYSHINT,"在这种情况下，再也没有人知道幸存者能否活下去...")
 set l0=null
 call TriggerSleepAction(10.00)
-call CustomVictoryBJ(Player(0),true,true)
-call CustomVictoryBJ(Player(1),true,true)
-call CustomVictoryBJ(Player(2),true,true)
-call CustomVictoryBJ(Player(3),true,true)
-call CustomVictoryBJ(Player(4),true,true)
-call CustomVictoryBJ(Player(5),true,true)
-call CustomVictoryBJ(Player(6),true,true)
 endfunction
 function InitTrig_unclear_weapon takes nothing returns nothing
 set gg_trg_unclear_weapon=CreateTrigger()
@@ -20586,13 +22857,6 @@ call CameraClearNoiseForPlayer(Player(6))
 call QuestMessageBJ(GetPlayersAll(),bj_QUESTMESSAGE_ALWAYSHINT,"在这种情况下，再也没有人知道幸存者能否活下去...")
 set l0=null
 call TriggerSleepAction(10.00)
-call CustomVictoryBJ(Player(0),true,true)
-call CustomVictoryBJ(Player(1),true,true)
-call CustomVictoryBJ(Player(2),true,true)
-call CustomVictoryBJ(Player(3),true,true)
-call CustomVictoryBJ(Player(4),true,true)
-call CustomVictoryBJ(Player(5),true,true)
-call CustomVictoryBJ(Player(6),true,true)
 endfunction
 function InitTrig_unclear_weapon_______u takes nothing returns nothing
 set gg_trg_unclear_weapon_______u=CreateTrigger()
@@ -20657,13 +22921,6 @@ call tkz_IssuePointOrderLocBJ(GroupPickRandomUnit(GetUnitsOfPlayerAndTypeId(Play
 set bj_wantDestroyGroup=true
 call SetUnitMoveSpeed(GroupPickRandomUnit(GetUnitsOfTypeIdAll('n004')),30.00)
 call TriggerSleepAction(9.00)
-call CustomVictoryBJ(Player(0),true,true)
-call CustomVictoryBJ(Player(1),true,true)
-call CustomVictoryBJ(Player(2),true,true)
-call CustomVictoryBJ(Player(3),true,true)
-call CustomVictoryBJ(Player(4),true,true)
-call CustomVictoryBJ(Player(5),true,true)
-call CustomVictoryBJ(Player(6),true,true)
 endfunction
 function InitTrig_boat_2 takes nothing returns nothing
 set gg_trg_boat_2=CreateTrigger()
@@ -20760,13 +23017,6 @@ call tkz_IssuePointOrderLocBJ(GroupPickRandomUnit(GetUnitsOfPlayerAndTypeId(Play
 set bj_wantDestroyGroup=true
 call SetUnitMoveSpeed(GroupPickRandomUnit(GetUnitsOfTypeIdAll('n005')),45.00)
 call TriggerSleepAction(15.00)
-call CustomVictoryBJ(Player(0),true,true)
-call CustomVictoryBJ(Player(1),true,true)
-call CustomVictoryBJ(Player(2),true,true)
-call CustomVictoryBJ(Player(3),true,true)
-call CustomVictoryBJ(Player(4),true,true)
-call CustomVictoryBJ(Player(5),true,true)
-call CustomVictoryBJ(Player(6),true,true)
 endfunction
 function InitTrig_boat_4end takes nothing returns nothing
 set gg_trg_boat_4end=CreateTrigger()
@@ -21546,7 +23796,6 @@ set bj_forLoopAIndex=1
 set bj_forLoopAIndexEnd=7
 loop
 exitwhen bj_forLoopAIndex>bj_forLoopAIndexEnd
-call CustomVictoryBJ(GetOwningPlayer(udg_HillEnd_Unit[GetForLoopIndexA()]),true,true)
 set bj_forLoopAIndex=bj_forLoopAIndex+1
 endloop
 endfunction
@@ -22152,13 +24401,6 @@ call QuestMessageBJ(GetPlayersAll(),bj_QUESTMESSAGE_ALWAYSHINT,"此後和平再�
 call TriggerSleepAction(4.00)
 call QuestMessageBJ(GetPlayersAll(),bj_QUESTMESSAGE_ALWAYSHINT,"幸存者们保护恐龙得以延续的事绩...\n\n也成为千古不朽的神话传说...为後世人一直流传...\n\n")
 call TriggerSleepAction(14.00)
-call CustomVictoryBJ(Player(0),true,true)
-call CustomVictoryBJ(Player(1),true,true)
-call CustomVictoryBJ(Player(2),true,true)
-call CustomVictoryBJ(Player(3),true,true)
-call CustomVictoryBJ(Player(4),true,true)
-call CustomVictoryBJ(Player(5),true,true)
-call CustomVictoryBJ(Player(6),true,true)
 endfunction
 function InitTrig_islandhomeEvent2_______u takes nothing returns nothing
 set gg_trg_islandhomeEvent2_______u=CreateTrigger()
@@ -22180,13 +24422,6 @@ call QuestMessageBJ(GetPlayersAll(),bj_QUESTMESSAGE_ALWAYSHINT,"此後和平再�
 call TriggerSleepAction(4.00)
 call QuestMessageBJ(GetPlayersAll(),bj_QUESTMESSAGE_ALWAYSHINT,"幸存者们保护恐龙得以延续的事绩...\n\n也成为千古不朽的神话传说...为後世人一直流传...\n\n")
 call TriggerSleepAction(14.00)
-call CustomVictoryBJ(Player(0),true,true)
-call CustomVictoryBJ(Player(1),true,true)
-call CustomVictoryBJ(Player(2),true,true)
-call CustomVictoryBJ(Player(3),true,true)
-call CustomVictoryBJ(Player(4),true,true)
-call CustomVictoryBJ(Player(5),true,true)
-call CustomVictoryBJ(Player(6),true,true)
 endfunction
 function InitTrig_islandhomeEvent4good takes nothing returns nothing
 set gg_trg_islandhomeEvent4good=CreateTrigger()
@@ -22721,13 +24956,6 @@ call QuestMessageBJ(GetPlayersAll(),bj_QUESTMESSAGE_ALWAYSHINT,"结果，不到�
 call TriggerSleepAction(2.00)
 call QuestMessageBJ(GetPlayersAll(),bj_QUESTMESSAGE_ALWAYSHINT,"这才是恐龙绝种的真正原因...\n\n但除幸存者之外，再没有人知道这件事的真相。")
 call TriggerSleepAction(12.00)
-call CustomVictoryBJ(Player(0),true,true)
-call CustomVictoryBJ(Player(1),true,true)
-call CustomVictoryBJ(Player(2),true,true)
-call CustomVictoryBJ(Player(3),true,true)
-call CustomVictoryBJ(Player(4),true,true)
-call CustomVictoryBJ(Player(5),true,true)
-call CustomVictoryBJ(Player(6),true,true)
 endfunction
 function InitTrig_islandhomeEvent3 takes nothing returns nothing
 set gg_trg_islandhomeEvent3=CreateTrigger()
@@ -23106,13 +25334,6 @@ call QuestMessageBJ(GetPlayersAll(),bj_QUESTMESSAGE_ALWAYSHINT,"在这个岛屿�
 call TriggerSleepAction(5.00)
 call QuestMessageBJ(GetPlayersAll(),bj_QUESTMESSAGE_ALWAYSHINT,"就这样，幸存者们就安乐定居在侏罗纪公园上")
 call TriggerSleepAction(12.00)
-call CustomVictoryBJ(Player(0),true,true)
-call CustomVictoryBJ(Player(1),true,true)
-call CustomVictoryBJ(Player(2),true,true)
-call CustomVictoryBJ(Player(3),true,true)
-call CustomVictoryBJ(Player(4),true,true)
-call CustomVictoryBJ(Player(5),true,true)
-call CustomVictoryBJ(Player(6),true,true)
 endfunction
 function InitTrig_islandhomekongfu takes nothing returns nothing
 set gg_trg_islandhomekongfu=CreateTrigger()
@@ -23170,13 +25391,6 @@ call QuestMessageBJ(GetPlayersAll(),bj_QUESTMESSAGE_ALWAYSHINT,"经过一段时�
 call TriggerSleepAction(2.00)
 call QuestMessageBJ(GetPlayersAll(),bj_QUESTMESSAGE_ALWAYSHINT,"打消了离开的念头，从此定居在这个岛屿上")
 call TriggerSleepAction(12.00)
-call CustomVictoryBJ(Player(0),true,true)
-call CustomVictoryBJ(Player(1),true,true)
-call CustomVictoryBJ(Player(2),true,true)
-call CustomVictoryBJ(Player(3),true,true)
-call CustomVictoryBJ(Player(4),true,true)
-call CustomVictoryBJ(Player(5),true,true)
-call CustomVictoryBJ(Player(6),true,true)
 endfunction
 function InitTrig_islandhome0 takes nothing returns nothing
 set gg_trg_islandhome0=CreateTrigger()
@@ -23512,13 +25726,6 @@ call QuestMessageBJ(GetPlayersAll(),bj_QUESTMESSAGE_ALWAYSHINT,"幸存者成功�
 call TriggerSleepAction(5.00)
 call QuestMessageBJ(GetPlayersAll(),bj_QUESTMESSAGE_ALWAYSHINT,"从此再没有人知道他们的下落!!")
 call TriggerSleepAction(10.00)
-call CustomVictoryBJ(Player(0),true,true)
-call CustomVictoryBJ(Player(1),true,true)
-call CustomVictoryBJ(Player(2),true,true)
-call CustomVictoryBJ(Player(3),true,true)
-call CustomVictoryBJ(Player(4),true,true)
-call CustomVictoryBJ(Player(5),true,true)
-call CustomVictoryBJ(Player(6),true,true)
 endif
 endfunction
 function InitTrig_airmoviespacego takes nothing returns nothing
@@ -23854,13 +26061,6 @@ call QuestMessageBJ(GetPlayersAll(),bj_QUESTMESSAGE_ALWAYSHINT,"并逃到了西�
 call TriggerSleepAction(5.00)
 call QuestMessageBJ(GetPlayersAll(),bj_QUESTMESSAGE_ALWAYSHINT,"从此再没有人知道他们的下落")
 call TriggerSleepAction(10.00)
-call CustomVictoryBJ(Player(0),true,true)
-call CustomVictoryBJ(Player(1),true,true)
-call CustomVictoryBJ(Player(2),true,true)
-call CustomVictoryBJ(Player(3),true,true)
-call CustomVictoryBJ(Player(4),true,true)
-call CustomVictoryBJ(Player(5),true,true)
-call CustomVictoryBJ(Player(6),true,true)
 endfunction
 function InitTrig_swislandend takes nothing returns nothing
 set gg_trg_swislandend=CreateTrigger()
@@ -24147,13 +26347,6 @@ call QuestMessageBJ(GetPlayersAll(),bj_QUESTMESSAGE_ALWAYSHINT,"４年後，幸�
 call TriggerSleepAction(4.00)
 call QuestMessageBJ(GetPlayersAll(),bj_QUESTMESSAGE_ALWAYSHINT,"因此除了他们自己再没有人知道这个奇幻岛屿的故事。")
 call TriggerSleepAction(11.00)
-call CustomVictoryBJ(Player(0),true,true)
-call CustomVictoryBJ(Player(1),true,true)
-call CustomVictoryBJ(Player(2),true,true)
-call CustomVictoryBJ(Player(3),true,true)
-call CustomVictoryBJ(Player(4),true,true)
-call CustomVictoryBJ(Player(5),true,true)
-call CustomVictoryBJ(Player(6),true,true)
 endif
 set uu=null
 endfunction
@@ -24338,13 +26531,6 @@ call SetCameraTargetControllerNoZForPlayer(Player(6),gg_unit_h025_0032,0.00,250.
 call TriggerSleepAction(4.00)
 call tkz_IssuePointOrderLocBJ(gg_unit_h025_0032,"move",GetRectCenter(gg_rct_Exit))
 call TriggerSleepAction(10.00)
-call CustomVictoryBJ(Player(0),true,true)
-call CustomVictoryBJ(Player(1),true,true)
-call CustomVictoryBJ(Player(2),true,true)
-call CustomVictoryBJ(Player(3),true,true)
-call CustomVictoryBJ(Player(4),true,true)
-call CustomVictoryBJ(Player(5),true,true)
-call CustomVictoryBJ(Player(6),true,true)
 endfunction
 function InitTrig_airflywin takes nothing returns nothing
 set gg_trg_airflywin=CreateTrigger()
@@ -24931,13 +27117,6 @@ call SetCameraTargetControllerNoZForPlayer(Player(6),gg_unit_h025_0032,0.00,250.
 call TriggerSleepAction(4.00)
 call tkz_IssuePointOrderLocBJ(gg_unit_h025_0032,"move",GetRectCenter(gg_rct_Exit))
 call TriggerSleepAction(10.00)
-call CustomVictoryBJ(Player(0),true,true)
-call CustomVictoryBJ(Player(1),true,true)
-call CustomVictoryBJ(Player(2),true,true)
-call CustomVictoryBJ(Player(3),true,true)
-call CustomVictoryBJ(Player(4),true,true)
-call CustomVictoryBJ(Player(5),true,true)
-call CustomVictoryBJ(Player(6),true,true)
 endfunction
 function InitTrig_airflywin3 takes nothing returns nothing
 set gg_trg_airflywin3=CreateTrigger()
@@ -25980,7 +28159,6 @@ set bj_forLoopAIndex=1
 set bj_forLoopAIndexEnd=7
 loop
 exitwhen bj_forLoopAIndex>bj_forLoopAIndexEnd
-call CustomVictoryBJ(GetOwningPlayer(udg_UnshipEnd_Unit[GetForLoopIndexA()]),true,true)
 set bj_forLoopAIndex=bj_forLoopAIndex+1
 endloop
 endfunction
@@ -26603,7 +28781,6 @@ set bj_forLoopAIndex=1
 set bj_forLoopAIndexEnd=7
 loop
 exitwhen bj_forLoopAIndex>bj_forLoopAIndexEnd
-call CustomVictoryBJ(GetOwningPlayer(udg_TankEnd_Unit[GetForLoopIndexA()]),true,true)
 set bj_forLoopAIndex=bj_forLoopAIndex+1
 endloop
 endfunction
@@ -27118,7 +29295,6 @@ set bj_forLoopAIndex=1
 set bj_forLoopAIndexEnd=7
 loop
 exitwhen bj_forLoopAIndex>bj_forLoopAIndexEnd
-call CustomVictoryBJ(GetOwningPlayer(udg_TankEnd_Unit[GetForLoopIndexA()]),true,true)
 set bj_forLoopAIndex=bj_forLoopAIndex+1
 endloop
 endfunction
@@ -27870,13 +30046,6 @@ call QuestMessageBJ(GetPlayersAll(),bj_QUESTMESSAGE_ALWAYSHINT,"进入了山洞�
 call TriggerSleepAction(4.00)
 call QuestMessageBJ(GetPlayersAll(),bj_QUESTMESSAGE_ALWAYSHINT,"从此再没有人知道他们是否逃出成功")
 call TriggerSleepAction(10.00)
-call CustomVictoryBJ(Player(0),true,true)
-call CustomVictoryBJ(Player(1),true,true)
-call CustomVictoryBJ(Player(2),true,true)
-call CustomVictoryBJ(Player(3),true,true)
-call CustomVictoryBJ(Player(4),true,true)
-call CustomVictoryBJ(Player(5),true,true)
-call CustomVictoryBJ(Player(6),true,true)
 endfunction
 function InitTrig_cave______________u takes nothing returns nothing
 set gg_trg_cave______________u=CreateTrigger()
@@ -30152,7 +32321,7 @@ call SetPlayerTechMaxAllowedSwap('h00W',1,Player(tkz_z15))
 call SetPlayerTechMaxAllowedSwap('h00O',1,Player(tkz_z15))
 call SetPlayerTechMaxAllowedSwap('h016',1,Player(tkz_z15))
 call SetPlayerTechMaxAllowedSwap('h02B',1,Player(tkz_z15))
-call SetPlayerTechMaxAllowedSwap('h02D',1,Player(tkz_z15))
+call SetPlayerTechMaxAllowedSwap('h02D',100,Player(tkz_z15))
 call SetPlayerTechMaxAllowedSwap('h014',1,Player(tkz_z15))
 call SetPlayerTechMaxAllowedSwap('h015',1,Player(tkz_z15))
 call SetPlayerTechMaxAllowedSwap('h00Q',3,Player(tkz_z15))
@@ -30228,9 +32397,9 @@ local integer tkz_Rhri=1
 loop
 if(GetClickedButtonBJ()==tkz_Difficulty[tkz_z15])then
 if(tkz_z15<=4)then
-call MultiboardSetTitleText(tkz_JurassicPark_mb,"侏罗纪公园生存D98T6Fix  "+SubStringBJ(tkz_DifLevel_string[tkz_z15],11,99)+"难度")
+call MultiboardSetTitleText(tkz_JurassicPark_mb,"侏罗纪公园-始祖复苏  "+SubStringBJ(tkz_DifLevel_string[tkz_z15],11,99)+"难度")
 else
-call MultiboardSetTitleText(tkz_JurassicPark_mb,"侏罗纪公园生存D98T6Fix  "+SubStringBJ(tkz_DifLevel_string[tkz_z15],11,99))
+call MultiboardSetTitleText(tkz_JurassicPark_mb,"侏罗纪公园-始祖复苏  "+SubStringBJ(tkz_DifLevel_string[tkz_z15],11,99))
 endif
 set udg_DifLevel=tkz_z15
 set udg_VelcoType=tkz_Nest_protection[tkz_z15]
@@ -30611,9 +32780,9 @@ call TriggerSleepAction(1)
 set tkz_z15=tkz_z15+1
 endloop
 if(tkz_gamemode[9]==true)then
-call DisplayTimedTextToPlayer(GetLocalPlayer(),0,0,60.,"|CFFFF0000注意 : 测试模式已启动 可以输入-tka查询命令|r")
-call DisplayTimedTextToPlayer(GetLocalPlayer(),0,0,60.,"|CFFFF0000****任何bug也可以向作者报告****|r")
-call DisplayTimedTextToPlayer(GetLocalPlayer(),0,0,60.,"|CFFFF0000作者联络方式於F9中可以找到|r")
+call DisplayTimedTextToPlayer(GetLocalPlayer(),0,0,60.,"|CFFFF0000注意 : 测试模式已启动 输入 -mo 0 查看指令目录|r")
+call DisplayTimedTextToPlayer(GetLocalPlayer(),0,0,60.,"|CFFFF0000输入 -mo 页码 翻页 例如 -mo 1 (共 23 页)|r")
+call DisplayTimedTextToPlayer(GetLocalPlayer(),0,0,60.,"|CFFFF0000作弊指令共 164 条 仅在测试模式可用|r")
 endif
 return
 endif
@@ -31530,52 +33699,8 @@ call TriggerAddAction(gg_trg_CreatingResources,function Trig_CreatingResources_A
 endfunction
 function Trig_Quest1_Actions takes nothing returns nothing//初始化F9资讯
 call FlashQuestDialogButtonBJ()
-call CreateQuestBJ(bj_QUESTTYPE_REQ_DISCOVERED,"关於","地图由 PerfectlyInsane 制作\n\n----Wen----\n感谢您游玩本地图，虽然本作者为改图者但这都只为了一个理念「让游戏更加顺畅与好玩」。所以希望玩家能够继续支持本地图让这地图更加的进步。\n","ReplaceableTextures\\WorldEditUI\\Doodad-Destructible.blp")
+call CreateQuestBJ(bj_QUESTTYPE_REQ_DISCOVERED,"指令查询","本图为侏罗纪公园改版。\n\n测试模式指令查询 :\n1) 开局选择难度时选第 9 项「测试模式」\n2) 进入游戏后输入 -mo 0 打开指令目录\n3) 输入 -mo 页码 翻页查看 例如 -mo 1\n4) 共 164 条指令 分为 23 页\n5) -mo c<数字> 选中恐龙后连续进食对应次数（原版吃肉 / 吃树链路），数字任意\n6) -mo min 生成全部最小形态各一只\n7) 熟肉 : 恐龙吃掉后按原版链路进化 1 次\n\n非测试模式下输入 -mo 无效果。\n","ReplaceableTextures\\WorldEditUI\\Doodad-Destructible.blp")
 call CreateQuestBJ(bj_QUESTTYPE_REQ_DISCOVERED,"故事起源","现在是2044年，侏罗纪公园成为了现实。\n侏罗纪公园被一个秘密的政府组织管理，因为非常机密所以它没接受政府的资金，更确切来说它资金靠自己的秘密研究计划，就像侏罗纪公园。\n奇怪的事情已经开始在侏罗纪公园发生。","ReplaceableTextures\\CommandButtons\\BTNBookOfTheDead.blp")
-call CreateQuestBJ(bj_QUESTTYPE_OPT_DISCOVERED,"改版者相关","D98作者: Wen (GGC帐号: Wen_Creator)
-T版改版者 : [CJB]_00900(vlan及KYO帐号)，CJB_00900(GGC帐号)
-协助制作者及D982改版者 : a407414708(GGC帐号)
-
-T版改版者联络方法如下 :
-RC号 : x00900
-RC群 : 26323971(已更换)
-QQ号 : 2487968173
-QQ群 : 95897002
-D982版改版者联络方法如下 :
-GGC : 偶尔会混入路人群玩玩=v=","ReplaceableTextures\\CommandButtons\\BTNArmorGolem.blp")
-call CreateQuestBJ(bj_QUESTTYPE_OPT_DISCOVERED,"Tkz1更新内容","Tkz - 1版修改内容 :
--强行修复轻功造成减速的问题
--某些恐龙无法升至别的级别的错误
--新增命令-pac
--修改命令-pe必须由玩家1输入","ReplaceableTextures\\CommandButtons\\BTNArmorGolem.blp")
-call CreateQuestBJ(bj_QUESTTYPE_OPT_DISCOVERED,"Tkz2更新内容","Tkz - 2版修改内容 :
--修改军队的剧情(未完成)
--可以选择多个游戏模式
--新增黑夜模式","ReplaceableTextures\\CommandButtons\\BTNArmorGolem.blp")
-call CreateQuestBJ(bj_QUESTTYPE_OPT_DISCOVERED,"Tkz3更新内容","Tkz - 3版修改内容 :
--任何大型恐龙将不会再突然出现在玩家的基地内
--新增了更多职业
--修正T2版某些部队不能攻击问题
--增加了-rhp及-mb命令 请到\"试试这些命令 I\"查看
--增加了更多恐龙的升级路线
--增加了亡命模式的帐篷生成数量
--其他忘了","ReplaceableTextures\\CommandButtons\\BTNArmorGolem.blp")
-call CreateQuestBJ(bj_QUESTTYPE_OPT_DISCOVERED,"Tkz4更新内容","Tkz - 4版修改内容 :
--紧急修复Tkz - 3版的人物失控bug","ReplaceableTextures\\CommandButtons\\BTNArmorGolem.blp")
-call CreateQuestBJ(bj_QUESTTYPE_OPT_DISCOVERED,"Tkz5更新内容","Tkz - 5版修改内容 :
--修改了建造建筑物的快捷键
--增加枪械的连续开火模式
--移除-c合并改成自动合并
--增加及修复一些恐龙的升级
--修改了野营百货商店的枪塔出售条件
--结合D982修复Bug当然剧情是要的=w=
--蝗祸大约持续17分钟(Wen作者想法不可移除)
--其他忘了","ReplaceableTextures\\CommandButtons\\BTNArmorGolem.blp")
-call CreateQuestBJ(bj_QUESTTYPE_OPT_DISCOVERED,"Tkz5Fix更新内容","Tkz - 5修正版修改内容 :
--紧急修复-give指令
--枪械类重新调整避免过强","ReplaceableTextures\\CommandButtons\\BTNArmorGolem.blp")
-call CreateQuestBJ(bj_QUESTTYPE_OPT_DISCOVERED,"Tkz6更新内容","TRIGSTR_001","ReplaceableTextures\\CommandButtons\\BTNArmorGolem.blp")
-call CreateQuestBJ(bj_QUESTTYPE_OPT_DISCOVERED,"Tkz6Fix更新内容","TRIGSTR_002","ReplaceableTextures\\CommandButtons\\BTNArmorGolem.blp")
 call CreateQuestBJ(bj_QUESTTYPE_OPT_DISCOVERED,"更新内容","更新日志2013/11/29 : 
 - 移除医院的治疗功能
 - 增加赠送积分的指令
@@ -31596,8 +33721,7 @@ call CreateQuestBJ(bj_QUESTTYPE_OPT_DISCOVERED,"更新内容","更新日志2013/
 - 各种异常天气有更明显的效果
 - 修改省判系统的投票公式
 
-更多讯息请看任务资讯(F9)-如果你是新手无法掌握塔数量的上限，有更多资讯教你使用这些指令。","ReplaceableTextures\\CommandButtons\\BTNArmorGolem.blp")
-call CreateQuestBJ(bj_QUESTTYPE_REQ_DISCOVERED,"试试这些指令 I","TRIGSTR_003","ReplaceableTextures\\WorldEditUI\\Doodad-Cinematic.blp")
+更多资讯与作弊指令说明请按 F9 查看任务面板。","ReplaceableTextures\\CommandButtons\\BTNArmorGolem.blp")
 call CreateQuestBJ(bj_QUESTTYPE_REQ_DISCOVERED,"试试这些指令 II","|cffff0000-unknownegg|r 触发不明之蛋剧情 想作死或太无聊的人可以用一下 (只能用一次)\n|cffff0000-Sell |r 以 75% 的价格卖掉现在选择的陆战车丶坦克或吉普车。若车辆有受损，价格会降低。车子携带的道具会全部消失，包括装载的单位。注意: 若你的幸存者被装在任何一单位里则你无法卖掉车辆 \n|cffff0000-ju+玩家编号 |r 进行审判表决踢除指定编号的玩家，被表决者以外过半的玩家都必须同意该次表决才能生效，最少要有3名以上玩家才能生效。\n|cffff0000-give(玩家编号)(空白)(积分数) |r 使用此指令可以赠送积分给指定玩家，赠送数目最多2位数。\n玩家编号1→红色玩家，玩家编号2→蓝色玩家\n玩家编号3→青色玩家，玩家编号4→紫色玩家\n玩家编号5→黄色玩家，玩家编号6→橘色玩家\n玩家编号7→绿色玩家","ReplaceableTextures\\WorldEditUI\\Doodad-Cinematic.blp")
 call CreateQuestBJ(bj_QUESTTYPE_REQ_DISCOVERED,"FPS模式专用指令","|cffff0000-fps |r 开启FPS模式\n|cffff0000-fpsoff |r 关闭FPS模式\n|cffff0000-down |r 摄影机镜头向下移动\n|cffff0000-up |r 摄影机镜头向上移动\n|cffff0000-drop tools |r 把你幸存者的工具丢掉，让他更方便进行探索 (避免点到树而跑去砍树之类)\n","ReplaceableTextures\\WorldEditUI\\Doodad-Cinematic.blp")
 call CreateQuestBJ(bj_QUESTTYPE_REQ_DISCOVERED,"枪械资料","
@@ -31642,7 +33766,7 @@ call CreateQuestBJ(bj_QUESTTYPE_REQ_DISCOVERED,"枪械资料","
 射击间隔: 1 秒
 射程: 500
 ","ReplaceableTextures\\CommandButtons\\BTNPistol.blp")
-call CreateQuestBJ(bj_QUESTTYPE_OPT_DISCOVERED,"Bugs修复资讯","Wen主要 Bugs 修复:\n*武馆的技能特殊效果与幸存者的气息能正常运作了\n*修正骑士骑马後会死亡的bug\n*修正吸血鬼无法吸血的bug\n*修正急救包无限使用的bug\n*修复侦查兵生产上限的bug\n*修复机械供电兵生产上限的bug\n*修复幸存者在地洞内升级会消失的bug\n*修复额外利润无效的问题bug并重制额外利润的公式\n*修复升级地洞人物消失的bug\n*修复军火商切换介面有时会失效的bug\n*修复狂暴巨魔变回人类0魔力的bug\n*修复无法跑步或移动速度异常的bug\n*修正红色玩家有专用指令的bug","ReplaceableTextures\\CommandButtons\\BTNFlySpray.blp")
+call CreateQuestBJ(bj_QUESTTYPE_OPT_DISCOVERED,"Bugs修复资讯","主要 Bugs 修复:\n*武馆的技能特殊效果与幸存者的气息能正常运作了\n*修正骑士骑马後会死亡的bug\n*修正吸血鬼无法吸血的bug\n*修正急救包无限使用的bug\n*修复侦查兵生产上限的bug\n*修复机械供电兵生产上限的bug\n*修复幸存者在地洞内升级会消失的bug\n*修复额外利润无效的问题bug并重制额外利润的公式\n*修复升级地洞人物消失的bug\n*修复军火商切换介面有时会失效的bug\n*修复狂暴巨魔变回人类0魔力的bug\n*修复无法跑步或移动速度异常的bug\n*修正红色玩家有专用指令的bug","ReplaceableTextures\\CommandButtons\\BTNFlySpray.blp")
 call CreateQuestBJ(bj_QUESTTYPE_OPT_DISCOVERED,"FAQ","1)我该怎麽堆叠物品?\n你要先研发相关科技，会自动叠加\n\n2)我要如何卖东西?\n游戏设定不能卖任何物品\n\n3)我要如何加入学会?\n你要建造该学院，即可加入该学会。","ReplaceableTextures\\CommandButtons\\BTNFlySpray.blp")
 call CreateQuestBJ(bj_QUESTTYPE_OPT_DISCOVERED,"免责声明","本游戏中的所有概念和主意是网路上不拘谨的研究和虚构出来的。除了拿来做魔兽争霸 III地图以外，请勿把它作为各种研究的参考资料。\n(以下略)\n---------------以下为原文---------------\nAll concepts and ideas in this game is purely fictional ","ReplaceableTextures\\WorldEditUI\\Doodad-Destructible.blp")
 call DisableTrigger(GetTriggeringTrigger())
@@ -31845,11 +33969,11 @@ function Trig_NettedUnitUncatchable_Func006C takes nothing returns boolean
 local integer array tkz_Z75
 local integer tkz_z15=1
 local integer tkz_integer=GetUnitTypeId(GetSpellTargetUnit())
-set tkz_Z75[1]='o002'
+set tkz_Z75[1]='zzzz'
 set tkz_Z75[2]='o02E'
 set tkz_Z75[3]='o033'
 set tkz_Z75[4]='o02C'
-set tkz_Z75[5]='o006'
+set tkz_Z75[5]='zzzz'
 set tkz_Z75[6]='o039'
 set tkz_Z75[7]='o005'
 set tkz_Z75[8]='o010'
@@ -31862,7 +33986,7 @@ set tkz_Z75[14]='o02V'
 set tkz_Z75[15]='o00W'
 set tkz_Z75[16]='o03F'
 set tkz_Z75[17]='o03E'
-set tkz_Z75[18]='o03G'
+set tkz_Z75[18]='zzzz'
 set tkz_Z75[19]='o03Y'
 set tkz_Z75[20]='o03Z'
 set tkz_Z75[21]='o03R'
@@ -31897,7 +34021,13 @@ if(GetItemCharges(tkz_item)==0)then
 call RemoveItem(tkz_item)
 endif
 set tkz_item=null
+if(GetRandomInt(1,1000)<=5)then
+call MakeUnitRescuableToForceBJ(GetSpellTargetUnit(),true,GetForceOfPlayer(GetTriggerPlayer()))
+call DisplayTimedTextToPlayer(GetLocalPlayer(),0,0,10.,(udg_PlayerColors[GetConvertedPlayerId(GetTriggerPlayer())]+(GetPlayerName(GetTriggerPlayer())+"抓到了一只"+GetUnitName(GetSpellTargetUnit()))))
+call SetUnitAcquireRangeBJ(GetSpellTargetUnit(),2500.)
+else
 call DisplayTimedTextToPlayer(GetTriggerPlayer(),0,0,10.,"你无法捕捉这只恐龙，但网子可以暂时封锁他的行动")
+endif
 endfunction
 function InitTrig_NettedUnitUncatchable takes nothing returns nothing
 set gg_trg_NettedUnitUncatchable=CreateTrigger()
@@ -31911,11 +34041,750 @@ call TriggerRegisterPlayerUnitEventSimple(gg_trg_NettedUnitUncatchable,Player(6)
 call TriggerAddCondition(gg_trg_NettedUnitUncatchable,Condition(function Trig_NettedUnitUncatchable_Conditions))
 call TriggerAddAction(gg_trg_NettedUnitUncatchable,function Trig_NettedUnitUncatchable_Actions)
 endfunction
+function tkz_cage_spawn_dino takes real tkz_x,real tkz_y returns unit
+local integer array tkz_ids
+set tkz_ids[0]='o04G'//小恐爪龙
+set tkz_ids[1]='o04A'//小腕龙
+set tkz_ids[2]='o03Q'//小中国鸟龙
+set tkz_ids[3]='o02F'//小剑龙
+set tkz_ids[4]='o02C'//小双脊龙
+set tkz_ids[5]='o028'//小帆背龙
+set tkz_ids[6]='o027'//小三角龙
+set tkz_ids[7]='o01F'//小迅猛龙
+set tkz_ids[8]='o011'//小迅猛龙
+set tkz_ids[9]='o008'//小迅猛龙
+set tkz_ids[10]='o00Z'//小翼手龙
+set tkz_ids[11]='o005'//小翼手龙
+set tkz_ids[12]='o007'//小雷克斯暴龙
+return CreateUnit(Player(PLAYER_NEUTRAL_PASSIVE),tkz_ids[GetRandomInt(0,12)],tkz_x,tkz_y,GetRandomReal(0.,360.))
+endfunction
+function tkz_cage_drop_action takes nothing returns nothing
+local unit tkz_cage=GetDyingUnit()
+local unit tkz_killer
+local player tkz_owner
+local unit tkz_dino
+if(GetUnitTypeId(tkz_cage)!='n009')then
+return
+endif
+set tkz_killer=GetKillingUnit()
+call DisplayTextToPlayer(GetLocalPlayer(),0,0,"[DEBUG] 笼子死亡 killer="+GetUnitName(tkz_killer))
+set tkz_dino=tkz_cage_spawn_dino(GetUnitX(tkz_cage),GetUnitY(tkz_cage))
+call DisplayTextToPlayer(GetLocalPlayer(),0,0,"[DEBUG] 生成结果: "+GetUnitName(tkz_dino))
+if(tkz_killer!=null)then
+set tkz_owner=GetOwningPlayer(tkz_killer)
+if(GetPlayerId(tkz_owner)<=6)then
+call SetUnitOwner(tkz_dino,tkz_owner,true)
+endif
+endif
+set tkz_dino=null
+set tkz_killer=null
+set tkz_owner=null
+set tkz_cage=null
+endfunction
+function tkz_cage_nearest_player takes real tkz_x,real tkz_y returns player
+local group tkz_g=CreateGroup()
+local unit tkz_u
+local integer tkz_i
+local player tkz_best=null
+local real tkz_bestd=99999999.
+local real tkz_d2
+local player tkz_p
+local real tkz_dx
+local real tkz_dy
+call GroupEnumUnitsInRange(tkz_g,tkz_x,tkz_y,5000.,null)
+loop
+set tkz_u=FirstOfGroup(tkz_g)
+exitwhen tkz_u==null
+call GroupRemoveUnit(tkz_g,tkz_u)
+set tkz_p=GetOwningPlayer(tkz_u)
+set tkz_i=GetPlayerId(tkz_p)
+if(tkz_i<=6)and(GetPlayerController(tkz_p)==MAP_CONTROL_USER)and(IsUnitAliveBJ(tkz_u))then
+set tkz_dx=GetUnitX(tkz_u)-tkz_x
+set tkz_dy=GetUnitY(tkz_u)-tkz_y
+set tkz_d2=tkz_dx*tkz_dx+tkz_dy*tkz_dy
+if(tkz_d2<tkz_bestd)then
+set tkz_bestd=tkz_d2
+set tkz_best=tkz_p
+endif
+endif
+endloop
+call DestroyGroup(tkz_g)
+set tkz_u=null
+set tkz_p=null
+return tkz_best
+endfunction
+function tkz_cage_dest_drop takes nothing returns nothing
+local destructable tkz_d=GetTriggerDestructable()
+local real tkz_x=GetDestructableX(tkz_d)
+local real tkz_y=GetDestructableY(tkz_d)
+local unit tkz_dino=tkz_cage_spawn_dino(tkz_x,tkz_y)
+local player tkz_owner=tkz_cage_nearest_player(tkz_x,tkz_y)
+if(tkz_owner!=null)then
+call SetUnitOwner(tkz_dino,tkz_owner,true)
+endif
+call DisplayTextToPlayer(GetLocalPlayer(),0,0,"[DEBUG] 牢笼破裂 生成: "+GetUnitName(tkz_dino))
+set tkz_dino=null
+set tkz_owner=null
+set tkz_d=null
+endfunction
+function tkz_cage_dest_enum takes nothing returns nothing
+local destructable tkz_d=GetEnumDestructable()
+if(GetDestructableName(tkz_d)=="牢笼")then
+call TriggerRegisterDeathEvent(tkz_cage_dest_trigger,tkz_d)
+endif
+set tkz_d=null
+endfunction
+function InitTrig_tkz_cage_drop takes nothing returns nothing
+set tkz_cage_drop_trigger=CreateTrigger()
+call TriggerRegisterAnyUnitEventBJ(tkz_cage_drop_trigger,EVENT_PLAYER_UNIT_DEATH)
+call TriggerAddAction(tkz_cage_drop_trigger,function tkz_cage_drop_action)
+set tkz_cage_dest_trigger=CreateTrigger()
+call EnumDestructablesInRect(bj_mapInitialPlayableArea,null,function tkz_cage_dest_enum)
+call TriggerAddAction(tkz_cage_dest_trigger,function tkz_cage_dest_drop)
+endfunction
+function tkz_mine_reg takes unit tkz_u,integer tkz_pid returns nothing
+if(IsUnitInGroup(tkz_u,tkz_mine_group))then
+return
+endif
+call GroupAddUnit(tkz_mine_group,tkz_u)
+call SaveInteger(tkz_mine_hash,GetHandleId(tkz_u),1,tkz_pid)
+call SaveInteger(tkz_mine_hash,GetHandleId(tkz_u),2,GetPlayerState(Player(tkz_pid),PLAYER_STATE_RESOURCE_GOLD))
+call SaveInteger(tkz_mine_hash,GetHandleId(tkz_u),3,0)
+endfunction
+function tkz_mine_order_action takes nothing returns nothing
+local unit tkz_u=GetTriggerUnit()
+local integer tkz_pid=GetPlayerId(GetOwningPlayer(tkz_u))
+local integer tkz_oid=GetIssuedOrderId()
+if(tkz_pid<0 or tkz_pid>6)then
+return
+endif
+if(tkz_oid==tkz_mine_return_id)then
+call tkz_mine_reg(tkz_u,tkz_pid)
+elseif(tkz_oid==tkz_mine_harvest_id)then
+call tkz_mine_reg(tkz_u,tkz_pid)
+elseif(tkz_oid==tkz_mine_resume_id)then
+call tkz_mine_reg(tkz_u,tkz_pid)
+else
+return
+endif
+set tkz_u=null
+endfunction
+function tkz_mine_filter takes nothing returns boolean
+local integer tkz_o=GetUnitCurrentOrder(GetFilterUnit())
+return tkz_o==tkz_mine_return_id or tkz_o==tkz_mine_harvest_id or tkz_o==tkz_mine_resume_id
+endfunction
+function tkz_mine_scan takes nothing returns nothing
+local group tkz_g=CreateGroup()
+local unit tkz_u
+local integer tkz_i=0
+loop
+exitwhen tkz_i>6
+call GroupEnumUnitsOfPlayer(tkz_g,Player(tkz_i),tkz_mine_bool)
+loop
+set tkz_u=FirstOfGroup(tkz_g)
+exitwhen tkz_u==null
+call GroupRemoveUnit(tkz_g,tkz_u)
+call tkz_mine_reg(tkz_u,tkz_i)
+endloop
+call GroupClear(tkz_g)
+set tkz_i=tkz_i+1
+endloop
+call DestroyGroup(tkz_g)
+set tkz_g=null
+endfunction
+function tkz_mine_tick takes nothing returns nothing
+local unit tkz_u
+local integer tkz_pid
+local integer tkz_snap
+local integer tkz_cur
+local integer tkz_base
+local integer tkz_mult
+local integer tkz_k
+local integer tkz_i
+local integer tkz_o
+local integer tkz_w
+local string tkz_s
+loop
+set tkz_u=FirstOfGroup(tkz_mine_group)
+exitwhen tkz_u==null
+call GroupRemoveUnit(tkz_mine_group,tkz_u)
+if(GetUnitTypeId(tkz_u)==0)then
+call FlushChildHashtable(tkz_mine_hash,GetHandleId(tkz_u))
+elseif(GetUnitState(tkz_u,UNIT_STATE_LIFE)<=0.)then
+call FlushChildHashtable(tkz_mine_hash,GetHandleId(tkz_u))
+else
+set tkz_o=GetUnitCurrentOrder(tkz_u)
+set tkz_w=LoadInteger(tkz_mine_hash,GetHandleId(tkz_u),3)
+if(tkz_o==tkz_mine_return_id or tkz_o==tkz_mine_harvest_id or tkz_o==tkz_mine_resume_id)then
+set tkz_w=20
+elseif(tkz_w>0)then
+set tkz_w=tkz_w-1
+endif
+call SaveInteger(tkz_mine_hash,GetHandleId(tkz_u),3,tkz_w)
+set tkz_pid=LoadInteger(tkz_mine_hash,GetHandleId(tkz_u),1)
+set tkz_snap=LoadInteger(tkz_mine_hash,GetHandleId(tkz_u),2)
+set tkz_cur=GetPlayerState(Player(tkz_pid),PLAYER_STATE_RESOURCE_GOLD)
+if(tkz_cur>tkz_snap and tkz_w>0)then
+set tkz_base=tkz_cur-tkz_snap
+if(tkz_base<=100)then
+set tkz_mult=1
+set tkz_k=0
+loop
+exitwhen tkz_k>=10
+if(GetRandomInt(1,100)>5)then
+exitwhen true
+endif
+set tkz_k=tkz_k+1
+set tkz_mult=tkz_mult*2
+endloop
+if(tkz_k>0)then
+call AdjustPlayerStateBJ(tkz_base*(tkz_mult-1),Player(tkz_pid),PLAYER_STATE_RESOURCE_GOLD)
+set tkz_s=""
+set tkz_i=0
+loop
+exitwhen tkz_i>=tkz_k
+set tkz_s=tkz_s+"暴击！"
+set tkz_i=tkz_i+1
+endloop
+call CreateTextTagUnitBJ(tkz_s+"+"+I2S(tkz_base*tkz_mult),tkz_u,0,10,100,84,0,0)
+call SetTextTagPermanentBJ(GetLastCreatedTextTag(),false)
+call SetTextTagLifespanBJ(GetLastCreatedTextTag(),2.5)
+call SetTextTagVelocityBJ(GetLastCreatedTextTag(),30.,90.)
+call SetTextTagFadepointBJ(GetLastCreatedTextTag(),1.)
+endif
+endif
+endif
+call SaveInteger(tkz_mine_hash,GetHandleId(tkz_u),2,GetPlayerState(Player(tkz_pid),PLAYER_STATE_RESOURCE_GOLD))
+call GroupAddUnit(tkz_mine_tmp,tkz_u)
+endif
+endloop
+call GroupAddGroup(tkz_mine_tmp,tkz_mine_group)
+call GroupClear(tkz_mine_tmp)
+endfunction
+function tkz_venom_filter_target takes nothing returns boolean
+return IsUnitEnemy(GetFilterUnit(),GetOwningPlayer(tkz_venom_cur)) and GetUnitState(GetFilterUnit(),UNIT_STATE_LIFE)>0.
+endfunction
+function tkz_venom_filter_self takes nothing returns boolean
+return GetUnitTypeId(GetFilterUnit())=='oJXC' and GetUnitState(GetFilterUnit(),UNIT_STATE_LIFE)>0.
+endfunction
+function tkz_venom_tick takes nothing returns nothing
+local group tkz_g=CreateGroup()
+local group tkz_t=CreateGroup()
+local unit tkz_v
+local integer tkz_n
+local integer tkz_dmg
+call GroupEnumUnitsInRect(tkz_g,tkz_venom_rect,Filter(function tkz_venom_filter_self))
+loop
+set tkz_venom_cur=FirstOfGroup(tkz_g)
+exitwhen tkz_venom_cur==null
+call GroupRemoveUnit(tkz_g,tkz_venom_cur)
+call GroupEnumUnitsInRange(tkz_t,GetUnitX(tkz_venom_cur),GetUnitY(tkz_venom_cur),1500.,Filter(function tkz_venom_filter_target))
+set tkz_n=0
+loop
+set tkz_v=FirstOfGroup(tkz_t)
+exitwhen(tkz_v==null)or(tkz_n>=7)
+call GroupRemoveUnit(tkz_t,tkz_v)
+set tkz_dmg=2*(94+GetRandomInt(1,28)+GetRandomInt(1,28))
+call UnitDamageTarget(tkz_venom_cur,tkz_v,I2R(tkz_dmg),false,false,ATTACK_TYPE_MAGIC,DAMAGE_TYPE_POISON,WEAPON_TYPE_WHOKNOWS)
+call DestroyEffect(AddSpecialEffectTarget("Abilities\\Spells\\NightElf\\Chimaera\\ChimaeraAcidTargetArt.mdl",tkz_v,"chest"))
+set tkz_n=tkz_n+1
+endloop
+call GroupClear(tkz_t)
+endloop
+call DestroyGroup(tkz_g)
+call DestroyGroup(tkz_t)
+set tkz_g=null
+set tkz_t=null
+set tkz_v=null
+set tkz_venom_cur=null
+endfunction
+function InitTrig_tkz_venom takes nothing returns nothing
+local timer tkz_t=CreateTimer()
+set tkz_venom_rect=GetPlayableMapRect()
+call TimerStart(tkz_t,0.5,true,function tkz_venom_tick)
+set tkz_t=null
+endfunction
+function tkz_rage_filter takes nothing returns boolean
+return GetUnitTypeId(GetFilterUnit())=='oJXE'
+endfunction
+function tkz_rage_enter takes nothing returns nothing
+call TriggerRegisterUnitEvent(tkz_rage_dmg_trig,GetEnteringUnit(),EVENT_UNIT_DAMAGED)
+endfunction
+function tkz_rage_dmg takes nothing returns nothing
+local unit tkz_u=GetTriggerUnit()
+if(tkz_rage_guard==false)and(GetUnitAbilityLevel(tkz_u,'Bblo')>0)then
+set tkz_rage_guard=true
+call UnitDamageTarget(tkz_u,tkz_u,GetEventDamage(),false,false,ATTACK_TYPE_NORMAL,DAMAGE_TYPE_NORMAL,WEAPON_TYPE_WHOKNOWS)
+set tkz_rage_guard=false
+endif
+set tkz_u=null
+endfunction
+function tkz_rage_sync takes nothing returns nothing
+local group tkz_g=CreateGroup()
+local unit tkz_u
+local boolean tkz_on
+call GroupEnumUnitsInRect(tkz_g,tkz_venom_rect,Filter(function tkz_rage_filter))
+loop
+set tkz_u=FirstOfGroup(tkz_g)
+exitwhen tkz_u==null
+call GroupRemoveUnit(tkz_g,tkz_u)
+set tkz_on=GetUnitAbilityLevel(tkz_u,'Bblo')>0
+if(tkz_on)and(GetUnitAbilityLevel(tkz_u,'A0GE')==0)then
+call UnitAddAbility(tkz_u,'A0GE')
+endif
+if(tkz_on==false)and(GetUnitAbilityLevel(tkz_u,'A0GE')>0)then
+call UnitRemoveAbility(tkz_u,'A0GE')
+endif
+endloop
+call DestroyGroup(tkz_g)
+set tkz_g=null
+set tkz_u=null
+endfunction
+function InitTrig_tkz_rage takes nothing returns nothing
+local trigger tkz_t1=CreateTrigger()
+set tkz_rage_dmg_trig=CreateTrigger()
+call TriggerRegisterEnterRectSimple(tkz_t1,tkz_venom_rect)
+call TriggerAddCondition(tkz_t1,Condition(function tkz_rage_filter))
+call TriggerAddAction(tkz_t1,function tkz_rage_enter)
+call TriggerAddAction(tkz_rage_dmg_trig,function tkz_rage_dmg)
+call TimerStart(CreateTimer(),0.5,true,function tkz_rage_sync)
+set tkz_t1=null
+endfunction
+function InitTrig_tkz_mine_crit takes nothing returns nothing
+set tkz_mine_group=CreateGroup()
+set tkz_mine_tmp=CreateGroup()
+set tkz_mine_hash=InitHashtable()
+set tkz_mine_bool=Filter(function tkz_mine_filter)
+set tkz_mine_order_trigger=CreateTrigger()
+call TriggerRegisterAnyUnitEventBJ(tkz_mine_order_trigger,EVENT_PLAYER_UNIT_ISSUED_ORDER)
+call TriggerRegisterAnyUnitEventBJ(tkz_mine_order_trigger,EVENT_PLAYER_UNIT_ISSUED_TARGET_ORDER)
+call TriggerRegisterAnyUnitEventBJ(tkz_mine_order_trigger,EVENT_PLAYER_UNIT_ISSUED_POINT_ORDER)
+call TriggerAddAction(tkz_mine_order_trigger,function tkz_mine_order_action)
+set tkz_mine_timer_trigger=CreateTrigger()
+call TriggerRegisterTimerEvent(tkz_mine_timer_trigger,0.1,true)
+call TriggerAddAction(tkz_mine_timer_trigger,function tkz_mine_tick)
+set tkz_mine_scan_trigger=CreateTrigger()
+call TriggerRegisterTimerEvent(tkz_mine_scan_trigger,2.,true)
+call TriggerAddAction(tkz_mine_scan_trigger,function tkz_mine_scan)
+endfunction
+function tkz_fort_is_shelter takes integer tkz_id returns boolean
+if(tkz_id=='o003')then
+return true
+endif
+if(tkz_id=='o00I')then
+return true
+endif
+if(tkz_id=='o00V')then
+return true
+endif
+if(tkz_id=='o02O')then
+return true
+endif
+if(tkz_id=='o0RF')then
+return true
+endif
+return false
+endfunction
+function tkz_fort_taunt takes nothing returns nothing
+local unit tkz_s=GetAttacker()
+local unit tkz_t=GetTriggerUnit()
+//tkz_s = 攻击者(恐龙) , tkz_t = 被攻击者(地洞)
+if(tkz_s==null)then
+return
+endif
+if(tkz_t==null)then
+return
+endif
+//修复:原来这里判断的是"攻击者是不是地洞",导致地洞挨打时仇恨完全不触发
+if(not tkz_fort_is_shelter(GetUnitTypeId(tkz_t)))then
+return
+endif
+if(not IsUnitEnemy(tkz_s,GetOwningPlayer(tkz_t)))then
+return
+endif
+if(IsUnitType(tkz_s,UNIT_TYPE_STRUCTURE))then
+return
+endif
+//记录仇恨关系,由定时器持续维持,避免恐龙过一段时间自己回去打原目标
+call SaveUnitHandle(tkz_Jurassic_Park,60,GetHandleId(tkz_s),tkz_t)
+if(not IsUnitInGroup(tkz_s,tkz_fort_aggro))then
+call GroupAddUnit(tkz_fort_aggro,tkz_s)
+endif
+call IssueTargetOrder(tkz_s,"attack",tkz_t)
+set tkz_s=null
+set tkz_t=null
+endfunction
+function tkz_fort_aggro_tick takes nothing returns nothing
+local unit tkz_u
+local unit tkz_s
+local real tkz_dx
+local real tkz_dy
+loop
+set tkz_u=FirstOfGroup(tkz_fort_aggro)
+exitwhen tkz_u==null
+call GroupRemoveUnit(tkz_fort_aggro,tkz_u)
+set tkz_s=LoadUnitHandle(tkz_Jurassic_Park,60,GetHandleId(tkz_u))
+set tkz_dx=0.
+set tkz_dy=0.
+if(tkz_s!=null)then
+set tkz_dx=GetUnitX(tkz_u)-GetUnitX(tkz_s)
+set tkz_dy=GetUnitY(tkz_u)-GetUnitY(tkz_s)
+endif
+if(GetUnitTypeId(tkz_u)!=0)and(UnitAlive(tkz_u))and(tkz_s!=null)and(GetUnitTypeId(tkz_s)!=0)and(UnitAlive(tkz_s))and(tkz_dx*tkz_dx+tkz_dy*tkz_dy<1440000.)and(IsUnitEnemy(tkz_u,GetOwningPlayer(tkz_s)))and(not IsUnitLoaded(tkz_u))then
+call IssueTargetOrder(tkz_u,"attack",tkz_s)
+call GroupAddUnit(tkz_fort_aggro_tmp,tkz_u)
+else
+call RemoveSavedHandle(tkz_Jurassic_Park,60,GetHandleId(tkz_u))
+endif
+set tkz_u=null
+set tkz_s=null
+endloop
+call GroupAddGroup(tkz_fort_aggro_tmp,tkz_fort_aggro)
+call GroupClear(tkz_fort_aggro_tmp)
+endfunction
+function tkz_spk_apply takes unit tkz_v returns nothing
+local integer tkz_id=GetHandleId(tkz_v)
+local integer tkz_i=0
+local integer tkz_c=0
+local integer tkz_old
+local integer tkz_has
+loop
+exitwhen tkz_i>=20
+set tkz_c=tkz_c+LoadInteger(tkz_spk_hash,tkz_id,10+tkz_i)
+set tkz_i=tkz_i+1
+endloop
+if(tkz_c>1023)then
+set tkz_c=1023
+endif
+set tkz_old=LoadInteger(tkz_spk_hash,tkz_id,1)
+if(tkz_c==tkz_old)then
+return
+endif
+set tkz_i=0
+loop
+exitwhen tkz_i>=10
+set tkz_has=ModuloInteger(tkz_c/tkz_spk_bit[tkz_i],2)
+if(tkz_has==1)then
+if(ModuloInteger(tkz_old/tkz_spk_bit[tkz_i],2)==0)then
+call UnitAddAbility(tkz_v,tkz_spk_ab[tkz_i])
+endif
+else
+if(ModuloInteger(tkz_old/tkz_spk_bit[tkz_i],2)==1)then
+call UnitRemoveAbility(tkz_v,tkz_spk_ab[tkz_i])
+endif
+endif
+set tkz_i=tkz_i+1
+endloop
+call SaveInteger(tkz_spk_hash,tkz_id,1,tkz_c)
+endfunction
+function tkz_spk_hit takes nothing returns nothing
+local unit tkz_v=GetTriggerUnit()
+local unit tkz_a=GetAttacker()
+local integer tkz_id
+local integer tkz_b
+local integer tkz_c
+if(tkz_v==null)then
+return
+endif
+if(tkz_a==null)then
+return
+endif
+if(GetUnitTypeId(tkz_v)!='o0RF')then
+return
+endif
+if(not IsUnitEnemy(tkz_a,GetOwningPlayer(tkz_v)))then
+return
+endif
+if(IsUnitType(tkz_a,UNIT_TYPE_STRUCTURE))then
+return
+endif
+set tkz_id=GetHandleId(tkz_v)
+if(not IsUnitInGroup(tkz_v,tkz_spk_group))then
+call GroupAddUnit(tkz_spk_group,tkz_v)
+call SaveInteger(tkz_spk_hash,tkz_id,0,0)
+call SaveInteger(tkz_spk_hash,tkz_id,1,0)
+endif
+set tkz_b=LoadInteger(tkz_spk_hash,tkz_id,0)
+set tkz_c=LoadInteger(tkz_spk_hash,tkz_id,10+tkz_b)+1
+call SaveInteger(tkz_spk_hash,tkz_id,10+tkz_b,tkz_c)
+call tkz_spk_apply(tkz_v)
+set tkz_v=null
+set tkz_a=null
+endfunction
+function tkz_spk_tick takes nothing returns nothing
+local unit tkz_v
+local integer tkz_id
+local integer tkz_b
+loop
+set tkz_v=FirstOfGroup(tkz_spk_group)
+exitwhen tkz_v==null
+call GroupRemoveUnit(tkz_spk_group,tkz_v)
+if(GetUnitTypeId(tkz_v)==0)then
+call FlushChildHashtable(tkz_spk_hash,GetHandleId(tkz_v))
+else
+if(UnitAlive(tkz_v)==false)then
+call FlushChildHashtable(tkz_spk_hash,GetHandleId(tkz_v))
+else
+set tkz_id=GetHandleId(tkz_v)
+set tkz_b=LoadInteger(tkz_spk_hash,tkz_id,0)
+set tkz_b=ModuloInteger(tkz_b+1,20)
+call SaveInteger(tkz_spk_hash,tkz_id,0,tkz_b)
+call SaveInteger(tkz_spk_hash,tkz_id,10+tkz_b,0)
+call tkz_spk_apply(tkz_v)
+call GroupAddUnit(tkz_spk_tmp,tkz_v)
+endif
+endif
+endloop
+call GroupAddGroup(tkz_spk_tmp,tkz_spk_group)
+call GroupClear(tkz_spk_tmp)
+endfunction
+function InitTrig_tkz_shelter takes nothing returns nothing
+set tkz_fort_group=CreateGroup()
+set tkz_fort_aggro=CreateGroup()
+set tkz_fort_aggro_tmp=CreateGroup()
+set tkz_spk_group=CreateGroup()
+set tkz_spk_tmp=CreateGroup()
+set tkz_spk_hash=InitHashtable()
+set tkz_spk_ab[0]='A0S1'
+set tkz_spk_ab[1]='A0S2'
+set tkz_spk_ab[2]='A0S3'
+set tkz_spk_ab[3]='A0S4'
+set tkz_spk_ab[4]='A0S5'
+set tkz_spk_ab[5]='A0S6'
+set tkz_spk_ab[6]='A0S7'
+set tkz_spk_ab[7]='A0S8'
+set tkz_spk_ab[8]='A0S9'
+set tkz_spk_ab[9]='A0SA'
+set tkz_spk_bit[0]=1
+set tkz_spk_bit[1]=2
+set tkz_spk_bit[2]=4
+set tkz_spk_bit[3]=8
+set tkz_spk_bit[4]=16
+set tkz_spk_bit[5]=32
+set tkz_spk_bit[6]=64
+set tkz_spk_bit[7]=128
+set tkz_spk_bit[8]=256
+set tkz_spk_bit[9]=512
+set tkz_fort_trigger=CreateTrigger()
+call TriggerRegisterAnyUnitEventBJ(tkz_fort_trigger,EVENT_PLAYER_UNIT_ATTACKED)
+call TriggerAddAction(tkz_fort_trigger,function tkz_fort_taunt)
+set tkz_fort_tick=CreateTrigger()
+call TriggerRegisterTimerEvent(tkz_fort_tick,0.5,true)
+call TriggerAddAction(tkz_fort_tick,function tkz_fort_aggro_tick)
+set tkz_spk_trigger=CreateTrigger()
+call TriggerRegisterAnyUnitEventBJ(tkz_spk_trigger,EVENT_PLAYER_UNIT_ATTACKED)
+call TriggerAddAction(tkz_spk_trigger,function tkz_spk_hit)
+set tkz_spk_timer=CreateTrigger()
+call TriggerRegisterTimerEvent(tkz_spk_timer,0.5,true)
+call TriggerAddAction(tkz_spk_timer,function tkz_spk_tick)
+endfunction
+function tkz_fire_is_camp takes integer tkz_id returns boolean
+if(tkz_id=='h00J')then
+return true
+endif
+if(tkz_id=='h001')then
+return true
+endif
+if(tkz_id=='h003')then
+return true
+endif
+if(tkz_id=='h03N')then
+return true
+endif
+if(tkz_id=='h02G')then
+return true
+endif
+return false
+endfunction
+
+function tkz_fire_filter takes nothing returns boolean
+return tkz_fire_is_camp(GetUnitTypeId(GetFilterUnit()))
+endfunction
+
+function tkz_fire_convert takes unit tkz_u, integer tkz_slot returns nothing
+local item tkz_it=UnitItemInSlot(tkz_u,tkz_slot)
+local item tkz_it2=null
+local integer tkz_d
+local integer tkz_n=0
+if(tkz_it==null)then
+return
+endif
+if(GetItemTypeId(tkz_it)!='shrs')then
+return
+endif
+set tkz_d=GetItemUserData(tkz_it)
+if(tkz_d==0)then
+call SetItemUserData(tkz_it,tkz_fire_clock)
+return
+endif
+if((tkz_fire_clock-tkz_d)>=30)then
+set tkz_n=GetItemCharges(tkz_it)
+if(tkz_n<1)then
+set tkz_n=1
+endif
+call RemoveItem(tkz_it)
+//修复:先创建物品并写好堆叠数量,再放入火堆
+//原来先 UnitAddItemById 再 SetItemCharges,新建的熟肉默认是满堆叠(99),
+//会被自动堆叠逻辑当成1个,并合进已有熟肉堆里,导致一整堆生肉只烤出 1 个熟肉
+loop
+exitwhen tkz_n<=0
+set tkz_it2=CreateItem('I066',GetUnitX(tkz_u),GetUnitY(tkz_u))
+if(tkz_n>98)then
+call SetItemCharges(tkz_it2,98)
+set tkz_n=tkz_n-98
+else
+call SetItemCharges(tkz_it2,tkz_n)
+set tkz_n=0
+endif
+call UnitAddItem(tkz_u,tkz_it2)
+set tkz_it2=null
+endloop
+endif
+endfunction
+
+function tkz_fire_scan takes nothing returns nothing
+local unit tkz_u
+call GroupEnumUnitsInRect(tkz_fire_scan_g,bj_mapInitialPlayableArea,tkz_fire_bool)
+set tkz_u=FirstOfGroup(tkz_fire_scan_g)
+loop
+exitwhen tkz_u==null
+call GroupRemoveUnit(tkz_fire_scan_g,tkz_u)
+call GroupAddUnit(tkz_fire_group,tkz_u)
+set tkz_u=FirstOfGroup(tkz_fire_scan_g)
+endloop
+endfunction
+
+function tkz_fire_tick takes nothing returns nothing
+local unit tkz_u
+local integer tkz_s
+set tkz_fire_clock=tkz_fire_clock+1
+set tkz_u=FirstOfGroup(tkz_fire_group)
+loop
+exitwhen tkz_u==null
+call GroupRemoveUnit(tkz_fire_group,tkz_u)
+if(UnitAlive(tkz_u))then
+call GroupAddUnit(tkz_fire_tmp,tkz_u)
+set tkz_s=0
+loop
+exitwhen tkz_s>5
+call tkz_fire_convert(tkz_u,tkz_s)
+set tkz_s=tkz_s+1
+endloop
+endif
+set tkz_u=FirstOfGroup(tkz_fire_group)
+endloop
+set tkz_u=FirstOfGroup(tkz_fire_tmp)
+loop
+exitwhen tkz_u==null
+call GroupRemoveUnit(tkz_fire_tmp,tkz_u)
+call GroupAddUnit(tkz_fire_group,tkz_u)
+set tkz_u=FirstOfGroup(tkz_fire_tmp)
+endloop
+endfunction
+
+function tkz_fire_onbuild takes nothing returns nothing
+local unit tkz_u=GetTriggerUnit()
+if(tkz_fire_is_camp(GetUnitTypeId(tkz_u)))then
+call GroupAddUnit(tkz_fire_group,tkz_u)
+endif
+set tkz_u=null
+endfunction
+
+function InitTrig_tkz_fire takes nothing returns nothing
+local trigger tkz_t1=CreateTrigger()
+local trigger tkz_t2=CreateTrigger()
+local trigger tkz_t3=CreateTrigger()
+set tkz_fire_group=CreateGroup()
+set tkz_fire_tmp=CreateGroup()
+set tkz_fire_scan_g=CreateGroup()
+set tkz_fire_bool=Filter(function tkz_fire_filter)
+call tkz_fire_scan()
+call TriggerRegisterAnyUnitEventBJ(tkz_t1,EVENT_PLAYER_UNIT_CONSTRUCT_FINISH)
+call TriggerRegisterAnyUnitEventBJ(tkz_t1,EVENT_PLAYER_UNIT_UPGRADE_FINISH)
+call TriggerAddAction(tkz_t1,function tkz_fire_onbuild)
+call TriggerRegisterTimerEventPeriodic(tkz_t2,1.00)
+call TriggerAddAction(tkz_t2,function tkz_fire_tick)
+call TriggerRegisterTimerEventPeriodic(tkz_t3,2.00)
+call TriggerAddAction(tkz_t3,function tkz_fire_scan)
+set tkz_t1=null
+set tkz_t2=null
+set tkz_t3=null
+endfunction
+
+function tkz_night_is_owl takes unit tkz_u returns boolean
+return GetUnitAbilityLevel(tkz_u,'A0GA')>0
+endfunction
+
+function tkz_night_owl_filter takes nothing returns boolean
+return tkz_night_is_owl(GetFilterUnit())
+endfunction
+
+function tkz_night_ally_filter takes nothing returns boolean
+local unit tkz_u=GetFilterUnit()
+if((tkz_u==tkz_night_src)or(IsUnitAlly(tkz_u,GetOwningPlayer(tkz_night_src))))and(UnitAlive(tkz_u))and(GetUnitState(tkz_u,UNIT_STATE_MAX_LIFE)>0.0)then
+return true
+endif
+return false
+endfunction
+
+function tkz_night_collect takes nothing returns nothing
+local unit tkz_u=GetEnumUnit()
+if(IsUnitInGroup(tkz_u,tkz_night_dst)==false)then
+call GroupAddUnit(tkz_night_dst,tkz_u)
+endif
+set tkz_u=null
+endfunction
+
+function tkz_night_heal takes nothing returns nothing
+local unit tkz_u=GetEnumUnit()
+local real tkz_mx=GetUnitState(tkz_u,UNIT_STATE_MAX_LIFE)
+local real tkz_hp=GetUnitState(tkz_u,UNIT_STATE_LIFE)+tkz_mx*0.01
+if(tkz_hp>tkz_mx)then
+set tkz_hp=tkz_mx
+endif
+call SetUnitState(tkz_u,UNIT_STATE_LIFE,tkz_hp)
+set tkz_u=null
+endfunction
+
+function tkz_night_tick takes nothing returns nothing
+call GroupClear(tkz_night_owl)
+call GroupEnumUnitsInRect(tkz_night_owl,bj_mapInitialPlayableArea,tkz_night_bool)
+call GroupClear(tkz_night_dst)
+set tkz_night_tmpu=FirstOfGroup(tkz_night_owl)
+loop
+exitwhen tkz_night_tmpu==null
+call GroupRemoveUnit(tkz_night_owl,tkz_night_tmpu)
+if(UnitAlive(tkz_night_tmpu))then
+set tkz_night_src=tkz_night_tmpu
+call GroupClear(tkz_night_scan)
+call GroupEnumUnitsInRange(tkz_night_scan,GetUnitX(tkz_night_tmpu),GetUnitY(tkz_night_tmpu),1500.0,tkz_night_bool2)
+call ForGroup(tkz_night_scan,function tkz_night_collect)
+endif
+set tkz_night_tmpu=FirstOfGroup(tkz_night_owl)
+endloop
+set tkz_night_src=null
+call ForGroup(tkz_night_dst,function tkz_night_heal)
+call GroupClear(tkz_night_dst)
+endfunction
+
+function InitTrig_tkz_night takes nothing returns nothing
+local trigger tkz_t=CreateTrigger()
+set tkz_night_owl=CreateGroup()
+set tkz_night_scan=CreateGroup()
+set tkz_night_dst=CreateGroup()
+set tkz_night_bool=Filter(function tkz_night_owl_filter)
+set tkz_night_bool2=Filter(function tkz_night_ally_filter)
+call TriggerRegisterTimerEventPeriodic(tkz_t,1.00)
+call TriggerAddAction(tkz_t,function tkz_night_tick)
+set tkz_t=null
+endfunction
+
 function tkz_Capture_Dinosaurs_chances takes integer tkz_id,integer tkz_0lv_p,integer tkz_1lv_p,integer tkz_2lv_p,integer tkz_3lv_p,integer tkz_4lv_p returns nothing//捉恐龙机率函数
 local integer tkz_Z75
 local integer tkz_z15
 local integer array tkz_p_chances
 local integer tkz_integer
+local integer tkz_pct
 //恐龙ID,0级机率,1级机率,2级机率,3级机率,4级机率(恐龙习性研究级数)
 if(GetUnitTypeId(GetSpellTargetUnit())==tkz_id)then
 if(tkz_0lv_p==100)then
@@ -31930,16 +34799,26 @@ set tkz_p_chances[1]=tkz_1lv_p
 set tkz_p_chances[2]=tkz_2lv_p
 set tkz_p_chances[3]=tkz_3lv_p
 set tkz_p_chances[4]=tkz_4lv_p
-set tkz_Z75=GetRandomInt(1,100)
+set tkz_Z75=GetRandomInt(1,1000)
 set tkz_z15=GetPlayerTechCountSimple('R00C',GetTriggerPlayer())
 loop
 if(tkz_z15==tkz_integer)then
-if(tkz_Z75<=tkz_p_chances[tkz_integer])then
+set tkz_pct=tkz_p_chances[tkz_integer]
+if(tkz_pct==0)then
+set tkz_pct=5
+else
+set tkz_pct=tkz_pct*10
+endif
+if(tkz_Z75<=tkz_pct)then
 call MakeUnitRescuableToForceBJ(GetSpellTargetUnit(),true,GetForceOfPlayer(GetTriggerPlayer()))
 call DisplayTimedTextToPlayer(GetLocalPlayer(),0,0,10.,(udg_PlayerColors[GetConvertedPlayerId(GetTriggerPlayer())]+(GetPlayerName(GetTriggerPlayer())+"抓到了一只"+GetUnitName(GetSpellTargetUnit()))))
 call SetUnitAcquireRangeBJ(GetSpellTargetUnit(),2500.)
 else
+if(tkz_p_chances[tkz_integer]==0)then
+call DisplayTimedTextToPlayer(GetTriggerPlayer(),0,0,10.,"你没有抓到这只恐龙，目前抓住它的机率为 0.5%")
+else
 call DisplayTimedTextToPlayer(GetTriggerPlayer(),0,0,10.,"你没有抓到这只恐龙，目前抓住它的机率为 "+I2S(tkz_p_chances[tkz_integer])+"%")
+endif
 endif
 exitwhen true
 endif
@@ -31952,6 +34831,13 @@ function tkz_catch_dinosaur takes nothing returns nothing
 local item tkz_item
 //捉恐龙机率函数(恐龙ID,0级机率,1级机率,2级机率,3级机率,4级机率)[恐龙习性研究级数]
 if(GetSpellAbilityId()=='A000')then
+//剑龙
+call tkz_Capture_Dinosaurs_chances('o006',100,100,100,100,100)
+call tkz_Capture_Dinosaurs_chances('o01I',100,100,100,100,100)
+//双脊龙
+call tkz_Capture_Dinosaurs_chances('o002',100,100,100,100,100)
+call tkz_Capture_Dinosaurs_chances('o01K',100,100,100,100,100)
+call tkz_Capture_Dinosaurs_chances('o01S',100,100,100,100,100)
 call tkz_Capture_Dinosaurs_chances('o000',0,0,0,10,20)//棘龙
 call tkz_Capture_Dinosaurs_chances('o03G',0,0,0,10,20)//异特龙
 call tkz_Capture_Dinosaurs_chances('o00B',0,70,100,100,100)//三角龙
@@ -32747,6 +35633,9 @@ return false
 endfunction
 function Trig_FoodInVehicle_Func004C takes nothing returns boolean
 if((GetSpellAbilityId()=='AIh1'))then
+return true
+endif
+if((GetSpellAbilityId()=='A0FA'))then
 return true
 endif
 if((GetSpellAbilityId()=='A00I'))then
@@ -38835,6 +41724,8 @@ loop
 if(GetPlayerSlotState(Player(tkz_z15))==PLAYER_SLOT_STATE_PLAYING)and(GetPlayerController(Player(tkz_z15))==MAP_CONTROL_USER)then
 call tkz_SetUnitPositionLoc(tkz_000[tkz_z15],GetRandomLocInRect(gg_rct_Rain))
 call UnitAddItemByIdSwapped('I005',tkz_000[tkz_z15])
+call UnitAddItemByIdSwapped('I00J',tkz_000[tkz_z15])
+call UnitAddAbilityBJ('A0ZP',tkz_000[tkz_z15])
 else
 call RemoveUnit(tkz_000[tkz_z15])
 set udg_IsAlive[tkz_z15+1]=1
@@ -38843,6 +41734,7 @@ call SetUnitOwner(tkz_000[tkz_z15],Player(tkz_z15),true)
 set tkz_z15=tkz_z15+1
 exitwhen tkz_z15==7
 endloop
+call TimerStart(CreateTimer(),120,true,function tkz_remove_debug_skill)
 call ConditionalTriggerExecute(gg_trg_VelociraptorMoveNest)
 
 if(GetRandomInt(1,10)==1)then
@@ -38863,14 +41755,6 @@ elseif(GetRandomInt(1,5)==1)then
 call ExecuteFunc("tkz_opening_story_8")
 elseif(GetRandomInt(1,5)==1)then
 call ExecuteFunc("tkz_opening_story_9")
-else
-set tkz_z15=0
-loop
-call UnitAddAbilityBJ('A0ZP',tkz_000[tkz_z15])
-set tkz_z15=tkz_z15+1
-exitwhen tkz_z15==7
-endloop
-call TimerStart(CreateTimer(),120,true,function tkz_remove_debug_skill)
 endif
 set tkz_z15=0
 loop
@@ -41565,14 +44449,12 @@ set bj_wantDestroyGroup=true
 call tkz_IssuePointOrderLocBJ(GroupPickRandomUnit(GetUnitsOfTypeIdAll('h04H')),"move",GetRectCenter(gg_rct_Exit))
 call TriggerSleepAction(10.00)
 if(Trig_WinCheck_Func019C())then
-call CustomVictoryBJ(Player(0),true,true)
 call DisableTrigger(GetTriggeringTrigger())
 else
 if(Trig_WinCheck_Func019Func001C())then
 if(Trig_WinCheck_Func019Func001Func001C())then
 call DisplayTextToForce(GetPlayersMatching(Condition(function Trig_WinCheck_Func019Func001Func001Func001001001)),"你成功杀死了所有人类，你可以平静的在这座岛度过馀生了。")
 call TriggerSleepAction(4.00)
-call CustomVictoryBJ(Player(0),true,true)
 call DisableTrigger(GetTriggeringTrigger())
 else
 call CustomDefeatBJ(Player(0),"下次游戏时加把劲吧!")
@@ -41581,14 +44463,12 @@ endif
 endif
 endif
 if(Trig_WinCheck_Func020C())then
-call CustomVictoryBJ(Player(1),true,true)
 call DisableTrigger(GetTriggeringTrigger())
 else
 if(Trig_WinCheck_Func020Func001C())then
 if(Trig_WinCheck_Func020Func001Func001C())then
 call DisplayTextToForce(GetPlayersMatching(Condition(function Trig_WinCheck_Func020Func001Func001Func001001001)),"你成功杀死了所有人类，你可以平静的在这座岛度过馀生了。")
 call TriggerSleepAction(4.00)
-call CustomVictoryBJ(Player(1),true,true)
 call DisableTrigger(GetTriggeringTrigger())
 else
 call CustomDefeatBJ(Player(1),"下次游戏时加把劲吧!")
@@ -41597,14 +44477,12 @@ endif
 endif
 endif
 if(Trig_WinCheck_Func021C())then
-call CustomVictoryBJ(Player(2),true,true)
 call DisableTrigger(GetTriggeringTrigger())
 else
 if(Trig_WinCheck_Func021Func001C())then
 if(Trig_WinCheck_Func021Func001Func001C())then
 call DisplayTextToForce(GetPlayersMatching(Condition(function Trig_WinCheck_Func021Func001Func001Func001001001)),"你成功杀死了所有人类，你可以平静的在这座岛度过馀生了。")
 call TriggerSleepAction(4.00)
-call CustomVictoryBJ(Player(2),true,true)
 call DisableTrigger(GetTriggeringTrigger())
 else
 call CustomDefeatBJ(Player(2),"下次游戏时加把劲吧!")
@@ -41613,14 +44491,12 @@ endif
 endif
 endif
 if(Trig_WinCheck_Func022C())then
-call CustomVictoryBJ(Player(3),true,true)
 call DisableTrigger(GetTriggeringTrigger())
 else
 if(Trig_WinCheck_Func022Func001C())then
 if(Trig_WinCheck_Func022Func001Func001C())then
 call DisplayTextToForce(GetPlayersMatching(Condition(function Trig_WinCheck_Func022Func001Func001Func001001001)),"你成功杀死了所有人类，你可以平静的在这座岛度过馀生了。")
 call TriggerSleepAction(4.00)
-call CustomVictoryBJ(Player(3),true,true)
 call DisableTrigger(GetTriggeringTrigger())
 else
 call CustomDefeatBJ(Player(3),"下次游戏时加把劲吧!")
@@ -41629,14 +44505,12 @@ endif
 endif
 endif
 if(Trig_WinCheck_Func023C())then
-call CustomVictoryBJ(Player(4),true,true)
 call DisableTrigger(GetTriggeringTrigger())
 else
 if(Trig_WinCheck_Func023Func001C())then
 if(Trig_WinCheck_Func023Func001Func001C())then
 call DisplayTextToForce(GetPlayersMatching(Condition(function Trig_WinCheck_Func023Func001Func001Func003001001)),"你成功杀死了所有人类，你可以平静的在这座岛度过馀生了。")
 call TriggerSleepAction(4.00)
-call CustomVictoryBJ(Player(4),true,true)
 call DisableTrigger(GetTriggeringTrigger())
 else
 call CustomDefeatBJ(Player(4),"下次游戏时加把劲吧!")
@@ -41645,14 +44519,12 @@ endif
 endif
 endif
 if(Trig_WinCheck_Func024C())then
-call CustomVictoryBJ(Player(5),true,true)
 call DisableTrigger(GetTriggeringTrigger())
 else
 if(Trig_WinCheck_Func024Func001C())then
 if(Trig_WinCheck_Func024Func001Func001C())then
 call DisplayTextToForce(GetPlayersMatching(Condition(function Trig_WinCheck_Func024Func001Func001Func001001001)),"你成功杀死了所有人类，你可以平静的在这座岛度过馀生了。")
 call TriggerSleepAction(4.00)
-call CustomVictoryBJ(Player(5),true,true)
 call DisableTrigger(GetTriggeringTrigger())
 else
 call CustomDefeatBJ(Player(5),"下次游戏时加把劲吧!")
@@ -41661,14 +44533,12 @@ endif
 endif
 endif
 if(Trig_WinCheck_Func025C())then
-call CustomVictoryBJ(Player(6),true,true)
 call DisableTrigger(GetTriggeringTrigger())
 else
 if(Trig_WinCheck_Func025Func001C())then
 if(Trig_WinCheck_Func025Func001Func001C())then
 call DisplayTextToForce(GetPlayersMatching(Condition(function Trig_WinCheck_Func025Func001Func001Func001001001)),"你成功杀死了所有人类，你可以平静的在这座岛度过馀生了。")
 call TriggerSleepAction(4.00)
-call CustomVictoryBJ(Player(6),true,true)
 call DisableTrigger(GetTriggeringTrigger())
 else
 call CustomDefeatBJ(Player(6),"下次游戏时加把劲吧!")
@@ -47772,6 +50642,9 @@ endif
 return true
 endfunction
 function Trig_Time60min_Actions takes nothing returns nothing
+if(not JPX_FinalDefeated)then
+return
+endif
 set tkz_chat_event_player=tkz_PickAliveRandomPlayerSurvivor()
 call DisplayTimedTextToPlayer(GetLocalPlayer(),0,0,120.0,"游戏已经过1小时 "+tkz_Player_color[GetPlayerId(tkz_chat_event_player)]+GetPlayerName(tkz_chat_event_player)+"|r 可输入-event触发刺激的剧情")
 call TriggerRegisterPlayerChatEvent(gg_trg_EventStart,tkz_chat_event_player,"-event",true)
@@ -47784,22 +50657,16 @@ call TriggerAddCondition(gg_trg_Time60min,Condition(function Trig_Time60min_Cond
 call TriggerAddAction(gg_trg_Time60min,function Trig_Time60min_Actions)
 endfunction
 function Trig_EventStart_Actions takes nothing returns nothing
+if(not JPX_FinalDefeated)then
+return
+endif
 call DisableTrigger(gg_trg_HelicopterDebugger)
-set udg_RandomEvent[1]=gg_trg_tankstart
-set udg_RandomEvent[2]=gg_trg_ISLANDHOMESTART
-set udg_RandomEvent[3]=gg_trg_usaplan5
-set udg_RandomEvent[4]=gg_trg_WaterFall
-set udg_RandomEvent[5]=gg_trg_airfly
-set udg_RandomEvent[6]=gg_trg_hill
-set udg_RandomEvent[7]=gg_trg_unshiprepar
-set udg_RandomEvent[8]=gg_trg_Enderevent
-set udg_RandomEvent[9]=gg_trg_airdragon
-set udg_RandomEvent[10]=gg_trg_swisland
-set udg_RandomEvent[11]=gg_trg_cave
-set udg_RandomEvent[12]=gg_trg_airflyspace
-set udg_RandomEvent[13]=gg_trg_islandhomeEvent2
+set udg_RandomEvent[1]=gg_trg_usaplan5
+set udg_RandomEvent[2]=gg_trg_airfly
+set udg_RandomEvent[3]=gg_trg_airdragon
+set udg_RandomEvent[4]=gg_trg_swisland
 call DisableTrigger(gg_trg_RandomEndEvent60min)
-call ConditionalTriggerExecute(udg_RandomEvent[GetRandomInt(1,13)])
+call ConditionalTriggerExecute(udg_RandomEvent[GetRandomInt(1,4)])
 call DestroyTrigger(GetTriggeringTrigger())
 endfunction
 function InitTrig_EventStart takes nothing returns nothing
@@ -50942,13 +53809,36 @@ endif
 return true
 endfunction
 function Trig_S9_Func001A takes nothing returns nothing
+local item tkz_it2=null
+local integer tkz_n=0
 if(Trig_S9_Func001Func001C())then
 call SetItemVisibleBJ(false,GetEnumItem())
 call tkz_AddSpecialEffectLocBJ(GetItemLoc(GetEnumItem()),"Abilities\\Spells\\Other\\ImmolationRed\\ImmolationRedDamage.mdl")
 if(Trig_S9_Func001Func001Func005C())then
+set tkz_n=GetItemCharges(GetEnumItem())
+loop
+exitwhen tkz_n<=0
 call tkz_CreateItemLoc('I065',GetItemLoc(GetEnumItem()))
+set tkz_n=tkz_n-1
+endloop
 else
-call tkz_CreateItemLoc('I066',GetItemLoc(GetEnumItem()))
+set tkz_n=GetItemCharges(GetEnumItem())
+if(tkz_n<1)then
+set tkz_n=1
+endif
+//修复:熟肉堆叠上限是98,超过会被自动堆叠逻辑重置成1个,这里按98分堆生成
+loop
+exitwhen tkz_n<=0
+set tkz_it2=tkz_CreateItemLoc('I066',GetItemLoc(GetEnumItem()))
+if(tkz_n>98)then
+call SetItemCharges(tkz_it2,98)
+set tkz_n=tkz_n-98
+else
+call SetItemCharges(tkz_it2,tkz_n)
+set tkz_n=0
+endif
+set tkz_it2=null
+endloop
 endif
 call RemoveItem(GetEnumItem())
 call RemoveUnit(GetTriggerUnit())
@@ -54740,321 +57630,201 @@ set udg_a=GetConvertedPlayerId(GetOwningPlayer(GetTriggerUnit()))
 set udg_Hunt_Info[udg_a]=true
 if(Trig_S56Start_Func006Func004C())then
 set udg_Hunt_Unit[udg_a]='o004'
-call DisplayTextToForce(GetPlayersMatching(Condition(function Trig_S56Start_Func006Func004Func002001001)),"|cffffcc00------ 悬赏任务 ------")
-call DisplayTextToForce(GetPlayersMatching(Condition(function Trig_S56Start_Func006Func004Func003001001)),"狩猎目标: |cffffcc00迅猛龙")
-call DisplayTextToForce(GetPlayersMatching(Condition(function Trig_S56Start_Func006Func004Func004001001)),"任务难度: |cffffcc00D")
 set udg_QM[udg_a]=6
 set udg_QPP[udg_a]=1
 endif
 if(Trig_S56Start_Func006Func005C())then
 set udg_Hunt_Unit[udg_a]='o00N'
-call DisplayTextToForce(GetPlayersMatching(Condition(function Trig_S56Start_Func006Func005Func002001001)),"|cffffcc00------ 悬赏任务 ------")
-call DisplayTextToForce(GetPlayersMatching(Condition(function Trig_S56Start_Func006Func005Func003001001)),"狩猎目标: |cffffcc00狂暴迅猛龙")
-call DisplayTextToForce(GetPlayersMatching(Condition(function Trig_S56Start_Func006Func005Func004001001)),"任务难度: |cffffcc00D")
 set udg_QM[udg_a]=11
 set udg_QPP[udg_a]=1
 endif
 if(Trig_S56Start_Func006Func006C())then
 set udg_Hunt_Unit[udg_a]='o010'
-call DisplayTextToForce(GetPlayersMatching(Condition(function Trig_S56Start_Func006Func006Func002001001)),"|cffffcc00------ 悬赏任务 ------")
-call DisplayTextToForce(GetPlayersMatching(Condition(function Trig_S56Start_Func006Func006Func003001001)),"狩猎目标: |cffffcc00迅猛龙吞噬者")
-call DisplayTextToForce(GetPlayersMatching(Condition(function Trig_S56Start_Func006Func006Func004001001)),"任务难度: |cffffcc00B")
 set udg_QM[udg_a]=150
 set udg_QPP[udg_a]=4
 endif
 if(Trig_S56Start_Func006Func007C())then
 set udg_Hunt_Unit[udg_a]='o048'
-call DisplayTextToForce(GetPlayersMatching(Condition(function Trig_S56Start_Func006Func007Func002001001)),"|cffffcc00------ 悬赏任务 ------")
-call DisplayTextToForce(GetPlayersMatching(Condition(function Trig_S56Start_Func006Func007Func003001001)),"狩猎目标: |cffffcc00恐爪龙")
-call DisplayTextToForce(GetPlayersMatching(Condition(function Trig_S56Start_Func006Func007Func004001001)),"任务难度: |cffffcc00D")
 set udg_QM[udg_a]=16
 set udg_QPP[udg_a]=1
 endif
 if(Trig_S56Start_Func006Func008C())then
 set udg_Hunt_Unit[udg_a]='o035'
-call DisplayTextToForce(GetPlayersMatching(Condition(function Trig_S56Start_Func006Func008Func002001001)),"|cffffcc00------ 悬赏任务 ------")
-call DisplayTextToForce(GetPlayersMatching(Condition(function Trig_S56Start_Func006Func008Func003001001)),"狩猎目标: |cffffcc00迅猛龙愚弄者")
-call DisplayTextToForce(GetPlayersMatching(Condition(function Trig_S56Start_Func006Func008Func004001001)),"任务难度: |cffffcc00B")
 set udg_QM[udg_a]=100
 set udg_QPP[udg_a]=4
 endif
 if(Trig_S56Start_Func006Func010C())then
 set udg_Hunt_Unit[udg_a]='o002'
-call DisplayTextToForce(GetPlayersMatching(Condition(function Trig_S56Start_Func006Func010Func002001001)),"|cffffcc00------ 悬赏任务 ------")
-call DisplayTextToForce(GetPlayersMatching(Condition(function Trig_S56Start_Func006Func010Func003001001)),"狩猎目标: |cffffcc00双脊龙")
-call DisplayTextToForce(GetPlayersMatching(Condition(function Trig_S56Start_Func006Func010Func004001001)),"任务难度: |cffffcc00D")
 set udg_QM[udg_a]=6
 set udg_QPP[udg_a]=1
 endif
 if(Trig_S56Start_Func006Func011C())then
 set udg_Hunt_Unit[udg_a]='o02E'
-call DisplayTextToForce(GetPlayersMatching(Condition(function Trig_S56Start_Func006Func011Func002001001)),"|cffffcc00------ 悬赏任务 ------")
-call DisplayTextToForce(GetPlayersMatching(Condition(function Trig_S56Start_Func006Func011Func003001001)),"狩猎目标: |cffffcc00双脊龙猎杀者")
-call DisplayTextToForce(GetPlayersMatching(Condition(function Trig_S56Start_Func006Func011Func004001001)),"任务难度: |cffffcc00C")
 set udg_QM[udg_a]=120
 set udg_QPP[udg_a]=10
 endif
 if(Trig_S56Start_Func006Func012C())then
 set udg_Hunt_Unit[udg_a]='o03I'
-call DisplayTextToForce(GetPlayersMatching(Condition(function Trig_S56Start_Func006Func012Func002001001)),"|cffffcc00------ 悬赏任务 ------")
-call DisplayTextToForce(GetPlayersMatching(Condition(function Trig_S56Start_Func006Func012Func003001001)),"狩猎目标: |cffffcc00冰双脊龙")
-call DisplayTextToForce(GetPlayersMatching(Condition(function Trig_S56Start_Func006Func012Func004001001)),"任务难度: |cffffcc00D")
 set udg_QM[udg_a]=6
 set udg_QPP[udg_a]=1
 endif
 if(Trig_S56Start_Func006Func013C())then
 set udg_Hunt_Unit[udg_a]='o033'
-call DisplayTextToForce(GetPlayersMatching(Condition(function Trig_S56Start_Func006Func013Func002001001)),"|cffffcc00------ 悬赏任务 ------")
-call DisplayTextToForce(GetPlayersMatching(Condition(function Trig_S56Start_Func006Func013Func003001001)),"狩猎目标: |cffffcc00舌脊龙")
-call DisplayTextToForce(GetPlayersMatching(Condition(function Trig_S56Start_Func006Func013Func004001001)),"任务难度: |cffffcc00C")
 set udg_QM[udg_a]=30
 set udg_QPP[udg_a]=2
 endif
 if(Trig_S56Start_Func006Func015C())then
 set udg_Hunt_Unit[udg_a]='o005'
-call DisplayTextToForce(GetPlayersMatching(Condition(function Trig_S56Start_Func006Func015Func002001001)),"|cffffcc00------ 悬赏任务 ------")
-call DisplayTextToForce(GetPlayersMatching(Condition(function Trig_S56Start_Func006Func015Func003001001)),"狩猎目标: |cffffcc00小翼手龙")
-call DisplayTextToForce(GetPlayersMatching(Condition(function Trig_S56Start_Func006Func015Func004001001)),"任务难度: |cffffcc00D")
 set udg_QM[udg_a]=6
 set udg_QPP[udg_a]=1
 endif
 if(Trig_S56Start_Func006Func016C())then
 set udg_Hunt_Unit[udg_a]='o00G'
-call DisplayTextToForce(GetPlayersMatching(Condition(function Trig_S56Start_Func006Func016Func002001001)),"|cffffcc00------ 悬赏任务 ------")
-call DisplayTextToForce(GetPlayersMatching(Condition(function Trig_S56Start_Func006Func016Func003001001)),"狩猎目标: |cffffcc00翼手龙")
-call DisplayTextToForce(GetPlayersMatching(Condition(function Trig_S56Start_Func006Func016Func004001001)),"任务难度: |cffffcc00D")
 set udg_QM[udg_a]=12
 set udg_QPP[udg_a]=1
 endif
 if(Trig_S56Start_Func006Func017C())then
 set udg_Hunt_Unit[udg_a]='o00W'
-call DisplayTextToForce(GetPlayersMatching(Condition(function Trig_S56Start_Func006Func017Func002001001)),"|cffffcc00------ 悬赏任务 ------")
-call DisplayTextToForce(GetPlayersMatching(Condition(function Trig_S56Start_Func006Func017Func003001001)),"狩猎目标: |cffffcc00巨翼手龙")
-call DisplayTextToForce(GetPlayersMatching(Condition(function Trig_S56Start_Func006Func017Func004001001)),"任务难度: |cffffcc00C")
 set udg_QM[udg_a]=30
 set udg_QPP[udg_a]=2
 endif
 if(Trig_S56Start_Func006Func018C())then
 set udg_Hunt_Unit[udg_a]='o03F'
-call DisplayTextToForce(GetPlayersMatching(Condition(function Trig_S56Start_Func006Func018Func002001001)),"|cffffcc00------ 悬赏任务 ------")
-call DisplayTextToForce(GetPlayersMatching(Condition(function Trig_S56Start_Func006Func018Func003001001)),"狩猎目标: |cffffcc00风神翼龙")
-call DisplayTextToForce(GetPlayersMatching(Condition(function Trig_S56Start_Func006Func018Func004001001)),"任务难度: |cffffcc00C")
 set udg_QM[udg_a]=30
 set udg_QPP[udg_a]=2
 endif
 if(Trig_S56Start_Func006Func019C())then
 set udg_Hunt_Unit[udg_a]='o02Q'
-call DisplayTextToForce(GetPlayersMatching(Condition(function Trig_S56Start_Func006Func019Func002001001)),"|cffffcc00------ 悬赏任务 ------")
-call DisplayTextToForce(GetPlayersMatching(Condition(function Trig_S56Start_Func006Func019Func003001001)),"狩猎目标: |cffffcc00翼手龙王")
-call DisplayTextToForce(GetPlayersMatching(Condition(function Trig_S56Start_Func006Func019Func004001001)),"任务难度: |cffffcc00B")
 set udg_QM[udg_a]=50
 set udg_QPP[udg_a]=4
 endif
 if(Trig_S56Start_Func006Func021C())then
 set udg_Hunt_Unit[udg_a]='o006'
-call DisplayTextToForce(GetPlayersMatching(Condition(function Trig_S56Start_Func006Func021Func002001001)),"|cffffcc00------ 悬赏任务 ------")
-call DisplayTextToForce(GetPlayersMatching(Condition(function Trig_S56Start_Func006Func021Func003001001)),"狩猎目标: |cffffcc00剑龙")
-call DisplayTextToForce(GetPlayersMatching(Condition(function Trig_S56Start_Func006Func021Func004001001)),"任务难度: |cffffcc00D")
 set udg_QM[udg_a]=6
 set udg_QPP[udg_a]=1
 endif
 if(Trig_S56Start_Func006Func023C())then
 set udg_Hunt_Unit[udg_a]='o00B'
-call DisplayTextToForce(GetPlayersMatching(Condition(function Trig_S56Start_Func006Func023Func002001001)),"|cffffcc00------ 悬赏任务 ------")
-call DisplayTextToForce(GetPlayersMatching(Condition(function Trig_S56Start_Func006Func023Func003001001)),"狩猎目标: |cffffcc00三角龙")
-call DisplayTextToForce(GetPlayersMatching(Condition(function Trig_S56Start_Func006Func023Func004001001)),"任务难度: |cffffcc00D")
 set udg_QM[udg_a]=15
 set udg_QPP[udg_a]=1
 endif
 if(Trig_S56Start_Func006Func024C())then
 set udg_Hunt_Unit[udg_a]='o018'
-call DisplayTextToForce(GetPlayersMatching(Condition(function Trig_S56Start_Func006Func024Func002001001)),"|cffffcc00------ 悬赏任务 ------")
-call DisplayTextToForce(GetPlayersMatching(Condition(function Trig_S56Start_Func006Func024Func003001001)),"狩猎目标: |cffffcc00三角龙防御者")
-call DisplayTextToForce(GetPlayersMatching(Condition(function Trig_S56Start_Func006Func024Func004001001)),"任务难度: |cffffcc00C")
 set udg_QM[udg_a]=30
 set udg_QPP[udg_a]=2
 endif
 if(Trig_S56Start_Func006Func026C())then
 set udg_Hunt_Unit[udg_a]='o000'
-call DisplayTextToForce(GetPlayersMatching(Condition(function Trig_S56Start_Func006Func026Func002001001)),"|cffffcc00------ 悬赏任务 ------")
-call DisplayTextToForce(GetPlayersMatching(Condition(function Trig_S56Start_Func006Func026Func003001001)),"狩猎目标: |cffffcc00棘龙")
-call DisplayTextToForce(GetPlayersMatching(Condition(function Trig_S56Start_Func006Func026Func004001001)),"任务难度: |cffffcc00C")
 set udg_QM[udg_a]=30
 set udg_QPP[udg_a]=2
 endif
 if(Trig_S56Start_Func006Func027C())then
 set udg_Hunt_Unit[udg_a]='o00J'
-call DisplayTextToForce(GetPlayersMatching(Condition(function Trig_S56Start_Func006Func027Func002001001)),"|cffffcc00------ 悬赏任务 ------")
-call DisplayTextToForce(GetPlayersMatching(Condition(function Trig_S56Start_Func006Func027Func003001001)),"狩猎目标: |cffffcc00棘龙")
-call DisplayTextToForce(GetPlayersMatching(Condition(function Trig_S56Start_Func006Func027Func004001001)),"任务难度: |cffffcc00A")
 set udg_QM[udg_a]=100
 set udg_QPP[udg_a]=10
 endif
 if(Trig_S56Start_Func006Func028C())then
 set udg_Hunt_Unit[udg_a]='o03Y'
-call DisplayTextToForce(GetPlayersMatching(Condition(function Trig_S56Start_Func006Func028Func002001001)),"|cffffcc00------ 悬赏任务 ------")
-call DisplayTextToForce(GetPlayersMatching(Condition(function Trig_S56Start_Func006Func028Func003001001)),"狩猎目标: |cffffcc00冰棘龙")
-call DisplayTextToForce(GetPlayersMatching(Condition(function Trig_S56Start_Func006Func028Func004001001)),"任务难度: |cffffcc00C")
 set udg_QM[udg_a]=30
 set udg_QPP[udg_a]=2
 endif
 if(Trig_S56Start_Func006Func029C())then
 set udg_Hunt_Unit[udg_a]='o03G'
-call DisplayTextToForce(GetPlayersMatching(Condition(function Trig_S56Start_Func006Func029Func002001001)),"|cffffcc00------ 悬赏任务 ------")
-call DisplayTextToForce(GetPlayersMatching(Condition(function Trig_S56Start_Func006Func029Func003001001)),"狩猎目标: |cffffcc00异特龙")
-call DisplayTextToForce(GetPlayersMatching(Condition(function Trig_S56Start_Func006Func029Func004001001)),"任务难度: |cffffcc00C")
 set udg_QM[udg_a]=45
 set udg_QPP[udg_a]=2
 endif
 if(Trig_S56Start_Func006Func030C())then
 set udg_Hunt_Unit[udg_a]='o03A'
-call DisplayTextToForce(GetPlayersMatching(Condition(function Trig_S56Start_Func006Func030Func002001001)),"|cffffcc00------ 悬赏任务 ------")
-call DisplayTextToForce(GetPlayersMatching(Condition(function Trig_S56Start_Func006Func030Func003001001)),"狩猎目标: |cffffcc00狂暴棘龙")
-call DisplayTextToForce(GetPlayersMatching(Condition(function Trig_S56Start_Func006Func030Func004001001)),"任务难度: |cffffcc00S")
 set udg_QM[udg_a]=400
 set udg_QPP[udg_a]=20
 endif
 if(Trig_S56Start_Func006Func032C())then
 set udg_Hunt_Unit[udg_a]='o007'
-call DisplayTextToForce(GetPlayersMatching(Condition(function Trig_S56Start_Func006Func032Func002001001)),"|cffffcc00------ 悬赏任务 ------")
-call DisplayTextToForce(GetPlayersMatching(Condition(function Trig_S56Start_Func006Func032Func003001001)),"狩猎目标: |cffffcc00小雷克斯暴龙")
-call DisplayTextToForce(GetPlayersMatching(Condition(function Trig_S56Start_Func006Func032Func004001001)),"任务难度: |cffffcc00D")
 set udg_QM[udg_a]=18
 set udg_QPP[udg_a]=1
 endif
 if(Trig_S56Start_Func006Func033C())then
 set udg_Hunt_Unit[udg_a]='o001'
-call DisplayTextToForce(GetPlayersMatching(Condition(function Trig_S56Start_Func006Func033Func002001001)),"|cffffcc00------ 悬赏任务 ------")
-call DisplayTextToForce(GetPlayersMatching(Condition(function Trig_S56Start_Func006Func033Func003001001)),"狩猎目标: |cffffcc00幼雷克斯暴龙")
-call DisplayTextToForce(GetPlayersMatching(Condition(function Trig_S56Start_Func006Func033Func004001001)),"任务难度: |cffffcc00C")
 set udg_QM[udg_a]=30
 set udg_QPP[udg_a]=2
 endif
 if(Trig_S56Start_Func006Func034C())then
 set udg_Hunt_Unit[udg_a]='o00F'
-call DisplayTextToForce(GetPlayersMatching(Condition(function Trig_S56Start_Func006Func034Func002001001)),"|cffffcc00------ 悬赏任务 ------")
-call DisplayTextToForce(GetPlayersMatching(Condition(function Trig_S56Start_Func006Func034Func003001001)),"狩猎目标: |cffffcc00中型雷克斯暴龙")
-call DisplayTextToForce(GetPlayersMatching(Condition(function Trig_S56Start_Func006Func034Func004001001)),"任务难度: |cffffcc00B")
 set udg_QM[udg_a]=60
 set udg_QPP[udg_a]=4
 endif
 if(Trig_S56Start_Func006Func035C())then
 set udg_Hunt_Unit[udg_a]='o00L'
-call DisplayTextToForce(GetPlayersMatching(Condition(function Trig_S56Start_Func006Func035Func002001001)),"|cffffcc00------ 悬赏任务 ------")
-call DisplayTextToForce(GetPlayersMatching(Condition(function Trig_S56Start_Func006Func035Func003001001)),"狩猎目标: |cffffcc00成年雷克斯暴龙")
-call DisplayTextToForce(GetPlayersMatching(Condition(function Trig_S56Start_Func006Func035Func004001001)),"任务难度: |cffffcc00A")
 set udg_QM[udg_a]=100
 set udg_QPP[udg_a]=10
 endif
 if(Trig_S56Start_Func006Func036C())then
 set udg_Hunt_Unit[udg_a]='o00X'
-call DisplayTextToForce(GetPlayersMatching(Condition(function Trig_S56Start_Func006Func036Func002001001)),"|cffffcc00------ 悬赏任务 ------")
-call DisplayTextToForce(GetPlayersMatching(Condition(function Trig_S56Start_Func006Func036Func003001001)),"狩猎目标: |cffffcc00狂暴成年雷克斯暴龙")
-call DisplayTextToForce(GetPlayersMatching(Condition(function Trig_S56Start_Func006Func036Func004001001)),"任务难度: |cffffcc00S")
 set udg_QM[udg_a]=100
 set udg_QPP[udg_a]=20
 endif
 if(GetItemTypeId(GetManipulatedItem())=='I09B')then
 set udg_Hunt_Unit[udg_a]='o01G'
-call DisplayTextToForce(GetPlayersMatching(Condition(function Trig_S56Start_Func010Func036Func002001001)),"|cffffcc00------ 悬赏任务 ------")
-call DisplayTextToForce(GetPlayersMatching(Condition(function Trig_S56Start_Func010Func036Func003001001)),"狩猎目标: |cffffcc00霸王雷克斯暴龙")
-call DisplayTextToForce(GetPlayersMatching(Condition(function Trig_S56Start_Func010Func036Func004001001)),"任务难度: |cffffcc00SS")
 set udg_QM[udg_a]=100
 set udg_QPP[udg_a]=33
 endif
 if(Trig_S56Start_Func006Func038C())then
 set udg_Hunt_Unit[udg_a]='o03X'
-call DisplayTextToForce(GetPlayersMatching(Condition(function Trig_S56Start_Func006Func038Func002001001)),"|cffffcc00------ 悬赏任务 ------")
-call DisplayTextToForce(GetPlayersMatching(Condition(function Trig_S56Start_Func006Func038Func003001001)),"狩猎目标: |cffffcc00赤甲龙")
-call DisplayTextToForce(GetPlayersMatching(Condition(function Trig_S56Start_Func006Func038Func004001001)),"任务难度: |cffffcc00S")
 set udg_QM[udg_a]=300
 set udg_QPP[udg_a]=20
 endif
 if(Trig_S56Start_Func006Func039C())then
 set udg_Hunt_Unit[udg_a]='o036'
-call DisplayTextToForce(GetPlayersMatching(Condition(function Trig_S56Start_Func006Func039Func002001001)),"|cffffcc00------ 悬赏任务 ------")
-call DisplayTextToForce(GetPlayersMatching(Condition(function Trig_S56Start_Func006Func039Func003001001)),"狩猎目标: |cffffcc00焰角龙")
-call DisplayTextToForce(GetPlayersMatching(Condition(function Trig_S56Start_Func006Func039Func004001001)),"任务难度: |cffffcc00S")
 set udg_QM[udg_a]=300
 set udg_QPP[udg_a]=20
 endif
 if(Trig_S56Start_Func006Func041C())then
 set udg_Hunt_Unit[udg_a]='o03Q'
-call DisplayTextToForce(GetPlayersMatching(Condition(function Trig_S56Start_Func006Func041Func002001001)),"|cffffcc00------ 悬赏任务 ------")
-call DisplayTextToForce(GetPlayersMatching(Condition(function Trig_S56Start_Func006Func041Func003001001)),"狩猎目标: |cffffcc00中国鸟龙")
-call DisplayTextToForce(GetPlayersMatching(Condition(function Trig_S56Start_Func006Func041Func004001001)),"任务难度: |cffffcc00D")
 set udg_QM[udg_a]=6
 set udg_QPP[udg_a]=1
 endif
 if(Trig_S56Start_Func006Func042C())then
 set udg_Hunt_Unit[udg_a]='o03H'
-call DisplayTextToForce(GetPlayersMatching(Condition(function Trig_S56Start_Func006Func042Func002001001)),"|cffffcc00------ 悬赏任务 ------")
-call DisplayTextToForce(GetPlayersMatching(Condition(function Trig_S56Start_Func006Func042Func003001001)),"狩猎目标: |cffffcc00亚伯托龙")
-call DisplayTextToForce(GetPlayersMatching(Condition(function Trig_S56Start_Func006Func042Func004001001)),"任务难度: |cffffcc00D")
 set udg_QM[udg_a]=15
 set udg_QPP[udg_a]=1
 endif
 if(Trig_S56Start_Func006Func043C())then
 set udg_Hunt_Unit[udg_a]='o03D'
-call DisplayTextToForce(GetPlayersMatching(Condition(function Trig_S56Start_Func006Func043Func002001001)),"|cffffcc00------ 悬赏任务 ------")
-call DisplayTextToForce(GetPlayersMatching(Condition(function Trig_S56Start_Func006Func043Func003001001)),"狩猎目标: |cffffcc00钉状龙")
-call DisplayTextToForce(GetPlayersMatching(Condition(function Trig_S56Start_Func006Func043Func004001001)),"任务难度: |cffffcc00D")
 set udg_QM[udg_a]=12
 set udg_QPP[udg_a]=1
 endif
 if(Trig_S56Start_Func006Func044C())then
 set udg_Hunt_Unit[udg_a]='o038'
-call DisplayTextToForce(GetPlayersMatching(Condition(function Trig_S56Start_Func006Func044Func002001001)),"|cffffcc00------ 悬赏任务 ------")
-call DisplayTextToForce(GetPlayersMatching(Condition(function Trig_S56Start_Func006Func044Func003001001)),"狩猎目标: |cffffcc00犀角龙")
-call DisplayTextToForce(GetPlayersMatching(Condition(function Trig_S56Start_Func006Func044Func004001001)),"任务难度: |cffffcc00D")
 set udg_QM[udg_a]=15
 set udg_QPP[udg_a]=1
 endif
 if(Trig_S56Start_Func006Func045C())then
 set udg_Hunt_Unit[udg_a]='o03E'
-call DisplayTextToForce(GetPlayersMatching(Condition(function Trig_S56Start_Func006Func045Func002001001)),"|cffffcc00------ 悬赏任务 ------")
-call DisplayTextToForce(GetPlayersMatching(Condition(function Trig_S56Start_Func006Func045Func003001001)),"狩猎目标: |cffffcc00望齿龙")
-call DisplayTextToForce(GetPlayersMatching(Condition(function Trig_S56Start_Func006Func045Func004001001)),"任务难度: |cffffcc00S")
 set udg_QM[udg_a]=300
 set udg_QPP[udg_a]=20
 endif
 if(Trig_S56Start_Func006Func046C())then
 set udg_Hunt_Unit[udg_a]='o046'
-call DisplayTextToForce(GetPlayersMatching(Condition(function Trig_S56Start_Func006Func046Func002001001)),"|cffffcc00------ 悬赏任务 ------")
-call DisplayTextToForce(GetPlayersMatching(Condition(function Trig_S56Start_Func006Func046Func003001001)),"狩猎目标: |cffffcc00角鼻龙")
-call DisplayTextToForce(GetPlayersMatching(Condition(function Trig_S56Start_Func006Func046Func004001001)),"任务难度: |cffffcc00C")
 set udg_QM[udg_a]=30
 set udg_QPP[udg_a]=2
 endif
 if(Trig_S56Start_Func006Func048C())then
 set udg_Hunt_Unit[udg_a]='o028'
-call DisplayTextToForce(GetPlayersMatching(Condition(function Trig_S56Start_Func006Func048Func002001001)),"|cffffcc00------ 悬赏任务 ------")
-call DisplayTextToForce(GetPlayersMatching(Condition(function Trig_S56Start_Func006Func048Func003001001)),"狩猎目标: |cffffcc00小帆背龙")
-call DisplayTextToForce(GetPlayersMatching(Condition(function Trig_S56Start_Func006Func048Func004001001)),"任务难度: |cffffcc00D")
 set udg_QM[udg_a]=12
 set udg_QPP[udg_a]=1
 endif
 if(Trig_S56Start_Func006Func049C())then
 set udg_Hunt_Unit[udg_a]='o029'
-call DisplayTextToForce(GetPlayersMatching(Condition(function Trig_S56Start_Func006Func049Func002001001)),"|cffffcc00------ 悬赏任务 ------")
-call DisplayTextToForce(GetPlayersMatching(Condition(function Trig_S56Start_Func006Func049Func003001001)),"狩猎目标: |cffffcc00帆背龙")
-call DisplayTextToForce(GetPlayersMatching(Condition(function Trig_S56Start_Func006Func049Func004001001)),"任务难度: |cffffcc00C")
 set udg_QM[udg_a]=18
 set udg_QPP[udg_a]=1
 endif
 if(Trig_S56Start_Func006Func050C())then
 set udg_Hunt_Unit[udg_a]='o00C'
-call DisplayTextToForce(GetPlayersMatching(Condition(function Trig_S56Start_Func006Func050Func002001001)),"|cffffcc00------ 悬赏任务 ------")
-call DisplayTextToForce(GetPlayersMatching(Condition(function Trig_S56Start_Func006Func050Func003001001)),"狩猎目标: |cffffcc00帆背龙")
-call DisplayTextToForce(GetPlayersMatching(Condition(function Trig_S56Start_Func006Func050Func004001001)),"任务难度: |cffffcc00C")
 set udg_QM[udg_a]=25
 set udg_QPP[udg_a]=2
 endif
 if(Trig_S56Start_Func006Func051C())then
 set udg_Hunt_Unit[udg_a]='o01Y'
-call DisplayTextToForce(GetPlayersMatching(Condition(function Trig_S56Start_Func006Func051Func002001001)),"|cffffcc00------ 悬赏任务 ------")
-call DisplayTextToForce(GetPlayersMatching(Condition(function Trig_S56Start_Func006Func051Func003001001)),"狩猎目标: |cffffcc00大帆背龙")
-call DisplayTextToForce(GetPlayersMatching(Condition(function Trig_S56Start_Func006Func051Func004001001)),"任务难度: |cffffcc00B")
 set udg_QM[udg_a]=50
 set udg_QPP[udg_a]=4
 endif
@@ -55069,321 +57839,201 @@ set udg_a=(GetConvertedPlayerId(GetOwningPlayer(GetTriggerUnit()))+10)
 set udg_Hunt_Info[udg_a]=true
 if(Trig_S56Start_Func008Func003C())then
 set udg_Hunt_Unit[udg_a]='o004'
-call DisplayTextToForce(GetPlayersMatching(Condition(function Trig_S56Start_Func008Func003Func002001001)),"|cffffcc00------ 悬赏任务 ------")
-call DisplayTextToForce(GetPlayersMatching(Condition(function Trig_S56Start_Func008Func003Func003001001)),"狩猎目标: |cffffcc00迅猛龙")
-call DisplayTextToForce(GetPlayersMatching(Condition(function Trig_S56Start_Func008Func003Func004001001)),"任务难度: |cffffcc00D")
 set udg_QM[udg_a]=6
 set udg_QPP[udg_a]=1
 endif
 if(Trig_S56Start_Func008Func004C())then
 set udg_Hunt_Unit[udg_a]='o00N'
-call DisplayTextToForce(GetPlayersMatching(Condition(function Trig_S56Start_Func008Func004Func002001001)),"|cffffcc00------ 悬赏任务 ------")
-call DisplayTextToForce(GetPlayersMatching(Condition(function Trig_S56Start_Func008Func004Func003001001)),"狩猎目标: |cffffcc00狂暴迅猛龙")
-call DisplayTextToForce(GetPlayersMatching(Condition(function Trig_S56Start_Func008Func004Func004001001)),"任务难度: |cffffcc00D")
 set udg_QM[udg_a]=11
 set udg_QPP[udg_a]=1
 endif
 if(Trig_S56Start_Func008Func005C())then
 set udg_Hunt_Unit[udg_a]='o010'
-call DisplayTextToForce(GetPlayersMatching(Condition(function Trig_S56Start_Func008Func005Func002001001)),"|cffffcc00------ 悬赏任务 ------")
-call DisplayTextToForce(GetPlayersMatching(Condition(function Trig_S56Start_Func008Func005Func003001001)),"狩猎目标: |cffffcc00迅猛龙吞噬者")
-call DisplayTextToForce(GetPlayersMatching(Condition(function Trig_S56Start_Func008Func005Func004001001)),"任务难度: |cffffcc00B")
 set udg_QM[udg_a]=150
 set udg_QPP[udg_a]=4
 endif
 if(Trig_S56Start_Func008Func006C())then
 set udg_Hunt_Unit[udg_a]='o048'
-call DisplayTextToForce(GetPlayersMatching(Condition(function Trig_S56Start_Func008Func006Func002001001)),"|cffffcc00------ 悬赏任务 ------")
-call DisplayTextToForce(GetPlayersMatching(Condition(function Trig_S56Start_Func008Func006Func003001001)),"狩猎目标: |cffffcc00恐爪龙")
-call DisplayTextToForce(GetPlayersMatching(Condition(function Trig_S56Start_Func008Func006Func004001001)),"任务难度: |cffffcc00D")
 set udg_QM[udg_a]=16
 set udg_QPP[udg_a]=1
 endif
 if(Trig_S56Start_Func008Func007C())then
 set udg_Hunt_Unit[udg_a]='o035'
-call DisplayTextToForce(GetPlayersMatching(Condition(function Trig_S56Start_Func008Func007Func002001001)),"|cffffcc00------ 悬赏任务 ------")
-call DisplayTextToForce(GetPlayersMatching(Condition(function Trig_S56Start_Func008Func007Func003001001)),"狩猎目标: |cffffcc00迅猛龙愚弄者")
-call DisplayTextToForce(GetPlayersMatching(Condition(function Trig_S56Start_Func008Func007Func004001001)),"任务难度: |cffffcc00B")
 set udg_QM[udg_a]=100
 set udg_QPP[udg_a]=4
 endif
 if(Trig_S56Start_Func008Func009C())then
 set udg_Hunt_Unit[udg_a]='o002'
-call DisplayTextToForce(GetPlayersMatching(Condition(function Trig_S56Start_Func008Func009Func002001001)),"|cffffcc00------ 悬赏任务 ------")
-call DisplayTextToForce(GetPlayersMatching(Condition(function Trig_S56Start_Func008Func009Func003001001)),"狩猎目标: |cffffcc00双脊龙")
-call DisplayTextToForce(GetPlayersMatching(Condition(function Trig_S56Start_Func008Func009Func004001001)),"任务难度: |cffffcc00D")
 set udg_QM[udg_a]=6
 set udg_QPP[udg_a]=1
 endif
 if(Trig_S56Start_Func008Func010C())then
 set udg_Hunt_Unit[udg_a]='o02E'
-call DisplayTextToForce(GetPlayersMatching(Condition(function Trig_S56Start_Func008Func010Func002001001)),"|cffffcc00------ 悬赏任务 ------")
-call DisplayTextToForce(GetPlayersMatching(Condition(function Trig_S56Start_Func008Func010Func003001001)),"狩猎目标: |cffffcc00双脊龙猎杀者")
-call DisplayTextToForce(GetPlayersMatching(Condition(function Trig_S56Start_Func008Func010Func004001001)),"任务难度: |cffffcc00C")
 set udg_QM[udg_a]=120
 set udg_QPP[udg_a]=10
 endif
 if(Trig_S56Start_Func008Func011C())then
 set udg_Hunt_Unit[udg_a]='o03I'
-call DisplayTextToForce(GetPlayersMatching(Condition(function Trig_S56Start_Func008Func011Func002001001)),"|cffffcc00------ 悬赏任务 ------")
-call DisplayTextToForce(GetPlayersMatching(Condition(function Trig_S56Start_Func008Func011Func003001001)),"狩猎目标: |cffffcc00冰双脊龙")
-call DisplayTextToForce(GetPlayersMatching(Condition(function Trig_S56Start_Func008Func011Func004001001)),"任务难度: |cffffcc00D")
 set udg_QM[udg_a]=6
 set udg_QPP[udg_a]=1
 endif
 if(Trig_S56Start_Func008Func012C())then
 set udg_Hunt_Unit[udg_a]='o033'
-call DisplayTextToForce(GetPlayersMatching(Condition(function Trig_S56Start_Func008Func012Func002001001)),"|cffffcc00------ 悬赏任务 ------")
-call DisplayTextToForce(GetPlayersMatching(Condition(function Trig_S56Start_Func008Func012Func003001001)),"狩猎目标: |cffffcc00舌脊龙")
-call DisplayTextToForce(GetPlayersMatching(Condition(function Trig_S56Start_Func008Func012Func004001001)),"任务难度: |cffffcc00C")
 set udg_QM[udg_a]=30
 set udg_QPP[udg_a]=2
 endif
 if(Trig_S56Start_Func008Func014C())then
 set udg_Hunt_Unit[udg_a]='o005'
-call DisplayTextToForce(GetPlayersMatching(Condition(function Trig_S56Start_Func008Func014Func002001001)),"|cffffcc00------ 悬赏任务 ------")
-call DisplayTextToForce(GetPlayersMatching(Condition(function Trig_S56Start_Func008Func014Func003001001)),"狩猎目标: |cffffcc00小翼手龙")
-call DisplayTextToForce(GetPlayersMatching(Condition(function Trig_S56Start_Func008Func014Func004001001)),"任务难度: |cffffcc00D")
 set udg_QM[udg_a]=6
 set udg_QPP[udg_a]=1
 endif
 if(Trig_S56Start_Func008Func015C())then
 set udg_Hunt_Unit[udg_a]='o00G'
-call DisplayTextToForce(GetPlayersMatching(Condition(function Trig_S56Start_Func008Func015Func002001001)),"|cffffcc00------ 悬赏任务 ------")
-call DisplayTextToForce(GetPlayersMatching(Condition(function Trig_S56Start_Func008Func015Func003001001)),"狩猎目标: |cffffcc00翼手龙")
-call DisplayTextToForce(GetPlayersMatching(Condition(function Trig_S56Start_Func008Func015Func004001001)),"任务难度: |cffffcc00D")
 set udg_QM[udg_a]=12
 set udg_QPP[udg_a]=1
 endif
 if(Trig_S56Start_Func008Func016C())then
 set udg_Hunt_Unit[udg_a]='o00W'
-call DisplayTextToForce(GetPlayersMatching(Condition(function Trig_S56Start_Func008Func016Func002001001)),"|cffffcc00------ 悬赏任务 ------")
-call DisplayTextToForce(GetPlayersMatching(Condition(function Trig_S56Start_Func008Func016Func003001001)),"狩猎目标: |cffffcc00巨翼手龙")
-call DisplayTextToForce(GetPlayersMatching(Condition(function Trig_S56Start_Func008Func016Func004001001)),"任务难度: |cffffcc00C")
 set udg_QM[udg_a]=30
 set udg_QPP[udg_a]=2
 endif
 if(Trig_S56Start_Func008Func017C())then
 set udg_Hunt_Unit[udg_a]='o03F'
-call DisplayTextToForce(GetPlayersMatching(Condition(function Trig_S56Start_Func008Func017Func002001001)),"|cffffcc00------ 悬赏任务 ------")
-call DisplayTextToForce(GetPlayersMatching(Condition(function Trig_S56Start_Func008Func017Func003001001)),"狩猎目标: |cffffcc00风神翼龙")
-call DisplayTextToForce(GetPlayersMatching(Condition(function Trig_S56Start_Func008Func017Func004001001)),"任务难度: |cffffcc00C")
 set udg_QM[udg_a]=30
 set udg_QPP[udg_a]=2
 endif
 if(Trig_S56Start_Func008Func018C())then
 set udg_Hunt_Unit[udg_a]='o02Q'
-call DisplayTextToForce(GetPlayersMatching(Condition(function Trig_S56Start_Func008Func018Func002001001)),"|cffffcc00------ 悬赏任务 ------")
-call DisplayTextToForce(GetPlayersMatching(Condition(function Trig_S56Start_Func008Func018Func003001001)),"狩猎目标: |cffffcc00翼手龙王")
-call DisplayTextToForce(GetPlayersMatching(Condition(function Trig_S56Start_Func008Func018Func004001001)),"任务难度: |cffffcc00B")
 set udg_QM[udg_a]=50
 set udg_QPP[udg_a]=4
 endif
 if(Trig_S56Start_Func008Func020C())then
 set udg_Hunt_Unit[udg_a]='o006'
-call DisplayTextToForce(GetPlayersMatching(Condition(function Trig_S56Start_Func008Func020Func002001001)),"|cffffcc00------ 悬赏任务 ------")
-call DisplayTextToForce(GetPlayersMatching(Condition(function Trig_S56Start_Func008Func020Func003001001)),"狩猎目标: |cffffcc00剑龙")
-call DisplayTextToForce(GetPlayersMatching(Condition(function Trig_S56Start_Func008Func020Func004001001)),"任务难度: |cffffcc00D")
 set udg_QM[udg_a]=6
 set udg_QPP[udg_a]=1
 endif
 if(Trig_S56Start_Func008Func022C())then
 set udg_Hunt_Unit[udg_a]='o00B'
-call DisplayTextToForce(GetPlayersMatching(Condition(function Trig_S56Start_Func008Func022Func002001001)),"|cffffcc00------ 悬赏任务 ------")
-call DisplayTextToForce(GetPlayersMatching(Condition(function Trig_S56Start_Func008Func022Func003001001)),"狩猎目标: |cffffcc00三角龙")
-call DisplayTextToForce(GetPlayersMatching(Condition(function Trig_S56Start_Func008Func022Func004001001)),"任务难度: |cffffcc00D")
 set udg_QM[udg_a]=15
 set udg_QPP[udg_a]=1
 endif
 if(Trig_S56Start_Func008Func023C())then
 set udg_Hunt_Unit[udg_a]='o018'
-call DisplayTextToForce(GetPlayersMatching(Condition(function Trig_S56Start_Func008Func023Func002001001)),"|cffffcc00------ 悬赏任务 ------")
-call DisplayTextToForce(GetPlayersMatching(Condition(function Trig_S56Start_Func008Func023Func003001001)),"狩猎目标: |cffffcc00三角龙防御者")
-call DisplayTextToForce(GetPlayersMatching(Condition(function Trig_S56Start_Func008Func023Func004001001)),"任务难度: |cffffcc00C")
 set udg_QM[udg_a]=30
 set udg_QPP[udg_a]=2
 endif
 if(Trig_S56Start_Func008Func025C())then
 set udg_Hunt_Unit[udg_a]='o000'
-call DisplayTextToForce(GetPlayersMatching(Condition(function Trig_S56Start_Func008Func025Func002001001)),"|cffffcc00------ 悬赏任务 ------")
-call DisplayTextToForce(GetPlayersMatching(Condition(function Trig_S56Start_Func008Func025Func003001001)),"狩猎目标: |cffffcc00棘龙")
-call DisplayTextToForce(GetPlayersMatching(Condition(function Trig_S56Start_Func008Func025Func004001001)),"任务难度: |cffffcc00C")
 set udg_QM[udg_a]=30
 set udg_QPP[udg_a]=2
 endif
 if(Trig_S56Start_Func008Func026C())then
 set udg_Hunt_Unit[udg_a]='o00J'
-call DisplayTextToForce(GetPlayersMatching(Condition(function Trig_S56Start_Func008Func026Func002001001)),"|cffffcc00------ 悬赏任务 ------")
-call DisplayTextToForce(GetPlayersMatching(Condition(function Trig_S56Start_Func008Func026Func003001001)),"狩猎目标: |cffffcc00棘龙")
-call DisplayTextToForce(GetPlayersMatching(Condition(function Trig_S56Start_Func008Func026Func004001001)),"任务难度: |cffffcc00A")
 set udg_QM[udg_a]=100
 set udg_QPP[udg_a]=10
 endif
 if(Trig_S56Start_Func008Func027C())then
 set udg_Hunt_Unit[udg_a]='o03Y'
-call DisplayTextToForce(GetPlayersMatching(Condition(function Trig_S56Start_Func008Func027Func002001001)),"|cffffcc00------ 悬赏任务 ------")
-call DisplayTextToForce(GetPlayersMatching(Condition(function Trig_S56Start_Func008Func027Func003001001)),"狩猎目标: |cffffcc00冰棘龙")
-call DisplayTextToForce(GetPlayersMatching(Condition(function Trig_S56Start_Func008Func027Func004001001)),"任务难度: |cffffcc00C")
 set udg_QM[udg_a]=30
 set udg_QPP[udg_a]=2
 endif
 if(Trig_S56Start_Func008Func028C())then
 set udg_Hunt_Unit[udg_a]='o03G'
-call DisplayTextToForce(GetPlayersMatching(Condition(function Trig_S56Start_Func008Func028Func002001001)),"|cffffcc00------ 悬赏任务 ------")
-call DisplayTextToForce(GetPlayersMatching(Condition(function Trig_S56Start_Func008Func028Func003001001)),"狩猎目标: |cffffcc00异特龙")
-call DisplayTextToForce(GetPlayersMatching(Condition(function Trig_S56Start_Func008Func028Func004001001)),"任务难度: |cffffcc00C")
 set udg_QM[udg_a]=45
 set udg_QPP[udg_a]=2
 endif
 if(Trig_S56Start_Func008Func029C())then
 set udg_Hunt_Unit[udg_a]='o03A'
-call DisplayTextToForce(GetPlayersMatching(Condition(function Trig_S56Start_Func008Func029Func002001001)),"|cffffcc00------ 悬赏任务 ------")
-call DisplayTextToForce(GetPlayersMatching(Condition(function Trig_S56Start_Func008Func029Func003001001)),"狩猎目标: |cffffcc00狂暴棘龙")
-call DisplayTextToForce(GetPlayersMatching(Condition(function Trig_S56Start_Func008Func029Func004001001)),"任务难度: |cffffcc00S")
 set udg_QM[udg_a]=400
 set udg_QPP[udg_a]=20
 endif
 if(Trig_S56Start_Func008Func031C())then
 set udg_Hunt_Unit[udg_a]='o007'
-call DisplayTextToForce(GetPlayersMatching(Condition(function Trig_S56Start_Func008Func031Func002001001)),"|cffffcc00------ 悬赏任务 ------")
-call DisplayTextToForce(GetPlayersMatching(Condition(function Trig_S56Start_Func008Func031Func003001001)),"狩猎目标: |cffffcc00小雷克斯暴龙")
-call DisplayTextToForce(GetPlayersMatching(Condition(function Trig_S56Start_Func008Func031Func004001001)),"任务难度: |cffffcc00D")
 set udg_QM[udg_a]=18
 set udg_QPP[udg_a]=1
 endif
 if(Trig_S56Start_Func008Func032C())then
 set udg_Hunt_Unit[udg_a]='o001'
-call DisplayTextToForce(GetPlayersMatching(Condition(function Trig_S56Start_Func008Func032Func002001001)),"|cffffcc00------ 悬赏任务 ------")
-call DisplayTextToForce(GetPlayersMatching(Condition(function Trig_S56Start_Func008Func032Func003001001)),"狩猎目标: |cffffcc00幼雷克斯暴龙")
-call DisplayTextToForce(GetPlayersMatching(Condition(function Trig_S56Start_Func008Func032Func004001001)),"任务难度: |cffffcc00C")
 set udg_QM[udg_a]=30
 set udg_QPP[udg_a]=2
 endif
 if(Trig_S56Start_Func008Func033C())then
 set udg_Hunt_Unit[udg_a]='o00F'
-call DisplayTextToForce(GetPlayersMatching(Condition(function Trig_S56Start_Func008Func033Func002001001)),"|cffffcc00------ 悬赏任务 ------")
-call DisplayTextToForce(GetPlayersMatching(Condition(function Trig_S56Start_Func008Func033Func003001001)),"狩猎目标: |cffffcc00中型雷克斯暴龙")
-call DisplayTextToForce(GetPlayersMatching(Condition(function Trig_S56Start_Func008Func033Func004001001)),"任务难度: |cffffcc00B")
 set udg_QM[udg_a]=60
 set udg_QPP[udg_a]=4
 endif
 if(Trig_S56Start_Func008Func034C())then
 set udg_Hunt_Unit[udg_a]='o00L'
-call DisplayTextToForce(GetPlayersMatching(Condition(function Trig_S56Start_Func008Func034Func002001001)),"|cffffcc00------ 悬赏任务 ------")
-call DisplayTextToForce(GetPlayersMatching(Condition(function Trig_S56Start_Func008Func034Func003001001)),"狩猎目标: |cffffcc00成年雷克斯暴龙")
-call DisplayTextToForce(GetPlayersMatching(Condition(function Trig_S56Start_Func008Func034Func004001001)),"任务难度: |cffffcc00A")
 set udg_QM[udg_a]=100
 set udg_QPP[udg_a]=10
 endif
 if(Trig_S56Start_Func008Func035C())then
 set udg_Hunt_Unit[udg_a]='o00X'
-call DisplayTextToForce(GetPlayersMatching(Condition(function Trig_S56Start_Func008Func035Func002001001)),"|cffffcc00------ 悬赏任务 ------")
-call DisplayTextToForce(GetPlayersMatching(Condition(function Trig_S56Start_Func008Func035Func003001001)),"狩猎目标: |cffffcc00狂暴成年雷克斯暴龙")
-call DisplayTextToForce(GetPlayersMatching(Condition(function Trig_S56Start_Func008Func035Func004001001)),"任务难度: |cffffcc00S")
 set udg_QM[udg_a]=100
 set udg_QPP[udg_a]=20
 endif
 if(GetItemTypeId(GetManipulatedItem())=='I09B')then
 set udg_Hunt_Unit[udg_a]='o01G'
-call DisplayTextToForce(GetPlayersMatching(Condition(function Trig_S56Start_Func010Func036Func002001001)),"|cffffcc00------ 悬赏任务 ------")
-call DisplayTextToForce(GetPlayersMatching(Condition(function Trig_S56Start_Func010Func036Func003001001)),"狩猎目标: |cffffcc00霸王雷克斯暴龙")
-call DisplayTextToForce(GetPlayersMatching(Condition(function Trig_S56Start_Func010Func036Func004001001)),"任务难度: |cffffcc00SS")
 set udg_QM[udg_a]=100
 set udg_QPP[udg_a]=33
 endif
 if(Trig_S56Start_Func008Func037C())then
 set udg_Hunt_Unit[udg_a]='o03X'
-call DisplayTextToForce(GetPlayersMatching(Condition(function Trig_S56Start_Func008Func037Func002001001)),"|cffffcc00------ 悬赏任务 ------")
-call DisplayTextToForce(GetPlayersMatching(Condition(function Trig_S56Start_Func008Func037Func003001001)),"狩猎目标: |cffffcc00赤甲龙")
-call DisplayTextToForce(GetPlayersMatching(Condition(function Trig_S56Start_Func008Func037Func004001001)),"任务难度: |cffffcc00S")
 set udg_QM[udg_a]=300
 set udg_QPP[udg_a]=20
 endif
 if(Trig_S56Start_Func008Func038C())then
 set udg_Hunt_Unit[udg_a]='o036'
-call DisplayTextToForce(GetPlayersMatching(Condition(function Trig_S56Start_Func008Func038Func002001001)),"|cffffcc00------ 悬赏任务 ------")
-call DisplayTextToForce(GetPlayersMatching(Condition(function Trig_S56Start_Func008Func038Func003001001)),"狩猎目标: |cffffcc00焰角龙")
-call DisplayTextToForce(GetPlayersMatching(Condition(function Trig_S56Start_Func008Func038Func004001001)),"任务难度: |cffffcc00S")
 set udg_QM[udg_a]=300
 set udg_QPP[udg_a]=20
 endif
 if(Trig_S56Start_Func008Func040C())then
 set udg_Hunt_Unit[udg_a]='o03Q'
-call DisplayTextToForce(GetPlayersMatching(Condition(function Trig_S56Start_Func008Func040Func002001001)),"|cffffcc00------ 悬赏任务 ------")
-call DisplayTextToForce(GetPlayersMatching(Condition(function Trig_S56Start_Func008Func040Func003001001)),"狩猎目标: |cffffcc00中国鸟龙")
-call DisplayTextToForce(GetPlayersMatching(Condition(function Trig_S56Start_Func008Func040Func004001001)),"任务难度: |cffffcc00D")
 set udg_QM[udg_a]=6
 set udg_QPP[udg_a]=1
 endif
 if(Trig_S56Start_Func008Func041C())then
 set udg_Hunt_Unit[udg_a]='o03H'
-call DisplayTextToForce(GetPlayersMatching(Condition(function Trig_S56Start_Func008Func041Func002001001)),"|cffffcc00------ 悬赏任务 ------")
-call DisplayTextToForce(GetPlayersMatching(Condition(function Trig_S56Start_Func008Func041Func003001001)),"狩猎目标: |cffffcc00亚伯托龙")
-call DisplayTextToForce(GetPlayersMatching(Condition(function Trig_S56Start_Func008Func041Func004001001)),"任务难度: |cffffcc00D")
 set udg_QM[udg_a]=15
 set udg_QPP[udg_a]=1
 endif
 if(Trig_S56Start_Func008Func042C())then
 set udg_Hunt_Unit[udg_a]='o03D'
-call DisplayTextToForce(GetPlayersMatching(Condition(function Trig_S56Start_Func008Func042Func002001001)),"|cffffcc00------ 悬赏任务 ------")
-call DisplayTextToForce(GetPlayersMatching(Condition(function Trig_S56Start_Func008Func042Func003001001)),"狩猎目标: |cffffcc00钉状龙")
-call DisplayTextToForce(GetPlayersMatching(Condition(function Trig_S56Start_Func008Func042Func004001001)),"任务难度: |cffffcc00D")
 set udg_QM[udg_a]=12
 set udg_QPP[udg_a]=1
 endif
 if(Trig_S56Start_Func008Func043C())then
 set udg_Hunt_Unit[udg_a]='o038'
-call DisplayTextToForce(GetPlayersMatching(Condition(function Trig_S56Start_Func008Func043Func002001001)),"|cffffcc00------ 悬赏任务 ------")
-call DisplayTextToForce(GetPlayersMatching(Condition(function Trig_S56Start_Func008Func043Func003001001)),"狩猎目标: |cffffcc00犀角龙")
-call DisplayTextToForce(GetPlayersMatching(Condition(function Trig_S56Start_Func008Func043Func004001001)),"任务难度: |cffffcc00D")
 set udg_QM[udg_a]=15
 set udg_QPP[udg_a]=1
 endif
 if(Trig_S56Start_Func008Func044C())then
 set udg_Hunt_Unit[udg_a]='o03E'
-call DisplayTextToForce(GetPlayersMatching(Condition(function Trig_S56Start_Func008Func044Func002001001)),"|cffffcc00------ 悬赏任务 ------")
-call DisplayTextToForce(GetPlayersMatching(Condition(function Trig_S56Start_Func008Func044Func003001001)),"狩猎目标: |cffffcc00望齿龙")
-call DisplayTextToForce(GetPlayersMatching(Condition(function Trig_S56Start_Func008Func044Func004001001)),"任务难度: |cffffcc00S")
 set udg_QM[udg_a]=300
 set udg_QPP[udg_a]=20
 endif
 if(Trig_S56Start_Func008Func045C())then
 set udg_Hunt_Unit[udg_a]='o046'
-call DisplayTextToForce(GetPlayersMatching(Condition(function Trig_S56Start_Func008Func045Func002001001)),"|cffffcc00------ 悬赏任务 ------")
-call DisplayTextToForce(GetPlayersMatching(Condition(function Trig_S56Start_Func008Func045Func003001001)),"狩猎目标: |cffffcc00角鼻龙")
-call DisplayTextToForce(GetPlayersMatching(Condition(function Trig_S56Start_Func008Func045Func004001001)),"任务难度: |cffffcc00C")
 set udg_QM[udg_a]=30
 set udg_QPP[udg_a]=2
 endif
 if(Trig_S56Start_Func008Func047C())then
 set udg_Hunt_Unit[udg_a]='o028'
-call DisplayTextToForce(GetPlayersMatching(Condition(function Trig_S56Start_Func008Func047Func002001001)),"|cffffcc00------ 悬赏任务 ------")
-call DisplayTextToForce(GetPlayersMatching(Condition(function Trig_S56Start_Func008Func047Func003001001)),"狩猎目标: |cffffcc00小帆背龙")
-call DisplayTextToForce(GetPlayersMatching(Condition(function Trig_S56Start_Func008Func047Func004001001)),"任务难度: |cffffcc00D")
 set udg_QM[udg_a]=12
 set udg_QPP[udg_a]=1
 endif
 if(Trig_S56Start_Func008Func048C())then
 set udg_Hunt_Unit[udg_a]='o029'
-call DisplayTextToForce(GetPlayersMatching(Condition(function Trig_S56Start_Func008Func048Func002001001)),"|cffffcc00------ 悬赏任务 ------")
-call DisplayTextToForce(GetPlayersMatching(Condition(function Trig_S56Start_Func008Func048Func003001001)),"狩猎目标: |cffffcc00帆背龙")
-call DisplayTextToForce(GetPlayersMatching(Condition(function Trig_S56Start_Func008Func048Func004001001)),"任务难度: |cffffcc00C")
 set udg_QM[udg_a]=18
 set udg_QPP[udg_a]=1
 endif
 if(Trig_S56Start_Func008Func049C())then
 set udg_Hunt_Unit[udg_a]='o00C'
-call DisplayTextToForce(GetPlayersMatching(Condition(function Trig_S56Start_Func008Func049Func002001001)),"|cffffcc00------ 悬赏任务 ------")
-call DisplayTextToForce(GetPlayersMatching(Condition(function Trig_S56Start_Func008Func049Func003001001)),"狩猎目标: |cffffcc00帆背龙")
-call DisplayTextToForce(GetPlayersMatching(Condition(function Trig_S56Start_Func008Func049Func004001001)),"任务难度: |cffffcc00C")
 set udg_QM[udg_a]=25
 set udg_QPP[udg_a]=2
 endif
 if(Trig_S56Start_Func008Func050C())then
 set udg_Hunt_Unit[udg_a]='o01Y'
-call DisplayTextToForce(GetPlayersMatching(Condition(function Trig_S56Start_Func008Func050Func002001001)),"|cffffcc00------ 悬赏任务 ------")
-call DisplayTextToForce(GetPlayersMatching(Condition(function Trig_S56Start_Func008Func050Func003001001)),"狩猎目标: |cffffcc00大帆背龙")
-call DisplayTextToForce(GetPlayersMatching(Condition(function Trig_S56Start_Func008Func050Func004001001)),"任务难度: |cffffcc00B")
 set udg_QM[udg_a]=50
 set udg_QPP[udg_a]=4
 endif
@@ -55398,321 +58048,201 @@ set udg_a=(GetConvertedPlayerId(GetOwningPlayer(GetTriggerUnit()))+20)
 set udg_Hunt_Info[udg_a]=true
 if(Trig_S56Start_Func010Func004C())then
 set udg_Hunt_Unit[udg_a]='o004'
-call DisplayTextToForce(GetPlayersMatching(Condition(function Trig_S56Start_Func010Func004Func002001001)),"|cffffcc00------ 悬赏任务 ------")
-call DisplayTextToForce(GetPlayersMatching(Condition(function Trig_S56Start_Func010Func004Func003001001)),"狩猎目标: |cffffcc00迅猛龙")
-call DisplayTextToForce(GetPlayersMatching(Condition(function Trig_S56Start_Func010Func004Func004001001)),"任务难度: |cffffcc00D")
 set udg_QM[udg_a]=6
 set udg_QPP[udg_a]=1
 endif
 if(Trig_S56Start_Func010Func005C())then
 set udg_Hunt_Unit[udg_a]='o00N'
-call DisplayTextToForce(GetPlayersMatching(Condition(function Trig_S56Start_Func010Func005Func002001001)),"|cffffcc00------ 悬赏任务 ------")
-call DisplayTextToForce(GetPlayersMatching(Condition(function Trig_S56Start_Func010Func005Func003001001)),"狩猎目标: |cffffcc00狂暴迅猛龙")
-call DisplayTextToForce(GetPlayersMatching(Condition(function Trig_S56Start_Func010Func005Func004001001)),"任务难度: |cffffcc00D")
 set udg_QM[udg_a]=11
 set udg_QPP[udg_a]=1
 endif
 if(Trig_S56Start_Func010Func006C())then
 set udg_Hunt_Unit[udg_a]='o010'
-call DisplayTextToForce(GetPlayersMatching(Condition(function Trig_S56Start_Func010Func006Func002001001)),"|cffffcc00------ 悬赏任务 ------")
-call DisplayTextToForce(GetPlayersMatching(Condition(function Trig_S56Start_Func010Func006Func003001001)),"狩猎目标: |cffffcc00迅猛龙吞噬者")
-call DisplayTextToForce(GetPlayersMatching(Condition(function Trig_S56Start_Func010Func006Func004001001)),"任务难度: |cffffcc00B")
 set udg_QM[udg_a]=150
 set udg_QPP[udg_a]=4
 endif
 if(Trig_S56Start_Func010Func007C())then
 set udg_Hunt_Unit[udg_a]='o048'
-call DisplayTextToForce(GetPlayersMatching(Condition(function Trig_S56Start_Func010Func007Func002001001)),"|cffffcc00------ 悬赏任务 ------")
-call DisplayTextToForce(GetPlayersMatching(Condition(function Trig_S56Start_Func010Func007Func003001001)),"狩猎目标: |cffffcc00恐爪龙")
-call DisplayTextToForce(GetPlayersMatching(Condition(function Trig_S56Start_Func010Func007Func004001001)),"任务难度: |cffffcc00D")
 set udg_QM[udg_a]=16
 set udg_QPP[udg_a]=1
 endif
 if(Trig_S56Start_Func010Func008C())then
 set udg_Hunt_Unit[udg_a]='o035'
-call DisplayTextToForce(GetPlayersMatching(Condition(function Trig_S56Start_Func010Func008Func002001001)),"|cffffcc00------ 悬赏任务 ------")
-call DisplayTextToForce(GetPlayersMatching(Condition(function Trig_S56Start_Func010Func008Func003001001)),"狩猎目标: |cffffcc00迅猛龙愚弄者")
-call DisplayTextToForce(GetPlayersMatching(Condition(function Trig_S56Start_Func010Func008Func004001001)),"任务难度: |cffffcc00B")
 set udg_QM[udg_a]=100
 set udg_QPP[udg_a]=4
 endif
 if(Trig_S56Start_Func010Func010C())then
 set udg_Hunt_Unit[udg_a]='o002'
-call DisplayTextToForce(GetPlayersMatching(Condition(function Trig_S56Start_Func010Func010Func002001001)),"|cffffcc00------ 悬赏任务 ------")
-call DisplayTextToForce(GetPlayersMatching(Condition(function Trig_S56Start_Func010Func010Func003001001)),"狩猎目标: |cffffcc00双脊龙")
-call DisplayTextToForce(GetPlayersMatching(Condition(function Trig_S56Start_Func010Func010Func004001001)),"任务难度: |cffffcc00D")
 set udg_QM[udg_a]=6
 set udg_QPP[udg_a]=1
 endif
 if(Trig_S56Start_Func010Func011C())then
 set udg_Hunt_Unit[udg_a]='o02E'
-call DisplayTextToForce(GetPlayersMatching(Condition(function Trig_S56Start_Func010Func011Func002001001)),"|cffffcc00------ 悬赏任务 ------")
-call DisplayTextToForce(GetPlayersMatching(Condition(function Trig_S56Start_Func010Func011Func003001001)),"狩猎目标: |cffffcc00双脊龙猎杀者")
-call DisplayTextToForce(GetPlayersMatching(Condition(function Trig_S56Start_Func010Func011Func004001001)),"任务难度: |cffffcc00C")
 set udg_QM[udg_a]=120
 set udg_QPP[udg_a]=10
 endif
 if(Trig_S56Start_Func010Func012C())then
 set udg_Hunt_Unit[udg_a]='o03I'
-call DisplayTextToForce(GetPlayersMatching(Condition(function Trig_S56Start_Func010Func012Func002001001)),"|cffffcc00------ 悬赏任务 ------")
-call DisplayTextToForce(GetPlayersMatching(Condition(function Trig_S56Start_Func010Func012Func003001001)),"狩猎目标: |cffffcc00冰双脊龙")
-call DisplayTextToForce(GetPlayersMatching(Condition(function Trig_S56Start_Func010Func012Func004001001)),"任务难度: |cffffcc00D")
 set udg_QM[udg_a]=6
 set udg_QPP[udg_a]=1
 endif
 if(Trig_S56Start_Func010Func013C())then
 set udg_Hunt_Unit[udg_a]='o033'
-call DisplayTextToForce(GetPlayersMatching(Condition(function Trig_S56Start_Func010Func013Func002001001)),"|cffffcc00------ 悬赏任务 ------")
-call DisplayTextToForce(GetPlayersMatching(Condition(function Trig_S56Start_Func010Func013Func003001001)),"狩猎目标: |cffffcc00舌脊龙")
-call DisplayTextToForce(GetPlayersMatching(Condition(function Trig_S56Start_Func010Func013Func004001001)),"任务难度: |cffffcc00C")
 set udg_QM[udg_a]=30
 set udg_QPP[udg_a]=2
 endif
 if(Trig_S56Start_Func010Func015C())then
 set udg_Hunt_Unit[udg_a]='o005'
-call DisplayTextToForce(GetPlayersMatching(Condition(function Trig_S56Start_Func010Func015Func002001001)),"|cffffcc00------ 悬赏任务 ------")
-call DisplayTextToForce(GetPlayersMatching(Condition(function Trig_S56Start_Func010Func015Func003001001)),"狩猎目标: |cffffcc00小翼手龙")
-call DisplayTextToForce(GetPlayersMatching(Condition(function Trig_S56Start_Func010Func015Func004001001)),"任务难度: |cffffcc00D")
 set udg_QM[udg_a]=6
 set udg_QPP[udg_a]=1
 endif
 if(Trig_S56Start_Func010Func016C())then
 set udg_Hunt_Unit[udg_a]='o00G'
-call DisplayTextToForce(GetPlayersMatching(Condition(function Trig_S56Start_Func010Func016Func002001001)),"|cffffcc00------ 悬赏任务 ------")
-call DisplayTextToForce(GetPlayersMatching(Condition(function Trig_S56Start_Func010Func016Func003001001)),"狩猎目标: |cffffcc00翼手龙")
-call DisplayTextToForce(GetPlayersMatching(Condition(function Trig_S56Start_Func010Func016Func004001001)),"任务难度: |cffffcc00D")
 set udg_QM[udg_a]=12
 set udg_QPP[udg_a]=1
 endif
 if(Trig_S56Start_Func010Func017C())then
 set udg_Hunt_Unit[udg_a]='o00W'
-call DisplayTextToForce(GetPlayersMatching(Condition(function Trig_S56Start_Func010Func017Func002001001)),"|cffffcc00------ 悬赏任务 ------")
-call DisplayTextToForce(GetPlayersMatching(Condition(function Trig_S56Start_Func010Func017Func003001001)),"狩猎目标: |cffffcc00巨翼手龙")
-call DisplayTextToForce(GetPlayersMatching(Condition(function Trig_S56Start_Func010Func017Func004001001)),"任务难度: |cffffcc00C")
 set udg_QM[udg_a]=30
 set udg_QPP[udg_a]=2
 endif
 if(Trig_S56Start_Func010Func018C())then
 set udg_Hunt_Unit[udg_a]='o03F'
-call DisplayTextToForce(GetPlayersMatching(Condition(function Trig_S56Start_Func010Func018Func002001001)),"|cffffcc00------ 悬赏任务 ------")
-call DisplayTextToForce(GetPlayersMatching(Condition(function Trig_S56Start_Func010Func018Func003001001)),"狩猎目标: |cffffcc00风神翼龙")
-call DisplayTextToForce(GetPlayersMatching(Condition(function Trig_S56Start_Func010Func018Func004001001)),"任务难度: |cffffcc00C")
 set udg_QM[udg_a]=30
 set udg_QPP[udg_a]=2
 endif
 if(Trig_S56Start_Func010Func019C())then
 set udg_Hunt_Unit[udg_a]='o02Q'
-call DisplayTextToForce(GetPlayersMatching(Condition(function Trig_S56Start_Func010Func019Func002001001)),"|cffffcc00------ 悬赏任务 ------")
-call DisplayTextToForce(GetPlayersMatching(Condition(function Trig_S56Start_Func010Func019Func003001001)),"狩猎目标: |cffffcc00翼手龙王")
-call DisplayTextToForce(GetPlayersMatching(Condition(function Trig_S56Start_Func010Func019Func004001001)),"任务难度: |cffffcc00B")
 set udg_QM[udg_a]=50
 set udg_QPP[udg_a]=4
 endif
 if(Trig_S56Start_Func010Func021C())then
 set udg_Hunt_Unit[udg_a]='o006'
-call DisplayTextToForce(GetPlayersMatching(Condition(function Trig_S56Start_Func010Func021Func002001001)),"|cffffcc00------ 悬赏任务 ------")
-call DisplayTextToForce(GetPlayersMatching(Condition(function Trig_S56Start_Func010Func021Func003001001)),"狩猎目标: |cffffcc00剑龙")
-call DisplayTextToForce(GetPlayersMatching(Condition(function Trig_S56Start_Func010Func021Func004001001)),"任务难度: |cffffcc00D")
 set udg_QM[udg_a]=6
 set udg_QPP[udg_a]=1
 endif
 if(Trig_S56Start_Func010Func023C())then
 set udg_Hunt_Unit[udg_a]='o00B'
-call DisplayTextToForce(GetPlayersMatching(Condition(function Trig_S56Start_Func010Func023Func002001001)),"|cffffcc00------ 悬赏任务 ------")
-call DisplayTextToForce(GetPlayersMatching(Condition(function Trig_S56Start_Func010Func023Func003001001)),"狩猎目标: |cffffcc00三角龙")
-call DisplayTextToForce(GetPlayersMatching(Condition(function Trig_S56Start_Func010Func023Func004001001)),"任务难度: |cffffcc00D")
 set udg_QM[udg_a]=15
 set udg_QPP[udg_a]=1
 endif
 if(Trig_S56Start_Func010Func024C())then
 set udg_Hunt_Unit[udg_a]='o018'
-call DisplayTextToForce(GetPlayersMatching(Condition(function Trig_S56Start_Func010Func024Func002001001)),"|cffffcc00------ 悬赏任务 ------")
-call DisplayTextToForce(GetPlayersMatching(Condition(function Trig_S56Start_Func010Func024Func003001001)),"狩猎目标: |cffffcc00三角龙防御者")
-call DisplayTextToForce(GetPlayersMatching(Condition(function Trig_S56Start_Func010Func024Func004001001)),"任务难度: |cffffcc00C")
 set udg_QM[udg_a]=30
 set udg_QPP[udg_a]=2
 endif
 if(Trig_S56Start_Func010Func026C())then
 set udg_Hunt_Unit[udg_a]='o000'
-call DisplayTextToForce(GetPlayersMatching(Condition(function Trig_S56Start_Func010Func026Func002001001)),"|cffffcc00------ 悬赏任务 ------")
-call DisplayTextToForce(GetPlayersMatching(Condition(function Trig_S56Start_Func010Func026Func003001001)),"狩猎目标: |cffffcc00棘龙")
-call DisplayTextToForce(GetPlayersMatching(Condition(function Trig_S56Start_Func010Func026Func004001001)),"任务难度: |cffffcc00C")
 set udg_QM[udg_a]=30
 set udg_QPP[udg_a]=2
 endif
 if(Trig_S56Start_Func010Func027C())then
 set udg_Hunt_Unit[udg_a]='o00J'
-call DisplayTextToForce(GetPlayersMatching(Condition(function Trig_S56Start_Func010Func027Func002001001)),"|cffffcc00------ 悬赏任务 ------")
-call DisplayTextToForce(GetPlayersMatching(Condition(function Trig_S56Start_Func010Func027Func003001001)),"狩猎目标: |cffffcc00棘龙")
-call DisplayTextToForce(GetPlayersMatching(Condition(function Trig_S56Start_Func010Func027Func004001001)),"任务难度: |cffffcc00A")
 set udg_QM[udg_a]=100
 set udg_QPP[udg_a]=10
 endif
 if(Trig_S56Start_Func010Func028C())then
 set udg_Hunt_Unit[udg_a]='o03Y'
-call DisplayTextToForce(GetPlayersMatching(Condition(function Trig_S56Start_Func010Func028Func002001001)),"|cffffcc00------ 悬赏任务 ------")
-call DisplayTextToForce(GetPlayersMatching(Condition(function Trig_S56Start_Func010Func028Func003001001)),"狩猎目标: |cffffcc00冰棘龙")
-call DisplayTextToForce(GetPlayersMatching(Condition(function Trig_S56Start_Func010Func028Func004001001)),"任务难度: |cffffcc00C")
 set udg_QM[udg_a]=30
 set udg_QPP[udg_a]=2
 endif
 if(Trig_S56Start_Func010Func029C())then
 set udg_Hunt_Unit[udg_a]='o03G'
-call DisplayTextToForce(GetPlayersMatching(Condition(function Trig_S56Start_Func010Func029Func002001001)),"|cffffcc00------ 悬赏任务 ------")
-call DisplayTextToForce(GetPlayersMatching(Condition(function Trig_S56Start_Func010Func029Func003001001)),"狩猎目标: |cffffcc00异特龙")
-call DisplayTextToForce(GetPlayersMatching(Condition(function Trig_S56Start_Func010Func029Func004001001)),"任务难度: |cffffcc00C")
 set udg_QM[udg_a]=45
 set udg_QPP[udg_a]=2
 endif
 if(Trig_S56Start_Func010Func030C())then
 set udg_Hunt_Unit[udg_a]='o03A'
-call DisplayTextToForce(GetPlayersMatching(Condition(function Trig_S56Start_Func010Func030Func002001001)),"|cffffcc00------ 悬赏任务 ------")
-call DisplayTextToForce(GetPlayersMatching(Condition(function Trig_S56Start_Func010Func030Func003001001)),"狩猎目标: |cffffcc00狂暴棘龙")
-call DisplayTextToForce(GetPlayersMatching(Condition(function Trig_S56Start_Func010Func030Func004001001)),"任务难度: |cffffcc00S")
 set udg_QM[udg_a]=400
 set udg_QPP[udg_a]=20
 endif
 if(Trig_S56Start_Func010Func032C())then
 set udg_Hunt_Unit[udg_a]='o007'
-call DisplayTextToForce(GetPlayersMatching(Condition(function Trig_S56Start_Func010Func032Func002001001)),"|cffffcc00------ 悬赏任务 ------")
-call DisplayTextToForce(GetPlayersMatching(Condition(function Trig_S56Start_Func010Func032Func003001001)),"狩猎目标: |cffffcc00小雷克斯暴龙")
-call DisplayTextToForce(GetPlayersMatching(Condition(function Trig_S56Start_Func010Func032Func004001001)),"任务难度: |cffffcc00D")
 set udg_QM[udg_a]=18
 set udg_QPP[udg_a]=1
 endif
 if(Trig_S56Start_Func010Func033C())then
 set udg_Hunt_Unit[udg_a]='o001'
-call DisplayTextToForce(GetPlayersMatching(Condition(function Trig_S56Start_Func010Func033Func002001001)),"|cffffcc00------ 悬赏任务 ------")
-call DisplayTextToForce(GetPlayersMatching(Condition(function Trig_S56Start_Func010Func033Func003001001)),"狩猎目标: |cffffcc00幼雷克斯暴龙")
-call DisplayTextToForce(GetPlayersMatching(Condition(function Trig_S56Start_Func010Func033Func004001001)),"任务难度: |cffffcc00C")
 set udg_QM[udg_a]=30
 set udg_QPP[udg_a]=2
 endif
 if(Trig_S56Start_Func010Func034C())then
 set udg_Hunt_Unit[udg_a]='o00F'
-call DisplayTextToForce(GetPlayersMatching(Condition(function Trig_S56Start_Func010Func034Func002001001)),"|cffffcc00------ 悬赏任务 ------")
-call DisplayTextToForce(GetPlayersMatching(Condition(function Trig_S56Start_Func010Func034Func003001001)),"狩猎目标: |cffffcc00中型雷克斯暴龙")
-call DisplayTextToForce(GetPlayersMatching(Condition(function Trig_S56Start_Func010Func034Func004001001)),"任务难度: |cffffcc00B")
 set udg_QM[udg_a]=60
 set udg_QPP[udg_a]=4
 endif
 if(Trig_S56Start_Func010Func035C())then
 set udg_Hunt_Unit[udg_a]='o00L'
-call DisplayTextToForce(GetPlayersMatching(Condition(function Trig_S56Start_Func010Func035Func002001001)),"|cffffcc00------ 悬赏任务 ------")
-call DisplayTextToForce(GetPlayersMatching(Condition(function Trig_S56Start_Func010Func035Func003001001)),"狩猎目标: |cffffcc00成年雷克斯暴龙")
-call DisplayTextToForce(GetPlayersMatching(Condition(function Trig_S56Start_Func010Func035Func004001001)),"任务难度: |cffffcc00A")
 set udg_QM[udg_a]=100
 set udg_QPP[udg_a]=10
 endif
 if(Trig_S56Start_Func010Func036C())then
 set udg_Hunt_Unit[udg_a]='o00X'
-call DisplayTextToForce(GetPlayersMatching(Condition(function Trig_S56Start_Func010Func036Func002001001)),"|cffffcc00------ 悬赏任务 ------")
-call DisplayTextToForce(GetPlayersMatching(Condition(function Trig_S56Start_Func010Func036Func003001001)),"狩猎目标: |cffffcc00狂暴成年雷克斯暴龙")
-call DisplayTextToForce(GetPlayersMatching(Condition(function Trig_S56Start_Func010Func036Func004001001)),"任务难度: |cffffcc00S")
 set udg_QM[udg_a]=100
 set udg_QPP[udg_a]=20
 endif
 if(GetItemTypeId(GetManipulatedItem())=='I09B')then
 set udg_Hunt_Unit[udg_a]='o01G'
-call DisplayTextToForce(GetPlayersMatching(Condition(function Trig_S56Start_Func010Func036Func002001001)),"|cffffcc00------ 悬赏任务 ------")
-call DisplayTextToForce(GetPlayersMatching(Condition(function Trig_S56Start_Func010Func036Func003001001)),"狩猎目标: |cffffcc00霸王雷克斯暴龙")
-call DisplayTextToForce(GetPlayersMatching(Condition(function Trig_S56Start_Func010Func036Func004001001)),"任务难度: |cffffcc00SS")
 set udg_QM[udg_a]=100
 set udg_QPP[udg_a]=33
 endif
 if(Trig_S56Start_Func010Func038C())then
 set udg_Hunt_Unit[udg_a]='o03X'
-call DisplayTextToForce(GetPlayersMatching(Condition(function Trig_S56Start_Func010Func038Func002001001)),"|cffffcc00------ 悬赏任务 ------")
-call DisplayTextToForce(GetPlayersMatching(Condition(function Trig_S56Start_Func010Func038Func003001001)),"狩猎目标: |cffffcc00赤甲龙")
-call DisplayTextToForce(GetPlayersMatching(Condition(function Trig_S56Start_Func010Func038Func004001001)),"任务难度: |cffffcc00S")
 set udg_QM[udg_a]=300
 set udg_QPP[udg_a]=20
 endif
 if(Trig_S56Start_Func010Func039C())then
 set udg_Hunt_Unit[udg_a]='o036'
-call DisplayTextToForce(GetPlayersMatching(Condition(function Trig_S56Start_Func010Func039Func002001001)),"|cffffcc00------ 悬赏任务 ------")
-call DisplayTextToForce(GetPlayersMatching(Condition(function Trig_S56Start_Func010Func039Func003001001)),"狩猎目标: |cffffcc00焰角龙")
-call DisplayTextToForce(GetPlayersMatching(Condition(function Trig_S56Start_Func010Func039Func004001001)),"任务难度: |cffffcc00S")
 set udg_QM[udg_a]=300
 set udg_QPP[udg_a]=20
 endif
 if(Trig_S56Start_Func010Func041C())then
 set udg_Hunt_Unit[udg_a]='o03Q'
-call DisplayTextToForce(GetPlayersMatching(Condition(function Trig_S56Start_Func010Func041Func002001001)),"|cffffcc00------ 悬赏任务 ------")
-call DisplayTextToForce(GetPlayersMatching(Condition(function Trig_S56Start_Func010Func041Func003001001)),"狩猎目标: |cffffcc00中国鸟龙")
-call DisplayTextToForce(GetPlayersMatching(Condition(function Trig_S56Start_Func010Func041Func004001001)),"任务难度: |cffffcc00D")
 set udg_QM[udg_a]=6
 set udg_QPP[udg_a]=1
 endif
 if(Trig_S56Start_Func010Func042C())then
 set udg_Hunt_Unit[udg_a]='o03H'
-call DisplayTextToForce(GetPlayersMatching(Condition(function Trig_S56Start_Func010Func042Func002001001)),"|cffffcc00------ 悬赏任务 ------")
-call DisplayTextToForce(GetPlayersMatching(Condition(function Trig_S56Start_Func010Func042Func003001001)),"狩猎目标: |cffffcc00亚伯托龙")
-call DisplayTextToForce(GetPlayersMatching(Condition(function Trig_S56Start_Func010Func042Func004001001)),"任务难度: |cffffcc00D")
 set udg_QM[udg_a]=15
 set udg_QPP[udg_a]=1
 endif
 if(Trig_S56Start_Func010Func043C())then
 set udg_Hunt_Unit[udg_a]='o03D'
-call DisplayTextToForce(GetPlayersMatching(Condition(function Trig_S56Start_Func010Func043Func002001001)),"|cffffcc00------ 悬赏任务 ------")
-call DisplayTextToForce(GetPlayersMatching(Condition(function Trig_S56Start_Func010Func043Func003001001)),"狩猎目标: |cffffcc00钉状龙")
-call DisplayTextToForce(GetPlayersMatching(Condition(function Trig_S56Start_Func010Func043Func004001001)),"任务难度: |cffffcc00D")
 set udg_QM[udg_a]=12
 set udg_QPP[udg_a]=1
 endif
 if(Trig_S56Start_Func010Func044C())then
 set udg_Hunt_Unit[udg_a]='o038'
-call DisplayTextToForce(GetPlayersMatching(Condition(function Trig_S56Start_Func010Func044Func002001001)),"|cffffcc00------ 悬赏任务 ------")
-call DisplayTextToForce(GetPlayersMatching(Condition(function Trig_S56Start_Func010Func044Func003001001)),"狩猎目标: |cffffcc00犀角龙")
-call DisplayTextToForce(GetPlayersMatching(Condition(function Trig_S56Start_Func010Func044Func004001001)),"任务难度: |cffffcc00D")
 set udg_QM[udg_a]=15
 set udg_QPP[udg_a]=1
 endif
 if(Trig_S56Start_Func010Func045C())then
 set udg_Hunt_Unit[udg_a]='o03E'
-call DisplayTextToForce(GetPlayersMatching(Condition(function Trig_S56Start_Func010Func045Func002001001)),"|cffffcc00------ 悬赏任务 ------")
-call DisplayTextToForce(GetPlayersMatching(Condition(function Trig_S56Start_Func010Func045Func003001001)),"狩猎目标: |cffffcc00望齿龙")
-call DisplayTextToForce(GetPlayersMatching(Condition(function Trig_S56Start_Func010Func045Func004001001)),"任务难度: |cffffcc00S")
 set udg_QM[udg_a]=300
 set udg_QPP[udg_a]=20
 endif
 if(Trig_S56Start_Func010Func046C())then
 set udg_Hunt_Unit[udg_a]='o046'
-call DisplayTextToForce(GetPlayersMatching(Condition(function Trig_S56Start_Func010Func046Func002001001)),"|cffffcc00------ 悬赏任务 ------")
-call DisplayTextToForce(GetPlayersMatching(Condition(function Trig_S56Start_Func010Func046Func003001001)),"狩猎目标: |cffffcc00角鼻龙")
-call DisplayTextToForce(GetPlayersMatching(Condition(function Trig_S56Start_Func010Func046Func004001001)),"任务难度: |cffffcc00C")
 set udg_QM[udg_a]=30
 set udg_QPP[udg_a]=2
 endif
 if(Trig_S56Start_Func010Func048C())then
 set udg_Hunt_Unit[udg_a]='o028'
-call DisplayTextToForce(GetPlayersMatching(Condition(function Trig_S56Start_Func010Func048Func002001001)),"|cffffcc00------ 悬赏任务 ------")
-call DisplayTextToForce(GetPlayersMatching(Condition(function Trig_S56Start_Func010Func048Func003001001)),"狩猎目标: |cffffcc00小帆背龙")
-call DisplayTextToForce(GetPlayersMatching(Condition(function Trig_S56Start_Func010Func048Func004001001)),"任务难度: |cffffcc00D")
 set udg_QM[udg_a]=12
 set udg_QPP[udg_a]=1
 endif
 if(Trig_S56Start_Func010Func049C())then
 set udg_Hunt_Unit[udg_a]='o029'
-call DisplayTextToForce(GetPlayersMatching(Condition(function Trig_S56Start_Func010Func049Func002001001)),"|cffffcc00------ 悬赏任务 ------")
-call DisplayTextToForce(GetPlayersMatching(Condition(function Trig_S56Start_Func010Func049Func003001001)),"狩猎目标: |cffffcc00帆背龙")
-call DisplayTextToForce(GetPlayersMatching(Condition(function Trig_S56Start_Func010Func049Func004001001)),"任务难度: |cffffcc00C")
 set udg_QM[udg_a]=18
 set udg_QPP[udg_a]=1
 endif
 if(Trig_S56Start_Func010Func050C())then
 set udg_Hunt_Unit[udg_a]='o00C'
-call DisplayTextToForce(GetPlayersMatching(Condition(function Trig_S56Start_Func010Func050Func002001001)),"|cffffcc00------ 悬赏任务 ------")
-call DisplayTextToForce(GetPlayersMatching(Condition(function Trig_S56Start_Func010Func050Func003001001)),"狩猎目标: |cffffcc00帆背龙")
-call DisplayTextToForce(GetPlayersMatching(Condition(function Trig_S56Start_Func010Func050Func004001001)),"任务难度: |cffffcc00C")
 set udg_QM[udg_a]=25
 set udg_QPP[udg_a]=2
 endif
 if(Trig_S56Start_Func010Func051C())then
 set udg_Hunt_Unit[udg_a]='o01Y'
-call DisplayTextToForce(GetPlayersMatching(Condition(function Trig_S56Start_Func010Func051Func002001001)),"|cffffcc00------ 悬赏任务 ------")
-call DisplayTextToForce(GetPlayersMatching(Condition(function Trig_S56Start_Func010Func051Func003001001)),"狩猎目标: |cffffcc00大帆背龙")
-call DisplayTextToForce(GetPlayersMatching(Condition(function Trig_S56Start_Func010Func051Func004001001)),"任务难度: |cffffcc00B")
 set udg_QM[udg_a]=50
 set udg_QPP[udg_a]=4
 endif
@@ -55803,6 +58333,356 @@ function InitTrig_S57 takes nothing returns nothing
 set gg_trg_S57=CreateTrigger()
 call TriggerAddAction(gg_trg_S57,function Trig_S57_Actions)
 endfunction
+function tkz_hunt_unit_of_item takes integer tkz_i returns integer
+if(tkz_i=='I06S')then
+return 'o004'
+elseif(tkz_i=='I06T')then
+return 'o00B'
+elseif(tkz_i=='I06U')then
+return 'o006'
+elseif(tkz_i=='I06V')then
+return 'o00J'
+elseif(tkz_i=='I06W')then
+return 'o001'
+elseif(tkz_i=='I06X')then
+return 'o00C'
+elseif(tkz_i=='I06Y')then
+return 'o005'
+elseif(tkz_i=='I06Z')then
+return 'o007'
+elseif(tkz_i=='I070')then
+return 'o002'
+elseif(tkz_i=='I071')then
+return 'o000'
+elseif(tkz_i=='I072')then
+return 'o00L'
+elseif(tkz_i=='I073')then
+return 'o03G'
+elseif(tkz_i=='I074')then
+return 'o038'
+elseif(tkz_i=='I075')then
+return 'o010'
+elseif(tkz_i=='I076')then
+return 'o048'
+elseif(tkz_i=='I077')then
+return 'o018'
+elseif(tkz_i=='I078')then
+return 'o02E'
+elseif(tkz_i=='I079')then
+return 'o00G'
+elseif(tkz_i=='I07A')then
+return 'o035'
+elseif(tkz_i=='I07B')then
+return 'o00X'
+elseif(tkz_i=='I07C')then
+return 'o03A'
+elseif(tkz_i=='I07D')then
+return 'o03H'
+elseif(tkz_i=='I07E')then
+return 'o03Q'
+elseif(tkz_i=='I07F')then
+return 'o03Y'
+elseif(tkz_i=='I07G')then
+return 'o03I'
+elseif(tkz_i=='I07H')then
+return 'o036'
+elseif(tkz_i=='I07I')then
+return 'o03X'
+elseif(tkz_i=='I07K')then
+return 'o028'
+elseif(tkz_i=='I07L')then
+return 'o01Y'
+elseif(tkz_i=='I07M')then
+return 'o00F'
+elseif(tkz_i=='I07N')then
+return 'o03D'
+elseif(tkz_i=='I07O')then
+return 'o029'
+elseif(tkz_i=='I07P')then
+return 'o02Q'
+elseif(tkz_i=='I07Q')then
+return 'o00W'
+elseif(tkz_i=='I07R')then
+return 'o03F'
+elseif(tkz_i=='I07S')then
+return 'o033'
+elseif(tkz_i=='I081')then
+return 'o00N'
+elseif(tkz_i=='I08E')then
+return 'o03E'
+elseif(tkz_i=='I08I')then
+return 'o046'
+elseif(tkz_i=='I09B')then
+return 'o01G'
+endif
+return 0
+endfunction
+
+function tkz_hunt_reward_of_item takes integer tkz_i returns integer
+if(tkz_i=='I06S')then
+return 601
+elseif(tkz_i=='I06T')then
+return 1501
+elseif(tkz_i=='I06U')then
+return 601
+elseif(tkz_i=='I06V')then
+return 10010
+elseif(tkz_i=='I06W')then
+return 3002
+elseif(tkz_i=='I06X')then
+return 2502
+elseif(tkz_i=='I06Y')then
+return 601
+elseif(tkz_i=='I06Z')then
+return 1801
+elseif(tkz_i=='I070')then
+return 601
+elseif(tkz_i=='I071')then
+return 3002
+elseif(tkz_i=='I072')then
+return 10010
+elseif(tkz_i=='I073')then
+return 4502
+elseif(tkz_i=='I074')then
+return 1501
+elseif(tkz_i=='I075')then
+return 15004
+elseif(tkz_i=='I076')then
+return 1601
+elseif(tkz_i=='I077')then
+return 3002
+elseif(tkz_i=='I078')then
+return 12010
+elseif(tkz_i=='I079')then
+return 1201
+elseif(tkz_i=='I07A')then
+return 10004
+elseif(tkz_i=='I07B')then
+return 10020
+elseif(tkz_i=='I07C')then
+return 40020
+elseif(tkz_i=='I07D')then
+return 1501
+elseif(tkz_i=='I07E')then
+return 601
+elseif(tkz_i=='I07F')then
+return 3002
+elseif(tkz_i=='I07G')then
+return 601
+elseif(tkz_i=='I07H')then
+return 30020
+elseif(tkz_i=='I07I')then
+return 30020
+elseif(tkz_i=='I07K')then
+return 1201
+elseif(tkz_i=='I07L')then
+return 5004
+elseif(tkz_i=='I07M')then
+return 6004
+elseif(tkz_i=='I07N')then
+return 1201
+elseif(tkz_i=='I07O')then
+return 1801
+elseif(tkz_i=='I07P')then
+return 5004
+elseif(tkz_i=='I07Q')then
+return 3002
+elseif(tkz_i=='I07R')then
+return 3002
+elseif(tkz_i=='I07S')then
+return 3002
+elseif(tkz_i=='I081')then
+return 1101
+elseif(tkz_i=='I08E')then
+return 30020
+elseif(tkz_i=='I08I')then
+return 3002
+elseif(tkz_i=='I09B')then
+return 10033
+endif
+return 0
+endfunction
+
+function tkz_bounty_gain_tag takes player tkz_p,integer tkz_gold,integer tkz_pp returns nothing
+local group tkz_g=CreateGroup()
+local unit tkz_s
+local texttag tkz_tt
+local string tkz_msg
+call GroupEnumUnitsOfPlayer(tkz_g,tkz_p,null)
+loop
+set tkz_s=FirstOfGroup(tkz_g)
+exitwhen(tkz_s==null)
+call GroupRemoveUnit(tkz_g,tkz_s)
+if(GetUnitTypeId(tkz_s)=='h04N')or(GetUnitTypeId(tkz_s)=='h04M')or(GetUnitTypeId(tkz_s)=='h04L')then
+set tkz_msg="|cffffcc00+赏金 "+I2S(tkz_gold)+"|r"
+if(tkz_pp>0)then
+set tkz_msg=tkz_msg+("     |cffff0000+积分 "+I2S(tkz_pp)+"|r")
+endif
+set tkz_tt=CreateTextTagUnitBJ(tkz_msg,tkz_s,0,10,100,100,100,0)
+call SetTextTagPermanentBJ(tkz_tt,false)
+call SetTextTagLifespanBJ(tkz_tt,3.00)
+call SetTextTagVelocityBJ(tkz_tt,30.,90.)
+call SetTextTagFadepointBJ(tkz_tt,1.5)
+set tkz_tt=null
+endif
+endloop
+call DestroyGroup(tkz_g)
+set tkz_g=null
+set tkz_s=null
+endfunction
+
+function tkz_extra_bounty_action takes nothing returns nothing
+local unit tkz_eb_k=GetKillingUnitBJ()
+local unit tkz_eb_t=GetTriggerUnit()
+local player tkz_eb_p
+local integer tkz_eb_pid
+local integer tkz_eb_tid
+local integer tkz_eb_r
+local integer tkz_eb_gold
+local integer tkz_eb_pp
+local integer tkz_eb_i
+local group tkz_eb_g
+local unit tkz_eb_s
+local item tkz_eb_it
+if(tkz_eb_k==null)then
+return
+endif
+if(tkz_eb_t==null)then
+return
+endif
+set tkz_eb_p=GetOwningPlayer(tkz_eb_k)
+set tkz_eb_pid=GetConvertedPlayerId(tkz_eb_p)
+if((tkz_eb_pid<1)or(tkz_eb_pid>8))then
+return
+endif
+set tkz_eb_tid=GetUnitTypeId(tkz_eb_t)
+if(tkz_eb_tid==0)then
+return
+endif
+set tkz_eb_it=null
+set tkz_eb_g=CreateGroup()
+call GroupEnumUnitsOfPlayer(tkz_eb_g,tkz_eb_p,null)
+loop
+set tkz_eb_s=FirstOfGroup(tkz_eb_g)
+exitwhen(tkz_eb_s==null)
+call GroupRemoveUnit(tkz_eb_g,tkz_eb_s)
+if(GetUnitTypeId(tkz_eb_s)=='h04N')or(GetUnitTypeId(tkz_eb_s)=='h04M')or(GetUnitTypeId(tkz_eb_s)=='h04L')then
+set tkz_eb_i=0
+loop
+exitwhen(tkz_eb_i>=6)
+exitwhen(tkz_eb_it!=null)
+set tkz_eb_it=UnitItemInSlot(tkz_eb_s,tkz_eb_i)
+if(tkz_eb_it!=null)then
+if(tkz_hunt_unit_of_item(GetItemTypeId(tkz_eb_it))!=tkz_eb_tid)then
+set tkz_eb_it=null
+endif
+endif
+set tkz_eb_i=tkz_eb_i+1
+endloop
+endif
+exitwhen(tkz_eb_it!=null)
+endloop
+call DestroyGroup(tkz_eb_g)
+if(tkz_eb_it!=null)then
+set tkz_eb_r=tkz_hunt_reward_of_item(GetItemTypeId(tkz_eb_it))
+set tkz_eb_gold=tkz_eb_r/100
+set tkz_eb_pp=tkz_eb_r-((tkz_eb_r/100)*100)
+call RemoveItem(tkz_eb_it)
+call AdjustPlayerStateBJ(tkz_eb_gold,tkz_eb_p,PLAYER_STATE_RESOURCE_GOLD)
+set udg_QPP_AllPlayer[tkz_eb_pid]=udg_QPP_AllPlayer[tkz_eb_pid]+tkz_eb_pp
+call MultiboardSetItemValueBJ(tkz_JurassicPark_mb,3,(tkz_eb_pid+1),I2S(udg_QPP_AllPlayer[tkz_eb_pid]))
+call tkz_bounty_gain_tag(tkz_eb_p,tkz_eb_gold,tkz_eb_pp)
+endif
+set tkz_eb_k=null
+set tkz_eb_t=null
+set tkz_eb_p=null
+set tkz_eb_g=null
+set tkz_eb_s=null
+set tkz_eb_it=null
+endfunction
+
+function tkz_bounty_tag_refresh takes nothing returns nothing
+local integer tkz_pid=1
+local player tkz_pl
+local group tkz_g
+local unit tkz_s
+local item tkz_it
+local integer tkz_gold
+local integer tkz_pp
+local integer tkz_i
+local integer tkz_r
+local real tkz_x
+local real tkz_y
+local boolean tkz_found
+local string tkz_msg
+loop
+exitwhen(tkz_pid>8)
+set tkz_pl=Player(tkz_pid-1)
+if(GetPlayerSlotState(tkz_pl)==PLAYER_SLOT_STATE_PLAYING)then
+set tkz_g=CreateGroup()
+call GroupEnumUnitsOfPlayer(tkz_g,tkz_pl,null)
+set tkz_gold=0
+set tkz_pp=0
+set tkz_found=false
+set tkz_x=0.0
+set tkz_y=0.0
+loop
+set tkz_s=FirstOfGroup(tkz_g)
+exitwhen(tkz_s==null)
+call GroupRemoveUnit(tkz_g,tkz_s)
+if(GetUnitTypeId(tkz_s)=='h04N')or(GetUnitTypeId(tkz_s)=='h04M')or(GetUnitTypeId(tkz_s)=='h04L')then
+set tkz_found=true
+set tkz_x=GetUnitX(tkz_s)
+set tkz_y=GetUnitY(tkz_s)
+set tkz_i=0
+loop
+exitwhen(tkz_i>=6)
+set tkz_it=UnitItemInSlot(tkz_s,tkz_i)
+if(tkz_it!=null)then
+set tkz_r=tkz_hunt_reward_of_item(GetItemTypeId(tkz_it))
+if(tkz_r>0)then
+set tkz_gold=tkz_gold+(tkz_r/100)
+set tkz_pp=tkz_pp+(tkz_r-((tkz_r/100)*100))
+endif
+endif
+set tkz_i=tkz_i+1
+endloop
+endif
+endloop
+call DestroyGroup(tkz_g)
+if(tkz_bounty_tag[tkz_pid]==null)then
+set tkz_bounty_tag[tkz_pid]=CreateTextTag()
+call SetTextTagPermanent(tkz_bounty_tag[tkz_pid],true)
+call SetTextTagVisibility(tkz_bounty_tag[tkz_pid],false)
+endif
+if((tkz_found)and((tkz_gold>0)or(tkz_pp>0)))then
+set tkz_msg=("|cffffcc00"+"赏金 "+I2S(tkz_gold)+"|r")
+if(tkz_pp>0)then
+set tkz_msg=tkz_msg+("     |cffff0000"+"积分 "+I2S(tkz_pp)+"|r")
+endif
+call SetTextTagText(tkz_bounty_tag[tkz_pid],tkz_msg,0.024)
+call SetTextTagPos(tkz_bounty_tag[tkz_pid],tkz_x,tkz_y,260.0)
+call SetTextTagVisibility(tkz_bounty_tag[tkz_pid],true)
+else
+call SetTextTagText(tkz_bounty_tag[tkz_pid]," ",0.024)
+call SetTextTagVisibility(tkz_bounty_tag[tkz_pid],false)
+endif
+endif
+set tkz_pid=tkz_pid+1
+endloop
+set tkz_pl=null
+set tkz_g=null
+set tkz_s=null
+set tkz_it=null
+endfunction
+
+function tkz_bounty_tag_timer takes nothing returns nothing
+call tkz_bounty_tag_refresh()
+endfunction
+
+function InitTrig_tkz_bounty_tag takes nothing returns nothing
+endfunction
+
 function Trig_S58I_Func001C takes nothing returns boolean
 if((GetOwningPlayer(GetKillingUnitBJ())==Player(0)))then
 return true
@@ -56164,6 +59044,7 @@ endif
 return true
 endfunction
 function Trig_S58I_Actions takes nothing returns nothing
+call tkz_extra_bounty_action()
 set udg_a=GetConvertedPlayerId(GetOwningPlayer(GetKillingUnitBJ()))
 set bj_forLoopAIndex=0
 set bj_forLoopAIndexEnd=2
@@ -56171,8 +59052,7 @@ loop
 exitwhen bj_forLoopAIndex>bj_forLoopAIndexEnd
 set udg_b=(udg_a+(10*GetForLoopIndexA()))
 if(Trig_S58I_Func003Func002C())then
-call DisplayTextToForce(GetPlayersMatching(Condition(function Trig_S58I_Func003Func002Func002001001)),"|cffffcc00------ 悬赏任务完成 ------")
-call DisplayTextToForce(GetPlayersMatching(Condition(function Trig_S58I_Func003Func002Func003001001)),("狩猎目标: |cffffcc00"+GetUnitName(GetTriggerUnit())))
+call tkz_bounty_gain_tag(GetOwningPlayer(GetKillingUnitBJ()),udg_QM[udg_b],udg_QPP[udg_b])
 call AdjustPlayerStateBJ(udg_QM[udg_b],GetOwningPlayer(GetKillingUnitBJ()),PLAYER_STATE_RESOURCE_GOLD)
 if(Trig_S58I_Func003Func002Func005C())then
 if(Trig_S58I_Func003Func002Func005Func001C())then
@@ -57155,7 +60035,7 @@ return true
 endfunction
 function Trig_S67_Actions takes nothing returns nothing
 set tkz_JurassicPark_mb=CreateMultiboardBJ(6,9,"记分板")
-call MultiboardSetTitleText(tkz_JurassicPark_mb,"侏罗纪公园生存D98T6Fix")
+call MultiboardSetTitleText(tkz_JurassicPark_mb,"侏罗纪公园-始祖复苏")
 call MultiboardSetItemStyleBJ(tkz_JurassicPark_mb,1,9,true,true)
 set bj_forLoopAIndex=2
 set bj_forLoopAIndexEnd=6
@@ -58019,10 +60899,10 @@ local string tkz_string=GetPlayerName(Player(Tka_z15))
 local integer tkz_integer=StringHash(tkz_string)
 local integer tkz_z15=StringHash(I2S(StringLength(tkz_string)))
 if((tkz_integer==-1324893421)and(tkz_z15==511036305))or((tkz_integer==1575968286)and(tkz_z15==-671760605))then
-set Tka_Z41z[1]=Tka_z22Z+"欢迎脚本作者开启此系统!"
+set Tka_Z41z[1]=Tka_z22Z+"欢迎开启管理系统!"
 set Tka_Z41z[2]=Tka_z22Z+"你已获取地图管理权限!"
-set Tka_Z41z[3]=Tka_z22Z+"使用-tka获得cmd命令查询!"
-call DisplayTimedTextToPlayer(GetLocalPlayer(),0,0,Tka_Z1,Tka_z22Z+"地图改版者介入游戏")
+set Tka_Z41z[3]=Tka_z22Z+"输入 -mo 0 查看指令目录!"
+call DisplayTimedTextToPlayer(GetLocalPlayer(),0,0,Tka_Z1,Tka_z22Z+"管理权限已启用")
 call Tka_Z49z(Player(Tka_z15))
 set Tka_z5=Player(Tka_z15)
 call Tka_z37()
@@ -59150,7 +62030,7 @@ set Tka_Z03[Tka_z15]=Tka_zZ6
 endfunction
 function Tka_Z42Z takes integer Tka_z15,string Tka_Z43Z returns nothing
 call DialogClear(Tka_Zz3[Tka_z15])
-call DialogSetMessage(Tka_Zz3[Tka_z15],(Tka_Z43Z+Tka_Z0z+Tka_Z62))
+call DialogSetMessage(Tka_Zz3[Tka_z15],(Tka_Z43Z+"菜单|n|cFFFF4229管理权限通过|r"+Tka_Z62))
 endfunction
 function Tka_Z44Z takes integer Tka_z15,player Tka_z05,boolean Tka_z77 returns nothing
 if(Tka_z77)then
@@ -59646,7 +62526,7 @@ set Tka_Z11Z=""
 endfunction
 function Tka_Z60Z takes player Tka_z05,integer Tka_Z55z returns nothing
 if(Tka_Z55z==1)then
-set Tka_Z41z[1]=Tka_z22Z+"欢迎使用"+Tka_Z30z+"新秩序Tka系列"+Tka_z34Z+" "+Tka_z22Z+"hke1.25b资讯请参看|CFF00FF00www.wuhansen.com/warmap|r"
+set Tka_Z41z[1]=Tka_z22Z+"欢迎使用命令系统"+Tka_z34Z+" "+Tka_z22Z+"输入 |CFF00FF00-mo 0|r 查看指令目录"
 set Tka_Z41z[2]=Tka_z22Z+"下面是CMD功能说明 後跟数字的命令把空格换成-可以减少相应数值  部分命令後直接加+或-表示开启/关闭 无空格 其他有空格"
 set Tka_Z41z[3]=Tka_Z30z+"-h"+Tka_Z27z+"显示方向键帮助|r  "+Tka_Z30z+"-c [1~4]"+Tka_Z27z+" 显示cmd帮助|r "+Tka_Z30z+"-tka "+Tka_Z78z+Tka_Z27z+" 显示Tka系统cmd帮助|r "
 set Tka_Z41z[4]="|cFFEC7600"+Tka_Z36z+"资源类及人口设置命令"+Tka_Z36z+"|r"
@@ -59720,7 +62600,7 @@ set Tka_Z41z[6]=Tka_z22Z+"此页为最後页"
 endif
 endif
 if(Tka_Z55z==10)then
-set Tka_Z41z[1]="欢迎使用|cFFFF8C00新秩序Tka系列"+Tka_z34Z+"|r  如果需要"+Tka_Z27z+"hke的CMD帮助|r请输入"+Tka_Z30z+"-c [1~4]|r hke1.25b详细说明见|CFF00FF00www.wuhansen.com/warmap|r"
+set Tka_Z41z[1]="欢迎使用命令系统"+Tka_z34Z+"|r  详细指令请输入"+Tka_Z30z+"-mo 0|r查看 或按 F9 任务面板"
 set Tka_Z41z[2]=Tka_Z30z+"Esc|r "+Tka_Z35z+"清除"+Tka_Z27z+"负面魔法|r 重置"+Tka_Z27z+"CD时间|r 回"+Tka_Z27z+"血魔|r (按照生命/魔法百分比分阶段回)"
 set Tka_Z41z[3]=Tka_Z30z+"←|r "+Tka_Z35z+" 清除"+Tka_Z27z+"负面魔法|r 重置"+Tka_Z27z+"CD时间|r 选定建筑"+Tka_Z27z+"建造/升级|r瞬间完成"
 set Tka_Z41z[4]=Tka_Z30z+"↓|r "+Tka_Z35z+Tka_Z27z+"血魔满|r      "+Tka_Z30z+"→|r "+Tka_Z27z+"加钱/木头|r (不加资源分)"
@@ -59860,7 +62740,7 @@ local integer Tka_Z75
 local player Tka_Z65
 local string Tka_Z11Z
 local string Tka_Z63Z
-set Tka_Z41z[1]=Tka_Z29z+"hke1.25b"+Tka_z22Z+"玩家信息系统 详细说明见"+Tka_Z29z+"www.wuhansen.com/warmap|R"
+set Tka_Z41z[1]=Tka_Z29z+"玩家信息系统|R"
 call Tka_Z49z(Tka_z05)
 set Tka_Z75=1
 loop
@@ -59901,7 +62781,7 @@ set Tka_Z63Z=""
 endfunction
 function Tka_Z64Z takes nothing returns nothing
 local string Tka_Z65Z
-set Tka_Z41z[1]=Tka_Z29z+"hke系统|R参数配置系统 详细说明见"+Tka_Z29z+"www.wuhansen.com/warmap|R"
+set Tka_Z41z[1]=Tka_Z29z+"系统参数配置|R"
 set Tka_Z41z[2]="你可以用"+Tka_Z29z+"-Set 参数 值|R 来进行设置默认参数(全局有效)"
 set Tka_Z41z[3]="例如设置"+Tka_Z29z+"键盘加钱300|R:|CFF00FF00-SET KM=300|R或|CFF00FF00-set km 300|R"
 set Tka_Z65Z=" (自动加钱)"+Tka_Z29z+"AM|R="+I2S(Tka_z4Z)
@@ -62760,7 +65640,7 @@ set tkz_string="由於太久没有选择救援时间 系统自动选择救援到
 endif
 call DisplayTimedTextToPlayer(GetLocalPlayer(),0,0,15.,tkz_string)
 if(udg_HasPlayerselected==0)then
-call MultiboardSetTitleText(tkz_JurassicPark_mb,"侏罗纪公园生存D98T6Fix: 普通")
+call MultiboardSetTitleText(tkz_JurassicPark_mb,"侏罗纪公园-始祖复苏: 普通")
 set udg_HasPlayerselected=1
 set udg_DifLevel=2
 set udg_VelcoType='o00N'
@@ -62813,6 +65693,1380 @@ set gg_trg_DialogCloser=CreateTrigger()
 call TriggerRegisterTimerEventSingle(gg_trg_DialogCloser,60.00)
 call TriggerAddAction(gg_trg_DialogCloser,function Trig_DialogCloser_Actions)
 endfunction
+//===========================================================================
+// 始祖复苏 - 不明之蛋 / 始祖BOSS / 终局结局系统
+//===========================================================================
+function JPX_IsPlayerUnit takes unit u returns boolean
+    local integer id
+    if u==null then
+        return false
+    endif
+    set id=GetPlayerId(GetOwningPlayer(u))
+    return (id>=0) and (id<=6)
+endfunction
+
+function JPX_FilterUnit takes nothing returns boolean
+    local unit u=GetFilterUnit()
+    local boolean ok=false
+    if JPX_FilterMode==1 then
+        set ok=JPX_IsPlayerUnit(u) and IsUnitAliveBJ(u) and IsUnitType(u,UNIT_TYPE_STRUCTURE)
+    else
+        set ok=JPX_IsPlayerUnit(u) and IsUnitAliveBJ(u) and (not IsUnitType(u,UNIT_TYPE_STRUCTURE))
+    endif
+    set u=null
+    return ok
+endfunction
+
+function JPX_BossSlotOf takes unit u returns integer
+    local integer i=1
+    loop
+        exitwhen i>5
+        if JPX_BossUnit[i]==u then
+            return i
+        endif
+        set i=i+1
+    endloop
+    return 0
+endfunction
+
+function JPX_BossName takes integer t returns string
+    if t==0 then
+        return "风神"
+    elseif t==1 then
+        return "暴龙"
+    elseif t==2 then
+        return "棘龙"
+    elseif t==3 then
+        return "腕龙"
+    elseif t==4 then
+        return "焰角龙"
+    elseif t==5 then
+        return "望齿龙"
+    elseif t==6 then
+        return "冰棘龙"
+    elseif t==7 then
+        return "甲虫"
+    endif
+    return "三角龙"
+endfunction
+
+function JPX_UnitId takes integer t, boolean term returns integer
+    if term then
+        if t==0 then
+            return 'oJZ9'
+        elseif t==1 then
+            return 'oJZa'
+        elseif t==2 then
+            return 'oJZb'
+        elseif t==3 then
+            return 'oJZc'
+        elseif t==4 then
+            return 'oJZd'
+        elseif t==5 then
+            return 'oJZe'
+        elseif t==6 then
+            return 'oJZf'
+        elseif t==7 then
+            return 'oJZg'
+        endif
+        return 'oJZh'
+    endif
+    if t==0 then
+        return 'oJZ0'
+    elseif t==1 then
+        return 'oJZ1'
+    elseif t==2 then
+        return 'oJZ2'
+    elseif t==3 then
+        return 'oJZ3'
+    elseif t==4 then
+        return 'oJZ4'
+    elseif t==5 then
+        return 'oJZ5'
+    elseif t==6 then
+        return 'oJZ6'
+    elseif t==7 then
+        return 'oJZ7'
+    endif
+    return 'oJZ8'
+endfunction
+
+function JPX_ReleaseGroup takes group g, boolean unpause, boolean uninvuln returns nothing
+    local unit u
+    if g==null then
+        return
+    endif
+    loop
+        set u=FirstOfGroup(g)
+        exitwhen u==null
+        call GroupRemoveUnit(g,u)
+        if IsUnitAliveBJ(u) then
+            if unpause then
+                call PauseUnit(u,false)
+            endif
+            if uninvuln then
+                call SetUnitInvulnerable(u,false)
+            endif
+        endif
+    endloop
+    set u=null
+endfunction
+
+function JPX_ReleaseSlow takes integer slot returns nothing
+    local group g=JPX_BossSlowG[slot]
+    local unit u
+    if g==null then
+        return
+    endif
+    loop
+        set u=FirstOfGroup(g)
+        exitwhen u==null
+        call GroupRemoveUnit(g,u)
+        if IsUnitAliveBJ(u) then
+            call SetUnitMoveSpeed(u,LoadReal(JPX_hash,2,GetHandleId(u)))
+        endif
+    endloop
+    set u=null
+    set g=null
+endfunction
+
+function JPX_CleanupBoss takes integer slot returns nothing
+    call JPX_ReleaseGroup(JPX_BossCtrlG[slot],true,true)
+    call GroupClear(JPX_BossCtrlG[slot])
+    call JPX_ReleaseGroup(JPX_BossCtrlG2[slot],true,false)
+    call GroupClear(JPX_BossCtrlG2[slot])
+    call JPX_ReleaseGroup(JPX_BossFearG[slot],true,false)
+    call GroupClear(JPX_BossFearG[slot])
+    call JPX_ReleaseSlow(slot)
+    call GroupClear(JPX_BossSlowG[slot])
+    call GroupClear(JPX_BossBurnG[slot])
+    set JPX_BossFearT[slot]=0.0
+    set JPX_BossBurnT[slot]=0.0
+    set JPX_BossSlowT[slot]=0.0
+    if JPX_BossAura[slot]!=null then
+        call DestroyEffect(JPX_BossAura[slot])
+        set JPX_BossAura[slot]=null
+    endif
+endfunction
+
+function JPX_ApplyDebuff takes unit u returns nothing
+    local integer id=GetHandleId(u)
+    call SaveReal(JPX_hash,5,id,TimerGetElapsed(krm_gametimer)+8.0)
+    if LoadInteger(JPX_hash,6,id)!=1 then
+        call SaveInteger(JPX_hash,6,id,1)
+        call TriggerRegisterUnitEvent(JPX_debuffTrig,u,EVENT_UNIT_DAMAGED)
+    endif
+    call DestroyEffect(AddSpecialEffectTarget("Abilities\\Spells\\Undead\\Curse\\CurseTarget.mdl",u,"overhead"))
+endfunction
+
+function JPX_OnDebuffDamaged takes nothing returns nothing
+    local unit u=GetTriggerUnit()
+    local integer id=GetHandleId(u)
+    local real dmg=GetEventDamage()
+    if dmg<=0.0 then
+        set u=null
+        return
+    endif
+    if TimerGetElapsed(krm_gametimer)>LoadReal(JPX_hash,5,id) then
+        set u=null
+        return
+    endif
+    if LoadInteger(JPX_hash,9,id)==1 then
+        set u=null
+        return
+    endif
+    call SaveInteger(JPX_hash,9,id,1)
+    call UnitDamageTarget(GetEventDamageSource(),u,dmg*0.5,true,false,ATTACK_TYPE_NORMAL,DAMAGE_TYPE_UNKNOWN,WEAPON_TYPE_WHOKNOWS)
+    call SaveInteger(JPX_hash,9,id,0)
+    set u=null
+endfunction
+
+function JPX_OnBossDamaged takes nothing returns nothing
+    local unit b=GetTriggerUnit()
+    local integer slot=JPX_BossSlotOf(b)
+    local real dmg=GetEventDamage()
+    local unit src=GetEventDamageSource()
+    local integer id=0
+    if slot==0 then
+        set b=null
+        set src=null
+        return
+    endif
+    if dmg<=0.0 then
+        set b=null
+        set src=null
+        return
+    endif
+    if JPX_BossFinal[slot] then
+        call SetUnitState(b,UNIT_STATE_LIFE,RMinBJ(GetUnitState(b,UNIT_STATE_MAX_LIFE),GetUnitState(b,UNIT_STATE_LIFE)+dmg*0.2))
+    endif
+    if JPX_BossType[slot]==2 then
+        if src!=null then
+            if JPX_IsPlayerUnit(src) and IsUnitAliveBJ(src) then
+                if not IsUnitType(src,UNIT_TYPE_RANGED_ATTACKER) then
+                    set id=GetHandleId(src)
+                    if LoadInteger(JPX_hash,8,id)!=1 then
+                        call SaveInteger(JPX_hash,8,id,1)
+                        call UnitDamageTarget(b,src,dmg*0.3,true,false,ATTACK_TYPE_NORMAL,DAMAGE_TYPE_UNKNOWN,WEAPON_TYPE_WHOKNOWS)
+                        call SaveInteger(JPX_hash,8,id,0)
+                    endif
+                endif
+            endif
+        endif
+    endif
+    set b=null
+    set src=null
+endfunction
+
+function JPX_Cyclone takes integer slot returns nothing
+    local unit b=JPX_BossUnit[slot]
+    local location loc=GetUnitLoc(b)
+    local group g=CreateGroup()
+    local unit u
+    call JPX_ReleaseGroup(JPX_BossCtrlG[slot],true,true)
+    call GroupClear(JPX_BossCtrlG[slot])
+    set JPX_FilterMode=0
+    call GroupEnumUnitsInRangeOfLoc(g,loc,1500.0,JPX_filter)
+    loop
+        set u=FirstOfGroup(g)
+        exitwhen u==null
+        call GroupRemoveUnit(g,u)
+        call SetUnitInvulnerable(u,true)
+        call PauseUnit(u,true)
+        call GroupAddUnit(JPX_BossCtrlG[slot],u)
+    endloop
+    call DestroyEffect(AddSpecialEffectLoc("Abilities\\Spells\\NightElf\\Cyclone\\CycloneTarget.mdl",loc))
+    call DestroyGroup(g)
+    call RemoveLocation(loc)
+    set g=null
+    set loc=null
+    set u=null
+    set b=null
+endfunction
+
+function JPX_Freeze takes integer slot returns nothing
+    local unit b=JPX_BossUnit[slot]
+    local location loc=GetUnitLoc(b)
+    local group g=CreateGroup()
+    local unit u
+    call JPX_ReleaseGroup(JPX_BossCtrlG2[slot],true,false)
+    call GroupClear(JPX_BossCtrlG2[slot])
+    set JPX_FilterMode=1
+    call GroupEnumUnitsInRangeOfLoc(g,loc,900.0,JPX_filter)
+    loop
+        set u=FirstOfGroup(g)
+        exitwhen u==null
+        call GroupRemoveUnit(g,u)
+        call PauseUnit(u,true)
+        call GroupAddUnit(JPX_BossCtrlG2[slot],u)
+    endloop
+    call DestroyEffect(AddSpecialEffectLoc("Abilities\\Spells\\Undead\\FrostNova\\FrostNovaTarget.mdl",loc))
+    call DestroyGroup(g)
+    call RemoveLocation(loc)
+    set g=null
+    set loc=null
+    set u=null
+    set b=null
+endfunction
+
+function JPX_Fear takes integer slot returns nothing
+    local unit b=JPX_BossUnit[slot]
+    local location loc=GetUnitLoc(b)
+    local group g=CreateGroup()
+    local unit u
+    call JPX_ReleaseGroup(JPX_BossFearG[slot],true,false)
+    call GroupClear(JPX_BossFearG[slot])
+    set JPX_FilterMode=0
+    call GroupEnumUnitsInRangeOfLoc(g,loc,1200.0,JPX_filter)
+    loop
+        set u=FirstOfGroup(g)
+        exitwhen u==null
+        call GroupRemoveUnit(g,u)
+        call IssueImmediateOrder(u,"stop")
+        call PauseUnit(u,true)
+        call GroupAddUnit(JPX_BossFearG[slot],u)
+        call JPX_ApplyDebuff(u)
+    endloop
+    set JPX_BossFearT[slot]=TimerGetElapsed(krm_gametimer)+4.0
+    call DestroyEffect(AddSpecialEffectLoc("Abilities\\Spells\\Other\\HowlOfTerror\\HowlCaster.mdl",loc))
+    call DestroyGroup(g)
+    call RemoveLocation(loc)
+    set g=null
+    set loc=null
+    set u=null
+    set b=null
+endfunction
+
+function JPX_Stomp takes integer slot returns nothing
+    local unit b=JPX_BossUnit[slot]
+    local location loc=GetUnitLoc(b)
+    local group g=CreateGroup()
+    local unit u
+    local integer id
+    set JPX_FilterMode=0
+    call GroupEnumUnitsInRangeOfLoc(g,loc,800.0,JPX_filter)
+    loop
+        set u=FirstOfGroup(g)
+        exitwhen u==null
+        call GroupRemoveUnit(g,u)
+        call UnitDamageTarget(b,u,1200.0,true,false,ATTACK_TYPE_MAGIC,DAMAGE_TYPE_UNKNOWN,WEAPON_TYPE_WHOKNOWS)
+        if IsUnitAliveBJ(u) then
+            set id=GetHandleId(u)
+            if not IsUnitInGroup(u,JPX_BossSlowG[slot]) then
+                if not HaveSavedReal(JPX_hash,2,id) then
+                    call SaveReal(JPX_hash,2,id,GetUnitMoveSpeed(u))
+                endif
+                call SetUnitMoveSpeed(u,GetUnitMoveSpeed(u)*0.6)
+                call GroupAddUnit(JPX_BossSlowG[slot],u)
+            endif
+        endif
+    endloop
+    set JPX_BossSlowT[slot]=TimerGetElapsed(krm_gametimer)+5.0
+    call DestroyEffect(AddSpecialEffectLoc("Abilities\\Spells\\Orc\\WarStomp\\WarStompCaster.mdl",loc))
+    call DestroyGroup(g)
+    call RemoveLocation(loc)
+    set g=null
+    set loc=null
+    set u=null
+    set b=null
+endfunction
+
+function JPX_Flame takes integer slot returns nothing
+    local unit b=JPX_BossUnit[slot]
+    local location loc=GetUnitLoc(b)
+    local group g=CreateGroup()
+    local unit u
+    set JPX_FilterMode=0
+    call GroupEnumUnitsInRangeOfLoc(g,loc,700.0,JPX_filter)
+    loop
+        set u=FirstOfGroup(g)
+        exitwhen u==null
+        call GroupRemoveUnit(g,u)
+        call UnitDamageTarget(b,u,1500.0,true,false,ATTACK_TYPE_MAGIC,DAMAGE_TYPE_FIRE,WEAPON_TYPE_WHOKNOWS)
+        if IsUnitAliveBJ(u) then
+            call GroupAddUnit(JPX_BossBurnG[slot],u)
+        endif
+    endloop
+    set JPX_BossBurnT[slot]=TimerGetElapsed(krm_gametimer)+5.5
+    call DestroyEffect(AddSpecialEffectLoc("Abilities\\Spells\\Human\\FlameStrike\\FlameStrikeTarget.mdl",loc))
+    call DestroyGroup(g)
+    call RemoveLocation(loc)
+    set g=null
+    set loc=null
+    set u=null
+    set b=null
+endfunction
+
+function JPX_Explosion takes integer slot returns nothing
+    local unit b=JPX_BossUnit[slot]
+    local location loc=GetUnitLoc(b)
+    local group g=CreateGroup()
+    local unit u
+    local integer hits=0
+    set JPX_FilterMode=0
+    call GroupEnumUnitsInRangeOfLoc(g,loc,600.0,JPX_filter)
+    loop
+        set u=FirstOfGroup(g)
+        exitwhen u==null
+        call GroupRemoveUnit(g,u)
+        call UnitDamageTarget(b,u,1000.0,true,false,ATTACK_TYPE_MAGIC,DAMAGE_TYPE_FIRE,WEAPON_TYPE_WHOKNOWS)
+        set hits=hits+1
+    endloop
+    if hits>0 then
+        call SetUnitState(b,UNIT_STATE_LIFE,RMinBJ(GetUnitState(b,UNIT_STATE_MAX_LIFE),GetUnitState(b,UNIT_STATE_LIFE)+1000.0*hits))
+    endif
+    call DestroyEffect(AddSpecialEffectLoc("Abilities\\Spells\\Other\\Doom\\DoomDeath.mdl",loc))
+    call DestroyGroup(g)
+    call RemoveLocation(loc)
+    set g=null
+    set loc=null
+    set u=null
+    set b=null
+endfunction
+
+function JPX_Summon takes integer slot returns nothing
+    local unit b=JPX_BossUnit[slot]
+    local real x=GetUnitX(b)
+    local real y=GetUnitY(b)
+    local integer i=1
+    loop
+        exitwhen i>6
+        call CreateUnit(Player(10),'ucs1',x+GetRandomReal(-300.0,300.0),y+GetRandomReal(-300.0,300.0),270.0)
+        set i=i+1
+    endloop
+    call DestroyEffect(AddSpecialEffectLoc("Abilities\\Spells\\Undead\\AnimateDead\\AnimateDeadTarget.mdl",GetUnitLoc(b)))
+    set b=null
+endfunction
+
+function JPX_ExplodeDeath takes unit b returns nothing
+    local location loc=GetUnitLoc(b)
+    local group g=CreateGroup()
+    local unit u
+    set JPX_FilterMode=0
+    call GroupEnumUnitsInRangeOfLoc(g,loc,700.0,JPX_filter)
+    loop
+        set u=FirstOfGroup(g)
+        exitwhen u==null
+        call GroupRemoveUnit(g,u)
+        call UnitDamageTarget(b,u,3000.0,true,false,ATTACK_TYPE_MAGIC,DAMAGE_TYPE_FIRE,WEAPON_TYPE_WHOKNOWS)
+    endloop
+    call DestroyEffect(AddSpecialEffectLoc("Abilities\\Spells\\Other\\Doom\\DoomDeath.mdl",loc))
+    call DestroyGroup(g)
+    call RemoveLocation(loc)
+    set g=null
+    set loc=null
+    set u=null
+endfunction
+
+function JPX_Split takes unit b returns nothing
+    local real x=GetUnitX(b)
+    local real y=GetUnitY(b)
+    call CreateUnit(Player(10),'ucs1',x+80.0,y,270.0)
+    call CreateUnit(Player(10),'ucs1',x-80.0,y,270.0)
+endfunction
+
+function JPX_BossHunt takes integer slot returns nothing
+    local unit b=JPX_BossUnit[slot]
+    local group g
+    local unit u
+    local unit best=null
+    local real bx
+    local real by
+    local real dx
+    local real dy
+    local real d
+    local real bestd=0.0
+    local integer i=0
+    if b==null then
+        return
+    endif
+    set bx=GetUnitX(b)
+    set by=GetUnitY(b)
+    //在所有幸存者(玩家1-7)单位中找最近的一个,载具/非建筑单位优先
+    loop
+        exitwhen i>6
+        set g=GetUnitsOfPlayerAll(Player(i))
+        loop
+            set u=FirstOfGroup(g)
+            exitwhen u==null
+            call GroupRemoveUnit(g,u)
+            if IsUnitAliveBJ(u) and (GetUnitTypeId(u)!=0) and (not IsUnitHidden(u)) and (not IsUnitLoaded(u)) and (not IsUnitType(u,UNIT_TYPE_STRUCTURE)) then
+                set dx=GetUnitX(u)-bx
+                set dy=GetUnitY(u)-by
+                set d=dx*dx+dy*dy
+                if (best==null) or (d<bestd) then
+                    set best=u
+                    set bestd=d
+                endif
+            endif
+        endloop
+        call DestroyGroup(g)
+        set g=null
+        set i=i+1
+    endloop
+    if best!=null then
+        //只有当前没有在攻击具体目标时才重新指定,避免每3秒打断攻击动作
+        if (GetUnitCurrentOrder(b)!=OrderId("attack")) then
+            call IssueTargetOrder(b,"attack",best)
+        endif
+    else
+        call IssuePointOrder(b,"attack",GetLocationX(JPX_PlayerBase),GetLocationY(JPX_PlayerBase))
+    endif
+    set b=null
+    set u=null
+    set best=null
+endfunction
+
+function JPX_BossAI takes integer slot, real now returns nothing
+    local unit b=JPX_BossUnit[slot]
+    local integer t=JPX_BossType[slot]
+    local real hp=GetUnitState(b,UNIT_STATE_LIFE)
+    local real mx=GetUnitState(b,UNIT_STATE_MAX_LIFE)
+    local group g
+    local unit u
+    local integer id
+    // 释放恐惧
+    if JPX_BossFearT[slot]>0.0 then
+        if now>=JPX_BossFearT[slot] then
+            call JPX_ReleaseGroup(JPX_BossFearG[slot],true,false)
+            call GroupClear(JPX_BossFearG[slot])
+            set JPX_BossFearT[slot]=0.0
+        endif
+    endif
+    // 释放减速
+    if JPX_BossSlowT[slot]>0.0 then
+        if now>=JPX_BossSlowT[slot] then
+            call JPX_ReleaseSlow(slot)
+            call GroupClear(JPX_BossSlowG[slot])
+            set JPX_BossSlowT[slot]=0.0
+        endif
+    endif
+    // 燃烧跳伤
+    if JPX_BossBurnT[slot]>0.0 then
+        if now>=JPX_BossBurnT[slot] then
+            call GroupClear(JPX_BossBurnG[slot])
+            set JPX_BossBurnT[slot]=0.0
+        else
+            set g=CreateGroup()
+            loop
+                set u=FirstOfGroup(JPX_BossBurnG[slot])
+                exitwhen u==null
+                call GroupRemoveUnit(JPX_BossBurnG[slot],u)
+                if IsUnitAliveBJ(u) then
+                    call GroupAddUnit(g,u)
+                    call UnitDamageTarget(b,u,200.0,true,false,ATTACK_TYPE_MAGIC,DAMAGE_TYPE_FIRE,WEAPON_TYPE_WHOKNOWS)
+                endif
+            endloop
+            call GroupAddGroup(g,JPX_BossBurnG[slot])
+            call DestroyGroup(g)
+            set g=null
+        endif
+    endif
+    // 主动技能
+    if t==0 then
+        if JPX_BossT1[slot]>=10.0 then
+            set JPX_BossT1[slot]=0.0
+            call JPX_Cyclone(slot)
+        endif
+    elseif t==1 then
+        if hp<mx*0.3 then
+            if JPX_BossT1[slot]>=15.0 then
+                set JPX_BossT1[slot]=0.0
+                call JPX_Fear(slot)
+            endif
+        else
+            if JPX_BossT1[slot]>=25.0 then
+                set JPX_BossT1[slot]=0.0
+                call JPX_Fear(slot)
+            endif
+        endif
+    elseif t==2 then
+        if not JPX_BossPhase[slot] then
+            if hp<mx*0.5 then
+                set JPX_BossPhase[slot]=true
+                call DestroyEffect(AddSpecialEffectTarget("Abilities\\Spells\\Orc\\Bloodlust\\BloodlustTarget.mdl",b,"overhead"))
+                call DisplayTimedTextToForce(GetPlayersAll(),6.0,"|cffff0000【棘龙】狂暴！|r 开始疯狂吸血！")
+            endif
+        endif
+        if JPX_BossPhase[slot] then
+            call SetUnitState(b,UNIT_STATE_LIFE,RMinBJ(mx,GetUnitState(b,UNIT_STATE_LIFE)+mx*0.03))
+        endif
+    elseif t==3 then
+        if JPX_BossT1[slot]>=18.0 then
+            set JPX_BossT1[slot]=0.0
+            call JPX_Stomp(slot)
+        endif
+    elseif t==4 then
+        if JPX_BossT1[slot]>=20.0 then
+            set JPX_BossT1[slot]=0.0
+            call JPX_Flame(slot)
+        endif
+    elseif t==5 then
+        set JPX_BossMana[slot]=JPX_BossMana[slot]+1
+        if JPX_BossMana[slot]>20 then
+            set JPX_BossMana[slot]=20
+        endif
+        call SetUnitState(b,UNIT_STATE_MANA,I2R(JPX_BossMana[slot]))
+        if JPX_BossT1[slot]>=10.0 then
+            set JPX_BossT1[slot]=0.0
+            if JPX_BossMana[slot]>=10 then
+                set JPX_BossMana[slot]=JPX_BossMana[slot]-10
+                call SetUnitState(b,UNIT_STATE_MANA,I2R(JPX_BossMana[slot]))
+                call JPX_Explosion(slot)
+            endif
+        endif
+    elseif t==6 then
+        if JPX_BossT1[slot]>=10.0 then
+            set JPX_BossT1[slot]=0.0
+            call JPX_Freeze(slot)
+        endif
+    elseif t==7 then
+        if JPX_BossT1[slot]>=30.0 then
+            set JPX_BossT1[slot]=0.0
+            call JPX_Summon(slot)
+        endif
+    endif
+    // 终局威压视觉效果
+    if JPX_BossFinal[slot] then
+        if JPX_BossT3[slot]>=3.0 then
+            set JPX_BossT3[slot]=0.0
+            call DestroyEffect(AddSpecialEffectTarget("Abilities\\Spells\\Undead\\UnholyAura\\UnholyAura.mdl",b,"origin"))
+        endif
+    endif
+    // 每3秒主动锁定最近的幸存者发起攻击
+    // 修复:原来只是每10秒向玩家出生点"攻击移动",幸存者离开出生点后BOSS就会在原地发呆
+    if JPX_BossT2[slot]>=3.0 then
+        set JPX_BossT2[slot]=0.0
+        call JPX_BossHunt(slot)
+    endif
+    set b=null
+    set g=null
+    set u=null
+endfunction
+
+function JPX_BossLoop takes real now returns nothing
+    local integer i=1
+    local unit b
+    loop
+        exitwhen i>20
+        set b=JPX_BossUnit[i]
+        if b!=null then
+            if IsUnitAliveBJ(b) then
+                set JPX_BossT1[i]=JPX_BossT1[i]+1.0
+                set JPX_BossT2[i]=JPX_BossT2[i]+1.0
+                set JPX_BossT3[i]=JPX_BossT3[i]+1.0
+                call JPX_BossAI(i,now)
+            endif
+        endif
+        set i=i+1
+    endloop
+    set b=null
+endfunction
+
+function JPX_SpawnBoss takes integer slot, integer t, boolean term, location loc returns nothing
+    local unit b=CreateUnit(Player(10),JPX_UnitId(t,term),GetLocationX(loc),GetLocationY(loc),270.0)
+    local string nm=JPX_BossName(t)
+    set JPX_BossUnit[slot]=b
+    set JPX_BossType[slot]=t
+    set JPX_BossFinal[slot]=term
+    set JPX_BossT1[slot]=0.0
+    set JPX_BossT2[slot]=0.0
+    set JPX_BossT3[slot]=0.0
+    set JPX_BossPhase[slot]=false
+    set JPX_BossMana[slot]=20
+    set JPX_BossCtrlG[slot]=CreateGroup()
+    set JPX_BossCtrlG2[slot]=CreateGroup()
+    set JPX_BossFearG[slot]=CreateGroup()
+    set JPX_BossSlowG[slot]=CreateGroup()
+    set JPX_BossBurnG[slot]=CreateGroup()
+    set JPX_BossFearT[slot]=0.0
+    set JPX_BossSlowT[slot]=0.0
+    set JPX_BossBurnT[slot]=0.0
+    call TriggerRegisterUnitEvent(JPX_dmgTrig,b,EVENT_UNIT_DAMAGED)
+    if term then
+        set JPX_FinalSpawned=true
+        set JPX_BossAura[slot]=AddSpecialEffectTarget("Abilities\\Spells\\Undead\\UnholyAura\\UnholyAura.mdl",b,"origin")
+        call DisplayTimedTextToForce(GetPlayersAll(),10.0,"|cffff0000终局之敌降临！|r【终局·"+nm+"】苏醒了！击败它，才能终结这场始祖复苏的噩梦！")
+    else
+        call DisplayTimedTextToForce(GetPlayersAll(),10.0,"|cffff6600不明之蛋孵化！|r【始祖·"+nm+"】降临了！")
+    endif
+    call PingMinimapLocForForce(GetPlayersAll(),loc,8.0)
+    set b=null
+endfunction
+
+function JPX_PickType takes nothing returns integer
+    local integer pick=0
+    loop
+        set pick=GetRandomInt(0,8)
+        if not JPX_BossUsed[pick] then
+            set JPX_BossUsed[pick]=true
+            return pick
+        endif
+    endloop
+    return 0
+endfunction
+
+function JPX_OpenEgg takes integer slot, boolean term, location loc returns nothing
+    local integer t=JPX_PickType()
+    call DestroyEffect(AddSpecialEffectLoc("Abilities\\Spells\\Undead\\AnimateDead\\AnimateDeadTarget.mdl",loc))
+    call JPX_SpawnBoss(slot,t,term,loc)
+endfunction
+
+function JPX_EggHatch takes nothing returns nothing
+    local unit e=JPX_EggUnit
+    local location loc
+    local boolean term=false
+    if JPX_GameEnded then
+        return
+    endif
+    if e==null then
+        return
+    endif
+    if not IsUnitAliveBJ(e) then
+        set JPX_EggUnit=null
+        set e=null
+        return
+    endif
+    if JPX_EggHatched then
+        return
+    endif
+    if JPX_FinalSpawned then
+        set JPX_EggHatchAt=0.0
+        set JPX_EggUnit=null
+        call RemoveUnit(e)
+        set e=null
+        return
+    endif
+    set JPX_EggHatched=true
+    set JPX_EggHatchAt=0.0
+    set loc=GetUnitLoc(e)
+    set JPX_EggUnit=null
+    call RemoveUnit(e)
+    set term=JPX_EggFinal
+    call JPX_OpenEgg(JPX_EggCount,term,loc)
+    call RemoveLocation(loc)
+    set e=null
+    set loc=null
+endfunction
+
+function JPX_SpawnEgg takes nothing returns nothing
+    local location loc
+    if JPX_GameEnded then
+        return
+    endif
+    if JPX_FinalSpawned then
+        return
+    endif
+    set JPX_EggCount=JPX_EggCount+1
+    set loc=GetRandomLocInRect(gg_rct_Rain)
+    set JPX_EggUnit=CreateUnit(Player(10),'o02P',GetLocationX(loc),GetLocationY(loc),270.0)
+    set JPX_EggHatched=false
+    call SetUnitScale(JPX_EggUnit,2.0,2.0,2.0)
+    if JPX_EggCount>=5 then
+        set JPX_EggFinal=true
+        call SetUnitInvulnerable(JPX_EggUnit,true)
+        call DisplayTimedTextToForce(GetPlayersAll(),12.0,"|cffff0000第五颗不明之蛋出现了！|r 它散发着令人窒息的始祖气息，且无法被摧毁。10秒后，终局之敌必将苏醒！")
+        set JPX_EggHatchAt=TimerGetElapsed(krm_gametimer)+10.0
+    else
+        set JPX_EggFinal=(GetRandomInt(1,100)<=20)
+        if JPX_EggFinal then
+            call DisplayTimedTextToForce(GetPlayersAll(),12.0,"|cffff6600第"+I2S(JPX_EggCount)+"颗不明之蛋出现了！|r 这颗蛋的气息与众不同……10秒内摧毁它，否则终局之敌将会孵化！")
+        else
+            call DisplayTimedTextToForce(GetPlayersAll(),12.0,"|cffffcc00第"+I2S(JPX_EggCount)+"颗不明之蛋出现了！|r 10秒内摧毁它，否则始祖之敌将会孵化！")
+        endif
+        set JPX_EggHatchAt=TimerGetElapsed(krm_gametimer)+10.0
+    endif
+    call PingMinimapLocForForce(GetPlayersAll(),loc,8.0)
+    call RemoveLocation(loc)
+    set loc=null
+endfunction
+
+function JPX_EndingPlay takes nothing returns nothing
+    local integer e=GetRandomInt(1,8)
+    set JPX_GameEnded=true
+    call PauseTimer(JPX_Tick)
+    call PauseTimer(JPX_EggTimer)
+    call QuestMessageBJ(GetPlayersAll(),bj_QUESTMESSAGE_ALWAYSHINT,"始祖的终局之敌倒下了……")
+    call TriggerSleepAction(4.00)
+    if e==1 then
+        call QuestMessageBJ(GetPlayersAll(),bj_QUESTMESSAGE_ALWAYSHINT,"就这样，幸存者们成功将阻挡山道的恐龙打倒")
+        call TriggerSleepAction(3.00)
+        call QuestMessageBJ(GetPlayersAll(),bj_QUESTMESSAGE_ALWAYSHINT,"并且攀到山上更高处")
+        call TriggerSleepAction(3.00)
+        call QuestMessageBJ(GetPlayersAll(),bj_QUESTMESSAGE_ALWAYSHINT,"以求寻找通讯塔以对外发射求救讯号")
+        call TriggerSleepAction(10.00)
+        call QuestMessageBJ(GetPlayersAll(),bj_QUESTMESSAGE_ALWAYSHINT,"从此再没有人知道他们是否成功发射求救讯号")
+    elseif e==2 then
+        call QuestMessageBJ(GetPlayersAll(),bj_QUESTMESSAGE_ALWAYSHINT,"异形母体已被摧毁。")
+        call TriggerSleepAction(4.00)
+        call QuestMessageBJ(GetPlayersAll(),bj_QUESTMESSAGE_ALWAYSHINT,"你们已经确定岛屿上的其他外星生物都几乎灭绝了")
+        call TriggerSleepAction(6.00)
+        call QuestMessageBJ(GetPlayersAll(),bj_QUESTMESSAGE_ALWAYSHINT,"你们熬过了诸多的巨变与灾难...\n\n似乎已经没有任何威胁可以击倒你们了...\n\n从此你们建立了真正侏罗纪公园...并定居在这里...")
+    elseif e==3 then
+        call QuestMessageBJ(GetPlayersAll(),bj_QUESTMESSAGE_ALWAYSHINT,"所有恐龙巢穴已被摧毁。")
+        call TriggerSleepAction(2.00)
+        call QuestMessageBJ(GetPlayersAll(),bj_QUESTMESSAGE_ALWAYSHINT,"你们已经确保岛屿上的基本安全")
+        call TriggerSleepAction(5.00)
+        call QuestMessageBJ(GetPlayersAll(),bj_QUESTMESSAGE_ALWAYSHINT,"从此你们建立了真正侏罗纪公园...并定居在这里...")
+    elseif e==4 then
+        call QuestMessageBJ(GetPlayersAll(),bj_QUESTMESSAGE_ALWAYSHINT,"水源污染计划开始後，过了不久时间，")
+        call TriggerSleepAction(3.00)
+        call QuestMessageBJ(GetPlayersAll(),bj_QUESTMESSAGE_ALWAYSHINT,"渐渐成效浮现，因为水源污染的恐龙死亡数量扩大...")
+        call TriggerSleepAction(3.00)
+        call QuestMessageBJ(GetPlayersAll(),bj_QUESTMESSAGE_ALWAYSHINT,"幸存者终於达成目的，\n\n消灭大患的他们接下来只需在最短时间内逃脱..")
+    elseif e==5 then
+        call QuestMessageBJ(GetPlayersAll(),bj_QUESTMESSAGE_ALWAYSHINT,"军队的负责指挥的部队已被消灭。")
+        call TriggerSleepAction(2.00)
+        call QuestMessageBJ(GetPlayersAll(),bj_QUESTMESSAGE_ALWAYSHINT,"来袭的部队已渐渐逃出侏罗纪公园。")
+        call TriggerSleepAction(4.00)
+        call QuestMessageBJ(GetPlayersAll(),bj_QUESTMESSAGE_ALWAYSHINT,"就是这样，经历一番苦战，幸存者与恐龙最终一同把入侵的政府军赶离侏罗纪公园")
+        call TriggerSleepAction(4.00)
+        call CinematicFadeBJ(bj_CINEFADETYPE_FADEIN,5.00,"ReplaceableTextures\\CameraMasks\\Black_mask.blp",0,0,0,50.00)
+        call QuestMessageBJ(GetPlayersAll(),bj_QUESTMESSAGE_ALWAYSHINT,"此後和平再度降临侏罗纪公园\n\n幸存者们此後更致力保护侏罗纪公园的生态...")
+        call TriggerSleepAction(4.00)
+        call QuestMessageBJ(GetPlayersAll(),bj_QUESTMESSAGE_ALWAYSHINT,"幸存者们保护恐龙得以延续的事绩...\n\n也成为千古不朽的神话传说...为後世人一直流传...\n\n")
+    elseif e==6 then
+        call QuestMessageBJ(GetPlayersAll(),bj_QUESTMESSAGE_ALWAYSHINT,"就这样，经历一番苦战，\n\n幸存者终於以军事装甲车成功逃离。")
+    elseif e==7 then
+        call QuestMessageBJ(GetPlayersAll(),bj_QUESTMESSAGE_ALWAYSHINT,"就这样，幸存者终於以邮轮成功逃离。")
+    else
+        call QuestMessageBJ(GetPlayersAll(),bj_QUESTMESSAGE_ALWAYSHINT,"就这样，幸存者们就抱着最後希望...")
+        call TriggerSleepAction(4.00)
+        call QuestMessageBJ(GetPlayersAll(),bj_QUESTMESSAGE_ALWAYSHINT,"进入了山洞通道")
+        call TriggerSleepAction(4.00)
+        call QuestMessageBJ(GetPlayersAll(),bj_QUESTMESSAGE_ALWAYSHINT,"从此再没有人知道他们是否逃出成功")
+    endif
+    call TriggerSleepAction(11.00)
+    call CustomVictoryBJ(Player(0),true,true)
+    call CustomVictoryBJ(Player(1),true,true)
+    call CustomVictoryBJ(Player(2),true,true)
+    call CustomVictoryBJ(Player(3),true,true)
+    call CustomVictoryBJ(Player(4),true,true)
+    call CustomVictoryBJ(Player(5),true,true)
+    call CustomVictoryBJ(Player(6),true,true)
+endfunction
+
+function JPX_OnUnitDeath takes nothing returns nothing
+    local unit d=GetDyingUnit()
+    local integer i=1
+    local integer t
+    if d==null then
+        return
+    endif
+    if d==JPX_EggUnit then
+        set JPX_EggUnit=null
+        set JPX_EggHatchAt=0.0
+        call PauseTimer(JPX_EggTimer)
+        call DisplayTimedTextToForce(GetPlayersAll(),8.0,"不明之蛋被摧毁了，始祖的气息暂时平息……")
+        set d=null
+        return
+    endif
+    loop
+        exitwhen i>20
+        if JPX_BossUnit[i]==d then
+            set t=JPX_BossType[i]
+            set JPX_BossUnit[i]=null
+            call JPX_CleanupBoss(i)
+            if JPX_BossFinal[i] then
+                set JPX_FinalDefeated=true
+                call JPX_EndingPlay()
+                set d=null
+                return
+            endif
+            if t==4 then
+                call JPX_ExplodeDeath(d)
+            elseif t==7 then
+                call JPX_Split(d)
+            endif
+            call DisplayTimedTextToForce(GetPlayersAll(),8.0,"|cff00ff00【始祖·"+JPX_BossName(t)+"】已被击败！|r")
+            set d=null
+            return
+        endif
+        set i=i+1
+    endloop
+    set d=null
+endfunction
+
+function JPX_SpawnAllBosses takes nothing returns nothing
+    local integer t=0
+    local integer slot=10
+    local location loc
+    local unit b
+    loop
+        exitwhen t>8
+        set loc=GetRandomLocInRect(gg_rct_Rain)
+        set b=CreateUnit(Player(10),JPX_UnitId(t,false),GetLocationX(loc),GetLocationY(loc),270.0)
+        call RemoveLocation(loc)
+        set JPX_BossUnit[slot]=b
+        set JPX_BossFinal[slot]=false
+        set JPX_BossType[slot]=t
+        set JPX_BossPhase[slot]=false
+        set JPX_BossMana[slot]=20
+        set JPX_BossT1[slot]=0
+        set JPX_BossT2[slot]=0
+        set JPX_BossT3[slot]=0
+        set JPX_BossCtrlG[slot]=CreateGroup()
+        set JPX_BossCtrlG2[slot]=CreateGroup()
+        set JPX_BossFearG[slot]=CreateGroup()
+        set JPX_BossBurnG[slot]=CreateGroup()
+        set JPX_BossSlowG[slot]=CreateGroup()
+        set JPX_BossSlowT[slot]=0
+        set JPX_BossBurnT[slot]=0
+        call TriggerRegisterUnitEvent(JPX_dmgTrig,b,EVENT_UNIT_DAMAGED)
+        set t=t+1
+        set slot=slot+1
+    endloop
+    call DisplayTimedTextToForce(GetPlayersAll(),10.0,"|cffffcc00[始祖复苏]|r 测试模式：所有不明蛋BOSS已降临！")
+endfunction
+
+function JPX_HormPool takes boolean top returns integer
+    local integer r
+    if top then
+        set r=GetRandomInt(0,12)
+        if r==0 then
+            return 'o02R'
+        elseif r==1 then
+            return 'o03A'
+        elseif r==2 then
+            return 'o040'
+        elseif r==3 then
+            return 'o045'
+        elseif r==4 then
+            return 'u045'
+        elseif r==5 then
+            return 'oJX6'
+        elseif r==6 then
+            return 'o02A'
+        elseif r==7 then
+            return 'o03E'
+        elseif r==8 then
+            return 'o03V'
+        elseif r==9 then
+            return 'o02Y'
+        elseif r==10 then
+            return 'o02Q'
+        elseif r==11 then
+            return 'o03F'
+        endif
+        return 'o047'
+    endif
+    set r=GetRandomInt(0,19)
+    if r==0 then
+        return 'o007'
+    elseif r==1 then
+        return 'o001'
+    elseif r==2 then
+        return 'o00F'
+    elseif r==3 then
+        return 'o000'
+    elseif r==4 then
+        return 'o028'
+    elseif r==5 then
+        return 'o029'
+    elseif r==6 then
+        return 'o02C'
+    elseif r==7 then
+        return 'o002'
+    elseif r==8 then
+        return 'o03I'
+    elseif r==9 then
+        return 'o03G'
+    elseif r==10 then
+        return 'o03R'
+    elseif r==11 then
+        return 'o03Q'
+    elseif r==12 then
+        return 'o03T'
+    elseif r==13 then
+        return 'o03Y'
+    elseif r==14 then
+        return 'o005'
+    elseif r==15 then
+        return 'o017'
+    elseif r==16 then
+        return 'o04G'
+    elseif r==17 then
+        return 'o048'
+    elseif r==18 then
+        return 'o049'
+    endif
+    return 'o008'
+endfunction
+
+function JPX_SpawnHormoneWave takes integer p returns nothing
+    local player pl=Player(p)
+    local unit t=JPX_HormTarget[p]
+    local location loc
+    local real x=0.0
+    local real y=0.0
+    local real tx
+    local real ty
+    local integer tries=0
+    local integer i=0
+    local unit d
+    local boolean top=JPX_HormUses[p]>3
+    if t!=null then
+        set tx=GetUnitX(t)
+        set ty=GetUnitY(t)
+    else
+        set tx=GetLocationX(JPX_PlayerBase)
+        set ty=GetLocationY(JPX_PlayerBase)
+    endif
+    loop
+        set loc=GetRandomLocInRect(gg_rct_Rain)
+        set x=GetLocationX(loc)
+        set y=GetLocationY(loc)
+        set tries=tries+1
+        exitwhen (not IsVisibleToPlayer(x,y,pl)) or tries>40
+        call RemoveLocation(loc)
+    endloop
+    loop
+        exitwhen i>=10
+        set d=CreateUnit(Player(10),JPX_HormPool(top),x+GetRandomReal(-200.0,200.0),y+GetRandomReal(-200.0,200.0),270.0)
+        if t!=null and IsUnitAliveBJ(t) then
+            call IssueTargetOrder(d,"attack",t)
+        else
+            call IssuePointOrder(d,"attack",tx,ty)
+        endif
+        set i=i+1
+    endloop
+    call RemoveLocation(loc)
+    set d=null
+    set t=null
+    set pl=null
+endfunction
+
+function JPX_OnHormone takes nothing returns nothing
+    local unit u=GetTriggerUnit()
+    local player pl=GetOwningPlayer(u)
+    local integer p=GetPlayerId(pl)
+    local real now=TimerGetElapsed(krm_gametimer)
+    if GetItemTypeId(GetManipulatedItem())!='I0JP' then
+        set u=null
+        set pl=null
+        return
+    endif
+    if p>6 then
+        set u=null
+        set pl=null
+        return
+    endif
+    if JPX_HormLastUse[p]>0.0 and now<JPX_HormLastUse[p]+120.0 then
+        call DisplayTimedTextToPlayer(pl,0.0,0.0,8.0,"|cffffcc00[恐龙激素]|r 激素的残余气味尚未散去，120秒内只能使用一次。")
+        set u=null
+        set pl=null
+        return
+    endif
+    set JPX_HormLastUse[p]=now
+    set JPX_HormUses[p]=JPX_HormUses[p]+1
+    set JPX_HormWaves[p]=0
+    set JPX_HormNext[p]=now+10.0
+    set JPX_HormTarget[p]=u
+    set JPX_HormActive[p]=true
+    call RemoveItem(GetManipulatedItem())
+    if JPX_HormUses[p]>3 then
+        call DisplayTimedTextToForce(GetPlayersAll(),10.0,"|cffffcc00[恐龙激素]|r 激素浓度异常升高，顶级掠食者被彻底激怒了……")
+    else
+        call DisplayTimedTextToForce(GetPlayersAll(),10.0,"|cffffcc00[恐龙激素]|r 激素的气味在岛上扩散，恐龙群开始暴动！")
+    endif
+    set u=null
+    set pl=null
+endfunction
+
+function JPX_ClearBounty takes nothing returns nothing
+    local unit u=GetTriggerUnit()
+    local player pl=GetOwningPlayer(u)
+    local integer a=GetConvertedPlayerId(pl)
+    local integer t=0
+    local integer b=0
+    local boolean found=false
+    if GetSpellAbilityId()!='A0QC' then
+        set u=null
+        set pl=null
+        return
+    endif
+    if GetUnitTypeId(u)!='h04N' and GetUnitTypeId(u)!='h04M' and GetUnitTypeId(u)!='h04L' then
+        set u=null
+        set pl=null
+        return
+    endif
+    loop
+        exitwhen t>2
+        set b=a+10*t
+        if udg_Hunt_Unit[b]!=0 then
+            set found=true
+            set udg_QPP[b]=0
+            set udg_QM[b]=0
+            set udg_Hunt_Unit[b]=0
+            set udg_Hunt_Info[b]=false
+            call MultiboardSetItemValueBJ(tkz_JurassicPark_mb,(t+4),(a+1),"")
+        endif
+        set t=t+1
+    endloop
+    if found then
+        call DisplayTimedTextToPlayer(pl,0.0,0.0,6.0,"|cffffcc00[悬赏商店]|r 已清除任务榜上所有进行中的悬赏任务。")
+    else
+        call DisplayTimedTextToPlayer(pl,0.0,0.0,6.0,"|cffffcc00[悬赏商店]|r 任务榜上没有进行中的悬赏任务。")
+    endif
+    set u=null
+    set pl=null
+endfunction
+
+function JPX_MeatStack takes unit u, item it returns nothing
+    local integer tid
+    local integer i=0
+    local item o
+    local integer n
+    local integer cur
+    if it==null or u==null then
+        return
+    endif
+    set tid=GetItemTypeId(it)
+    if tid!='shrs' and tid!='I066' then
+        return
+    endif
+    set cur=GetItemCharges(it)
+    if cur<1 then
+        set cur=1
+    endif
+    if cur>98 then
+        set cur=1
+        call SetItemCharges(it,1)
+    endif
+    loop
+        exitwhen i>5
+        set o=UnitItemInSlot(u,i)
+        if o!=null and o!=it and GetItemTypeId(o)==tid then
+            set n=GetItemCharges(o)+cur
+            if n<=98 then
+                call SetItemCharges(o,n)
+                call RemoveItem(it)
+            endif
+            return
+        endif
+        set i=i+1
+    endloop
+endfunction
+
+function JPX_OnMeatPickup takes nothing returns nothing
+    call JPX_MeatStack(GetTriggerUnit(),GetManipulatedItem())
+endfunction
+
+function JPX_OnMeatBought takes nothing returns nothing
+    call JPX_MeatStack(GetBuyingUnit(),GetSoldItem())
+endfunction
+
+function JPX_DinoBagTier takes unit u returns integer
+    if(GetUnitAbilityLevel(u,'Aion')>0)then
+        return 1
+    endif
+    if(GetUnitAbilityLevel(u,'A0SB')>0)then
+        return 2
+    endif
+    if(GetUnitAbilityLevel(u,'A0SC')>0)then
+        return 3
+    endif
+    if(GetUnitAbilityLevel(u,'A0SD')>0)then
+        return 4
+    endif
+    if(GetUnitAbilityLevel(u,'A0SE')>0)then
+        return 5
+    endif
+    if(GetUnitAbilityLevel(u,'A0SF')>0)then
+        return 6
+    endif
+    return 0
+endfunction
+
+function JPX_OnDinoBagUse takes nothing returns nothing
+    local unit u=GetTriggerUnit()
+    local item used=GetManipulatedItem()
+    local integer tier
+    local integer i=0
+    local item it
+    if(u==null)then
+        set used=null
+        return
+    endif
+    if(used==null)then
+        set u=null
+        return
+    endif
+    if(GetItemTypeId(used)!='I045')then
+        set u=null
+        set used=null
+        return
+    endif
+    set tier=JPX_DinoBagTier(u)
+    if(tier==0)then
+        call DisplayTimedTextToPlayer(GetOwningPlayer(u),0.0,0.0,6.0,"|cffffcc00[恐龙背包]|r 只能对训练过的恐龙使用。")
+        set u=null
+        set used=null
+        return
+    endif
+    if(tier>=6)then
+        call DisplayTimedTextToPlayer(GetOwningPlayer(u),0.0,0.0,6.0,"|cffffcc00[恐龙背包]|r 该恐龙的物品栏已达到 6 格上限。")
+        set u=null
+        set used=null
+        return
+    endif
+    set JPX_DbagN=0
+    loop
+        exitwhen i>5
+        set it=UnitItemInSlot(u,i)
+        if(it!=null and it!=used)then
+            set JPX_DbagItems[JPX_DbagN]=it
+            set JPX_DbagN=JPX_DbagN+1
+        endif
+        set i=i+1
+    endloop
+    call RemoveItem(used)
+    if(tier==1)then
+        call UnitRemoveAbility(u,'Aion')
+        call UnitAddAbility(u,'A0SB')
+    elseif(tier==2)then
+        call UnitRemoveAbility(u,'A0SB')
+        call UnitAddAbility(u,'A0SC')
+    elseif(tier==3)then
+        call UnitRemoveAbility(u,'A0SC')
+        call UnitAddAbility(u,'A0SD')
+    elseif(tier==4)then
+        call UnitRemoveAbility(u,'A0SD')
+        call UnitAddAbility(u,'A0SE')
+    elseif(tier==5)then
+        call UnitRemoveAbility(u,'A0SE')
+        call UnitAddAbility(u,'A0SF')
+    endif
+    set i=0
+    loop
+        exitwhen i>=JPX_DbagN
+        if(GetItemTypeId(JPX_DbagItems[i])!=0)then
+            call UnitAddItem(u,JPX_DbagItems[i])
+        endif
+        set JPX_DbagItems[i]=null
+        set i=i+1
+    endloop
+    call DisplayTimedTextToPlayer(GetOwningPlayer(u),0.0,0.0,6.0,"|cffffcc00[恐龙背包]|r 物品栏增加 1 格，当前 "+I2S(tier+1)+" 格。")
+    set u=null
+    set used=null
+endfunction
+
+function JPX_InitDinoBag takes nothing returns nothing
+    set JPX_dbagTrig=CreateTrigger()
+    call TriggerRegisterAnyUnitEventBJ(JPX_dbagTrig,EVENT_PLAYER_UNIT_USE_ITEM)
+    call TriggerAddAction(JPX_dbagTrig,function JPX_OnDinoBagUse)
+endfunction
+
+function JPX_TickActions takes nothing returns nothing
+    local real now
+    local integer i
+    if not JPX_Enabled then
+        return
+    endif
+    if JPX_GameEnded then
+        call PauseTimer(JPX_Tick)
+        return
+    endif
+    set now=TimerGetElapsed(krm_gametimer)
+    if JPX_DebugAll then
+        set JPX_DebugAll=false
+        call JPX_SpawnAllBosses()
+    endif
+    if JPX_DebugSpawn then
+        set JPX_DebugSpawn=false
+        if JPX_EggUnit==null then
+            if JPX_EggCount<5 then
+                call JPX_SpawnEgg()
+            endif
+        endif
+    endif
+    if JPX_EggCount<5 and (not JPX_FinalSpawned) then
+        if now>=JPX_NextEggAt then
+            call JPX_SpawnEgg()
+            set JPX_NextEggAt=JPX_NextEggAt+360.0
+        endif
+    endif
+    if JPX_EggUnit!=null then
+        if not JPX_EggHatched then
+            if JPX_EggHatchAt>0.0 then
+                if now>=JPX_EggHatchAt then
+                    call JPX_EggHatch()
+                endif
+            endif
+        endif
+    endif
+    set i=0
+    loop
+        exitwhen i>6
+        if JPX_HormActive[i] then
+            if now>=JPX_HormNext[i] then
+                call JPX_SpawnHormoneWave(i)
+                set JPX_HormWaves[i]=JPX_HormWaves[i]+1
+                if JPX_HormWaves[i]>=12 then
+                    set JPX_HormActive[i]=false
+                    set JPX_HormTarget[i]=null
+                else
+                    set JPX_HormNext[i]=now+10.0
+                endif
+            endif
+        endif
+        set i=i+1
+    endloop
+    call JPX_BossLoop(now)
+endfunction
+
+function JPX_TentDropoff takes nothing returns nothing
+    local unit u=GetTriggerUnit()
+    if GetUnitTypeId(u)=='h002' and GetUnitAbilityLevel(u,'Argl')==0 then
+        call UnitAddAbility(u,'Argl')
+    endif
+    set u=null
+endfunction
+
+function JPX_Start takes nothing returns nothing
+    if JPX_Enabled then
+        return
+    endif
+    set JPX_Enabled=true
+    set JPX_hash=InitHashtable()
+    set JPX_NextEggAt=1860.0
+    set JPX_filter=Condition(function JPX_FilterUnit)
+    set JPX_PlayerBase=GetPlayerStartLocationLoc(Player(0))
+    if gg_unit_o02P_0045!=null then
+        call RemoveUnit(gg_unit_o02P_0045)
+        set gg_unit_o02P_0045=null
+    endif
+    set JPX_deathTrig=CreateTrigger()
+    call TriggerRegisterAnyUnitEventBJ(JPX_deathTrig,EVENT_PLAYER_UNIT_DEATH)
+    call TriggerAddAction(JPX_deathTrig,function JPX_OnUnitDeath)
+    set JPX_dmgTrig=CreateTrigger()
+    call TriggerAddAction(JPX_dmgTrig,function JPX_OnBossDamaged)
+    set JPX_debuffTrig=CreateTrigger()
+    call TriggerAddAction(JPX_debuffTrig,function JPX_OnDebuffDamaged)
+    set JPX_hormTrig=CreateTrigger()
+    call TriggerRegisterAnyUnitEventBJ(JPX_hormTrig,EVENT_PLAYER_UNIT_USE_ITEM)
+    call TriggerAddAction(JPX_hormTrig,function JPX_OnHormone)
+    set JPX_clearTrig=CreateTrigger()
+    call TriggerRegisterAnyUnitEventBJ(JPX_clearTrig,EVENT_PLAYER_UNIT_SPELL_EFFECT)
+    call TriggerAddAction(JPX_clearTrig,function JPX_ClearBounty)
+    set JPX_tentTrig=CreateTrigger()
+    call TriggerRegisterAnyUnitEventBJ(JPX_tentTrig,EVENT_PLAYER_UNIT_CONSTRUCT_FINISH)
+    call TriggerRegisterAnyUnitEventBJ(JPX_tentTrig,EVENT_PLAYER_UNIT_UPGRADE_FINISH)
+    call TriggerAddAction(JPX_tentTrig,function JPX_TentDropoff)
+    set JPX_meatTrig=CreateTrigger()
+    call TriggerRegisterAnyUnitEventBJ(JPX_meatTrig,EVENT_PLAYER_UNIT_PICKUP_ITEM)
+    call TriggerRegisterAnyUnitEventBJ(JPX_meatTrig,EVENT_PLAYER_UNIT_SELL_ITEM)
+    call TriggerAddAction(JPX_meatTrig,function JPX_OnMeatPickup)
+    set JPX_meatTrig=CreateTrigger()
+    call TriggerRegisterAnyUnitEventBJ(JPX_meatTrig,EVENT_PLAYER_UNIT_SELL_ITEM)
+    call TriggerAddAction(JPX_meatTrig,function JPX_OnMeatBought)
+    call JPX_InitDinoBag()
+    call TriggerClearActions(gg_trg_hill_end)
+    call TriggerClearActions(gg_trg_EndereventEnd)
+    call TriggerClearActions(gg_trg_ISLANDHOME)
+    call TriggerClearActions(gg_trg_WaterFall2)
+    call TriggerClearActions(gg_trg_tank_end2_finish)
+    call TriggerClearActions(gg_trg_unship_end_finish)
+    call TriggerClearActions(gg_trg_cave______________u)
+    call TriggerClearActions(gg_trg_WinCheck)
+    call TriggerClearActions(gg_trg_unclear_weapon)
+    call TriggerClearActions(gg_trg_unclear_weapon_______u)
+    call TriggerClearActions(gg_trg_boat_2)
+    call TriggerClearActions(gg_trg_boat_4end)
+    call TriggerClearActions(gg_trg_islandhomeEvent2_______u)
+    call TriggerClearActions(gg_trg_islandhomeEvent4good)
+    call TriggerClearActions(gg_trg_islandhomeEvent3)
+    call TriggerClearActions(gg_trg_islandhomekongfu)
+    call TriggerClearActions(gg_trg_islandhome0)
+    call TriggerClearActions(gg_trg_swislandend)
+    call TriggerClearActions(gg_trg_airflywin)
+    call TriggerClearActions(gg_trg_airflywin3)
+    call TriggerClearActions(gg_trg_tank_end)
+    call TriggerClearActions(Rikka0[11])
+    call TriggerClearActions(Rikka0[14])
+    call DisableTrigger(gg_trg_tank_end2_finish)
+    call DisableTrigger(gg_trg_unship_end_finish)
+    call DisableTrigger(gg_trg_cave______________u)
+    call DisableTrigger(gg_trg_WinCheck)
+    call DisableTrigger(gg_trg_unclear_weapon)
+    call DisableTrigger(gg_trg_unclear_weapon_______u)
+    call DisableTrigger(gg_trg_boat_2)
+    call DisableTrigger(gg_trg_boat_4end)
+    call DisableTrigger(gg_trg_islandhomeEvent2_______u)
+    call DisableTrigger(gg_trg_islandhomeEvent4good)
+    call DisableTrigger(gg_trg_islandhomeEvent3)
+    call DisableTrigger(gg_trg_islandhomekongfu)
+    call DisableTrigger(gg_trg_islandhome0)
+    call DisableTrigger(gg_trg_swislandend)
+    call DisableTrigger(gg_trg_airflywin)
+    call DisableTrigger(gg_trg_airflywin3)
+    call DisableTrigger(gg_trg_tank_end)
+    call DisableTrigger(gg_trg_unknownegg)
+    call DisableTrigger(gg_trg_unknownegg_kill_2)
+    call TimerStart(JPX_Tick,1.0,true,function JPX_TickActions)
+    call DisplayTimedTextToForce(GetPlayersAll(),15.0,"|cffffcc00【始祖复苏】|r 不明之蛋将分别在31、37、43、49、55分钟出现。摧毁它们可阻止始祖之敌孵化；但只有击败终局之敌，才能离开这座岛。")
+endfunction
+
 function ilku takes nothing returns nothing
 local string sm0="ordaeronTerrain\\DNCLordaeronTerrain.mdl"
 local string sm1="Environment\\DNC\\DNCLordaeron\\DNCL"+sm0
@@ -62831,6 +67085,7 @@ call SetMapMusic("Music",true,0)
 call InitSounds()
 call CreateRegions()
 call InitUpgrades()
+call tkz_CritPoolInit()
 call CreateAllDestructables()
 call CreateAllItems()
 call CreatePlayerUnits()
@@ -62889,6 +67144,15 @@ call InitTrig_ThreeEleDoor()
 call InitTrig_Special_Survivors1()
 call InitTrig_EatMeat()
 call InitTrig_EatTree()
+call InitTrig_tkz_foodheal()
+call InitTrig_tkz_forage()
+call InitTrig_tkz_cage_drop()
+call InitTrig_tkz_mine_crit()
+call InitTrig_tkz_venom()
+call InitTrig_tkz_rage()
+call InitTrig_tkz_shelter()
+call InitTrig_tkz_fire()
+call InitTrig_tkz_night()
 call InitTrig_TurnTheElecAll()
 call InitTrig_RandomEndEvent30min()
 call InitTrig_RandomEndEvent60min()
@@ -63561,6 +67825,7 @@ call InitTrig_S56Start()
 call InitTrig_S57()
 call InitTrig_S58I()
 call InitTrig_S59()
+call InitTrig_tkz_bounty_tag()
 call InitTrig_S60()
 call InitTrig_S61()
 call InitTrig_S62()
@@ -65024,6 +69289,454 @@ set Tka_Z75=Tka_Z75+1
 exitwhen Tka_Z75==13
 endloop
 endfunction
+function MoZ_Show takes player MoZ_p,integer MoZ_pg returns nothing
+if(MoZ_pg<1)then
+call DisplayTimedTextToPlayer(MoZ_p,0,0,60.,"|cFFFFCC00指令目录|r |cFFB0B0B0164 条 / 23 页|r")
+call DisplayTimedTextToPlayer(MoZ_p,0,0,60.,"|cFF26F0B91-2 资源与人口|r    |cFF26F0B93-5 单位属性|r")
+call DisplayTimedTextToPlayer(MoZ_p,0,0,60.,"|cFF26F0B96 外观与光环|r    |cFF26F0B97 物品|r")
+call DisplayTimedTextToPlayer(MoZ_p,0,0,60.,"|cFF26F0B98-9 获取单位/物品/技能|r    |cFF26F0B910-11 同盟与权限|r")
+call DisplayTimedTextToPlayer(MoZ_p,0,0,60.,"|cFF26F0B912 查询与执行|r    |cFF26F0B913 玩家设置|r")
+call DisplayTimedTextToPlayer(MoZ_p,0,0,60.,"|cFF26F0B914-15 战斗与单位控制|r    |cFF26F0B916 地图与画面|r")
+call DisplayTimedTextToPlayer(MoZ_p,0,0,60.,"|cFF26F0B917 衍生系统|r    |cFF26F0B918-19 其他作弊|r")
+call DisplayTimedTextToPlayer(MoZ_p,0,0,60.,"|cFF26F0B920-22 地图本体指令|r    |cFF26F0B923 新增测试指令|r")
+call DisplayTimedTextToPlayer(MoZ_p,0,0,60.,"|cFFFF8800新增 : -mo c<数量> 连续进食 / -mo min 全部最小形态 / 熟肉可进化|r")
+call DisplayTimedTextToPlayer(MoZ_p,0,0,60.,"|cFFFF8800输入 -mo 页码 查看，-mo 0 回到本页|r")
+return
+endif
+if(MoZ_pg==1)then
+call DisplayTimedTextToPlayer(MoZ_p,0,0,60.,"|cFFEC7600--- 资源与人口 --- |cFFB0B0B01/22|r")
+call DisplayTimedTextToPlayer(MoZ_p,0,0,60.,"|cFFFF0033-rm [钱数] [玩家编号?]|r  给指定玩家加金钱，不填玩家则为自己")
+call DisplayTimedTextToPlayer(MoZ_p,0,0,60.,"|cFFFF0033-rw [木材数] [玩家编号?]|r  给指定玩家加木材")
+call DisplayTimedTextToPlayer(MoZ_p,0,0,60.,"|cFFFF0033-rp [人口数]|r  设置已用人口")
+call DisplayTimedTextToPlayer(MoZ_p,0,0,60.,"|cFFFF0033-rph [人口数]|r  设置可用人口")
+call DisplayTimedTextToPlayer(MoZ_p,0,0,60.,"|cFFFF0033-ujk[-] [钱数]|r  增加金矿剩余矿数")
+call DisplayTimedTextToPlayer(MoZ_p,0,0,60.,"|cFFFF0033-tfd c/u/f [数值] [玩家编号?]|r  设置食物上限 / 已用食物 / 可达食物上限")
+call DisplayTimedTextToPlayer(MoZ_p,0,0,60.,"|cFFFF0033-am+/-|r  自动加钱")
+call DisplayTimedTextToPlayer(MoZ_p,0,0,60.,"|cFFFF0033-aw+/-|r  自动加木")
+call DisplayTimedTextToPlayer(MoZ_p,0,0,60.,"|cFFFF0033-ap+/-|r  自动清人口")
+call DisplayTimedTextToPlayer(MoZ_p,0,0,60.,"|cFFFF0033-acd+/-|r  自动重置技能 CD")
+return
+endif
+if(MoZ_pg==2)then
+call DisplayTimedTextToPlayer(MoZ_p,0,0,60.,"|cFFEC7600--- 资源与人口 --- |cFFB0B0B02/22|r")
+call DisplayTimedTextToPlayer(MoZ_p,0,0,60.,"|cFFFF0033-amp+/-|r  自动加 MP")
+call DisplayTimedTextToPlayer(MoZ_p,0,0,60.,"|cFFFF0033-ahp+/-|r  自动加 HP")
+call DisplayTimedTextToPlayer(MoZ_p,0,0,60.,"|cFFFF0033-ars+/-|r  英雄自动原地重生")
+call DisplayTimedTextToPlayer(MoZ_p,0,0,60.,"|cFFFF0033-aa+/-|r  开启 / 关闭全部自动设置")
+return
+endif
+if(MoZ_pg==3)then
+call DisplayTimedTextToPlayer(MoZ_p,0,0,60.,"|cFFEC7600--- 单位属性 --- |cFFB0B0B03/22|r")
+call DisplayTimedTextToPlayer(MoZ_p,0,0,60.,"|cFFFF0033-uwd|r  无敌")
+call DisplayTimedTextToPlayer(MoZ_p,0,0,60.,"|cFFFF0033-umm|r  魔法免疫")
+call DisplayTimedTextToPlayer(MoZ_p,0,0,60.,"|cFFFF0033-uyx|r  隐身")
+call DisplayTimedTextToPlayer(MoZ_p,0,0,60.,"|cFFFF0033-ucq|r  穿越物体")
+call DisplayTimedTextToPlayer(MoZ_p,0,0,60.,"|cFFFF0033-ufy|r  反隐")
+call DisplayTimedTextToPlayer(MoZ_p,0,0,60.,"|cFFFF0033-uxj|r  永久献祭")
+call DisplayTimedTextToPlayer(MoZ_p,0,0,60.,"|cFFFF0033-uys|r  提升移动速度")
+call DisplayTimedTextToPlayer(MoZ_p,0,0,60.,"|cFFFF0033-usb|r  闪避")
+call DisplayTimedTextToPlayer(MoZ_p,0,0,60.,"|cFFFF0033-uzm|r  致命一击")
+call DisplayTimedTextToPlayer(MoZ_p,0,0,60.,"|cFFFF0033-uzj|r  重击")
+return
+endif
+if(MoZ_pg==4)then
+call DisplayTimedTextToPlayer(MoZ_p,0,0,60.,"|cFFEC7600--- 单位属性 --- |cFFB0B0B04/22|r")
+call DisplayTimedTextToPlayer(MoZ_p,0,0,60.,"|cFFFF0033-uft|r  伤害反弹")
+call DisplayTimedTextToPlayer(MoZ_p,0,0,60.,"|cFFFF0033-urh|r  燃灰")
+call DisplayTimedTextToPlayer(MoZ_p,0,0,60.,"|cFFFF0033-ufl|r  分裂攻击")
+call DisplayTimedTextToPlayer(MoZ_p,0,0,60.,"|cFFFF0033-ubs|r  闪避 100%")
+call DisplayTimedTextToPlayer(MoZ_p,0,0,60.,"|cFFFF0033-ujm|r  减少魔法伤害 33%")
+call DisplayTimedTextToPlayer(MoZ_p,0,0,60.,"|cFFFF0033-ujg|r  加攻击 20")
+call DisplayTimedTextToPlayer(MoZ_p,0,0,60.,"|cFFFF0033-ujf|r  加防御 10")
+call DisplayTimedTextToPlayer(MoZ_p,0,0,60.,"|cFFFF0033-ums|r  秒杀模式")
+call DisplayTimedTextToPlayer(MoZ_p,0,0,60.,"|cFFFF0033-ujs|r  加攻击速度")
+call DisplayTimedTextToPlayer(MoZ_p,0,0,60.,"|cFFFF0033-mp [百分比]|r  设置选定单位 MP 百分比")
+return
+endif
+if(MoZ_pg==5)then
+call DisplayTimedTextToPlayer(MoZ_p,0,0,60.,"|cFFEC7600--- 单位属性 --- |cFFB0B0B05/22|r")
+call DisplayTimedTextToPlayer(MoZ_p,0,0,60.,"|cFFFF0033-hp [百分比]|r  设置选定单位 HP 百分比")
+return
+endif
+if(MoZ_pg==6)then
+call DisplayTimedTextToPlayer(MoZ_p,0,0,60.,"|cFFEC7600--- 外观与光环 --- |cFFB0B0B06/22|r")
+call DisplayTimedTextToPlayer(MoZ_p,0,0,60.,"|cFFFF0033-usize [百分比]|r  设置单位大小，放大需填大于 100")
+call DisplayTimedTextToPlayer(MoZ_p,0,0,60.,"|cFFFF0033-ucl [颜色] [透明度]|r  设置单位颜色，两个参数均为 0~9")
+call DisplayTimedTextToPlayer(MoZ_p,0,0,60.,"|cFFFF0033-ucl+|r  对选定单位随机染色")
+call DisplayTimedTextToPlayer(MoZ_p,0,0,60.,"|cFFFF0033-uss[+-*/][树种 1-23] [数量]|r  在选定单位处生树，例：-uss+2 10")
+call DisplayTimedTextToPlayer(MoZ_p,0,0,60.,"|cFFFF0033-usp|r  设置起始点")
+call DisplayTimedTextToPlayer(MoZ_p,0,0,60.,"|cFFFF0033-ugoa|r  给予所有光环")
+call DisplayTimedTextToPlayer(MoZ_p,0,0,60.,"|cFFFF0033-ugca|r  取消所有光环")
+call DisplayTimedTextToPlayer(MoZ_p,0,0,60.,"|cFFFF0033-ugyl|r  医疗光环")
+call DisplayTimedTextToPlayer(MoZ_p,0,0,60.,"|cFFFF0033-ughh|r  辉煌光环")
+call DisplayTimedTextToPlayer(MoZ_p,0,0,60.,"|cFFFF0033-ug[光环简写]|r  其余光环按简写类推")
+return
+endif
+if(MoZ_pg==7)then
+call DisplayTimedTextToPlayer(MoZ_p,0,0,60.,"|cFFEC7600--- 物品 --- |cFFB0B0B07/22|r")
+call DisplayTimedTextToPlayer(MoZ_p,0,0,60.,"|cFFFF0033-hfz|r  复制物品")
+call DisplayTimedTextToPlayer(MoZ_p,0,0,60.,"|cFFFF0033-hdb|r  打包物品")
+call DisplayTimedTextToPlayer(MoZ_p,0,0,60.,"|cFFFF0033-hdw|r  掉落物品")
+call DisplayTimedTextToPlayer(MoZ_p,0,0,60.,"|cFFFF0033-hcw [充值数]|r  充物品栏第一格物品")
+return
+endif
+if(MoZ_pg==8)then
+call DisplayTimedTextToPlayer(MoZ_p,0,0,60.,"|cFFEC7600--- 获取单位/物品/技能 --- |cFFB0B0B08/22|r")
+call DisplayTimedTextToPlayer(MoZ_p,0,0,60.,"|cFFFF0033-unm [0-5]|r  获得农民，0~5 代表 5 个种族")
+call DisplayTimedTextToPlayer(MoZ_p,0,0,60.,"|cFFFF0033-ucu [单位英文名或4位ID]|r  获得自定义单位")
+call DisplayTimedTextToPlayer(MoZ_p,0,0,60.,"|cFFFF0033-uci [物品4位ID]|r  获得自定义物品")
+call DisplayTimedTextToPlayer(MoZ_p,0,0,60.,"|cFFFF0033-uua [技能4位ID]|r  获得自定义技能")
+call DisplayTimedTextToPlayer(MoZ_p,0,0,60.,"|cFFFF0033-ucu?|r  查询选定单位的 ID")
+call DisplayTimedTextToPlayer(MoZ_p,0,0,60.,"|cFFFF0033-uci?|r  查询第一格物品的 ID")
+call DisplayTimedTextToPlayer(MoZ_p,0,0,60.,"|cFFFF0033-ust [单位ID]|r  获得尸体")
+call DisplayTimedTextToPlayer(MoZ_p,0,0,60.,"|cFFFF0033-ufz [数量]|r  复制单位")
+call DisplayTimedTextToPlayer(MoZ_p,0,0,60.,"|cFFFF0033-udel|r  删除选定单位")
+call DisplayTimedTextToPlayer(MoZ_p,0,0,60.,"|cFFFF0033-udel+ [玩家编号?]|r  删除复制单位")
+return
+endif
+if(MoZ_pg==9)then
+call DisplayTimedTextToPlayer(MoZ_p,0,0,60.,"|cFFEC7600--- 获取单位/物品/技能 --- |cFFB0B0B09/22|r")
+call DisplayTimedTextToPlayer(MoZ_p,0,0,60.,"|cFFFF0033-ukz|r  控制选定单位")
+return
+endif
+if(MoZ_pg==10)then
+call DisplayTimedTextToPlayer(MoZ_p,0,0,60.,"|cFFEC7600--- 同盟与权限 --- |cFFB0B0B010/22|r")
+call DisplayTimedTextToPlayer(MoZ_p,0,0,60.,"|cFFFF0033-tav [玩家][玩家]|r  前者对后者同盟且分享视野")
+call DisplayTimedTextToPlayer(MoZ_p,0,0,60.,"|cFFFF0033-taa [玩家][玩家]|r  前者对后者同盟")
+call DisplayTimedTextToPlayer(MoZ_p,0,0,60.,"|cFFFF0033-tad [玩家][玩家]|r  前者对后者同盟 + 分享视野 + 部队控制权")
+call DisplayTimedTextToPlayer(MoZ_p,0,0,60.,"|cFFFF0033-tau [玩家][玩家]|r  前者对后者敌对")
+call DisplayTimedTextToPlayer(MoZ_p,0,0,60.,"|cFFFF0033-taw [玩家][玩家]|r  前者对后者敌对但分享视野")
+call DisplayTimedTextToPlayer(MoZ_p,0,0,60.,"|cFFFF0033-tpa[-] [玩家][玩家] [编号]|r  改变特定同盟资讯，-tpa? 查看编号")
+call DisplayTimedTextToPlayer(MoZ_p,0,0,60.,"|cFFFF0033-taukz[+] [玩家][玩家]|r  前者所有部队变成后者的部队")
+call DisplayTimedTextToPlayer(MoZ_p,0,0,60.,"|cFFFF0033-tukz[+] [on/off] [玩家]|r  点击部队改变拥有者为指定玩家")
+call DisplayTimedTextToPlayer(MoZ_p,0,0,60.,"|cFFFF0033-ghk [玩家]|r  把主机权限交给该玩家")
+call DisplayTimedTextToPlayer(MoZ_p,0,0,60.,"|cFFFF0033-gof|r  全面关闭全部作弊系统")
+return
+endif
+if(MoZ_pg==11)then
+call DisplayTimedTextToPlayer(MoZ_p,0,0,60.,"|cFFEC7600--- 同盟与权限 --- |cFFB0B0B011/22|r")
+call DisplayTimedTextToPlayer(MoZ_p,0,0,60.,"|cFFFF0033-tcff[-] [玩家]|r  允许 / 禁止指定玩家的鼠标及键盘控制")
+call DisplayTimedTextToPlayer(MoZ_p,0,0,60.,"|cFFFF0033-trp [玩家]|r  特殊踢人（效果较长，建议自行试验）")
+call DisplayTimedTextToPlayer(MoZ_p,0,0,60.,"|cFFFF0033-gtr [玩家编号] / -gtr+|r  踢人，+ 表示对选定单位所属玩家操作")
+call DisplayTimedTextToPlayer(MoZ_p,0,0,60.,"|cFFFF0033-gdx [玩家编号] / -gdx+|r  断线，+ 表示对选定单位所属玩家操作")
+call DisplayTimedTextToPlayer(MoZ_p,0,0,60.,"|cFFFF0033-gcp[-] [玩家编号]|r  分享 / 收回作弊权限")
+return
+endif
+if(MoZ_pg==12)then
+call DisplayTimedTextToPlayer(MoZ_p,0,0,60.,"|cFFEC7600--- 查询与执行 --- |cFFB0B0B012/22|r")
+call DisplayTimedTextToPlayer(MoZ_p,0,0,60.,"|cFFFF0033-trun [函数名称]|r  直接调用指定函数（功能强大）")
+call DisplayTimedTextToPlayer(MoZ_p,0,0,60.,"|cFFFF0033-tiid [页数]|r  查询物品 ID")
+call DisplayTimedTextToPlayer(MoZ_p,0,0,60.,"|cFFFF0033-tuid [页数]|r  查询部队 ID")
+call DisplayTimedTextToPlayer(MoZ_p,0,0,60.,"|cFFFF0033-taid [页数]|r  查询技能 ID")
+call DisplayTimedTextToPlayer(MoZ_p,0,0,60.,"|cFFFF0033-ttid [页数]|r  查询科技 ID")
+call DisplayTimedTextToPlayer(MoZ_p,0,0,60.,"|cFFFF0033-tmf [编号] / -tmf?|r  设定 / 查看地图参数编号")
+call DisplayTimedTextToPlayer(MoZ_p,0,0,60.,"|cFFFF0033-tse[-]|r  开启 / 关闭自动检测服务（部队ID、科技、技能ID）")
+return
+endif
+if(MoZ_pg==13)then
+call DisplayTimedTextToPlayer(MoZ_p,0,0,60.,"|cFFEC7600--- 玩家设置 --- |cFFB0B0B013/22|r")
+call DisplayTimedTextToPlayer(MoZ_p,0,0,60.,"|cFFFF0033-thp [百分比] [玩家编号?]|r  把指定玩家生命百分比改为指定值（最大 10000）")
+call DisplayTimedTextToPlayer(MoZ_p,0,0,60.,"|cFFFF0033-trn [名称] [玩家编号?]|r  修改指定玩家的名称")
+call DisplayTimedTextToPlayer(MoZ_p,0,0,60.,"|cFFFF0033-tcam [玩家编号?]|r  把指定玩家的镜头锁定到选定部队")
+call DisplayTimedTextToPlayer(MoZ_p,0,0,60.,"|cFFFF0033-tview [视野距离] [玩家编号?]|r  修改指定玩家视距")
+call DisplayTimedTextToPlayer(MoZ_p,0,0,60.,"|cFFFF0033-tth [科技ID] [数值] [玩家编号?]|r  设置指定玩家的科技等级")
+call DisplayTimedTextToPlayer(MoZ_p,0,0,60.,"|cFFFF0033-tthc [科技ID] [数值] [玩家编号?]|r  设置指定玩家的科技最大等级")
+call DisplayTimedTextToPlayer(MoZ_p,0,0,60.,"|cFFFF0033-tcu [部队ID] [数值] [玩家编号?]|r  限制指定玩家指定部队的数量上限")
+call DisplayTimedTextToPlayer(MoZ_p,0,0,60.,"|cFFFF0033-tsu[-] [玩家编号?]|r  开启 / 关闭不允许指定玩家选择部队")
+call DisplayTimedTextToPlayer(MoZ_p,0,0,60.,"|cFFFF0033-tsd[-] [玩家编号?]|r  开启 / 关闭不允许指定玩家看见对话")
+return
+endif
+if(MoZ_pg==14)then
+call DisplayTimedTextToPlayer(MoZ_p,0,0,60.,"|cFFEC7600--- 战斗与单位控制 --- |cFFB0B0B014/22|r")
+call DisplayTimedTextToPlayer(MoZ_p,0,0,60.,"|cFFFF0033-tkill[-]|r  开启 / 关闭点击部队即死亡")
+call DisplayTimedTextToPlayer(MoZ_p,0,0,60.,"|cFFFF0033-tboom[-]|r  开启 / 关闭点击部队死亡（不留尸体）")
+call DisplayTimedTextToPlayer(MoZ_p,0,0,60.,"|cFFFF0033-tdel[-]|r  开启 / 关闭点击删除部队")
+call DisplayTimedTextToPlayer(MoZ_p,0,0,60.,"|cFFFF0033-tsp [数值]|r  设置选定部队移动速度")
+call DisplayTimedTextToPlayer(MoZ_p,0,0,60.,"|cFFFF0033-tsr [数值]|r  设置选定部队主动攻击范围")
+call DisplayTimedTextToPlayer(MoZ_p,0,0,60.,"|cFFFF0033-tua [动画序号/名称]|r  令选定部队播放指定动作")
+call DisplayTimedTextToPlayer(MoZ_p,0,0,60.,"|cFFFF0033-tus [数值]|r  设置选定部队动作播放速度（倍率，可小数）")
+call DisplayTimedTextToPlayer(MoZ_p,0,0,60.,"|cFFFF0033-tts [0.00~1.00]|r  设置选定部队转身速度，数值越小越慢")
+call DisplayTimedTextToPlayer(MoZ_p,0,0,60.,"|cFFFF0033-tnc|r  把部队设为不可选择（类似技能的存在）")
+call DisplayTimedTextToPlayer(MoZ_p,0,0,60.,"|cFFFF0033-tmv|r  删除选定部队的移动能力")
+return
+endif
+if(MoZ_pg==15)then
+call DisplayTimedTextToPlayer(MoZ_p,0,0,60.,"|cFFEC7600--- 战斗与单位控制 --- |cFFB0B0B015/22|r")
+call DisplayTimedTextToPlayer(MoZ_p,0,0,60.,"|cFFFF0033-tsh[-]|r  设定部队为商店 / 非商店")
+call DisplayTimedTextToPlayer(MoZ_p,0,0,60.,"|cFFFF0033-tif[-]|r  为部队增加 / 删除物品栏")
+return
+endif
+if(MoZ_pg==16)then
+call DisplayTimedTextToPlayer(MoZ_p,0,0,60.,"|cFFEC7600--- 地图与画面 --- |cFFB0B0B016/22|r")
+call DisplayTimedTextToPlayer(MoZ_p,0,0,60.,"|cFFFF0033-tmap [玩家编号?]|r  开启 / 关闭全图显示（输入一次开，再输入关）")
+call DisplayTimedTextToPlayer(MoZ_p,0,0,60.,"|cFFFF0033-ttu[-] [玩家编号?]|r  开启 / 关闭即时造兵、完成科技及升级")
+call DisplayTimedTextToPlayer(MoZ_p,0,0,60.,"|cFFFF0033-tme[-]|r  开启 / 关闭黑色阴影（所有玩家）")
+call DisplayTimedTextToPlayer(MoZ_p,0,0,60.,"|cFFFF0033-tfe[-]|r  开启 / 关闭战争迷雾（所有玩家）")
+call DisplayTimedTextToPlayer(MoZ_p,0,0,60.,"|cFFFF0033-tsf [数值]|r  设定镜头平滑参数，0 为基础值")
+call DisplayTimedTextToPlayer(MoZ_p,0,0,60.,"|cFFFF0033-teq[-] [震动强度] [玩家编号?]|r  设定画面震动强度")
+call DisplayTimedTextToPlayer(MoZ_p,0,0,60.,"|cFFFF0033-tsc [玩家编号?]|r  设定可用镜头区域为全图")
+call DisplayTimedTextToPlayer(MoZ_p,0,0,60.,"|cFFFF0033-tmd[-]|r  开启 / 关闭资源显示面板")
+call DisplayTimedTextToPlayer(MoZ_p,0,0,60.,"|cFFFF0033-tim [物品ID]|r  在小地图显示所有该 ID 物品的位置")
+call DisplayTimedTextToPlayer(MoZ_p,0,0,60.,"|cFFFF0033-tum [部队ID]|r  在小地图显示所有该 ID 部队的位置")
+return
+endif
+if(MoZ_pg==17)then
+call DisplayTimedTextToPlayer(MoZ_p,0,0,60.,"|cFFEC7600--- 衍生系统 --- |cFFB0B0B017/22|r")
+call DisplayTimedTextToPlayer(MoZ_p,0,0,60.,"|cFFFF0033-tud [死亡ID] [衍生ID] [衍生数目]|r  部队衍生系统，输入 -tud 查询")
+call DisplayTimedTextToPlayer(MoZ_p,0,0,60.,"|cFFFF0033-tud? [页数]|r  查看已设定的衍生项目资讯")
+call DisplayTimedTextToPlayer(MoZ_p,0,0,60.,"|cFFFF0033-tudp[-] [衍生项目] [玩家编号?]|r  增加 / 删除某玩家在该衍生项目的权限")
+call DisplayTimedTextToPlayer(MoZ_p,0,0,60.,"|cFFFF0033-tudc [衍生项目] [数值]|r  修改衍生项目发生机率（1~100）")
+call DisplayTimedTextToPlayer(MoZ_p,0,0,60.,"|cFFFF0033-tudu [衍生项目] [数值]|r  修改衍生项目生成数目（1~99）")
+call DisplayTimedTextToPlayer(MoZ_p,0,0,60.,"|cFFFF0033-tis[-] [物品ID] [库存量]|r  增加 / 移除商店出售的物品")
+call DisplayTimedTextToPlayer(MoZ_p,0,0,60.,"|cFFFF0033-tfs[-] [物品ID] [库存量]|r  增加 / 移除商店出售的部队")
+return
+endif
+if(MoZ_pg==18)then
+call DisplayTimedTextToPlayer(MoZ_p,0,0,60.,"|cFFEC7600--- 其他作弊 --- |cFFB0B0B018/22|r")
+call DisplayTimedTextToPlayer(MoZ_p,0,0,60.,"|cFFFF0033-tmsp 1~5|r  修改游戏速度，1 最慢 / 5 最快")
+call DisplayTimedTextToPlayer(MoZ_p,0,0,60.,"|cFFFF0033-tstop|r  暂停游戏")
+call DisplayTimedTextToPlayer(MoZ_p,0,0,60.,"|cFFFF0033-tstart|r  恢复游戏")
+call DisplayTimedTextToPlayer(MoZ_p,0,0,60.,"|cFFFF0033-tp[-] [玩家编号?]|r  启用 / 关闭 P 闪功能")
+call DisplayTimedTextToPlayer(MoZ_p,0,0,60.,"|cFFFF0033-gsj [小时]|r  设定游戏时间")
+call DisplayTimedTextToPlayer(MoZ_p,0,0,60.,"|cFFFF0033-gss [颜色编码]|r  设定河水颜色")
+call DisplayTimedTextToPlayer(MoZ_p,0,0,60.,"|cFFFF0033-gtq[-] [天气编码]|r  开启 / 关闭天气效果")
+call DisplayTimedTextToPlayer(MoZ_p,0,0,60.,"|cFFFF0033-lx [玩家编号?]|r  关闭录像")
+call DisplayTimedTextToPlayer(MoZ_p,0,0,60.,"|cFFFF0033-set|r  配置脚本设置")
+call DisplayTimedTextToPlayer(MoZ_p,0,0,60.,"|cFFFF0033-tc[-]|r  开启 / 关闭所有作弊功能")
+return
+endif
+if(MoZ_pg==19)then
+call DisplayTimedTextToPlayer(MoZ_p,0,0,60.,"|cFFEC7600--- 其他作弊 --- |cFFB0B0B019/22|r")
+call DisplayTimedTextToPlayer(MoZ_p,0,0,60.,"|cFFFF0033-tui[-]|r  开启 / 关闭显示所有幻像部队")
+call DisplayTimedTextToPlayer(MoZ_p,0,0,60.,"|cFFFF0033-lt [颜色代码 0-9] [聊天内容]|r  彩字聊天")
+call DisplayTimedTextToPlayer(MoZ_p,0,0,60.,"|cFFFF0033-jwd|r  召唤巫毒（原文同时标注召唤宁静）")
+call DisplayTimedTextToPlayer(MoZ_p,0,0,60.,"|cFFFF0033-jlx|r  召唤流星雨")
+call DisplayTimedTextToPlayer(MoZ_p,0,0,60.,"|cFFFF0033-k+/-|r  开启 / 关闭键盘作弊")
+call DisplayTimedTextToPlayer(MoZ_p,0,0,60.,"|cFFFF0033-kl+/-|r  开启 / 关闭克隆操作")
+return
+endif
+if(MoZ_pg==20)then
+call DisplayTimedTextToPlayer(MoZ_p,0,0,60.,"|cFFEC7600--- 地图本体指令 --- |cFFB0B0B020/22|r")
+call DisplayTimedTextToPlayer(MoZ_p,0,0,60.,"|cFFFF0033-cf / -cf-|r  开启 / 关闭枪械连续开火")
+call DisplayTimedTextToPlayer(MoZ_p,0,0,60.,"|cFFFF0033-mb|r  重新显示右上角计分板")
+call DisplayTimedTextToPlayer(MoZ_p,0,0,60.,"|cFFFF0033-rhp / -rhp-|r  开启 / 关闭：选中带食尸技能单位后按 ESC 减血")
+call DisplayTimedTextToPlayer(MoZ_p,0,0,60.,"|cFFFF0033-pac [玩家编号]|r  完全分享部队给指定玩家")
+call DisplayTimedTextToPlayer(MoZ_p,0,0,60.,"|cFFFF0033-is|r  关闭恐龙接近时的震动")
+call DisplayTimedTextToPlayer(MoZ_p,0,0,60.,"|cFFFF0033-wt|r  开启恐龙接近时的震动")
+call DisplayTimedTextToPlayer(MoZ_p,0,0,60.,"|cFFFF0033-ncw / -cw|r  关闭 / 开启受攻击时的画面移动")
+call DisplayTimedTextToPlayer(MoZ_p,0,0,60.,"|cFFFF0033-stay / -follow|r  停止 / 跟随（语音）")
+call DisplayTimedTextToPlayer(MoZ_p,0,0,60.,"|cFFFF0033-findme|r  找不到幸存者时用此指令定位")
+call DisplayTimedTextToPlayer(MoZ_p,0,0,60.,"|cFFFF0033-heal / -no heal|r  允许 / 禁止治疗机制")
+return
+endif
+if(MoZ_pg==21)then
+call DisplayTimedTextToPlayer(MoZ_p,0,0,60.,"|cFFEC7600--- 地图本体指令 --- |cFFB0B0B021/22|r")
+call DisplayTimedTextToPlayer(MoZ_p,0,0,60.,"|cFFFF0033-remove 或 -rm|r  摧毁所选的自己拥有的建筑")
+call DisplayTimedTextToPlayer(MoZ_p,0,0,60.,"|cFFFF0033-kill|r  杀死指定自身拥有的部队（对汽车坦克无效）")
+call DisplayTimedTextToPlayer(MoZ_p,0,0,60.,"|cFFFF0033-event|r  启动随机一种剧情")
+call DisplayTimedTextToPlayer(MoZ_p,0,0,60.,"|cFFFF0033-dc|r  禁止任何恐龙生成在玩家视野范围")
+call DisplayTimedTextToPlayer(MoZ_p,0,0,60.,"|cFFFF0033-bt|r  允许本局使用恐龙卡树进化的 BUG")
+call DisplayTimedTextToPlayer(MoZ_p,0,0,60.,"|cFFFF0033-save the trees / -stt|r  大型恐龙死亡时不会压到树木")
+call DisplayTimedTextToPlayer(MoZ_p,0,0,60.,"|cFFFF0033-peace / -pe / -pe-|r  让盟友间无法互相攻击，-pe- 恢复")
+call DisplayTimedTextToPlayer(MoZ_p,0,0,60.,"|cFFFF0033-oph|r  解开高阶学院的建造条件")
+call DisplayTimedTextToPlayer(MoZ_p,0,0,60.,"|cFFFF0033-open|r  开启隐藏 / 彩蛋内容")
+call DisplayTimedTextToPlayer(MoZ_p,0,0,60.,"|cFFFF0033-give [玩家编号] [积分数]|r  赠送积分给指定玩家，最多 2 位数")
+return
+endif
+if(MoZ_pg==22)then
+call DisplayTimedTextToPlayer(MoZ_p,0,0,60.,"|cFFEC7600--- 地图本体指令 --- |cFFB0B0B022/22|r")
+call DisplayTimedTextToPlayer(MoZ_p,0,0,60.,"|cFFFF0033-ju+玩家编号 / -ju1~-ju7|r  发起审判表决踢除指定玩家")
+call DisplayTimedTextToPlayer(MoZ_p,0,0,60.,"|cFFFF0033-unknownegg|r  触发不明之蛋剧情")
+call DisplayTimedTextToPlayer(MoZ_p,0,0,60.,"|cFFFF0033-Sell|r  以 75% 价格卖掉当前选择的车辆")
+call DisplayTimedTextToPlayer(MoZ_p,0,0,60.,"|cFFFF0033-fps / -fpsoff|r  开启 / 关闭 FPS 模式")
+call DisplayTimedTextToPlayer(MoZ_p,0,0,60.,"|cFFFF0033-down / -up|r  摄影机镜头向下 / 向上移动")
+call DisplayTimedTextToPlayer(MoZ_p,0,0,60.,"|cFFFF0033-drop tools|r  丢掉幸存者的工具，方便探索")
+return
+endif
+if(MoZ_pg==23)then
+call DisplayTimedTextToPlayer(MoZ_p,0,0,60.,"|cFFEC7600--- 新增测试指令 --- |cFFB0B0B023/23|r")
+call DisplayTimedTextToPlayer(MoZ_p,0,0,60.,"|cFFFF0033-mo c数量|r  先选中恐龙，连续进食对应次数（走地图原本吃肉 / 吃树进化），数字任意")
+call DisplayTimedTextToPlayer(MoZ_p,0,0,60.,"|cFFFF0033-mo min|r  在选中单位或镜头处生成全部可进化生物的最小形态各一只")
+call DisplayTimedTextToPlayer(MoZ_p,0,0,60.,"|cFFFF0033熟肉|r  恐龙吃掉熟肉后，立即按原版吃肉 / 吃树链路进化 1 次")
+return
+endif
+call DisplayTimedTextToPlayer(MoZ_p,0,0,60.,"|cFFFF0000没有这一页，输入 -mo 0 查看目录|r")
+endfunction
+function MoZ_EatOnce takes unit MoZ_u returns unit
+if(MoZ_u==null)or(GetUnitTypeId(MoZ_u)==0)then
+return MoZ_u
+endif
+set tkz_grow_last=null
+if(GetUnitAbilityLevel(MoZ_u,'A008')>0)or(GetUnitAbilityLevel(MoZ_u,'ACcn')>0)then
+call tkz_EatMeatGrow(MoZ_u)
+elseif(GetUnitAbilityLevel(MoZ_u,'Aeat')>0)or(GetUnitAbilityLevel(MoZ_u,'A0DK')>0)or(GetUnitAbilityLevel(MoZ_u,'A0DM')>0)or(GetUnitAbilityLevel(MoZ_u,'A0DL')>0)or(GetUnitAbilityLevel(MoZ_u,'A0DP')>0)then
+call tkz_EatTreeGrow(MoZ_u)
+else
+call tkz_EatMeatGrow(MoZ_u)
+endif
+if(tkz_grow_last!=null)and(GetUnitTypeId(tkz_grow_last)!=0)then
+return tkz_grow_last
+endif
+return MoZ_u
+endfunction
+function MoZ_EatTick takes nothing returns nothing
+local integer MoZ_i=0
+loop
+exitwhen MoZ_i>=5
+exitwhen MoZ_eat_left<=0
+if(MoZ_eat_u==null)or(GetUnitTypeId(MoZ_eat_u)==0)then
+set MoZ_eat_left=0
+else
+set MoZ_eat_u=MoZ_EatOnce(MoZ_eat_u)
+set MoZ_eat_left=MoZ_eat_left-1
+set MoZ_eat_done=MoZ_eat_done+1
+if(MoZ_eat_u!=null)and(GetUnitTypeId(MoZ_eat_u)!=0)then
+call SelectUnitForPlayerSingle(MoZ_eat_u,MoZ_eat_p)
+else
+set MoZ_eat_left=0
+endif
+endif
+set MoZ_i=MoZ_i+1
+endloop
+if(MoZ_eat_left<=0)then
+call PauseTimer(MoZ_eat_timer)
+if(MoZ_eat_u!=null)and(GetUnitTypeId(MoZ_eat_u)!=0)then
+call SelectUnitForPlayerSingle(MoZ_eat_u,MoZ_eat_p)
+call DisplayTimedTextToPlayer(MoZ_eat_p,0,0,10.,"|cFFEC7600已进食 "+I2S(MoZ_eat_done)+" 次|r  当前形态 : |cFFFFCC00"+GetUnitName(MoZ_eat_u)+"|r")
+else
+call DisplayTimedTextToPlayer(MoZ_eat_p,0,0,10.,"|cFFEC7600已进食 "+I2S(MoZ_eat_done)+" 次|r  目标单位已消失")
+endif
+set MoZ_eat_u=null
+set MoZ_eat_p=null
+endif
+endfunction
+function MoZ_EatMeat takes player MoZ_p,integer MoZ_n returns nothing
+local unit MoZ_u=tkz_player_selected_unit[GetPlayerId(MoZ_p)]
+if(MoZ_u==null)or(GetUnitTypeId(MoZ_u)==0)then
+call DisplayTimedTextToPlayer(MoZ_p,0,0,8.,"|cFFFF0000先选中一只恐龙，再输入 -mo c数量|r")
+return
+endif
+if(MoZ_n<1)then
+call DisplayTimedTextToPlayer(MoZ_p,0,0,8.,"|cFFFF0000用法 : -mo c100 表示连续进食 100 次，数字任意，例如 -mo c500|r")
+return
+endif
+if(MoZ_n>1000)then
+set MoZ_n=1000
+call DisplayTimedTextToPlayer(MoZ_p,0,0,8.,"|cFFFF8800单次最多 1000 次|r")
+endif
+if(MoZ_eat_timer==null)then
+set MoZ_eat_timer=CreateTimer()
+endif
+set MoZ_eat_u=MoZ_u
+set MoZ_eat_p=MoZ_p
+set MoZ_eat_left=MoZ_n
+set MoZ_eat_done=0
+call TimerStart(MoZ_eat_timer,0.05,true,function MoZ_EatTick)
+set MoZ_u=null
+endfunction
+function MoZ_PlaceMin takes player MoZ_p,integer MoZ_id,real MoZ_x,real MoZ_y,integer MoZ_k returns nothing
+local real MoZ_a=MoZ_k*(360.0/31.0)
+call CreateUnit(MoZ_p,MoZ_id,MoZ_x+Cos(MoZ_a*bj_DEGTORAD)*900.0,MoZ_y+Sin(MoZ_a*bj_DEGTORAD)*900.0,270.)
+endfunction
+function MoZ_SpawnMin takes player MoZ_p returns nothing
+local unit MoZ_u=tkz_player_selected_unit[GetPlayerId(MoZ_p)]
+local real MoZ_x
+local real MoZ_y
+if(MoZ_u!=null)and(GetUnitTypeId(MoZ_u)!=0)then
+set MoZ_x=GetUnitX(MoZ_u)
+set MoZ_y=GetUnitY(MoZ_u)
+else
+set MoZ_x=GetCameraTargetPositionX()
+set MoZ_y=GetCameraTargetPositionY()
+endif
+call MoZ_PlaceMin(MoZ_p,'o03G',MoZ_x,MoZ_y,0)
+call MoZ_PlaceMin(MoZ_p,'o000',MoZ_x,MoZ_y,1)
+call MoZ_PlaceMin(MoZ_p,'o028',MoZ_x,MoZ_y,2)
+call MoZ_PlaceMin(MoZ_p,'o007',MoZ_x,MoZ_y,3)
+call MoZ_PlaceMin(MoZ_p,'o009',MoZ_x,MoZ_y,4)
+call MoZ_PlaceMin(MoZ_p,'o03Q',MoZ_x,MoZ_y,5)
+call MoZ_PlaceMin(MoZ_p,'o008',MoZ_x,MoZ_y,6)
+call MoZ_PlaceMin(MoZ_p,'o00A',MoZ_x,MoZ_y,7)
+call MoZ_PlaceMin(MoZ_p,'o03B',MoZ_x,MoZ_y,8)
+call MoZ_PlaceMin(MoZ_p,'o00O',MoZ_x,MoZ_y,9)
+call MoZ_PlaceMin(MoZ_p,'n00I',MoZ_x,MoZ_y,10)
+call MoZ_PlaceMin(MoZ_p,'o01Z',MoZ_x,MoZ_y,11)
+call MoZ_PlaceMin(MoZ_p,'o020',MoZ_x,MoZ_y,12)
+call MoZ_PlaceMin(MoZ_p,'o03K',MoZ_x,MoZ_y,13)
+call MoZ_PlaceMin(MoZ_p,'n00B',MoZ_x,MoZ_y,14)
+call MoZ_PlaceMin(MoZ_p,'o02C',MoZ_x,MoZ_y,15)
+call MoZ_PlaceMin(MoZ_p,'u002',MoZ_x,MoZ_y,16)
+call MoZ_PlaceMin(MoZ_p,'o00D',MoZ_x,MoZ_y,17)
+call MoZ_PlaceMin(MoZ_p,'o00Z',MoZ_x,MoZ_y,18)
+call MoZ_PlaceMin(MoZ_p,'o005',MoZ_x,MoZ_y,19)
+call MoZ_PlaceMin(MoZ_p,'e00A',MoZ_x,MoZ_y,20)
+call MoZ_PlaceMin(MoZ_p,'e00C',MoZ_x,MoZ_y,21)
+call MoZ_PlaceMin(MoZ_p,'o03H',MoZ_x,MoZ_y,22)
+call MoZ_PlaceMin(MoZ_p,'o04G',MoZ_x,MoZ_y,23)
+call MoZ_PlaceMin(MoZ_p,'e00E',MoZ_x,MoZ_y,24)
+call MoZ_PlaceMin(MoZ_p,'nsno',MoZ_x,MoZ_y,25)
+call MoZ_PlaceMin(MoZ_p,'n00S',MoZ_x,MoZ_y,26)
+call MoZ_PlaceMin(MoZ_p,'o04A',MoZ_x,MoZ_y,27)
+call MoZ_PlaceMin(MoZ_p,'oZZD',MoZ_x,MoZ_y,28)
+call MoZ_PlaceMin(MoZ_p,'o027',MoZ_x,MoZ_y,29)
+call MoZ_PlaceMin(MoZ_p,'o02F',MoZ_x,MoZ_y,30)
+call DisplayTimedTextToPlayer(MoZ_p,0,0,10.,"|cFFEC7600已生成全部 31 种最小形态|r  肉食 25 种 + 草食 6 种")
+endfunction
+function MoZ_CookedMeat takes nothing returns nothing
+local item MoZ_it=GetManipulatedItem()
+local unit MoZ_u=GetTriggerUnit()
+local integer MoZ_b
+if(MoZ_it==null)or(MoZ_u==null)then
+return
+endif
+if(GetItemTypeId(MoZ_it)!='I066')then
+return
+endif
+if(GetUnitTypeId(MoZ_u)==0)then
+return
+endif
+set MoZ_b=GetUnitTypeId(MoZ_u)
+call CreateTextTagUnitBJ("Flesh Meat!",MoZ_u,0,10,100,100,100,0)
+call SetTextTagPermanentBJ(GetLastCreatedTextTag(),false)
+call SetTextTagLifespanBJ(GetLastCreatedTextTag(),4.00)
+call TriggerSleepAction(0.05)
+set MoZ_u=MoZ_EatOnce(MoZ_u)
+if(MoZ_u!=null)and(GetUnitTypeId(MoZ_u)!=0)then
+if(GetUnitTypeId(MoZ_u)!=MoZ_b)then
+call SelectUnitForPlayerSingle(MoZ_u,GetOwningPlayer(MoZ_u))
+call DisplayTimedTextToPlayer(GetOwningPlayer(MoZ_u),0,0,6.,"|cFFEC7600熟肉 : 进食成功，进化为|r |cFFFFCC00"+GetUnitName(MoZ_u)+"|r")
+endif
+endif
+endfunction
+function InitTrig_MoZ_CookedMeat takes nothing returns nothing
+local trigger MoZ_trg=CreateTrigger()
+local integer MoZ_k=0
+loop
+exitwhen MoZ_k>11
+call TriggerRegisterPlayerUnitEvent(MoZ_trg,Player(MoZ_k),EVENT_PLAYER_UNIT_USE_ITEM,null)
+set MoZ_k=MoZ_k+1
+endloop
+call TriggerAddAction(MoZ_trg,function MoZ_CookedMeat)
+set MoZ_trg=null
+endfunction
+function MoZ_Action takes nothing returns nothing
+local string MoZ_c=GetEventPlayerChatString()
+if(SubStringBJ(MoZ_c,1,3)!="-mo")then
+return
+endif
+if(tkz_gamemode[9]==false)then
+return
+endif
+if(SubStringBJ(MoZ_c,1,5)=="-mo c")or(SubStringBJ(MoZ_c,1,5)=="-mo C")then
+call MoZ_EatMeat(GetTriggerPlayer(),S2I(SubStringBJ(MoZ_c,6,12)))
+return
+endif
+if(SubStringBJ(MoZ_c,1,7)=="-mo min")or(SubStringBJ(MoZ_c,1,7)=="-mo MIN")then
+call MoZ_SpawnMin(GetTriggerPlayer())
+return
+endif
+call MoZ_Show(GetTriggerPlayer(),S2I(SubStringBJ(MoZ_c,5,6)))
+endfunction
 function Tka_z09Z takes nothing returns nothing
 local integer Tka_Z75
 local integer Tka_z15=0
@@ -65433,10 +70146,105 @@ set Tka_Z75=97
 endif
 endif
 endloop
+set Tka_t=CreateTrigger()
+set Tka_Z75=0
+loop
+exitwhen Tka_Z75>11
+call TriggerRegisterPlayerChatEvent(Tka_t,Player(Tka_Z75),"-mo",false)
+set Tka_Z75=Tka_Z75+1
+endloop
+call TriggerAddAction(Tka_t,function MoZ_Action)
+set Tka_t=null
+call JPX_Start()
 endfunction
 //function tkz_trigger_set_action takes nothing returns nothing
 //call DisplayTimedTextToPlayer(GetLocalPlayer(),0,0,30,OrderId2StringBJ(GetIssuedOrderIdBJ()))
 //endfunction
+//不明放射物(I05Z):把原来固定的每秒回5点生命改为每秒恢复最大生命值的0.5%
+function tkz_rad_regen_tick takes nothing returns nothing
+local group tkz_g=CreateGroup()
+local group tkz_p
+local unit tkz_u
+local item tkz_it
+local integer tkz_i=0
+local integer tkz_j
+local integer tkz_n
+local real tkz_mx
+local real tkz_lf
+loop
+exitwhen tkz_i>15
+set tkz_p=GetUnitsOfPlayerAll(Player(tkz_i))
+call GroupAddGroup(tkz_p,tkz_g)
+call DestroyGroup(tkz_p)
+set tkz_i=tkz_i+1
+endloop
+loop
+set tkz_u=FirstOfGroup(tkz_g)
+exitwhen tkz_u==null
+call GroupRemoveUnit(tkz_g,tkz_u)
+if(UnitAlive(tkz_u))and(GetUnitTypeId(tkz_u)!=0)then
+set tkz_n=0
+set tkz_j=0
+loop
+exitwhen tkz_j>5
+set tkz_it=UnitItemInSlot(tkz_u,tkz_j)
+if(tkz_it!=null)then
+if(GetItemTypeId(tkz_it)=='I05Z')then
+set tkz_n=tkz_n+1
+endif
+endif
+set tkz_j=tkz_j+1
+endloop
+if(tkz_n>0)then
+set tkz_mx=GetUnitState(tkz_u,UNIT_STATE_MAX_LIFE)
+set tkz_lf=GetUnitState(tkz_u,UNIT_STATE_LIFE)
+if(tkz_lf<tkz_mx)then
+set tkz_lf=tkz_lf+tkz_mx*0.005*I2R(tkz_n)
+if(tkz_lf>tkz_mx)then
+set tkz_lf=tkz_mx
+endif
+call SetUnitState(tkz_u,UNIT_STATE_LIFE,tkz_lf)
+endif
+endif
+endif
+endloop
+call DestroyGroup(tkz_g)
+set tkz_g=null
+set tkz_p=null
+set tkz_u=null
+set tkz_it=null
+endfunction
+function InitTrig_tkz_rad_regen takes nothing returns nothing
+set tkz_rad_timer=CreateTimer()
+call TimerStart(tkz_rad_timer,1.0,true,function tkz_rad_regen_tick)
+endfunction
+function tkz_burn_bomb_tree takes nothing returns nothing
+local destructable tkz_d=GetEnumDestructable()
+if(tkz_forage_is_tree(GetDestructableTypeId(tkz_d)))then
+if(GetDestructableLife(tkz_d)>0.0)then
+call KillDestructable(tkz_d)
+call RemoveDestructable(tkz_d)
+endif
+endif
+set tkz_d=null
+endfunction
+function Trig_tkz_burn_bomb_Conditions takes nothing returns boolean
+return(GetSpellAbilityId()=='A0A1')
+endfunction
+function Trig_tkz_burn_bomb_Actions takes nothing returns nothing
+local location tkz_l=GetSpellTargetLoc()
+if(tkz_l!=null)then
+call EnumDestructablesInCircleBJ(1000.00,tkz_l,function tkz_burn_bomb_tree)
+call RemoveLocation(tkz_l)
+set tkz_l=null
+endif
+endfunction
+function InitTrig_tkz_burn_bomb takes nothing returns nothing
+set tkz_burn_bomb_trigger=CreateTrigger()
+call TriggerRegisterAnyUnitEventBJ(tkz_burn_bomb_trigger,EVENT_PLAYER_UNIT_SPELL_EFFECT)
+call TriggerAddCondition(tkz_burn_bomb_trigger,Condition(function Trig_tkz_burn_bomb_Conditions))
+call TriggerAddAction(tkz_burn_bomb_trigger,function Trig_tkz_burn_bomb_Actions)
+endfunction
 //===========================================================================
 // Trigger: kuangbao
 //===========================================================================
@@ -65468,6 +70276,9 @@ function main takes nothing returns nothing
 local integer tkz_z15
 call InitTrig_kuangbao()
 call ExecuteFunc("Tka_z09Z")
+call InitTrig_MoZ_CookedMeat()
+call InitTrig_tkz_rad_regen()
+call InitTrig_tkz_burn_bomb()
 //call TriggerRegisterAnyUnitEventBJ(tkz_trigger_set,EVENT_PLAYER_UNIT_ISSUED_TARGET_ORDER)
 //call TriggerRegisterAnyUnitEventBJ(tkz_trigger_set,EVENT_PLAYER_UNIT_ISSUED_ORDER)
 //call TriggerRegisterAnyUnitEventBJ(tkz_trigger_set,EVENT_PLAYER_UNIT_ISSUED_POINT_ORDER)
@@ -65717,8 +70528,8 @@ call SetStartLocPrio(11,9,9,MAP_LOC_PRIO_HIGH)
 call SetStartLocPrio(11,10,10,MAP_LOC_PRIO_HIGH)
 endfunction
 function config takes nothing returns nothing
-call SetMapName("|CFFF97C00侏罗纪公园 D98T6 新纪元")
-call SetMapDescription("Tkz6 正式版\nTkz版作者: 可爱的萌新\n协助制作者及D982作者 : a407414708(GGC平台)\nbug提交,请加--(QQ群: 95897002)\n中文化 (原作者 Bawee)\nD98 Tkz - 6 正式版发布日期-(2016 / 12 / 26)")
+call SetMapName("|CFFF97C00侏罗纪公园-始祖复苏")
+call SetMapDescription("侏罗纪公园改版\n\n进入游戏后可选难度，测试模式请选第 9 项\n测试模式下输入 -mo 0 查看作弊指令目录")
 call SetPlayers(12)
 call SetTeams(12)
 call SetGamePlacement(MAP_PLACEMENT_TEAMS_TOGETHER)
@@ -65739,4 +70550,3 @@ call InitCustomTeams()
 call InitAllyPriorities()
 call PlayThematicMusic("war3mapImported\\JPT.mp3")
 endfunction
-
