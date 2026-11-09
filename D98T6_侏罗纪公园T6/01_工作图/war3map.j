@@ -368,6 +368,14 @@ boolean array tkz_TRexShaker
 boolean array tkz_Player
 string array tkz_006
 unit array tkz_000
+integer array JPX_BagCur
+integer array JPX_BagItems
+integer array JPX_BagCharge
+boolean array JPX_HuntPerm
+boolean array JPX_HuntAdv
+integer array JPX_HuntItem
+integer array JPX_HuntUnit
+integer array JPX_HuntRwd
 multiboard tkz_JurassicPark_mb=null
 button array tkz_Difficulty
 dialog udg_DiffChoose=null
@@ -1937,15 +1945,18 @@ texttag array tkz_bounty_tag
 group tkz_forage_meat
 group tkz_forage_tree
 group tkz_forage_keep
+group tkz_forage_heal
 group tkz_forage_tmp
 hashtable tkz_forage_hash
 boolexpr tkz_forage_corpse_cond
+unit tkz_eat_corpse=null
 real tkz_forage_clock=0.0
 real tkz_forage_cx=0.0
 real tkz_forage_cy=0.0
 real tkz_forage_rad=0.0
 real tkz_forage_best=0.0
 destructable tkz_forage_best_d=null
+boolean tkz_forage_auto_grow=false
 trigger tkz_forage_order=null
 trigger tkz_forage_timer=null
 trigger tkz_forage_spell=null
@@ -1975,7 +1986,6 @@ group tkz_fort_aggro
 group tkz_fort_aggro_tmp
 trigger tkz_fort_tick=null
 timer tkz_rad_timer=null
-trigger tkz_burn_bomb_trigger=null
 group tkz_spk_group
 group tkz_spk_tmp
 hashtable tkz_spk_hash
@@ -2038,7 +2048,10 @@ group array JPX_BossCtrlG2
 group array JPX_BossFearG
 group array JPX_BossSlowG
 group array JPX_BossBurnG
+group JPX_digest_g=CreateGroup()
+group JPX_digest_tmp=CreateGroup()
 effect array JPX_BossAura
+effect array JPX_BossFlame
 trigger JPX_hormTrig=null
 trigger JPX_clearTrig=null
 trigger JPX_tentTrig=null
@@ -2054,8 +2067,54 @@ unit array JPX_HormTarget
 boolean array JPX_HormActive
 boolean JPX_FinalDefeated=false
 boolean JPX_FinalSpawned=false
+    boolean array tkz_jpx_builder
+    boolean array tkz_jpx_repair
+    boolean array tkz_jpx_reporter
+    boolean array tkz_jpx_moon
+    hashtable tkz_jpx_hash
+    timer tkz_jpx_timer
+    trigger tkz_jpx_trg_itemuse
+    trigger tkz_jpx_trg_death
+    trigger tkz_jpx_trg_damage
+    trigger tkz_jpx_trg_build
+    boolean tkz_jpx_inited
+    trigger tkz_jpx_trg_cast
+    trigger tkz_jpx_trg_attack
+    group tkz_jpx_group
+    group tkz_jpx_keep
+    integer tkz_jpx_cookcnt=0
 endglobals
 native UnitAlive takes unit u returns boolean
+function JPX_SyncGeneAbilities takes player p,integer tier returns nothing
+local group g=CreateGroup()
+local unit u
+call GroupEnumUnitsOfPlayer(g,p,null)
+loop
+set u=FirstOfGroup(g)
+exitwhen u==null
+call GroupRemoveUnit(g,u)
+if(GetUnitTypeId(u)=='n00D')or(GetUnitTypeId(u)=='n00E')or(GetUnitTypeId(u)=='h00P')then
+call UnitRemoveAbility(u,'Ahar')
+call UnitRemoveAbility(u,'A01W')
+call UnitRemoveAbility(u,'A01X')
+call UnitRemoveAbility(u,'A01Y')
+if(tier>=3)then
+call UnitAddAbility(u,'A01Y')
+call UnitMakeAbilityPermanent(u,true,'A01Y')
+elseif(tier==2)then
+call UnitAddAbility(u,'A01X')
+call UnitMakeAbilityPermanent(u,true,'A01X')
+elseif(tier==1)then
+call UnitAddAbility(u,'A01W')
+call UnitMakeAbilityPermanent(u,true,'A01W')
+else
+call UnitAddAbility(u,'Ahar')
+endif
+endif
+endloop
+call DestroyGroup(g)
+set g=null
+endfunction
 function tkz_DBUG takes string tkz_Z63Z returns nothing
 call DisplayTimedTextToPlayer(GetLocalPlayer(),0,0,120.,tkz_Z63Z)
 endfunction
@@ -2498,20 +2557,22 @@ set BBB[0]=(GetUnitTypeId(GetOrderTargetUnit())=='o00V')
 set BBB[1]=(GetUnitTypeId(GetOrderTargetUnit())=='o00I')
 set BBB[2]=(GetUnitTypeId(GetOrderTargetUnit())=='o003')
 set BBB[3]=(GetUnitTypeId(GetOrderTargetUnit())=='o02O')
-set BBB[8]=(GetUnitTypeId(GetOrderTargetUnit())=='o0RF')//修复:反恐龙堡垒也允许复制人进驻
+set BBB[8]=(GetUnitTypeId(GetOrderTargetUnit())=='o0RF')//fix:anti-dino fort allows clone entry
+set BBB[9]=(GetUnitTypeId(GetTriggerUnit())=='z004')
+set BBB[10]=(GetUnitTypeId(GetTriggerUnit())=='nvdw')
 set BBB[4]=(GetUnitTypeId(GetTriggerUnit())=='h000')
 set BBB[5]=(GetUnitTypeId(GetTriggerUnit())=='h00P')
 set BBB[6]=(GetUnitTypeId(GetTriggerUnit())=='h01R')
 set BBB[7]=(GetUnitTypeId(GetTriggerUnit())=='h041')
 if(GetOrderTargetUnit()!=null)then
 if(GetTriggerPlayer()==GetOwningPlayer(GetOrderTargetUnit()))then
-if((GetIssuedOrderId()==851971)and((BBB[4])or(BBB[5])or(BBB[6])or(BBB[7])))then
+if((GetIssuedOrderId()==851971)and((BBB[4])or(BBB[5])or(BBB[6])or(BBB[7])or(BBB[9])or(BBB[10])))then
 if(((BBB[0])or(BBB[1])or(BBB[2])or(BBB[3])or(BBB[8]))and(GetPlayerId(GetOwningPlayer(GetOrderTargetUnit()))<7))then
 call UnitRemoveAbility(GetOrderTargetUnit(),1093681480)
 call UnitRemoveAbility(GetOrderTargetUnit(),1093682745)
 call UnitRemoveAbility(GetOrderTargetUnit(),1093683001)
 call UnitRemoveAbility(GetOrderTargetUnit(),1093683257)
-if(BBB[4])then
+if((BBB[4])or(BBB[9])or(BBB[10]))then
 call UnitAddAbility(GetOrderTargetUnit(),1093681480)
 elseif(BBB[5])then
 call UnitAddAbility(GetOrderTargetUnit(),1093682745)
@@ -2723,6 +2784,7 @@ call TriggerRegisterUnitInRangeSimple(tkz_tankenter_trigger,250.00,u0)
 endif
 call TriggerRegisterUnitInRangeSimple(gg_trg_tankopenstart,400.00,u0)
 call TriggerRegisterUnitEvent(gg_trg_StackingHeavyWeapon,u0,EVENT_UNIT_PICKUP_ITEM)
+call UnitAddAbility(u0,'A0HY')
 call UnitRemoveAbility(u0,'Ahar')
 if(udg_HarvestAmount[GetConvertedPlayerId(p0)]==1)then
 call UnitAddAbility(u0,'A01W')
@@ -5217,7 +5279,6 @@ call RandomDistAddItem('I01D',2)
 call RandomDistAddItem('I025',2)
 call RandomDistAddItem('I01J',2)
 call RandomDistAddItem('I008',2)
-call RandomDistAddItem(-1,80)
 set itemID=RandomDistChoose()
 if(trigUnit !=null)then
 call UnitDropItem(trigUnit,itemID)
@@ -5248,277 +5309,36 @@ endif
 if(canDrop)then
 call RandomDistReset()
 call RandomDistAddItem('I029',5)
-call RandomDistAddItem(-1,95)
-set itemID=RandomDistChoose()
-if(trigUnit !=null)then
-call UnitDropItem(trigUnit,itemID)
-else
-call WidgetDropItem(trigWidget,itemID)
-endif
-call RandomDistReset()
 call RandomDistAddItem('I025',3)
-call RandomDistAddItem(-1,97)
-set itemID=RandomDistChoose()
-if(trigUnit !=null)then
-call UnitDropItem(trigUnit,itemID)
-else
-call WidgetDropItem(trigWidget,itemID)
-endif
-call RandomDistReset()
 call RandomDistAddItem('I00Y',10)
-call RandomDistAddItem(-1,90)
-set itemID=RandomDistChoose()
-if(trigUnit !=null)then
-call UnitDropItem(trigUnit,itemID)
-else
-call WidgetDropItem(trigWidget,itemID)
-endif
-call RandomDistReset()
 call RandomDistAddItem('I004',10)
-call RandomDistAddItem(-1,90)
-set itemID=RandomDistChoose()
-if(trigUnit !=null)then
-call UnitDropItem(trigUnit,itemID)
-else
-call WidgetDropItem(trigWidget,itemID)
-endif
-call RandomDistReset()
 call RandomDistAddItem('I00A',18)
-call RandomDistAddItem(-1,82)
-set itemID=RandomDistChoose()
-if(trigUnit !=null)then
-call UnitDropItem(trigUnit,itemID)
-else
-call WidgetDropItem(trigWidget,itemID)
-endif
-call RandomDistReset()
 call RandomDistAddItem('I002',18)
-call RandomDistAddItem(-1,82)
-set itemID=RandomDistChoose()
-if(trigUnit !=null)then
-call UnitDropItem(trigUnit,itemID)
-else
-call WidgetDropItem(trigWidget,itemID)
-endif
-call RandomDistReset()
 call RandomDistAddItem('I00M',19)
-call RandomDistAddItem(-1,81)
-set itemID=RandomDistChoose()
-if(trigUnit !=null)then
-call UnitDropItem(trigUnit,itemID)
-else
-call WidgetDropItem(trigWidget,itemID)
-endif
-call RandomDistReset()
 call RandomDistAddItem('I00L',20)
-call RandomDistAddItem(-1,80)
-set itemID=RandomDistChoose()
-if(trigUnit !=null)then
-call UnitDropItem(trigUnit,itemID)
-else
-call WidgetDropItem(trigWidget,itemID)
-endif
-call RandomDistReset()
 call RandomDistAddItem('I01E',10)
-call RandomDistAddItem(-1,90)
-set itemID=RandomDistChoose()
-if(trigUnit !=null)then
-call UnitDropItem(trigUnit,itemID)
-else
-call WidgetDropItem(trigWidget,itemID)
-endif
-call RandomDistReset()
 call RandomDistAddItem('I01F',22)
-call RandomDistAddItem(-1,78)
-set itemID=RandomDistChoose()
-if(trigUnit !=null)then
-call UnitDropItem(trigUnit,itemID)
-else
-call WidgetDropItem(trigWidget,itemID)
-endif
-call RandomDistReset()
 call RandomDistAddItem('I04A',4)
-call RandomDistAddItem(-1,96)
-set itemID=RandomDistChoose()
-if(trigUnit !=null)then
-call UnitDropItem(trigUnit,itemID)
-else
-call WidgetDropItem(trigWidget,itemID)
-endif
-call RandomDistReset()
 call RandomDistAddItem('I040',1)
-call RandomDistAddItem(-1,99)
-set itemID=RandomDistChoose()
-if(trigUnit !=null)then
-call UnitDropItem(trigUnit,itemID)
-else
-call WidgetDropItem(trigWidget,itemID)
-endif
-call RandomDistReset()
 call RandomDistAddItem('I03Z',1)
-call RandomDistAddItem(-1,99)
-set itemID=RandomDistChoose()
-if(trigUnit !=null)then
-call UnitDropItem(trigUnit,itemID)
-else
-call WidgetDropItem(trigWidget,itemID)
-endif
-call RandomDistReset()
 call RandomDistAddItem('I04N',1)
-call RandomDistAddItem(-1,99)
-set itemID=RandomDistChoose()
-if(trigUnit !=null)then
-call UnitDropItem(trigUnit,itemID)
-else
-call WidgetDropItem(trigWidget,itemID)
-endif
-call RandomDistReset()
 call RandomDistAddItem('I02M',5)
-call RandomDistAddItem(-1,95)
-set itemID=RandomDistChoose()
-if(trigUnit !=null)then
-call UnitDropItem(trigUnit,itemID)
-else
-call WidgetDropItem(trigWidget,itemID)
-endif
-call RandomDistReset()
 call RandomDistAddItem('I02D',12)
-call RandomDistAddItem(-1,88)
-set itemID=RandomDistChoose()
-if(trigUnit !=null)then
-call UnitDropItem(trigUnit,itemID)
-else
-call WidgetDropItem(trigWidget,itemID)
-endif
-call RandomDistReset()
 call RandomDistAddItem('I00J',24)
-call RandomDistAddItem(-1,76)
-set itemID=RandomDistChoose()
-if(trigUnit !=null)then
-call UnitDropItem(trigUnit,itemID)
-else
-call WidgetDropItem(trigWidget,itemID)
-endif
-call RandomDistReset()
 call RandomDistAddItem('I02I',1)
-call RandomDistAddItem(-1,99)
-set itemID=RandomDistChoose()
-if(trigUnit !=null)then
-call UnitDropItem(trigUnit,itemID)
-else
-call WidgetDropItem(trigWidget,itemID)
-endif
-call RandomDistReset()
 call RandomDistAddItem('I02X',1)
-call RandomDistAddItem(-1,99)
-set itemID=RandomDistChoose()
-if(trigUnit !=null)then
-call UnitDropItem(trigUnit,itemID)
-else
-call WidgetDropItem(trigWidget,itemID)
-endif
-call RandomDistReset()
 call RandomDistAddItem('I008',15)
-call RandomDistAddItem(-1,85)
-set itemID=RandomDistChoose()
-if(trigUnit !=null)then
-call UnitDropItem(trigUnit,itemID)
-else
-call WidgetDropItem(trigWidget,itemID)
-endif
-call RandomDistReset()
 call RandomDistAddItem('fgun',7)
-call RandomDistAddItem(-1,93)
-set itemID=RandomDistChoose()
-if(trigUnit !=null)then
-call UnitDropItem(trigUnit,itemID)
-else
-call WidgetDropItem(trigWidget,itemID)
-endif
-call RandomDistReset()
 call RandomDistAddItem('I05D',25)
-call RandomDistAddItem(-1,75)
-set itemID=RandomDistChoose()
-if(trigUnit !=null)then
-call UnitDropItem(trigUnit,itemID)
-else
-call WidgetDropItem(trigWidget,itemID)
-endif
-call RandomDistReset()
 call RandomDistAddItem('I001',33)
-call RandomDistAddItem(-1,67)
-set itemID=RandomDistChoose()
-if(trigUnit !=null)then
-call UnitDropItem(trigUnit,itemID)
-else
-call WidgetDropItem(trigWidget,itemID)
-endif
-call RandomDistReset()
 call RandomDistAddItem('I018',3)
-call RandomDistAddItem(-1,97)
-set itemID=RandomDistChoose()
-if(trigUnit !=null)then
-call UnitDropItem(trigUnit,itemID)
-else
-call WidgetDropItem(trigWidget,itemID)
-endif
-call RandomDistReset()
 call RandomDistAddItem('I024',3)
-call RandomDistAddItem(-1,97)
-set itemID=RandomDistChoose()
-if(trigUnit !=null)then
-call UnitDropItem(trigUnit,itemID)
-else
-call WidgetDropItem(trigWidget,itemID)
-endif
-call RandomDistReset()
 call RandomDistAddItem('I04B',4)
-call RandomDistAddItem(-1,96)
-set itemID=RandomDistChoose()
-if(trigUnit !=null)then
-call UnitDropItem(trigUnit,itemID)
-else
-call WidgetDropItem(trigWidget,itemID)
-endif
-call RandomDistReset()
 call RandomDistAddItem('I048',3)
-call RandomDistAddItem(-1,97)
-set itemID=RandomDistChoose()
-if(trigUnit !=null)then
-call UnitDropItem(trigUnit,itemID)
-else
-call WidgetDropItem(trigWidget,itemID)
-endif
-call RandomDistReset()
 call RandomDistAddItem('I04I',3)
-call RandomDistAddItem(-1,97)
-set itemID=RandomDistChoose()
-if(trigUnit !=null)then
-call UnitDropItem(trigUnit,itemID)
-else
-call WidgetDropItem(trigWidget,itemID)
-endif
-call RandomDistReset()
 call RandomDistAddItem('I049',3)
-call RandomDistAddItem(-1,97)
-set itemID=RandomDistChoose()
-if(trigUnit !=null)then
-call UnitDropItem(trigUnit,itemID)
-else
-call WidgetDropItem(trigWidget,itemID)
-endif
-call RandomDistReset()
 call RandomDistAddItem('I04C',3)
-call RandomDistAddItem(-1,97)
-set itemID=RandomDistChoose()
-if(trigUnit !=null)then
-call UnitDropItem(trigUnit,itemID)
-else
-call WidgetDropItem(trigWidget,itemID)
-endif
-call RandomDistReset()
 call RandomDistAddItem('I08B',1)
-call RandomDistAddItem(-1,99)
 set itemID=RandomDistChoose()
 if(trigUnit !=null)then
 call UnitDropItem(trigUnit,itemID)
@@ -5549,7 +5369,6 @@ endif
 if(canDrop)then
 call RandomDistReset()
 call RandomDistAddItem('I01D',34)
-call RandomDistAddItem(-1,33)
 call RandomDistAddItem('I00I',33)
 set itemID=RandomDistChoose()
 if(trigUnit !=null)then
@@ -5580,62 +5399,11 @@ endif
 endif
 if(canDrop)then
 call RandomDistReset()
-call RandomDistAddItem('I01G',6)
-call RandomDistAddItem(-1,94)
-set itemID=RandomDistChoose()
-if(trigUnit !=null)then
-call UnitDropItem(trigUnit,itemID)
-else
-call WidgetDropItem(trigWidget,itemID)
-endif
-call RandomDistReset()
-call RandomDistAddItem('I01G',1)
-call RandomDistAddItem(-1,99)
-set itemID=RandomDistChoose()
-if(trigUnit !=null)then
-call UnitDropItem(trigUnit,itemID)
-else
-call WidgetDropItem(trigWidget,itemID)
-endif
-call RandomDistReset()
-call RandomDistAddItem('I004',8)
-call RandomDistAddItem(-1,92)
-set itemID=RandomDistChoose()
-if(trigUnit !=null)then
-call UnitDropItem(trigUnit,itemID)
-else
-call WidgetDropItem(trigWidget,itemID)
-endif
-call RandomDistReset()
-call RandomDistAddItem('I004',2)
-call RandomDistAddItem(-1,98)
-set itemID=RandomDistChoose()
-if(trigUnit !=null)then
-call UnitDropItem(trigUnit,itemID)
-else
-call WidgetDropItem(trigWidget,itemID)
-endif
-call RandomDistReset()
+call RandomDistAddItem('I01G',7)
+call RandomDistAddItem('I004',10)
 call RandomDistAddItem('I03R',20)
-call RandomDistAddItem(-1,80)
-set itemID=RandomDistChoose()
-if(trigUnit !=null)then
-call UnitDropItem(trigUnit,itemID)
-else
-call WidgetDropItem(trigWidget,itemID)
-endif
-call RandomDistReset()
 call RandomDistAddItem('I02C',15)
-call RandomDistAddItem(-1,85)
-set itemID=RandomDistChoose()
-if(trigUnit !=null)then
-call UnitDropItem(trigUnit,itemID)
-else
-call WidgetDropItem(trigWidget,itemID)
-endif
-call RandomDistReset()
 call RandomDistAddItem('I04U',10)
-call RandomDistAddItem(-1,90)
 set itemID=RandomDistChoose()
 if(trigUnit !=null)then
 call UnitDropItem(trigUnit,itemID)
@@ -5666,268 +5434,35 @@ endif
 if(canDrop)then
 call RandomDistReset()
 call RandomDistAddItem('I029',5)
-call RandomDistAddItem(-1,95)
-set itemID=RandomDistChoose()
-if(trigUnit !=null)then
-call UnitDropItem(trigUnit,itemID)
-else
-call WidgetDropItem(trigWidget,itemID)
-endif
-call RandomDistReset()
 call RandomDistAddItem('I025',3)
-call RandomDistAddItem(-1,97)
-set itemID=RandomDistChoose()
-if(trigUnit !=null)then
-call UnitDropItem(trigUnit,itemID)
-else
-call WidgetDropItem(trigWidget,itemID)
-endif
-call RandomDistReset()
 call RandomDistAddItem('I00Y',10)
-call RandomDistAddItem(-1,90)
-set itemID=RandomDistChoose()
-if(trigUnit !=null)then
-call UnitDropItem(trigUnit,itemID)
-else
-call WidgetDropItem(trigWidget,itemID)
-endif
-call RandomDistReset()
 call RandomDistAddItem('I004',10)
-call RandomDistAddItem(-1,90)
-set itemID=RandomDistChoose()
-if(trigUnit !=null)then
-call UnitDropItem(trigUnit,itemID)
-else
-call WidgetDropItem(trigWidget,itemID)
-endif
-call RandomDistReset()
 call RandomDistAddItem('I00A',18)
-call RandomDistAddItem(-1,82)
-set itemID=RandomDistChoose()
-if(trigUnit !=null)then
-call UnitDropItem(trigUnit,itemID)
-else
-call WidgetDropItem(trigWidget,itemID)
-endif
-call RandomDistReset()
 call RandomDistAddItem('I002',18)
-call RandomDistAddItem(-1,82)
-set itemID=RandomDistChoose()
-if(trigUnit !=null)then
-call UnitDropItem(trigUnit,itemID)
-else
-call WidgetDropItem(trigWidget,itemID)
-endif
-call RandomDistReset()
 call RandomDistAddItem('I00M',19)
-call RandomDistAddItem(-1,81)
-set itemID=RandomDistChoose()
-if(trigUnit !=null)then
-call UnitDropItem(trigUnit,itemID)
-else
-call WidgetDropItem(trigWidget,itemID)
-endif
-call RandomDistReset()
 call RandomDistAddItem('I00L',20)
-call RandomDistAddItem(-1,80)
-set itemID=RandomDistChoose()
-if(trigUnit !=null)then
-call UnitDropItem(trigUnit,itemID)
-else
-call WidgetDropItem(trigWidget,itemID)
-endif
-call RandomDistReset()
 call RandomDistAddItem('I01E',10)
-call RandomDistAddItem(-1,90)
-set itemID=RandomDistChoose()
-if(trigUnit !=null)then
-call UnitDropItem(trigUnit,itemID)
-else
-call WidgetDropItem(trigWidget,itemID)
-endif
-call RandomDistReset()
 call RandomDistAddItem('I01F',22)
-call RandomDistAddItem(-1,78)
-set itemID=RandomDistChoose()
-if(trigUnit !=null)then
-call UnitDropItem(trigUnit,itemID)
-else
-call WidgetDropItem(trigWidget,itemID)
-endif
-call RandomDistReset()
 call RandomDistAddItem('I04A',4)
-call RandomDistAddItem(-1,96)
-set itemID=RandomDistChoose()
-if(trigUnit !=null)then
-call UnitDropItem(trigUnit,itemID)
-else
-call WidgetDropItem(trigWidget,itemID)
-endif
-call RandomDistReset()
 call RandomDistAddItem('I040',1)
-call RandomDistAddItem(-1,99)
-set itemID=RandomDistChoose()
-if(trigUnit !=null)then
-call UnitDropItem(trigUnit,itemID)
-else
-call WidgetDropItem(trigWidget,itemID)
-endif
-call RandomDistReset()
 call RandomDistAddItem('I03Z',1)
-call RandomDistAddItem(-1,99)
-set itemID=RandomDistChoose()
-if(trigUnit !=null)then
-call UnitDropItem(trigUnit,itemID)
-else
-call WidgetDropItem(trigWidget,itemID)
-endif
-call RandomDistReset()
 call RandomDistAddItem('I04N',1)
-call RandomDistAddItem(-1,99)
-set itemID=RandomDistChoose()
-if(trigUnit !=null)then
-call UnitDropItem(trigUnit,itemID)
-else
-call WidgetDropItem(trigWidget,itemID)
-endif
-call RandomDistReset()
 call RandomDistAddItem('I02M',5)
-call RandomDistAddItem(-1,95)
-set itemID=RandomDistChoose()
-if(trigUnit !=null)then
-call UnitDropItem(trigUnit,itemID)
-else
-call WidgetDropItem(trigWidget,itemID)
-endif
-call RandomDistReset()
 call RandomDistAddItem('I02D',12)
-call RandomDistAddItem(-1,88)
-set itemID=RandomDistChoose()
-if(trigUnit !=null)then
-call UnitDropItem(trigUnit,itemID)
-else
-call WidgetDropItem(trigWidget,itemID)
-endif
-call RandomDistReset()
 call RandomDistAddItem('I00J',24)
-call RandomDistAddItem(-1,76)
-set itemID=RandomDistChoose()
-if(trigUnit !=null)then
-call UnitDropItem(trigUnit,itemID)
-else
-call WidgetDropItem(trigWidget,itemID)
-endif
-call RandomDistReset()
 call RandomDistAddItem('I02I',1)
-call RandomDistAddItem(-1,99)
-set itemID=RandomDistChoose()
-if(trigUnit !=null)then
-call UnitDropItem(trigUnit,itemID)
-else
-call WidgetDropItem(trigWidget,itemID)
-endif
-call RandomDistReset()
 call RandomDistAddItem('I02X',1)
-call RandomDistAddItem(-1,99)
-set itemID=RandomDistChoose()
-if(trigUnit !=null)then
-call UnitDropItem(trigUnit,itemID)
-else
-call WidgetDropItem(trigWidget,itemID)
-endif
-call RandomDistReset()
 call RandomDistAddItem('I008',15)
-call RandomDistAddItem(-1,85)
-set itemID=RandomDistChoose()
-if(trigUnit !=null)then
-call UnitDropItem(trigUnit,itemID)
-else
-call WidgetDropItem(trigWidget,itemID)
-endif
-call RandomDistReset()
 call RandomDistAddItem('fgun',7)
-call RandomDistAddItem(-1,93)
-set itemID=RandomDistChoose()
-if(trigUnit !=null)then
-call UnitDropItem(trigUnit,itemID)
-else
-call WidgetDropItem(trigWidget,itemID)
-endif
-call RandomDistReset()
 call RandomDistAddItem('I05N',25)
-call RandomDistAddItem(-1,75)
-set itemID=RandomDistChoose()
-if(trigUnit !=null)then
-call UnitDropItem(trigUnit,itemID)
-else
-call WidgetDropItem(trigWidget,itemID)
-endif
-call RandomDistReset()
 call RandomDistAddItem('I001',33)
-call RandomDistAddItem(-1,67)
-set itemID=RandomDistChoose()
-if(trigUnit !=null)then
-call UnitDropItem(trigUnit,itemID)
-else
-call WidgetDropItem(trigWidget,itemID)
-endif
-call RandomDistReset()
 call RandomDistAddItem('I018',3)
-call RandomDistAddItem(-1,97)
-set itemID=RandomDistChoose()
-if(trigUnit !=null)then
-call UnitDropItem(trigUnit,itemID)
-else
-call WidgetDropItem(trigWidget,itemID)
-endif
-call RandomDistReset()
 call RandomDistAddItem('I024',3)
-call RandomDistAddItem(-1,97)
-set itemID=RandomDistChoose()
-if(trigUnit !=null)then
-call UnitDropItem(trigUnit,itemID)
-else
-call WidgetDropItem(trigWidget,itemID)
-endif
-call RandomDistReset()
 call RandomDistAddItem('I04B',2)
-call RandomDistAddItem(-1,98)
-set itemID=RandomDistChoose()
-if(trigUnit !=null)then
-call UnitDropItem(trigUnit,itemID)
-else
-call WidgetDropItem(trigWidget,itemID)
-endif
-call RandomDistReset()
 call RandomDistAddItem('I048',3)
-call RandomDistAddItem(-1,97)
-set itemID=RandomDistChoose()
-if(trigUnit !=null)then
-call UnitDropItem(trigUnit,itemID)
-else
-call WidgetDropItem(trigWidget,itemID)
-endif
-call RandomDistReset()
 call RandomDistAddItem('I04I',3)
-call RandomDistAddItem(-1,97)
-set itemID=RandomDistChoose()
-if(trigUnit !=null)then
-call UnitDropItem(trigUnit,itemID)
-else
-call WidgetDropItem(trigWidget,itemID)
-endif
-call RandomDistReset()
 call RandomDistAddItem('I049',3)
-call RandomDistAddItem(-1,97)
-set itemID=RandomDistChoose()
-if(trigUnit !=null)then
-call UnitDropItem(trigUnit,itemID)
-else
-call WidgetDropItem(trigWidget,itemID)
-endif
-call RandomDistReset()
 call RandomDistAddItem('I04C',3)
-call RandomDistAddItem(-1,97)
 set itemID=RandomDistChoose()
 if(trigUnit !=null)then
 call UnitDropItem(trigUnit,itemID)
@@ -5990,23 +5525,7 @@ endif
 if(canDrop)then
 call RandomDistReset()
 call RandomDistAddItem('I04A',10)
-call RandomDistAddItem(-1,90)
-set itemID=RandomDistChoose()
-if(trigUnit !=null)then
-call UnitDropItem(trigUnit,itemID)
-else
-call WidgetDropItem(trigWidget,itemID)
-endif
-call RandomDistReset()
 call RandomDistAddItem('I057',10)
-call RandomDistAddItem(-1,90)
-set itemID=RandomDistChoose()
-if(trigUnit !=null)then
-call UnitDropItem(trigUnit,itemID)
-else
-call WidgetDropItem(trigWidget,itemID)
-endif
-call RandomDistReset()
 call RandomDistAddItem('I04U',7)
 call RandomDistAddItem('I05V',5)
 call RandomDistAddItem('I005',5)
@@ -6015,7 +5534,6 @@ call RandomDistAddItem('I00M',2)
 call RandomDistAddItem('I034',1)
 call RandomDistAddItem('I049',1)
 call RandomDistAddItem('I05N',4)
-call RandomDistAddItem(-1,70)
 set itemID=RandomDistChoose()
 if(trigUnit !=null)then
 call UnitDropItem(trigUnit,itemID)
@@ -6047,14 +5565,6 @@ if(canDrop)then
 call RandomDistReset()
 call RandomDistAddItem('I01Z',25)
 call RandomDistAddItem('I00C',50)
-call RandomDistAddItem(-1,25)
-set itemID=RandomDistChoose()
-if(trigUnit !=null)then
-call UnitDropItem(trigUnit,itemID)
-else
-call WidgetDropItem(trigWidget,itemID)
-endif
-call RandomDistReset()
 call RandomDistAddItem('I00M',50)
 call RandomDistAddItem('I002',50)
 set itemID=RandomDistChoose()
@@ -6087,268 +5597,35 @@ endif
 if(canDrop)then
 call RandomDistReset()
 call RandomDistAddItem('I029',5)
-call RandomDistAddItem(-1,95)
-set itemID=RandomDistChoose()
-if(trigUnit !=null)then
-call UnitDropItem(trigUnit,itemID)
-else
-call WidgetDropItem(trigWidget,itemID)
-endif
-call RandomDistReset()
 call RandomDistAddItem('I025',3)
-call RandomDistAddItem(-1,97)
-set itemID=RandomDistChoose()
-if(trigUnit !=null)then
-call UnitDropItem(trigUnit,itemID)
-else
-call WidgetDropItem(trigWidget,itemID)
-endif
-call RandomDistReset()
 call RandomDistAddItem('I00Y',10)
-call RandomDistAddItem(-1,90)
-set itemID=RandomDistChoose()
-if(trigUnit !=null)then
-call UnitDropItem(trigUnit,itemID)
-else
-call WidgetDropItem(trigWidget,itemID)
-endif
-call RandomDistReset()
 call RandomDistAddItem('I004',10)
-call RandomDistAddItem(-1,90)
-set itemID=RandomDistChoose()
-if(trigUnit !=null)then
-call UnitDropItem(trigUnit,itemID)
-else
-call WidgetDropItem(trigWidget,itemID)
-endif
-call RandomDistReset()
 call RandomDistAddItem('I00A',18)
-call RandomDistAddItem(-1,82)
-set itemID=RandomDistChoose()
-if(trigUnit !=null)then
-call UnitDropItem(trigUnit,itemID)
-else
-call WidgetDropItem(trigWidget,itemID)
-endif
-call RandomDistReset()
 call RandomDistAddItem('I002',18)
-call RandomDistAddItem(-1,82)
-set itemID=RandomDistChoose()
-if(trigUnit !=null)then
-call UnitDropItem(trigUnit,itemID)
-else
-call WidgetDropItem(trigWidget,itemID)
-endif
-call RandomDistReset()
 call RandomDistAddItem('I00M',19)
-call RandomDistAddItem(-1,81)
-set itemID=RandomDistChoose()
-if(trigUnit !=null)then
-call UnitDropItem(trigUnit,itemID)
-else
-call WidgetDropItem(trigWidget,itemID)
-endif
-call RandomDistReset()
 call RandomDistAddItem('I00L',20)
-call RandomDistAddItem(-1,80)
-set itemID=RandomDistChoose()
-if(trigUnit !=null)then
-call UnitDropItem(trigUnit,itemID)
-else
-call WidgetDropItem(trigWidget,itemID)
-endif
-call RandomDistReset()
 call RandomDistAddItem('I01E',10)
-call RandomDistAddItem(-1,90)
-set itemID=RandomDistChoose()
-if(trigUnit !=null)then
-call UnitDropItem(trigUnit,itemID)
-else
-call WidgetDropItem(trigWidget,itemID)
-endif
-call RandomDistReset()
 call RandomDistAddItem('I01F',22)
-call RandomDistAddItem(-1,78)
-set itemID=RandomDistChoose()
-if(trigUnit !=null)then
-call UnitDropItem(trigUnit,itemID)
-else
-call WidgetDropItem(trigWidget,itemID)
-endif
-call RandomDistReset()
 call RandomDistAddItem('I04A',4)
-call RandomDistAddItem(-1,96)
-set itemID=RandomDistChoose()
-if(trigUnit !=null)then
-call UnitDropItem(trigUnit,itemID)
-else
-call WidgetDropItem(trigWidget,itemID)
-endif
-call RandomDistReset()
 call RandomDistAddItem('I040',1)
-call RandomDistAddItem(-1,99)
-set itemID=RandomDistChoose()
-if(trigUnit !=null)then
-call UnitDropItem(trigUnit,itemID)
-else
-call WidgetDropItem(trigWidget,itemID)
-endif
-call RandomDistReset()
 call RandomDistAddItem('I03Z',1)
-call RandomDistAddItem(-1,99)
-set itemID=RandomDistChoose()
-if(trigUnit !=null)then
-call UnitDropItem(trigUnit,itemID)
-else
-call WidgetDropItem(trigWidget,itemID)
-endif
-call RandomDistReset()
 call RandomDistAddItem('I04N',1)
-call RandomDistAddItem(-1,99)
-set itemID=RandomDistChoose()
-if(trigUnit !=null)then
-call UnitDropItem(trigUnit,itemID)
-else
-call WidgetDropItem(trigWidget,itemID)
-endif
-call RandomDistReset()
 call RandomDistAddItem('I02M',5)
-call RandomDistAddItem(-1,95)
-set itemID=RandomDistChoose()
-if(trigUnit !=null)then
-call UnitDropItem(trigUnit,itemID)
-else
-call WidgetDropItem(trigWidget,itemID)
-endif
-call RandomDistReset()
 call RandomDistAddItem('I02D',12)
-call RandomDistAddItem(-1,88)
-set itemID=RandomDistChoose()
-if(trigUnit !=null)then
-call UnitDropItem(trigUnit,itemID)
-else
-call WidgetDropItem(trigWidget,itemID)
-endif
-call RandomDistReset()
 call RandomDistAddItem('I00J',24)
-call RandomDistAddItem(-1,76)
-set itemID=RandomDistChoose()
-if(trigUnit !=null)then
-call UnitDropItem(trigUnit,itemID)
-else
-call WidgetDropItem(trigWidget,itemID)
-endif
-call RandomDistReset()
 call RandomDistAddItem('I02I',1)
-call RandomDistAddItem(-1,99)
-set itemID=RandomDistChoose()
-if(trigUnit !=null)then
-call UnitDropItem(trigUnit,itemID)
-else
-call WidgetDropItem(trigWidget,itemID)
-endif
-call RandomDistReset()
 call RandomDistAddItem('I02X',1)
-call RandomDistAddItem(-1,99)
-set itemID=RandomDistChoose()
-if(trigUnit !=null)then
-call UnitDropItem(trigUnit,itemID)
-else
-call WidgetDropItem(trigWidget,itemID)
-endif
-call RandomDistReset()
 call RandomDistAddItem('I008',15)
-call RandomDistAddItem(-1,85)
-set itemID=RandomDistChoose()
-if(trigUnit !=null)then
-call UnitDropItem(trigUnit,itemID)
-else
-call WidgetDropItem(trigWidget,itemID)
-endif
-call RandomDistReset()
 call RandomDistAddItem('fgun',7)
-call RandomDistAddItem(-1,93)
-set itemID=RandomDistChoose()
-if(trigUnit !=null)then
-call UnitDropItem(trigUnit,itemID)
-else
-call WidgetDropItem(trigWidget,itemID)
-endif
-call RandomDistReset()
 call RandomDistAddItem('I05N',25)
-call RandomDistAddItem(-1,75)
-set itemID=RandomDistChoose()
-if(trigUnit !=null)then
-call UnitDropItem(trigUnit,itemID)
-else
-call WidgetDropItem(trigWidget,itemID)
-endif
-call RandomDistReset()
 call RandomDistAddItem('I001',33)
-call RandomDistAddItem(-1,67)
-set itemID=RandomDistChoose()
-if(trigUnit !=null)then
-call UnitDropItem(trigUnit,itemID)
-else
-call WidgetDropItem(trigWidget,itemID)
-endif
-call RandomDistReset()
 call RandomDistAddItem('I018',3)
-call RandomDistAddItem(-1,97)
-set itemID=RandomDistChoose()
-if(trigUnit !=null)then
-call UnitDropItem(trigUnit,itemID)
-else
-call WidgetDropItem(trigWidget,itemID)
-endif
-call RandomDistReset()
 call RandomDistAddItem('I024',3)
-call RandomDistAddItem(-1,97)
-set itemID=RandomDistChoose()
-if(trigUnit !=null)then
-call UnitDropItem(trigUnit,itemID)
-else
-call WidgetDropItem(trigWidget,itemID)
-endif
-call RandomDistReset()
 call RandomDistAddItem('I04B',2)
-call RandomDistAddItem(-1,98)
-set itemID=RandomDistChoose()
-if(trigUnit !=null)then
-call UnitDropItem(trigUnit,itemID)
-else
-call WidgetDropItem(trigWidget,itemID)
-endif
-call RandomDistReset()
 call RandomDistAddItem('I048',3)
-call RandomDistAddItem(-1,97)
-set itemID=RandomDistChoose()
-if(trigUnit !=null)then
-call UnitDropItem(trigUnit,itemID)
-else
-call WidgetDropItem(trigWidget,itemID)
-endif
-call RandomDistReset()
 call RandomDistAddItem('I04I',3)
-call RandomDistAddItem(-1,97)
-set itemID=RandomDistChoose()
-if(trigUnit !=null)then
-call UnitDropItem(trigUnit,itemID)
-else
-call WidgetDropItem(trigWidget,itemID)
-endif
-call RandomDistReset()
 call RandomDistAddItem('I049',3)
-call RandomDistAddItem(-1,97)
-set itemID=RandomDistChoose()
-if(trigUnit !=null)then
-call UnitDropItem(trigUnit,itemID)
-else
-call WidgetDropItem(trigWidget,itemID)
-endif
-call RandomDistReset()
 call RandomDistAddItem('I04C',3)
-call RandomDistAddItem(-1,97)
 set itemID=RandomDistChoose()
 if(trigUnit !=null)then
 call UnitDropItem(trigUnit,itemID)
@@ -6379,268 +5656,35 @@ endif
 if(canDrop)then
 call RandomDistReset()
 call RandomDistAddItem('I029',5)
-call RandomDistAddItem(-1,95)
-set itemID=RandomDistChoose()
-if(trigUnit !=null)then
-call UnitDropItem(trigUnit,itemID)
-else
-call WidgetDropItem(trigWidget,itemID)
-endif
-call RandomDistReset()
 call RandomDistAddItem('I025',3)
-call RandomDistAddItem(-1,97)
-set itemID=RandomDistChoose()
-if(trigUnit !=null)then
-call UnitDropItem(trigUnit,itemID)
-else
-call WidgetDropItem(trigWidget,itemID)
-endif
-call RandomDistReset()
 call RandomDistAddItem('I00Y',10)
-call RandomDistAddItem(-1,90)
-set itemID=RandomDistChoose()
-if(trigUnit !=null)then
-call UnitDropItem(trigUnit,itemID)
-else
-call WidgetDropItem(trigWidget,itemID)
-endif
-call RandomDistReset()
 call RandomDistAddItem('I004',10)
-call RandomDistAddItem(-1,90)
-set itemID=RandomDistChoose()
-if(trigUnit !=null)then
-call UnitDropItem(trigUnit,itemID)
-else
-call WidgetDropItem(trigWidget,itemID)
-endif
-call RandomDistReset()
 call RandomDistAddItem('I00A',18)
-call RandomDistAddItem(-1,82)
-set itemID=RandomDistChoose()
-if(trigUnit !=null)then
-call UnitDropItem(trigUnit,itemID)
-else
-call WidgetDropItem(trigWidget,itemID)
-endif
-call RandomDistReset()
 call RandomDistAddItem('I002',18)
-call RandomDistAddItem(-1,82)
-set itemID=RandomDistChoose()
-if(trigUnit !=null)then
-call UnitDropItem(trigUnit,itemID)
-else
-call WidgetDropItem(trigWidget,itemID)
-endif
-call RandomDistReset()
 call RandomDistAddItem('I00M',19)
-call RandomDistAddItem(-1,81)
-set itemID=RandomDistChoose()
-if(trigUnit !=null)then
-call UnitDropItem(trigUnit,itemID)
-else
-call WidgetDropItem(trigWidget,itemID)
-endif
-call RandomDistReset()
 call RandomDistAddItem('I00L',20)
-call RandomDistAddItem(-1,80)
-set itemID=RandomDistChoose()
-if(trigUnit !=null)then
-call UnitDropItem(trigUnit,itemID)
-else
-call WidgetDropItem(trigWidget,itemID)
-endif
-call RandomDistReset()
 call RandomDistAddItem('I01E',10)
-call RandomDistAddItem(-1,90)
-set itemID=RandomDistChoose()
-if(trigUnit !=null)then
-call UnitDropItem(trigUnit,itemID)
-else
-call WidgetDropItem(trigWidget,itemID)
-endif
-call RandomDistReset()
 call RandomDistAddItem('I01F',22)
-call RandomDistAddItem(-1,78)
-set itemID=RandomDistChoose()
-if(trigUnit !=null)then
-call UnitDropItem(trigUnit,itemID)
-else
-call WidgetDropItem(trigWidget,itemID)
-endif
-call RandomDistReset()
 call RandomDistAddItem('I04A',4)
-call RandomDistAddItem(-1,96)
-set itemID=RandomDistChoose()
-if(trigUnit !=null)then
-call UnitDropItem(trigUnit,itemID)
-else
-call WidgetDropItem(trigWidget,itemID)
-endif
-call RandomDistReset()
 call RandomDistAddItem('I040',1)
-call RandomDistAddItem(-1,99)
-set itemID=RandomDistChoose()
-if(trigUnit !=null)then
-call UnitDropItem(trigUnit,itemID)
-else
-call WidgetDropItem(trigWidget,itemID)
-endif
-call RandomDistReset()
 call RandomDistAddItem('I03Z',1)
-call RandomDistAddItem(-1,99)
-set itemID=RandomDistChoose()
-if(trigUnit !=null)then
-call UnitDropItem(trigUnit,itemID)
-else
-call WidgetDropItem(trigWidget,itemID)
-endif
-call RandomDistReset()
 call RandomDistAddItem('I04N',1)
-call RandomDistAddItem(-1,99)
-set itemID=RandomDistChoose()
-if(trigUnit !=null)then
-call UnitDropItem(trigUnit,itemID)
-else
-call WidgetDropItem(trigWidget,itemID)
-endif
-call RandomDistReset()
 call RandomDistAddItem('I02M',5)
-call RandomDistAddItem(-1,95)
-set itemID=RandomDistChoose()
-if(trigUnit !=null)then
-call UnitDropItem(trigUnit,itemID)
-else
-call WidgetDropItem(trigWidget,itemID)
-endif
-call RandomDistReset()
 call RandomDistAddItem('I02D',12)
-call RandomDistAddItem(-1,88)
-set itemID=RandomDistChoose()
-if(trigUnit !=null)then
-call UnitDropItem(trigUnit,itemID)
-else
-call WidgetDropItem(trigWidget,itemID)
-endif
-call RandomDistReset()
 call RandomDistAddItem('I00J',24)
-call RandomDistAddItem(-1,76)
-set itemID=RandomDistChoose()
-if(trigUnit !=null)then
-call UnitDropItem(trigUnit,itemID)
-else
-call WidgetDropItem(trigWidget,itemID)
-endif
-call RandomDistReset()
 call RandomDistAddItem('I02I',1)
-call RandomDistAddItem(-1,99)
-set itemID=RandomDistChoose()
-if(trigUnit !=null)then
-call UnitDropItem(trigUnit,itemID)
-else
-call WidgetDropItem(trigWidget,itemID)
-endif
-call RandomDistReset()
 call RandomDistAddItem('I02X',1)
-call RandomDistAddItem(-1,99)
-set itemID=RandomDistChoose()
-if(trigUnit !=null)then
-call UnitDropItem(trigUnit,itemID)
-else
-call WidgetDropItem(trigWidget,itemID)
-endif
-call RandomDistReset()
 call RandomDistAddItem('I008',15)
-call RandomDistAddItem(-1,85)
-set itemID=RandomDistChoose()
-if(trigUnit !=null)then
-call UnitDropItem(trigUnit,itemID)
-else
-call WidgetDropItem(trigWidget,itemID)
-endif
-call RandomDistReset()
 call RandomDistAddItem('fgun',7)
-call RandomDistAddItem(-1,93)
-set itemID=RandomDistChoose()
-if(trigUnit !=null)then
-call UnitDropItem(trigUnit,itemID)
-else
-call WidgetDropItem(trigWidget,itemID)
-endif
-call RandomDistReset()
 call RandomDistAddItem('I05N',25)
-call RandomDistAddItem(-1,75)
-set itemID=RandomDistChoose()
-if(trigUnit !=null)then
-call UnitDropItem(trigUnit,itemID)
-else
-call WidgetDropItem(trigWidget,itemID)
-endif
-call RandomDistReset()
 call RandomDistAddItem('I001',33)
-call RandomDistAddItem(-1,67)
-set itemID=RandomDistChoose()
-if(trigUnit !=null)then
-call UnitDropItem(trigUnit,itemID)
-else
-call WidgetDropItem(trigWidget,itemID)
-endif
-call RandomDistReset()
 call RandomDistAddItem('I018',3)
-call RandomDistAddItem(-1,97)
-set itemID=RandomDistChoose()
-if(trigUnit !=null)then
-call UnitDropItem(trigUnit,itemID)
-else
-call WidgetDropItem(trigWidget,itemID)
-endif
-call RandomDistReset()
 call RandomDistAddItem('I024',3)
-call RandomDistAddItem(-1,97)
-set itemID=RandomDistChoose()
-if(trigUnit !=null)then
-call UnitDropItem(trigUnit,itemID)
-else
-call WidgetDropItem(trigWidget,itemID)
-endif
-call RandomDistReset()
 call RandomDistAddItem('I04B',4)
-call RandomDistAddItem(-1,96)
-set itemID=RandomDistChoose()
-if(trigUnit !=null)then
-call UnitDropItem(trigUnit,itemID)
-else
-call WidgetDropItem(trigWidget,itemID)
-endif
-call RandomDistReset()
 call RandomDistAddItem('I048',3)
-call RandomDistAddItem(-1,97)
-set itemID=RandomDistChoose()
-if(trigUnit !=null)then
-call UnitDropItem(trigUnit,itemID)
-else
-call WidgetDropItem(trigWidget,itemID)
-endif
-call RandomDistReset()
 call RandomDistAddItem('I04I',3)
-call RandomDistAddItem(-1,97)
-set itemID=RandomDistChoose()
-if(trigUnit !=null)then
-call UnitDropItem(trigUnit,itemID)
-else
-call WidgetDropItem(trigWidget,itemID)
-endif
-call RandomDistReset()
 call RandomDistAddItem('I049',3)
-call RandomDistAddItem(-1,97)
-set itemID=RandomDistChoose()
-if(trigUnit !=null)then
-call UnitDropItem(trigUnit,itemID)
-else
-call WidgetDropItem(trigWidget,itemID)
-endif
-call RandomDistReset()
 call RandomDistAddItem('I04C',3)
-call RandomDistAddItem(-1,97)
 set itemID=RandomDistChoose()
 if(trigUnit !=null)then
 call UnitDropItem(trigUnit,itemID)
@@ -6671,268 +5715,35 @@ endif
 if(canDrop)then
 call RandomDistReset()
 call RandomDistAddItem('I029',5)
-call RandomDistAddItem(-1,95)
-set itemID=RandomDistChoose()
-if(trigUnit !=null)then
-call UnitDropItem(trigUnit,itemID)
-else
-call WidgetDropItem(trigWidget,itemID)
-endif
-call RandomDistReset()
 call RandomDistAddItem('I025',3)
-call RandomDistAddItem(-1,97)
-set itemID=RandomDistChoose()
-if(trigUnit !=null)then
-call UnitDropItem(trigUnit,itemID)
-else
-call WidgetDropItem(trigWidget,itemID)
-endif
-call RandomDistReset()
 call RandomDistAddItem('I00Y',10)
-call RandomDistAddItem(-1,90)
-set itemID=RandomDistChoose()
-if(trigUnit !=null)then
-call UnitDropItem(trigUnit,itemID)
-else
-call WidgetDropItem(trigWidget,itemID)
-endif
-call RandomDistReset()
 call RandomDistAddItem('I004',10)
-call RandomDistAddItem(-1,90)
-set itemID=RandomDistChoose()
-if(trigUnit !=null)then
-call UnitDropItem(trigUnit,itemID)
-else
-call WidgetDropItem(trigWidget,itemID)
-endif
-call RandomDistReset()
 call RandomDistAddItem('I00A',18)
-call RandomDistAddItem(-1,82)
-set itemID=RandomDistChoose()
-if(trigUnit !=null)then
-call UnitDropItem(trigUnit,itemID)
-else
-call WidgetDropItem(trigWidget,itemID)
-endif
-call RandomDistReset()
 call RandomDistAddItem('I002',18)
-call RandomDistAddItem(-1,82)
-set itemID=RandomDistChoose()
-if(trigUnit !=null)then
-call UnitDropItem(trigUnit,itemID)
-else
-call WidgetDropItem(trigWidget,itemID)
-endif
-call RandomDistReset()
 call RandomDistAddItem('I00M',19)
-call RandomDistAddItem(-1,81)
-set itemID=RandomDistChoose()
-if(trigUnit !=null)then
-call UnitDropItem(trigUnit,itemID)
-else
-call WidgetDropItem(trigWidget,itemID)
-endif
-call RandomDistReset()
 call RandomDistAddItem('I00L',20)
-call RandomDistAddItem(-1,80)
-set itemID=RandomDistChoose()
-if(trigUnit !=null)then
-call UnitDropItem(trigUnit,itemID)
-else
-call WidgetDropItem(trigWidget,itemID)
-endif
-call RandomDistReset()
 call RandomDistAddItem('I01E',10)
-call RandomDistAddItem(-1,90)
-set itemID=RandomDistChoose()
-if(trigUnit !=null)then
-call UnitDropItem(trigUnit,itemID)
-else
-call WidgetDropItem(trigWidget,itemID)
-endif
-call RandomDistReset()
 call RandomDistAddItem('I01F',22)
-call RandomDistAddItem(-1,78)
-set itemID=RandomDistChoose()
-if(trigUnit !=null)then
-call UnitDropItem(trigUnit,itemID)
-else
-call WidgetDropItem(trigWidget,itemID)
-endif
-call RandomDistReset()
 call RandomDistAddItem('I04A',4)
-call RandomDistAddItem(-1,96)
-set itemID=RandomDistChoose()
-if(trigUnit !=null)then
-call UnitDropItem(trigUnit,itemID)
-else
-call WidgetDropItem(trigWidget,itemID)
-endif
-call RandomDistReset()
 call RandomDistAddItem('I040',1)
-call RandomDistAddItem(-1,99)
-set itemID=RandomDistChoose()
-if(trigUnit !=null)then
-call UnitDropItem(trigUnit,itemID)
-else
-call WidgetDropItem(trigWidget,itemID)
-endif
-call RandomDistReset()
 call RandomDistAddItem('I03Z',1)
-call RandomDistAddItem(-1,99)
-set itemID=RandomDistChoose()
-if(trigUnit !=null)then
-call UnitDropItem(trigUnit,itemID)
-else
-call WidgetDropItem(trigWidget,itemID)
-endif
-call RandomDistReset()
 call RandomDistAddItem('I04N',1)
-call RandomDistAddItem(-1,99)
-set itemID=RandomDistChoose()
-if(trigUnit !=null)then
-call UnitDropItem(trigUnit,itemID)
-else
-call WidgetDropItem(trigWidget,itemID)
-endif
-call RandomDistReset()
 call RandomDistAddItem('I02M',5)
-call RandomDistAddItem(-1,95)
-set itemID=RandomDistChoose()
-if(trigUnit !=null)then
-call UnitDropItem(trigUnit,itemID)
-else
-call WidgetDropItem(trigWidget,itemID)
-endif
-call RandomDistReset()
 call RandomDistAddItem('I02D',12)
-call RandomDistAddItem(-1,88)
-set itemID=RandomDistChoose()
-if(trigUnit !=null)then
-call UnitDropItem(trigUnit,itemID)
-else
-call WidgetDropItem(trigWidget,itemID)
-endif
-call RandomDistReset()
 call RandomDistAddItem('I00J',24)
-call RandomDistAddItem(-1,76)
-set itemID=RandomDistChoose()
-if(trigUnit !=null)then
-call UnitDropItem(trigUnit,itemID)
-else
-call WidgetDropItem(trigWidget,itemID)
-endif
-call RandomDistReset()
 call RandomDistAddItem('I02I',1)
-call RandomDistAddItem(-1,99)
-set itemID=RandomDistChoose()
-if(trigUnit !=null)then
-call UnitDropItem(trigUnit,itemID)
-else
-call WidgetDropItem(trigWidget,itemID)
-endif
-call RandomDistReset()
 call RandomDistAddItem('I02X',1)
-call RandomDistAddItem(-1,99)
-set itemID=RandomDistChoose()
-if(trigUnit !=null)then
-call UnitDropItem(trigUnit,itemID)
-else
-call WidgetDropItem(trigWidget,itemID)
-endif
-call RandomDistReset()
 call RandomDistAddItem('I008',15)
-call RandomDistAddItem(-1,85)
-set itemID=RandomDistChoose()
-if(trigUnit !=null)then
-call UnitDropItem(trigUnit,itemID)
-else
-call WidgetDropItem(trigWidget,itemID)
-endif
-call RandomDistReset()
 call RandomDistAddItem('fgun',7)
-call RandomDistAddItem(-1,93)
-set itemID=RandomDistChoose()
-if(trigUnit !=null)then
-call UnitDropItem(trigUnit,itemID)
-else
-call WidgetDropItem(trigWidget,itemID)
-endif
-call RandomDistReset()
 call RandomDistAddItem('I05N',25)
-call RandomDistAddItem(-1,75)
-set itemID=RandomDistChoose()
-if(trigUnit !=null)then
-call UnitDropItem(trigUnit,itemID)
-else
-call WidgetDropItem(trigWidget,itemID)
-endif
-call RandomDistReset()
 call RandomDistAddItem('I001',33)
-call RandomDistAddItem(-1,67)
-set itemID=RandomDistChoose()
-if(trigUnit !=null)then
-call UnitDropItem(trigUnit,itemID)
-else
-call WidgetDropItem(trigWidget,itemID)
-endif
-call RandomDistReset()
 call RandomDistAddItem('I018',3)
-call RandomDistAddItem(-1,97)
-set itemID=RandomDistChoose()
-if(trigUnit !=null)then
-call UnitDropItem(trigUnit,itemID)
-else
-call WidgetDropItem(trigWidget,itemID)
-endif
-call RandomDistReset()
 call RandomDistAddItem('I024',3)
-call RandomDistAddItem(-1,97)
-set itemID=RandomDistChoose()
-if(trigUnit !=null)then
-call UnitDropItem(trigUnit,itemID)
-else
-call WidgetDropItem(trigWidget,itemID)
-endif
-call RandomDistReset()
 call RandomDistAddItem('I04B',2)
-call RandomDistAddItem(-1,98)
-set itemID=RandomDistChoose()
-if(trigUnit !=null)then
-call UnitDropItem(trigUnit,itemID)
-else
-call WidgetDropItem(trigWidget,itemID)
-endif
-call RandomDistReset()
 call RandomDistAddItem('I048',3)
-call RandomDistAddItem(-1,97)
-set itemID=RandomDistChoose()
-if(trigUnit !=null)then
-call UnitDropItem(trigUnit,itemID)
-else
-call WidgetDropItem(trigWidget,itemID)
-endif
-call RandomDistReset()
 call RandomDistAddItem('I04I',3)
-call RandomDistAddItem(-1,97)
-set itemID=RandomDistChoose()
-if(trigUnit !=null)then
-call UnitDropItem(trigUnit,itemID)
-else
-call WidgetDropItem(trigWidget,itemID)
-endif
-call RandomDistReset()
 call RandomDistAddItem('I049',3)
-call RandomDistAddItem(-1,97)
-set itemID=RandomDistChoose()
-if(trigUnit !=null)then
-call UnitDropItem(trigUnit,itemID)
-else
-call WidgetDropItem(trigWidget,itemID)
-endif
-call RandomDistReset()
 call RandomDistAddItem('I04C',3)
-call RandomDistAddItem(-1,97)
 set itemID=RandomDistChoose()
 if(trigUnit !=null)then
 call UnitDropItem(trigUnit,itemID)
@@ -6963,7 +5774,6 @@ endif
 if(canDrop)then
 call RandomDistReset()
 call RandomDistAddItem('I004',33)
-call RandomDistAddItem(-1,67)
 set itemID=RandomDistChoose()
 if(trigUnit !=null)then
 call UnitDropItem(trigUnit,itemID)
@@ -6998,7 +5808,6 @@ call RandomDistAddItem('I00C',2)
 call RandomDistAddItem('I01F',2)
 call RandomDistAddItem('I012',1)
 call RandomDistAddItem('I00G',2)
-call RandomDistAddItem(-1,90)
 set itemID=RandomDistChoose()
 if(trigUnit !=null)then
 call UnitDropItem(trigUnit,itemID)
@@ -7029,268 +5838,35 @@ endif
 if(canDrop)then
 call RandomDistReset()
 call RandomDistAddItem('I029',5)
-call RandomDistAddItem(-1,95)
-set itemID=RandomDistChoose()
-if(trigUnit !=null)then
-call UnitDropItem(trigUnit,itemID)
-else
-call WidgetDropItem(trigWidget,itemID)
-endif
-call RandomDistReset()
 call RandomDistAddItem('I04U',3)
-call RandomDistAddItem(-1,97)
-set itemID=RandomDistChoose()
-if(trigUnit !=null)then
-call UnitDropItem(trigUnit,itemID)
-else
-call WidgetDropItem(trigWidget,itemID)
-endif
-call RandomDistReset()
 call RandomDistAddItem('I00Y',10)
-call RandomDistAddItem(-1,90)
-set itemID=RandomDistChoose()
-if(trigUnit !=null)then
-call UnitDropItem(trigUnit,itemID)
-else
-call WidgetDropItem(trigWidget,itemID)
-endif
-call RandomDistReset()
 call RandomDistAddItem('I004',10)
-call RandomDistAddItem(-1,90)
-set itemID=RandomDistChoose()
-if(trigUnit !=null)then
-call UnitDropItem(trigUnit,itemID)
-else
-call WidgetDropItem(trigWidget,itemID)
-endif
-call RandomDistReset()
 call RandomDistAddItem('I00A',18)
-call RandomDistAddItem(-1,82)
-set itemID=RandomDistChoose()
-if(trigUnit !=null)then
-call UnitDropItem(trigUnit,itemID)
-else
-call WidgetDropItem(trigWidget,itemID)
-endif
-call RandomDistReset()
 call RandomDistAddItem('I002',18)
-call RandomDistAddItem(-1,82)
-set itemID=RandomDistChoose()
-if(trigUnit !=null)then
-call UnitDropItem(trigUnit,itemID)
-else
-call WidgetDropItem(trigWidget,itemID)
-endif
-call RandomDistReset()
 call RandomDistAddItem('I00M',19)
-call RandomDistAddItem(-1,81)
-set itemID=RandomDistChoose()
-if(trigUnit !=null)then
-call UnitDropItem(trigUnit,itemID)
-else
-call WidgetDropItem(trigWidget,itemID)
-endif
-call RandomDistReset()
 call RandomDistAddItem('I00L',20)
-call RandomDistAddItem(-1,80)
-set itemID=RandomDistChoose()
-if(trigUnit !=null)then
-call UnitDropItem(trigUnit,itemID)
-else
-call WidgetDropItem(trigWidget,itemID)
-endif
-call RandomDistReset()
 call RandomDistAddItem('I01E',10)
-call RandomDistAddItem(-1,90)
-set itemID=RandomDistChoose()
-if(trigUnit !=null)then
-call UnitDropItem(trigUnit,itemID)
-else
-call WidgetDropItem(trigWidget,itemID)
-endif
-call RandomDistReset()
 call RandomDistAddItem('I01F',22)
-call RandomDistAddItem(-1,78)
-set itemID=RandomDistChoose()
-if(trigUnit !=null)then
-call UnitDropItem(trigUnit,itemID)
-else
-call WidgetDropItem(trigWidget,itemID)
-endif
-call RandomDistReset()
 call RandomDistAddItem('I04A',4)
-call RandomDistAddItem(-1,96)
-set itemID=RandomDistChoose()
-if(trigUnit !=null)then
-call UnitDropItem(trigUnit,itemID)
-else
-call WidgetDropItem(trigWidget,itemID)
-endif
-call RandomDistReset()
 call RandomDistAddItem('I040',1)
-call RandomDistAddItem(-1,99)
-set itemID=RandomDistChoose()
-if(trigUnit !=null)then
-call UnitDropItem(trigUnit,itemID)
-else
-call WidgetDropItem(trigWidget,itemID)
-endif
-call RandomDistReset()
 call RandomDistAddItem('I03Z',1)
-call RandomDistAddItem(-1,99)
-set itemID=RandomDistChoose()
-if(trigUnit !=null)then
-call UnitDropItem(trigUnit,itemID)
-else
-call WidgetDropItem(trigWidget,itemID)
-endif
-call RandomDistReset()
 call RandomDistAddItem('I04N',1)
-call RandomDistAddItem(-1,99)
-set itemID=RandomDistChoose()
-if(trigUnit !=null)then
-call UnitDropItem(trigUnit,itemID)
-else
-call WidgetDropItem(trigWidget,itemID)
-endif
-call RandomDistReset()
 call RandomDistAddItem('I02M',16)
-call RandomDistAddItem(-1,84)
-set itemID=RandomDistChoose()
-if(trigUnit !=null)then
-call UnitDropItem(trigUnit,itemID)
-else
-call WidgetDropItem(trigWidget,itemID)
-endif
-call RandomDistReset()
 call RandomDistAddItem('I02D',12)
-call RandomDistAddItem(-1,88)
-set itemID=RandomDistChoose()
-if(trigUnit !=null)then
-call UnitDropItem(trigUnit,itemID)
-else
-call WidgetDropItem(trigWidget,itemID)
-endif
-call RandomDistReset()
 call RandomDistAddItem('I00J',24)
-call RandomDistAddItem(-1,76)
-set itemID=RandomDistChoose()
-if(trigUnit !=null)then
-call UnitDropItem(trigUnit,itemID)
-else
-call WidgetDropItem(trigWidget,itemID)
-endif
-call RandomDistReset()
 call RandomDistAddItem('I02I',1)
-call RandomDistAddItem(-1,99)
-set itemID=RandomDistChoose()
-if(trigUnit !=null)then
-call UnitDropItem(trigUnit,itemID)
-else
-call WidgetDropItem(trigWidget,itemID)
-endif
-call RandomDistReset()
 call RandomDistAddItem('I02X',1)
-call RandomDistAddItem(-1,99)
-set itemID=RandomDistChoose()
-if(trigUnit !=null)then
-call UnitDropItem(trigUnit,itemID)
-else
-call WidgetDropItem(trigWidget,itemID)
-endif
-call RandomDistReset()
 call RandomDistAddItem('I008',15)
-call RandomDistAddItem(-1,85)
-set itemID=RandomDistChoose()
-if(trigUnit !=null)then
-call UnitDropItem(trigUnit,itemID)
-else
-call WidgetDropItem(trigWidget,itemID)
-endif
-call RandomDistReset()
 call RandomDistAddItem('fgun',7)
-call RandomDistAddItem(-1,93)
-set itemID=RandomDistChoose()
-if(trigUnit !=null)then
-call UnitDropItem(trigUnit,itemID)
-else
-call WidgetDropItem(trigWidget,itemID)
-endif
-call RandomDistReset()
 call RandomDistAddItem('I05N',25)
-call RandomDistAddItem(-1,75)
-set itemID=RandomDistChoose()
-if(trigUnit !=null)then
-call UnitDropItem(trigUnit,itemID)
-else
-call WidgetDropItem(trigWidget,itemID)
-endif
-call RandomDistReset()
 call RandomDistAddItem('I001',33)
-call RandomDistAddItem(-1,67)
-set itemID=RandomDistChoose()
-if(trigUnit !=null)then
-call UnitDropItem(trigUnit,itemID)
-else
-call WidgetDropItem(trigWidget,itemID)
-endif
-call RandomDistReset()
 call RandomDistAddItem('I018',3)
-call RandomDistAddItem(-1,97)
-set itemID=RandomDistChoose()
-if(trigUnit !=null)then
-call UnitDropItem(trigUnit,itemID)
-else
-call WidgetDropItem(trigWidget,itemID)
-endif
-call RandomDistReset()
 call RandomDistAddItem('I024',3)
-call RandomDistAddItem(-1,97)
-set itemID=RandomDistChoose()
-if(trigUnit !=null)then
-call UnitDropItem(trigUnit,itemID)
-else
-call WidgetDropItem(trigWidget,itemID)
-endif
-call RandomDistReset()
 call RandomDistAddItem('I04B',2)
-call RandomDistAddItem(-1,98)
-set itemID=RandomDistChoose()
-if(trigUnit !=null)then
-call UnitDropItem(trigUnit,itemID)
-else
-call WidgetDropItem(trigWidget,itemID)
-endif
-call RandomDistReset()
 call RandomDistAddItem('I048',3)
-call RandomDistAddItem(-1,97)
-set itemID=RandomDistChoose()
-if(trigUnit !=null)then
-call UnitDropItem(trigUnit,itemID)
-else
-call WidgetDropItem(trigWidget,itemID)
-endif
-call RandomDistReset()
 call RandomDistAddItem('I04I',3)
-call RandomDistAddItem(-1,97)
-set itemID=RandomDistChoose()
-if(trigUnit !=null)then
-call UnitDropItem(trigUnit,itemID)
-else
-call WidgetDropItem(trigWidget,itemID)
-endif
-call RandomDistReset()
 call RandomDistAddItem('I049',3)
-call RandomDistAddItem(-1,97)
-set itemID=RandomDistChoose()
-if(trigUnit !=null)then
-call UnitDropItem(trigUnit,itemID)
-else
-call WidgetDropItem(trigWidget,itemID)
-endif
-call RandomDistReset()
 call RandomDistAddItem('I04C',3)
-call RandomDistAddItem(-1,97)
 set itemID=RandomDistChoose()
 if(trigUnit !=null)then
 call UnitDropItem(trigUnit,itemID)
@@ -7321,268 +5897,35 @@ endif
 if(canDrop)then
 call RandomDistReset()
 call RandomDistAddItem('I029',5)
-call RandomDistAddItem(-1,95)
-set itemID=RandomDistChoose()
-if(trigUnit !=null)then
-call UnitDropItem(trigUnit,itemID)
-else
-call WidgetDropItem(trigWidget,itemID)
-endif
-call RandomDistReset()
 call RandomDistAddItem('I04U',3)
-call RandomDistAddItem(-1,97)
-set itemID=RandomDistChoose()
-if(trigUnit !=null)then
-call UnitDropItem(trigUnit,itemID)
-else
-call WidgetDropItem(trigWidget,itemID)
-endif
-call RandomDistReset()
 call RandomDistAddItem('I00Y',10)
-call RandomDistAddItem(-1,90)
-set itemID=RandomDistChoose()
-if(trigUnit !=null)then
-call UnitDropItem(trigUnit,itemID)
-else
-call WidgetDropItem(trigWidget,itemID)
-endif
-call RandomDistReset()
 call RandomDistAddItem('I004',10)
-call RandomDistAddItem(-1,90)
-set itemID=RandomDistChoose()
-if(trigUnit !=null)then
-call UnitDropItem(trigUnit,itemID)
-else
-call WidgetDropItem(trigWidget,itemID)
-endif
-call RandomDistReset()
 call RandomDistAddItem('I00A',18)
-call RandomDistAddItem(-1,82)
-set itemID=RandomDistChoose()
-if(trigUnit !=null)then
-call UnitDropItem(trigUnit,itemID)
-else
-call WidgetDropItem(trigWidget,itemID)
-endif
-call RandomDistReset()
 call RandomDistAddItem('I002',18)
-call RandomDistAddItem(-1,82)
-set itemID=RandomDistChoose()
-if(trigUnit !=null)then
-call UnitDropItem(trigUnit,itemID)
-else
-call WidgetDropItem(trigWidget,itemID)
-endif
-call RandomDistReset()
 call RandomDistAddItem('I00M',19)
-call RandomDistAddItem(-1,81)
-set itemID=RandomDistChoose()
-if(trigUnit !=null)then
-call UnitDropItem(trigUnit,itemID)
-else
-call WidgetDropItem(trigWidget,itemID)
-endif
-call RandomDistReset()
 call RandomDistAddItem('I00L',20)
-call RandomDistAddItem(-1,80)
-set itemID=RandomDistChoose()
-if(trigUnit !=null)then
-call UnitDropItem(trigUnit,itemID)
-else
-call WidgetDropItem(trigWidget,itemID)
-endif
-call RandomDistReset()
 call RandomDistAddItem('I01E',10)
-call RandomDistAddItem(-1,90)
-set itemID=RandomDistChoose()
-if(trigUnit !=null)then
-call UnitDropItem(trigUnit,itemID)
-else
-call WidgetDropItem(trigWidget,itemID)
-endif
-call RandomDistReset()
 call RandomDistAddItem('I01F',22)
-call RandomDistAddItem(-1,78)
-set itemID=RandomDistChoose()
-if(trigUnit !=null)then
-call UnitDropItem(trigUnit,itemID)
-else
-call WidgetDropItem(trigWidget,itemID)
-endif
-call RandomDistReset()
 call RandomDistAddItem('I04A',4)
-call RandomDistAddItem(-1,96)
-set itemID=RandomDistChoose()
-if(trigUnit !=null)then
-call UnitDropItem(trigUnit,itemID)
-else
-call WidgetDropItem(trigWidget,itemID)
-endif
-call RandomDistReset()
 call RandomDistAddItem('I040',1)
-call RandomDistAddItem(-1,99)
-set itemID=RandomDistChoose()
-if(trigUnit !=null)then
-call UnitDropItem(trigUnit,itemID)
-else
-call WidgetDropItem(trigWidget,itemID)
-endif
-call RandomDistReset()
 call RandomDistAddItem('I03Z',1)
-call RandomDistAddItem(-1,99)
-set itemID=RandomDistChoose()
-if(trigUnit !=null)then
-call UnitDropItem(trigUnit,itemID)
-else
-call WidgetDropItem(trigWidget,itemID)
-endif
-call RandomDistReset()
 call RandomDistAddItem('I04N',1)
-call RandomDistAddItem(-1,99)
-set itemID=RandomDistChoose()
-if(trigUnit !=null)then
-call UnitDropItem(trigUnit,itemID)
-else
-call WidgetDropItem(trigWidget,itemID)
-endif
-call RandomDistReset()
 call RandomDistAddItem('I02M',16)
-call RandomDistAddItem(-1,84)
-set itemID=RandomDistChoose()
-if(trigUnit !=null)then
-call UnitDropItem(trigUnit,itemID)
-else
-call WidgetDropItem(trigWidget,itemID)
-endif
-call RandomDistReset()
 call RandomDistAddItem('I02D',12)
-call RandomDistAddItem(-1,88)
-set itemID=RandomDistChoose()
-if(trigUnit !=null)then
-call UnitDropItem(trigUnit,itemID)
-else
-call WidgetDropItem(trigWidget,itemID)
-endif
-call RandomDistReset()
 call RandomDistAddItem('I00J',24)
-call RandomDistAddItem(-1,76)
-set itemID=RandomDistChoose()
-if(trigUnit !=null)then
-call UnitDropItem(trigUnit,itemID)
-else
-call WidgetDropItem(trigWidget,itemID)
-endif
-call RandomDistReset()
 call RandomDistAddItem('I02I',1)
-call RandomDistAddItem(-1,99)
-set itemID=RandomDistChoose()
-if(trigUnit !=null)then
-call UnitDropItem(trigUnit,itemID)
-else
-call WidgetDropItem(trigWidget,itemID)
-endif
-call RandomDistReset()
 call RandomDistAddItem('I02X',1)
-call RandomDistAddItem(-1,99)
-set itemID=RandomDistChoose()
-if(trigUnit !=null)then
-call UnitDropItem(trigUnit,itemID)
-else
-call WidgetDropItem(trigWidget,itemID)
-endif
-call RandomDistReset()
 call RandomDistAddItem('I008',15)
-call RandomDistAddItem(-1,85)
-set itemID=RandomDistChoose()
-if(trigUnit !=null)then
-call UnitDropItem(trigUnit,itemID)
-else
-call WidgetDropItem(trigWidget,itemID)
-endif
-call RandomDistReset()
 call RandomDistAddItem('fgun',7)
-call RandomDistAddItem(-1,93)
-set itemID=RandomDistChoose()
-if(trigUnit !=null)then
-call UnitDropItem(trigUnit,itemID)
-else
-call WidgetDropItem(trigWidget,itemID)
-endif
-call RandomDistReset()
 call RandomDistAddItem('I05N',25)
-call RandomDistAddItem(-1,75)
-set itemID=RandomDistChoose()
-if(trigUnit !=null)then
-call UnitDropItem(trigUnit,itemID)
-else
-call WidgetDropItem(trigWidget,itemID)
-endif
-call RandomDistReset()
 call RandomDistAddItem('I001',33)
-call RandomDistAddItem(-1,67)
-set itemID=RandomDistChoose()
-if(trigUnit !=null)then
-call UnitDropItem(trigUnit,itemID)
-else
-call WidgetDropItem(trigWidget,itemID)
-endif
-call RandomDistReset()
 call RandomDistAddItem('I018',3)
-call RandomDistAddItem(-1,97)
-set itemID=RandomDistChoose()
-if(trigUnit !=null)then
-call UnitDropItem(trigUnit,itemID)
-else
-call WidgetDropItem(trigWidget,itemID)
-endif
-call RandomDistReset()
 call RandomDistAddItem('I024',3)
-call RandomDistAddItem(-1,97)
-set itemID=RandomDistChoose()
-if(trigUnit !=null)then
-call UnitDropItem(trigUnit,itemID)
-else
-call WidgetDropItem(trigWidget,itemID)
-endif
-call RandomDistReset()
 call RandomDistAddItem('I04B',2)
-call RandomDistAddItem(-1,98)
-set itemID=RandomDistChoose()
-if(trigUnit !=null)then
-call UnitDropItem(trigUnit,itemID)
-else
-call WidgetDropItem(trigWidget,itemID)
-endif
-call RandomDistReset()
 call RandomDistAddItem('I048',3)
-call RandomDistAddItem(-1,97)
-set itemID=RandomDistChoose()
-if(trigUnit !=null)then
-call UnitDropItem(trigUnit,itemID)
-else
-call WidgetDropItem(trigWidget,itemID)
-endif
-call RandomDistReset()
 call RandomDistAddItem('I04I',3)
-call RandomDistAddItem(-1,97)
-set itemID=RandomDistChoose()
-if(trigUnit !=null)then
-call UnitDropItem(trigUnit,itemID)
-else
-call WidgetDropItem(trigWidget,itemID)
-endif
-call RandomDistReset()
 call RandomDistAddItem('I049',3)
-call RandomDistAddItem(-1,97)
-set itemID=RandomDistChoose()
-if(trigUnit !=null)then
-call UnitDropItem(trigUnit,itemID)
-else
-call WidgetDropItem(trigWidget,itemID)
-endif
-call RandomDistReset()
 call RandomDistAddItem('I04C',3)
-call RandomDistAddItem(-1,97)
 set itemID=RandomDistChoose()
 if(trigUnit !=null)then
 call UnitDropItem(trigUnit,itemID)
@@ -7613,268 +5956,35 @@ endif
 if(canDrop)then
 call RandomDistReset()
 call RandomDistAddItem('I029',5)
-call RandomDistAddItem(-1,95)
-set itemID=RandomDistChoose()
-if(trigUnit !=null)then
-call UnitDropItem(trigUnit,itemID)
-else
-call WidgetDropItem(trigWidget,itemID)
-endif
-call RandomDistReset()
 call RandomDistAddItem('I025',3)
-call RandomDistAddItem(-1,97)
-set itemID=RandomDistChoose()
-if(trigUnit !=null)then
-call UnitDropItem(trigUnit,itemID)
-else
-call WidgetDropItem(trigWidget,itemID)
-endif
-call RandomDistReset()
 call RandomDistAddItem('I00Y',10)
-call RandomDistAddItem(-1,90)
-set itemID=RandomDistChoose()
-if(trigUnit !=null)then
-call UnitDropItem(trigUnit,itemID)
-else
-call WidgetDropItem(trigWidget,itemID)
-endif
-call RandomDistReset()
 call RandomDistAddItem('I004',10)
-call RandomDistAddItem(-1,90)
-set itemID=RandomDistChoose()
-if(trigUnit !=null)then
-call UnitDropItem(trigUnit,itemID)
-else
-call WidgetDropItem(trigWidget,itemID)
-endif
-call RandomDistReset()
 call RandomDistAddItem('I00A',18)
-call RandomDistAddItem(-1,82)
-set itemID=RandomDistChoose()
-if(trigUnit !=null)then
-call UnitDropItem(trigUnit,itemID)
-else
-call WidgetDropItem(trigWidget,itemID)
-endif
-call RandomDistReset()
 call RandomDistAddItem('I002',18)
-call RandomDistAddItem(-1,82)
-set itemID=RandomDistChoose()
-if(trigUnit !=null)then
-call UnitDropItem(trigUnit,itemID)
-else
-call WidgetDropItem(trigWidget,itemID)
-endif
-call RandomDistReset()
 call RandomDistAddItem('I00M',19)
-call RandomDistAddItem(-1,81)
-set itemID=RandomDistChoose()
-if(trigUnit !=null)then
-call UnitDropItem(trigUnit,itemID)
-else
-call WidgetDropItem(trigWidget,itemID)
-endif
-call RandomDistReset()
 call RandomDistAddItem('I00L',20)
-call RandomDistAddItem(-1,80)
-set itemID=RandomDistChoose()
-if(trigUnit !=null)then
-call UnitDropItem(trigUnit,itemID)
-else
-call WidgetDropItem(trigWidget,itemID)
-endif
-call RandomDistReset()
 call RandomDistAddItem('I01E',10)
-call RandomDistAddItem(-1,90)
-set itemID=RandomDistChoose()
-if(trigUnit !=null)then
-call UnitDropItem(trigUnit,itemID)
-else
-call WidgetDropItem(trigWidget,itemID)
-endif
-call RandomDistReset()
 call RandomDistAddItem('I01F',22)
-call RandomDistAddItem(-1,78)
-set itemID=RandomDistChoose()
-if(trigUnit !=null)then
-call UnitDropItem(trigUnit,itemID)
-else
-call WidgetDropItem(trigWidget,itemID)
-endif
-call RandomDistReset()
 call RandomDistAddItem('I04A',4)
-call RandomDistAddItem(-1,96)
-set itemID=RandomDistChoose()
-if(trigUnit !=null)then
-call UnitDropItem(trigUnit,itemID)
-else
-call WidgetDropItem(trigWidget,itemID)
-endif
-call RandomDistReset()
 call RandomDistAddItem('I040',1)
-call RandomDistAddItem(-1,99)
-set itemID=RandomDistChoose()
-if(trigUnit !=null)then
-call UnitDropItem(trigUnit,itemID)
-else
-call WidgetDropItem(trigWidget,itemID)
-endif
-call RandomDistReset()
 call RandomDistAddItem('I03Z',1)
-call RandomDistAddItem(-1,99)
-set itemID=RandomDistChoose()
-if(trigUnit !=null)then
-call UnitDropItem(trigUnit,itemID)
-else
-call WidgetDropItem(trigWidget,itemID)
-endif
-call RandomDistReset()
 call RandomDistAddItem('I04N',1)
-call RandomDistAddItem(-1,99)
-set itemID=RandomDistChoose()
-if(trigUnit !=null)then
-call UnitDropItem(trigUnit,itemID)
-else
-call WidgetDropItem(trigWidget,itemID)
-endif
-call RandomDistReset()
 call RandomDistAddItem('I02M',5)
-call RandomDistAddItem(-1,95)
-set itemID=RandomDistChoose()
-if(trigUnit !=null)then
-call UnitDropItem(trigUnit,itemID)
-else
-call WidgetDropItem(trigWidget,itemID)
-endif
-call RandomDistReset()
 call RandomDistAddItem('I02D',12)
-call RandomDistAddItem(-1,88)
-set itemID=RandomDistChoose()
-if(trigUnit !=null)then
-call UnitDropItem(trigUnit,itemID)
-else
-call WidgetDropItem(trigWidget,itemID)
-endif
-call RandomDistReset()
 call RandomDistAddItem('I00J',24)
-call RandomDistAddItem(-1,76)
-set itemID=RandomDistChoose()
-if(trigUnit !=null)then
-call UnitDropItem(trigUnit,itemID)
-else
-call WidgetDropItem(trigWidget,itemID)
-endif
-call RandomDistReset()
 call RandomDistAddItem('I02I',1)
-call RandomDistAddItem(-1,99)
-set itemID=RandomDistChoose()
-if(trigUnit !=null)then
-call UnitDropItem(trigUnit,itemID)
-else
-call WidgetDropItem(trigWidget,itemID)
-endif
-call RandomDistReset()
 call RandomDistAddItem('I02X',1)
-call RandomDistAddItem(-1,99)
-set itemID=RandomDistChoose()
-if(trigUnit !=null)then
-call UnitDropItem(trigUnit,itemID)
-else
-call WidgetDropItem(trigWidget,itemID)
-endif
-call RandomDistReset()
 call RandomDistAddItem('I008',15)
-call RandomDistAddItem(-1,85)
-set itemID=RandomDistChoose()
-if(trigUnit !=null)then
-call UnitDropItem(trigUnit,itemID)
-else
-call WidgetDropItem(trigWidget,itemID)
-endif
-call RandomDistReset()
 call RandomDistAddItem('fgun',7)
-call RandomDistAddItem(-1,93)
-set itemID=RandomDistChoose()
-if(trigUnit !=null)then
-call UnitDropItem(trigUnit,itemID)
-else
-call WidgetDropItem(trigWidget,itemID)
-endif
-call RandomDistReset()
 call RandomDistAddItem('I05N',25)
-call RandomDistAddItem(-1,75)
-set itemID=RandomDistChoose()
-if(trigUnit !=null)then
-call UnitDropItem(trigUnit,itemID)
-else
-call WidgetDropItem(trigWidget,itemID)
-endif
-call RandomDistReset()
 call RandomDistAddItem('I001',33)
-call RandomDistAddItem(-1,67)
-set itemID=RandomDistChoose()
-if(trigUnit !=null)then
-call UnitDropItem(trigUnit,itemID)
-else
-call WidgetDropItem(trigWidget,itemID)
-endif
-call RandomDistReset()
 call RandomDistAddItem('I018',3)
-call RandomDistAddItem(-1,97)
-set itemID=RandomDistChoose()
-if(trigUnit !=null)then
-call UnitDropItem(trigUnit,itemID)
-else
-call WidgetDropItem(trigWidget,itemID)
-endif
-call RandomDistReset()
 call RandomDistAddItem('I024',3)
-call RandomDistAddItem(-1,97)
-set itemID=RandomDistChoose()
-if(trigUnit !=null)then
-call UnitDropItem(trigUnit,itemID)
-else
-call WidgetDropItem(trigWidget,itemID)
-endif
-call RandomDistReset()
 call RandomDistAddItem('I04B',2)
-call RandomDistAddItem(-1,98)
-set itemID=RandomDistChoose()
-if(trigUnit !=null)then
-call UnitDropItem(trigUnit,itemID)
-else
-call WidgetDropItem(trigWidget,itemID)
-endif
-call RandomDistReset()
 call RandomDistAddItem('I048',3)
-call RandomDistAddItem(-1,97)
-set itemID=RandomDistChoose()
-if(trigUnit !=null)then
-call UnitDropItem(trigUnit,itemID)
-else
-call WidgetDropItem(trigWidget,itemID)
-endif
-call RandomDistReset()
 call RandomDistAddItem('I04I',3)
-call RandomDistAddItem(-1,97)
-set itemID=RandomDistChoose()
-if(trigUnit !=null)then
-call UnitDropItem(trigUnit,itemID)
-else
-call WidgetDropItem(trigWidget,itemID)
-endif
-call RandomDistReset()
 call RandomDistAddItem('I049',3)
-call RandomDistAddItem(-1,97)
-set itemID=RandomDistChoose()
-if(trigUnit !=null)then
-call UnitDropItem(trigUnit,itemID)
-else
-call WidgetDropItem(trigWidget,itemID)
-endif
-call RandomDistReset()
 call RandomDistAddItem('I04C',3)
-call RandomDistAddItem(-1,97)
 set itemID=RandomDistChoose()
 if(trigUnit !=null)then
 call UnitDropItem(trigUnit,itemID)
@@ -7905,268 +6015,35 @@ endif
 if(canDrop)then
 call RandomDistReset()
 call RandomDistAddItem('I029',5)
-call RandomDistAddItem(-1,95)
-set itemID=RandomDistChoose()
-if(trigUnit !=null)then
-call UnitDropItem(trigUnit,itemID)
-else
-call WidgetDropItem(trigWidget,itemID)
-endif
-call RandomDistReset()
 call RandomDistAddItem('I04U',3)
-call RandomDistAddItem(-1,97)
-set itemID=RandomDistChoose()
-if(trigUnit !=null)then
-call UnitDropItem(trigUnit,itemID)
-else
-call WidgetDropItem(trigWidget,itemID)
-endif
-call RandomDistReset()
 call RandomDistAddItem('I00Y',10)
-call RandomDistAddItem(-1,90)
-set itemID=RandomDistChoose()
-if(trigUnit !=null)then
-call UnitDropItem(trigUnit,itemID)
-else
-call WidgetDropItem(trigWidget,itemID)
-endif
-call RandomDistReset()
 call RandomDistAddItem('I004',10)
-call RandomDistAddItem(-1,90)
-set itemID=RandomDistChoose()
-if(trigUnit !=null)then
-call UnitDropItem(trigUnit,itemID)
-else
-call WidgetDropItem(trigWidget,itemID)
-endif
-call RandomDistReset()
 call RandomDistAddItem('I00A',18)
-call RandomDistAddItem(-1,82)
-set itemID=RandomDistChoose()
-if(trigUnit !=null)then
-call UnitDropItem(trigUnit,itemID)
-else
-call WidgetDropItem(trigWidget,itemID)
-endif
-call RandomDistReset()
 call RandomDistAddItem('I002',18)
-call RandomDistAddItem(-1,82)
-set itemID=RandomDistChoose()
-if(trigUnit !=null)then
-call UnitDropItem(trigUnit,itemID)
-else
-call WidgetDropItem(trigWidget,itemID)
-endif
-call RandomDistReset()
 call RandomDistAddItem('I00M',19)
-call RandomDistAddItem(-1,81)
-set itemID=RandomDistChoose()
-if(trigUnit !=null)then
-call UnitDropItem(trigUnit,itemID)
-else
-call WidgetDropItem(trigWidget,itemID)
-endif
-call RandomDistReset()
 call RandomDistAddItem('I00L',20)
-call RandomDistAddItem(-1,80)
-set itemID=RandomDistChoose()
-if(trigUnit !=null)then
-call UnitDropItem(trigUnit,itemID)
-else
-call WidgetDropItem(trigWidget,itemID)
-endif
-call RandomDistReset()
 call RandomDistAddItem('I01E',10)
-call RandomDistAddItem(-1,90)
-set itemID=RandomDistChoose()
-if(trigUnit !=null)then
-call UnitDropItem(trigUnit,itemID)
-else
-call WidgetDropItem(trigWidget,itemID)
-endif
-call RandomDistReset()
 call RandomDistAddItem('I01F',22)
-call RandomDistAddItem(-1,78)
-set itemID=RandomDistChoose()
-if(trigUnit !=null)then
-call UnitDropItem(trigUnit,itemID)
-else
-call WidgetDropItem(trigWidget,itemID)
-endif
-call RandomDistReset()
 call RandomDistAddItem('I04A',4)
-call RandomDistAddItem(-1,96)
-set itemID=RandomDistChoose()
-if(trigUnit !=null)then
-call UnitDropItem(trigUnit,itemID)
-else
-call WidgetDropItem(trigWidget,itemID)
-endif
-call RandomDistReset()
 call RandomDistAddItem('I040',1)
-call RandomDistAddItem(-1,99)
-set itemID=RandomDistChoose()
-if(trigUnit !=null)then
-call UnitDropItem(trigUnit,itemID)
-else
-call WidgetDropItem(trigWidget,itemID)
-endif
-call RandomDistReset()
 call RandomDistAddItem('I03Z',1)
-call RandomDistAddItem(-1,99)
-set itemID=RandomDistChoose()
-if(trigUnit !=null)then
-call UnitDropItem(trigUnit,itemID)
-else
-call WidgetDropItem(trigWidget,itemID)
-endif
-call RandomDistReset()
 call RandomDistAddItem('I04N',1)
-call RandomDistAddItem(-1,99)
-set itemID=RandomDistChoose()
-if(trigUnit !=null)then
-call UnitDropItem(trigUnit,itemID)
-else
-call WidgetDropItem(trigWidget,itemID)
-endif
-call RandomDistReset()
 call RandomDistAddItem('I02M',16)
-call RandomDistAddItem(-1,84)
-set itemID=RandomDistChoose()
-if(trigUnit !=null)then
-call UnitDropItem(trigUnit,itemID)
-else
-call WidgetDropItem(trigWidget,itemID)
-endif
-call RandomDistReset()
 call RandomDistAddItem('I02D',12)
-call RandomDistAddItem(-1,88)
-set itemID=RandomDistChoose()
-if(trigUnit !=null)then
-call UnitDropItem(trigUnit,itemID)
-else
-call WidgetDropItem(trigWidget,itemID)
-endif
-call RandomDistReset()
 call RandomDistAddItem('I00J',24)
-call RandomDistAddItem(-1,76)
-set itemID=RandomDistChoose()
-if(trigUnit !=null)then
-call UnitDropItem(trigUnit,itemID)
-else
-call WidgetDropItem(trigWidget,itemID)
-endif
-call RandomDistReset()
 call RandomDistAddItem('I02I',1)
-call RandomDistAddItem(-1,99)
-set itemID=RandomDistChoose()
-if(trigUnit !=null)then
-call UnitDropItem(trigUnit,itemID)
-else
-call WidgetDropItem(trigWidget,itemID)
-endif
-call RandomDistReset()
 call RandomDistAddItem('I02X',1)
-call RandomDistAddItem(-1,99)
-set itemID=RandomDistChoose()
-if(trigUnit !=null)then
-call UnitDropItem(trigUnit,itemID)
-else
-call WidgetDropItem(trigWidget,itemID)
-endif
-call RandomDistReset()
 call RandomDistAddItem('I008',15)
-call RandomDistAddItem(-1,85)
-set itemID=RandomDistChoose()
-if(trigUnit !=null)then
-call UnitDropItem(trigUnit,itemID)
-else
-call WidgetDropItem(trigWidget,itemID)
-endif
-call RandomDistReset()
 call RandomDistAddItem('fgun',7)
-call RandomDistAddItem(-1,93)
-set itemID=RandomDistChoose()
-if(trigUnit !=null)then
-call UnitDropItem(trigUnit,itemID)
-else
-call WidgetDropItem(trigWidget,itemID)
-endif
-call RandomDistReset()
 call RandomDistAddItem('I05N',25)
-call RandomDistAddItem(-1,75)
-set itemID=RandomDistChoose()
-if(trigUnit !=null)then
-call UnitDropItem(trigUnit,itemID)
-else
-call WidgetDropItem(trigWidget,itemID)
-endif
-call RandomDistReset()
 call RandomDistAddItem('I001',33)
-call RandomDistAddItem(-1,67)
-set itemID=RandomDistChoose()
-if(trigUnit !=null)then
-call UnitDropItem(trigUnit,itemID)
-else
-call WidgetDropItem(trigWidget,itemID)
-endif
-call RandomDistReset()
 call RandomDistAddItem('I018',3)
-call RandomDistAddItem(-1,97)
-set itemID=RandomDistChoose()
-if(trigUnit !=null)then
-call UnitDropItem(trigUnit,itemID)
-else
-call WidgetDropItem(trigWidget,itemID)
-endif
-call RandomDistReset()
 call RandomDistAddItem('I024',3)
-call RandomDistAddItem(-1,97)
-set itemID=RandomDistChoose()
-if(trigUnit !=null)then
-call UnitDropItem(trigUnit,itemID)
-else
-call WidgetDropItem(trigWidget,itemID)
-endif
-call RandomDistReset()
 call RandomDistAddItem('I04B',2)
-call RandomDistAddItem(-1,98)
-set itemID=RandomDistChoose()
-if(trigUnit !=null)then
-call UnitDropItem(trigUnit,itemID)
-else
-call WidgetDropItem(trigWidget,itemID)
-endif
-call RandomDistReset()
 call RandomDistAddItem('I048',3)
-call RandomDistAddItem(-1,97)
-set itemID=RandomDistChoose()
-if(trigUnit !=null)then
-call UnitDropItem(trigUnit,itemID)
-else
-call WidgetDropItem(trigWidget,itemID)
-endif
-call RandomDistReset()
 call RandomDistAddItem('I04I',3)
-call RandomDistAddItem(-1,97)
-set itemID=RandomDistChoose()
-if(trigUnit !=null)then
-call UnitDropItem(trigUnit,itemID)
-else
-call WidgetDropItem(trigWidget,itemID)
-endif
-call RandomDistReset()
 call RandomDistAddItem('I049',3)
-call RandomDistAddItem(-1,97)
-set itemID=RandomDistChoose()
-if(trigUnit !=null)then
-call UnitDropItem(trigUnit,itemID)
-else
-call WidgetDropItem(trigWidget,itemID)
-endif
-call RandomDistReset()
 call RandomDistAddItem('I04C',3)
-call RandomDistAddItem(-1,97)
 set itemID=RandomDistChoose()
 if(trigUnit !=null)then
 call UnitDropItem(trigUnit,itemID)
@@ -8197,16 +6074,7 @@ endif
 if(canDrop)then
 call RandomDistReset()
 call RandomDistAddItem('I00M',1)
-call RandomDistAddItem(-1,99)
-set itemID=RandomDistChoose()
-if(trigUnit !=null)then
-call UnitDropItem(trigUnit,itemID)
-else
-call WidgetDropItem(trigWidget,itemID)
-endif
-call RandomDistReset()
 call RandomDistAddItem('I004',1)
-call RandomDistAddItem(-1,99)
 set itemID=RandomDistChoose()
 if(trigUnit !=null)then
 call UnitDropItem(trigUnit,itemID)
@@ -8237,7 +6105,6 @@ endif
 if(canDrop)then
 call RandomDistReset()
 call RandomDistAddItem('I004',20)
-call RandomDistAddItem(-1,80)
 set itemID=RandomDistChoose()
 if(trigUnit !=null)then
 call UnitDropItem(trigUnit,itemID)
@@ -8272,7 +6139,6 @@ call RandomDistAddItem('I00C',2)
 call RandomDistAddItem('I01F',2)
 call RandomDistAddItem('I012',1)
 call RandomDistAddItem('I00G',2)
-call RandomDistAddItem(-1,90)
 set itemID=RandomDistChoose()
 if(trigUnit !=null)then
 call UnitDropItem(trigUnit,itemID)
@@ -8304,16 +6170,8 @@ if(canDrop)then
 call RandomDistReset()
 call RandomDistAddItem('I001',50)
 call RandomDistAddItem('I01V',50)
-set itemID=RandomDistChoose()
-if(trigUnit !=null)then
-call UnitDropItem(trigUnit,itemID)
-else
-call WidgetDropItem(trigWidget,itemID)
-endif
-call RandomDistReset()
 call RandomDistAddItem('I00K',25)
 call RandomDistAddItem('I005',50)
-call RandomDistAddItem(-1,25)
 set itemID=RandomDistChoose()
 if(trigUnit !=null)then
 call UnitDropItem(trigUnit,itemID)
@@ -8350,9 +6208,7 @@ call RandomDistAddItem('I00C',1)
 call RandomDistAddItem('I01F',1)
 call RandomDistAddItem('I00R',1)
 call RandomDistAddItem('I00B',1)
-call RandomDistAddItem(-1,1)
 call RandomDistAddItem('I001',1)
-call RandomDistAddItem(-1,91)
 set itemID=RandomDistChoose()
 if(trigUnit !=null)then
 call UnitDropItem(trigUnit,itemID)
@@ -8387,7 +6243,6 @@ call RandomDistAddItem('I00C',2)
 call RandomDistAddItem('I01F',2)
 call RandomDistAddItem('I012',1)
 call RandomDistAddItem('I00G',2)
-call RandomDistAddItem(-1,90)
 set itemID=RandomDistChoose()
 if(trigUnit !=null)then
 call UnitDropItem(trigUnit,itemID)
@@ -8418,61 +6273,10 @@ endif
 if(canDrop)then
 call RandomDistReset()
 call RandomDistAddItem('I03R',15)
-call RandomDistAddItem(-1,85)
-set itemID=RandomDistChoose()
-if(trigUnit !=null)then
-call UnitDropItem(trigUnit,itemID)
-else
-call WidgetDropItem(trigWidget,itemID)
-endif
-call RandomDistReset()
-call RandomDistAddItem('I004',4)
-call RandomDistAddItem(-1,96)
-set itemID=RandomDistChoose()
-if(trigUnit !=null)then
-call UnitDropItem(trigUnit,itemID)
-else
-call WidgetDropItem(trigWidget,itemID)
-endif
-call RandomDistReset()
-call RandomDistAddItem('I004',5)
-call RandomDistAddItem(-1,95)
-set itemID=RandomDistChoose()
-if(trigUnit !=null)then
-call UnitDropItem(trigUnit,itemID)
-else
-call WidgetDropItem(trigWidget,itemID)
-endif
-call RandomDistReset()
-call RandomDistAddItem('I01G',3)
-call RandomDistAddItem(-1,97)
-set itemID=RandomDistChoose()
-if(trigUnit !=null)then
-call UnitDropItem(trigUnit,itemID)
-else
-call WidgetDropItem(trigWidget,itemID)
-endif
-call RandomDistReset()
-call RandomDistAddItem('I01G',4)
-call RandomDistAddItem(-1,96)
-set itemID=RandomDistChoose()
-if(trigUnit !=null)then
-call UnitDropItem(trigUnit,itemID)
-else
-call WidgetDropItem(trigWidget,itemID)
-endif
-call RandomDistReset()
+call RandomDistAddItem('I004',9)
+call RandomDistAddItem('I01G',7)
 call RandomDistAddItem('I04U',20)
-call RandomDistAddItem(-1,80)
-set itemID=RandomDistChoose()
-if(trigUnit !=null)then
-call UnitDropItem(trigUnit,itemID)
-else
-call WidgetDropItem(trigWidget,itemID)
-endif
-call RandomDistReset()
 call RandomDistAddItem('I005',15)
-call RandomDistAddItem(-1,85)
 set itemID=RandomDistChoose()
 if(trigUnit !=null)then
 call UnitDropItem(trigUnit,itemID)
@@ -8503,107 +6307,18 @@ endif
 if(canDrop)then
 call RandomDistReset()
 call RandomDistAddItem('I02L',1)
-call RandomDistAddItem(-1,99)
-set itemID=RandomDistChoose()
-if(trigUnit !=null)then
-call UnitDropItem(trigUnit,itemID)
-else
-call WidgetDropItem(trigWidget,itemID)
-endif
-call RandomDistReset()
 call RandomDistAddItem('I058',5)
-call RandomDistAddItem(-1,95)
-set itemID=RandomDistChoose()
-if(trigUnit !=null)then
-call UnitDropItem(trigUnit,itemID)
-else
-call WidgetDropItem(trigWidget,itemID)
-endif
-call RandomDistReset()
 call RandomDistAddItem('I052',1)
-call RandomDistAddItem(-1,99)
-set itemID=RandomDistChoose()
-if(trigUnit !=null)then
-call UnitDropItem(trigUnit,itemID)
-else
-call WidgetDropItem(trigWidget,itemID)
-endif
-call RandomDistReset()
 call RandomDistAddItem('I03D',1)
-call RandomDistAddItem(-1,99)
-set itemID=RandomDistChoose()
-if(trigUnit !=null)then
-call UnitDropItem(trigUnit,itemID)
-else
-call WidgetDropItem(trigWidget,itemID)
-endif
-call RandomDistReset()
 call RandomDistAddItem('I04B',2)
-call RandomDistAddItem(-1,98)
-set itemID=RandomDistChoose()
-if(trigUnit !=null)then
-call UnitDropItem(trigUnit,itemID)
-else
-call WidgetDropItem(trigWidget,itemID)
-endif
-call RandomDistReset()
 call RandomDistAddItem('I034',1)
-call RandomDistAddItem(-1,99)
-set itemID=RandomDistChoose()
-if(trigUnit !=null)then
-call UnitDropItem(trigUnit,itemID)
-else
-call WidgetDropItem(trigWidget,itemID)
-endif
-call RandomDistReset()
 call RandomDistAddItem('I05M',1)
-call RandomDistAddItem(-1,99)
-set itemID=RandomDistChoose()
-if(trigUnit !=null)then
-call UnitDropItem(trigUnit,itemID)
-else
-call WidgetDropItem(trigWidget,itemID)
-endif
-call RandomDistReset()
 call RandomDistAddItem('I03N',1)
-call RandomDistAddItem(-1,99)
-set itemID=RandomDistChoose()
-if(trigUnit !=null)then
-call UnitDropItem(trigUnit,itemID)
-else
-call WidgetDropItem(trigWidget,itemID)
-endif
-call RandomDistReset()
 call RandomDistAddItem('I038',1)
-call RandomDistAddItem(-1,99)
-set itemID=RandomDistChoose()
-if(trigUnit !=null)then
-call UnitDropItem(trigUnit,itemID)
-else
-call WidgetDropItem(trigWidget,itemID)
-endif
-call RandomDistReset()
 call RandomDistAddItem('I004',8)
 call RandomDistAddItem('I027',8)
-call RandomDistAddItem(-1,84)
-set itemID=RandomDistChoose()
-if(trigUnit !=null)then
-call UnitDropItem(trigUnit,itemID)
-else
-call WidgetDropItem(trigWidget,itemID)
-endif
-call RandomDistReset()
 call RandomDistAddItem('I048',3)
-call RandomDistAddItem(-1,97)
-set itemID=RandomDistChoose()
-if(trigUnit !=null)then
-call UnitDropItem(trigUnit,itemID)
-else
-call WidgetDropItem(trigWidget,itemID)
-endif
-call RandomDistReset()
 call RandomDistAddItem('I03U',1)
-call RandomDistAddItem(-1,99)
 set itemID=RandomDistChoose()
 if(trigUnit !=null)then
 call UnitDropItem(trigUnit,itemID)
@@ -8635,14 +6350,6 @@ if(canDrop)then
 call RandomDistReset()
 call RandomDistAddItem('I025',50)
 call RandomDistAddItem('I006',25)
-call RandomDistAddItem(-1,25)
-set itemID=RandomDistChoose()
-if(trigUnit !=null)then
-call UnitDropItem(trigUnit,itemID)
-else
-call WidgetDropItem(trigWidget,itemID)
-endif
-call RandomDistReset()
 call RandomDistAddItem('I01J',50)
 call RandomDistAddItem('I01H',50)
 set itemID=RandomDistChoose()
@@ -8682,9 +6389,7 @@ call RandomDistAddItem('I00C',1)
 call RandomDistAddItem('I01F',1)
 call RandomDistAddItem('I00R',1)
 call RandomDistAddItem('I00B',1)
-call RandomDistAddItem(-1,1)
 call RandomDistAddItem('I001',1)
-call RandomDistAddItem(-1,91)
 set itemID=RandomDistChoose()
 if(trigUnit !=null)then
 call UnitDropItem(trigUnit,itemID)
@@ -8720,7 +6425,6 @@ call RandomDistAddItem('I00C',2)
 call RandomDistAddItem('I01F',2)
 call RandomDistAddItem('I012',1)
 call RandomDistAddItem('I00G',2)
-call RandomDistAddItem(-1,90)
 set itemID=RandomDistChoose()
 if(trigUnit !=null)then
 call UnitDropItem(trigUnit,itemID)
@@ -8752,16 +6456,8 @@ if(canDrop)then
 call RandomDistReset()
 call RandomDistAddItem('I00N',50)
 call RandomDistAddItem('I01S',50)
-set itemID=RandomDistChoose()
-if(trigUnit !=null)then
-call UnitDropItem(trigUnit,itemID)
-else
-call WidgetDropItem(trigWidget,itemID)
-endif
-call RandomDistReset()
 call RandomDistAddItem('I01F',25)
 call RandomDistAddItem('I029',25)
-call RandomDistAddItem(-1,50)
 set itemID=RandomDistChoose()
 if(trigUnit !=null)then
 call UnitDropItem(trigUnit,itemID)
@@ -8801,7 +6497,6 @@ call RandomDistAddItem('I01D',2)
 call RandomDistAddItem('I025',2)
 call RandomDistAddItem('I01J',2)
 call RandomDistAddItem('I008',2)
-call RandomDistAddItem(-1,80)
 set itemID=RandomDistChoose()
 if(trigUnit !=null)then
 call UnitDropItem(trigUnit,itemID)
@@ -8832,277 +6527,36 @@ endif
 if(canDrop)then
 call RandomDistReset()
 call RandomDistAddItem('I029',5)
-call RandomDistAddItem(-1,95)
-set itemID=RandomDistChoose()
-if(trigUnit !=null)then
-call UnitDropItem(trigUnit,itemID)
-else
-call WidgetDropItem(trigWidget,itemID)
-endif
-call RandomDistReset()
 call RandomDistAddItem('I05V',3)
-call RandomDistAddItem(-1,97)
-set itemID=RandomDistChoose()
-if(trigUnit !=null)then
-call UnitDropItem(trigUnit,itemID)
-else
-call WidgetDropItem(trigWidget,itemID)
-endif
-call RandomDistReset()
 call RandomDistAddItem('I00Y',10)
-call RandomDistAddItem(-1,90)
-set itemID=RandomDistChoose()
-if(trigUnit !=null)then
-call UnitDropItem(trigUnit,itemID)
-else
-call WidgetDropItem(trigWidget,itemID)
-endif
-call RandomDistReset()
 call RandomDistAddItem('I004',10)
-call RandomDistAddItem(-1,90)
-set itemID=RandomDistChoose()
-if(trigUnit !=null)then
-call UnitDropItem(trigUnit,itemID)
-else
-call WidgetDropItem(trigWidget,itemID)
-endif
-call RandomDistReset()
 call RandomDistAddItem('I00A',18)
-call RandomDistAddItem(-1,82)
-set itemID=RandomDistChoose()
-if(trigUnit !=null)then
-call UnitDropItem(trigUnit,itemID)
-else
-call WidgetDropItem(trigWidget,itemID)
-endif
-call RandomDistReset()
 call RandomDistAddItem('I002',18)
-call RandomDistAddItem(-1,82)
-set itemID=RandomDistChoose()
-if(trigUnit !=null)then
-call UnitDropItem(trigUnit,itemID)
-else
-call WidgetDropItem(trigWidget,itemID)
-endif
-call RandomDistReset()
 call RandomDistAddItem('I00M',19)
-call RandomDistAddItem(-1,81)
-set itemID=RandomDistChoose()
-if(trigUnit !=null)then
-call UnitDropItem(trigUnit,itemID)
-else
-call WidgetDropItem(trigWidget,itemID)
-endif
-call RandomDistReset()
 call RandomDistAddItem('I00L',20)
-call RandomDistAddItem(-1,80)
-set itemID=RandomDistChoose()
-if(trigUnit !=null)then
-call UnitDropItem(trigUnit,itemID)
-else
-call WidgetDropItem(trigWidget,itemID)
-endif
-call RandomDistReset()
 call RandomDistAddItem('I01E',10)
-call RandomDistAddItem(-1,90)
-set itemID=RandomDistChoose()
-if(trigUnit !=null)then
-call UnitDropItem(trigUnit,itemID)
-else
-call WidgetDropItem(trigWidget,itemID)
-endif
-call RandomDistReset()
 call RandomDistAddItem('I01F',22)
-call RandomDistAddItem(-1,78)
-set itemID=RandomDistChoose()
-if(trigUnit !=null)then
-call UnitDropItem(trigUnit,itemID)
-else
-call WidgetDropItem(trigWidget,itemID)
-endif
-call RandomDistReset()
 call RandomDistAddItem('I04A',4)
-call RandomDistAddItem(-1,96)
-set itemID=RandomDistChoose()
-if(trigUnit !=null)then
-call UnitDropItem(trigUnit,itemID)
-else
-call WidgetDropItem(trigWidget,itemID)
-endif
-call RandomDistReset()
 call RandomDistAddItem('I040',1)
-call RandomDistAddItem(-1,99)
-set itemID=RandomDistChoose()
-if(trigUnit !=null)then
-call UnitDropItem(trigUnit,itemID)
-else
-call WidgetDropItem(trigWidget,itemID)
-endif
-call RandomDistReset()
 call RandomDistAddItem('I03Z',1)
-call RandomDistAddItem(-1,99)
-set itemID=RandomDistChoose()
-if(trigUnit !=null)then
-call UnitDropItem(trigUnit,itemID)
-else
-call WidgetDropItem(trigWidget,itemID)
-endif
-call RandomDistReset()
 call RandomDistAddItem('I04N',1)
-call RandomDistAddItem(-1,99)
-set itemID=RandomDistChoose()
-if(trigUnit !=null)then
-call UnitDropItem(trigUnit,itemID)
-else
-call WidgetDropItem(trigWidget,itemID)
-endif
-call RandomDistReset()
 call RandomDistAddItem('I02M',5)
-call RandomDistAddItem(-1,95)
-set itemID=RandomDistChoose()
-if(trigUnit !=null)then
-call UnitDropItem(trigUnit,itemID)
-else
-call WidgetDropItem(trigWidget,itemID)
-endif
-call RandomDistReset()
 call RandomDistAddItem('I02D',12)
-call RandomDistAddItem(-1,88)
-set itemID=RandomDistChoose()
-if(trigUnit !=null)then
-call UnitDropItem(trigUnit,itemID)
-else
-call WidgetDropItem(trigWidget,itemID)
-endif
-call RandomDistReset()
 call RandomDistAddItem('I00J',24)
-call RandomDistAddItem(-1,76)
-set itemID=RandomDistChoose()
-if(trigUnit !=null)then
-call UnitDropItem(trigUnit,itemID)
-else
-call WidgetDropItem(trigWidget,itemID)
-endif
-call RandomDistReset()
 call RandomDistAddItem('I02I',1)
-call RandomDistAddItem(-1,99)
-set itemID=RandomDistChoose()
-if(trigUnit !=null)then
-call UnitDropItem(trigUnit,itemID)
-else
-call WidgetDropItem(trigWidget,itemID)
-endif
-call RandomDistReset()
 call RandomDistAddItem('I01I',1)
-call RandomDistAddItem(-1,99)
-set itemID=RandomDistChoose()
-if(trigUnit !=null)then
-call UnitDropItem(trigUnit,itemID)
-else
-call WidgetDropItem(trigWidget,itemID)
-endif
-call RandomDistReset()
 call RandomDistAddItem('I008',15)
-call RandomDistAddItem(-1,85)
-set itemID=RandomDistChoose()
-if(trigUnit !=null)then
-call UnitDropItem(trigUnit,itemID)
-else
-call WidgetDropItem(trigWidget,itemID)
-endif
-call RandomDistReset()
 call RandomDistAddItem('fgun',7)
-call RandomDistAddItem(-1,93)
-set itemID=RandomDistChoose()
-if(trigUnit !=null)then
-call UnitDropItem(trigUnit,itemID)
-else
-call WidgetDropItem(trigWidget,itemID)
-endif
-call RandomDistReset()
 call RandomDistAddItem('I05N',25)
-call RandomDistAddItem(-1,75)
-set itemID=RandomDistChoose()
-if(trigUnit !=null)then
-call UnitDropItem(trigUnit,itemID)
-else
-call WidgetDropItem(trigWidget,itemID)
-endif
-call RandomDistReset()
 call RandomDistAddItem('I001',33)
-call RandomDistAddItem(-1,67)
-set itemID=RandomDistChoose()
-if(trigUnit !=null)then
-call UnitDropItem(trigUnit,itemID)
-else
-call WidgetDropItem(trigWidget,itemID)
-endif
-call RandomDistReset()
 call RandomDistAddItem('I018',3)
-call RandomDistAddItem(-1,97)
-set itemID=RandomDistChoose()
-if(trigUnit !=null)then
-call UnitDropItem(trigUnit,itemID)
-else
-call WidgetDropItem(trigWidget,itemID)
-endif
-call RandomDistReset()
 call RandomDistAddItem('I024',3)
-call RandomDistAddItem(-1,97)
-set itemID=RandomDistChoose()
-if(trigUnit !=null)then
-call UnitDropItem(trigUnit,itemID)
-else
-call WidgetDropItem(trigWidget,itemID)
-endif
-call RandomDistReset()
 call RandomDistAddItem('I04B',2)
-call RandomDistAddItem(-1,98)
-set itemID=RandomDistChoose()
-if(trigUnit !=null)then
-call UnitDropItem(trigUnit,itemID)
-else
-call WidgetDropItem(trigWidget,itemID)
-endif
-call RandomDistReset()
 call RandomDistAddItem('I048',3)
-call RandomDistAddItem(-1,97)
-set itemID=RandomDistChoose()
-if(trigUnit !=null)then
-call UnitDropItem(trigUnit,itemID)
-else
-call WidgetDropItem(trigWidget,itemID)
-endif
-call RandomDistReset()
 call RandomDistAddItem('I04I',3)
-call RandomDistAddItem(-1,97)
-set itemID=RandomDistChoose()
-if(trigUnit !=null)then
-call UnitDropItem(trigUnit,itemID)
-else
-call WidgetDropItem(trigWidget,itemID)
-endif
-call RandomDistReset()
 call RandomDistAddItem('I049',3)
-call RandomDistAddItem(-1,97)
-set itemID=RandomDistChoose()
-if(trigUnit !=null)then
-call UnitDropItem(trigUnit,itemID)
-else
-call WidgetDropItem(trigWidget,itemID)
-endif
-call RandomDistReset()
 call RandomDistAddItem('I04C',3)
-call RandomDistAddItem(-1,97)
-set itemID=RandomDistChoose()
-if(trigUnit !=null)then
-call UnitDropItem(trigUnit,itemID)
-else
-call WidgetDropItem(trigWidget,itemID)
-endif
-call RandomDistReset()
 call RandomDistAddItem('I08B',1)
-call RandomDistAddItem(-1,99)
 set itemID=RandomDistChoose()
 if(trigUnit !=null)then
 call UnitDropItem(trigUnit,itemID)
@@ -9134,14 +6588,6 @@ if(canDrop)then
 call RandomDistReset()
 call RandomDistAddItem('I01Z',25)
 call RandomDistAddItem('I00C',50)
-call RandomDistAddItem(-1,25)
-set itemID=RandomDistChoose()
-if(trigUnit !=null)then
-call UnitDropItem(trigUnit,itemID)
-else
-call WidgetDropItem(trigWidget,itemID)
-endif
-call RandomDistReset()
 call RandomDistAddItem('I00M',50)
 call RandomDistAddItem('I002',50)
 set itemID=RandomDistChoose()
@@ -9174,268 +6620,35 @@ endif
 if(canDrop)then
 call RandomDistReset()
 call RandomDistAddItem('I029',5)
-call RandomDistAddItem(-1,95)
-set itemID=RandomDistChoose()
-if(trigUnit !=null)then
-call UnitDropItem(trigUnit,itemID)
-else
-call WidgetDropItem(trigWidget,itemID)
-endif
-call RandomDistReset()
 call RandomDistAddItem('I025',3)
-call RandomDistAddItem(-1,97)
-set itemID=RandomDistChoose()
-if(trigUnit !=null)then
-call UnitDropItem(trigUnit,itemID)
-else
-call WidgetDropItem(trigWidget,itemID)
-endif
-call RandomDistReset()
 call RandomDistAddItem('I00Y',10)
-call RandomDistAddItem(-1,90)
-set itemID=RandomDistChoose()
-if(trigUnit !=null)then
-call UnitDropItem(trigUnit,itemID)
-else
-call WidgetDropItem(trigWidget,itemID)
-endif
-call RandomDistReset()
 call RandomDistAddItem('I004',10)
-call RandomDistAddItem(-1,90)
-set itemID=RandomDistChoose()
-if(trigUnit !=null)then
-call UnitDropItem(trigUnit,itemID)
-else
-call WidgetDropItem(trigWidget,itemID)
-endif
-call RandomDistReset()
 call RandomDistAddItem('I00A',18)
-call RandomDistAddItem(-1,82)
-set itemID=RandomDistChoose()
-if(trigUnit !=null)then
-call UnitDropItem(trigUnit,itemID)
-else
-call WidgetDropItem(trigWidget,itemID)
-endif
-call RandomDistReset()
 call RandomDistAddItem('I002',18)
-call RandomDistAddItem(-1,82)
-set itemID=RandomDistChoose()
-if(trigUnit !=null)then
-call UnitDropItem(trigUnit,itemID)
-else
-call WidgetDropItem(trigWidget,itemID)
-endif
-call RandomDistReset()
 call RandomDistAddItem('I00M',19)
-call RandomDistAddItem(-1,81)
-set itemID=RandomDistChoose()
-if(trigUnit !=null)then
-call UnitDropItem(trigUnit,itemID)
-else
-call WidgetDropItem(trigWidget,itemID)
-endif
-call RandomDistReset()
 call RandomDistAddItem('I00L',20)
-call RandomDistAddItem(-1,80)
-set itemID=RandomDistChoose()
-if(trigUnit !=null)then
-call UnitDropItem(trigUnit,itemID)
-else
-call WidgetDropItem(trigWidget,itemID)
-endif
-call RandomDistReset()
 call RandomDistAddItem('I01E',10)
-call RandomDistAddItem(-1,90)
-set itemID=RandomDistChoose()
-if(trigUnit !=null)then
-call UnitDropItem(trigUnit,itemID)
-else
-call WidgetDropItem(trigWidget,itemID)
-endif
-call RandomDistReset()
 call RandomDistAddItem('I01F',22)
-call RandomDistAddItem(-1,78)
-set itemID=RandomDistChoose()
-if(trigUnit !=null)then
-call UnitDropItem(trigUnit,itemID)
-else
-call WidgetDropItem(trigWidget,itemID)
-endif
-call RandomDistReset()
 call RandomDistAddItem('I04A',4)
-call RandomDistAddItem(-1,96)
-set itemID=RandomDistChoose()
-if(trigUnit !=null)then
-call UnitDropItem(trigUnit,itemID)
-else
-call WidgetDropItem(trigWidget,itemID)
-endif
-call RandomDistReset()
 call RandomDistAddItem('I040',1)
-call RandomDistAddItem(-1,99)
-set itemID=RandomDistChoose()
-if(trigUnit !=null)then
-call UnitDropItem(trigUnit,itemID)
-else
-call WidgetDropItem(trigWidget,itemID)
-endif
-call RandomDistReset()
 call RandomDistAddItem('I03Z',1)
-call RandomDistAddItem(-1,99)
-set itemID=RandomDistChoose()
-if(trigUnit !=null)then
-call UnitDropItem(trigUnit,itemID)
-else
-call WidgetDropItem(trigWidget,itemID)
-endif
-call RandomDistReset()
 call RandomDistAddItem('I04N',1)
-call RandomDistAddItem(-1,99)
-set itemID=RandomDistChoose()
-if(trigUnit !=null)then
-call UnitDropItem(trigUnit,itemID)
-else
-call WidgetDropItem(trigWidget,itemID)
-endif
-call RandomDistReset()
 call RandomDistAddItem('I02M',5)
-call RandomDistAddItem(-1,95)
-set itemID=RandomDistChoose()
-if(trigUnit !=null)then
-call UnitDropItem(trigUnit,itemID)
-else
-call WidgetDropItem(trigWidget,itemID)
-endif
-call RandomDistReset()
 call RandomDistAddItem('I02D',12)
-call RandomDistAddItem(-1,88)
-set itemID=RandomDistChoose()
-if(trigUnit !=null)then
-call UnitDropItem(trigUnit,itemID)
-else
-call WidgetDropItem(trigWidget,itemID)
-endif
-call RandomDistReset()
 call RandomDistAddItem('I00J',24)
-call RandomDistAddItem(-1,76)
-set itemID=RandomDistChoose()
-if(trigUnit !=null)then
-call UnitDropItem(trigUnit,itemID)
-else
-call WidgetDropItem(trigWidget,itemID)
-endif
-call RandomDistReset()
 call RandomDistAddItem('I02I',1)
-call RandomDistAddItem(-1,99)
-set itemID=RandomDistChoose()
-if(trigUnit !=null)then
-call UnitDropItem(trigUnit,itemID)
-else
-call WidgetDropItem(trigWidget,itemID)
-endif
-call RandomDistReset()
 call RandomDistAddItem('I02X',1)
-call RandomDistAddItem(-1,99)
-set itemID=RandomDistChoose()
-if(trigUnit !=null)then
-call UnitDropItem(trigUnit,itemID)
-else
-call WidgetDropItem(trigWidget,itemID)
-endif
-call RandomDistReset()
 call RandomDistAddItem('I008',15)
-call RandomDistAddItem(-1,85)
-set itemID=RandomDistChoose()
-if(trigUnit !=null)then
-call UnitDropItem(trigUnit,itemID)
-else
-call WidgetDropItem(trigWidget,itemID)
-endif
-call RandomDistReset()
 call RandomDistAddItem('fgun',7)
-call RandomDistAddItem(-1,93)
-set itemID=RandomDistChoose()
-if(trigUnit !=null)then
-call UnitDropItem(trigUnit,itemID)
-else
-call WidgetDropItem(trigWidget,itemID)
-endif
-call RandomDistReset()
 call RandomDistAddItem('I05N',25)
-call RandomDistAddItem(-1,75)
-set itemID=RandomDistChoose()
-if(trigUnit !=null)then
-call UnitDropItem(trigUnit,itemID)
-else
-call WidgetDropItem(trigWidget,itemID)
-endif
-call RandomDistReset()
 call RandomDistAddItem('I001',33)
-call RandomDistAddItem(-1,67)
-set itemID=RandomDistChoose()
-if(trigUnit !=null)then
-call UnitDropItem(trigUnit,itemID)
-else
-call WidgetDropItem(trigWidget,itemID)
-endif
-call RandomDistReset()
 call RandomDistAddItem('I018',3)
-call RandomDistAddItem(-1,97)
-set itemID=RandomDistChoose()
-if(trigUnit !=null)then
-call UnitDropItem(trigUnit,itemID)
-else
-call WidgetDropItem(trigWidget,itemID)
-endif
-call RandomDistReset()
 call RandomDistAddItem('I024',3)
-call RandomDistAddItem(-1,97)
-set itemID=RandomDistChoose()
-if(trigUnit !=null)then
-call UnitDropItem(trigUnit,itemID)
-else
-call WidgetDropItem(trigWidget,itemID)
-endif
-call RandomDistReset()
 call RandomDistAddItem('I04B',2)
-call RandomDistAddItem(-1,98)
-set itemID=RandomDistChoose()
-if(trigUnit !=null)then
-call UnitDropItem(trigUnit,itemID)
-else
-call WidgetDropItem(trigWidget,itemID)
-endif
-call RandomDistReset()
 call RandomDistAddItem('I048',3)
-call RandomDistAddItem(-1,97)
-set itemID=RandomDistChoose()
-if(trigUnit !=null)then
-call UnitDropItem(trigUnit,itemID)
-else
-call WidgetDropItem(trigWidget,itemID)
-endif
-call RandomDistReset()
 call RandomDistAddItem('I04I',3)
-call RandomDistAddItem(-1,97)
-set itemID=RandomDistChoose()
-if(trigUnit !=null)then
-call UnitDropItem(trigUnit,itemID)
-else
-call WidgetDropItem(trigWidget,itemID)
-endif
-call RandomDistReset()
 call RandomDistAddItem('I049',3)
-call RandomDistAddItem(-1,97)
-set itemID=RandomDistChoose()
-if(trigUnit !=null)then
-call UnitDropItem(trigUnit,itemID)
-else
-call WidgetDropItem(trigWidget,itemID)
-endif
-call RandomDistReset()
 call RandomDistAddItem('I04C',3)
-call RandomDistAddItem(-1,97)
 set itemID=RandomDistChoose()
 if(trigUnit !=null)then
 call UnitDropItem(trigUnit,itemID)
@@ -9466,268 +6679,35 @@ endif
 if(canDrop)then
 call RandomDistReset()
 call RandomDistAddItem('I029',5)
-call RandomDistAddItem(-1,95)
-set itemID=RandomDistChoose()
-if(trigUnit !=null)then
-call UnitDropItem(trigUnit,itemID)
-else
-call WidgetDropItem(trigWidget,itemID)
-endif
-call RandomDistReset()
 call RandomDistAddItem('I025',3)
-call RandomDistAddItem(-1,97)
-set itemID=RandomDistChoose()
-if(trigUnit !=null)then
-call UnitDropItem(trigUnit,itemID)
-else
-call WidgetDropItem(trigWidget,itemID)
-endif
-call RandomDistReset()
 call RandomDistAddItem('I00Y',10)
-call RandomDistAddItem(-1,90)
-set itemID=RandomDistChoose()
-if(trigUnit !=null)then
-call UnitDropItem(trigUnit,itemID)
-else
-call WidgetDropItem(trigWidget,itemID)
-endif
-call RandomDistReset()
 call RandomDistAddItem('I004',10)
-call RandomDistAddItem(-1,90)
-set itemID=RandomDistChoose()
-if(trigUnit !=null)then
-call UnitDropItem(trigUnit,itemID)
-else
-call WidgetDropItem(trigWidget,itemID)
-endif
-call RandomDistReset()
 call RandomDistAddItem('I00A',24)
-call RandomDistAddItem(-1,76)
-set itemID=RandomDistChoose()
-if(trigUnit !=null)then
-call UnitDropItem(trigUnit,itemID)
-else
-call WidgetDropItem(trigWidget,itemID)
-endif
-call RandomDistReset()
 call RandomDistAddItem('I002',18)
-call RandomDistAddItem(-1,82)
-set itemID=RandomDistChoose()
-if(trigUnit !=null)then
-call UnitDropItem(trigUnit,itemID)
-else
-call WidgetDropItem(trigWidget,itemID)
-endif
-call RandomDistReset()
 call RandomDistAddItem('I00M',19)
-call RandomDistAddItem(-1,81)
-set itemID=RandomDistChoose()
-if(trigUnit !=null)then
-call UnitDropItem(trigUnit,itemID)
-else
-call WidgetDropItem(trigWidget,itemID)
-endif
-call RandomDistReset()
 call RandomDistAddItem('I00L',36)
-call RandomDistAddItem(-1,64)
-set itemID=RandomDistChoose()
-if(trigUnit !=null)then
-call UnitDropItem(trigUnit,itemID)
-else
-call WidgetDropItem(trigWidget,itemID)
-endif
-call RandomDistReset()
 call RandomDistAddItem('I01E',10)
-call RandomDistAddItem(-1,90)
-set itemID=RandomDistChoose()
-if(trigUnit !=null)then
-call UnitDropItem(trigUnit,itemID)
-else
-call WidgetDropItem(trigWidget,itemID)
-endif
-call RandomDistReset()
 call RandomDistAddItem('I01F',22)
-call RandomDistAddItem(-1,78)
-set itemID=RandomDistChoose()
-if(trigUnit !=null)then
-call UnitDropItem(trigUnit,itemID)
-else
-call WidgetDropItem(trigWidget,itemID)
-endif
-call RandomDistReset()
 call RandomDistAddItem('I04A',4)
-call RandomDistAddItem(-1,96)
-set itemID=RandomDistChoose()
-if(trigUnit !=null)then
-call UnitDropItem(trigUnit,itemID)
-else
-call WidgetDropItem(trigWidget,itemID)
-endif
-call RandomDistReset()
 call RandomDistAddItem('I040',1)
-call RandomDistAddItem(-1,99)
-set itemID=RandomDistChoose()
-if(trigUnit !=null)then
-call UnitDropItem(trigUnit,itemID)
-else
-call WidgetDropItem(trigWidget,itemID)
-endif
-call RandomDistReset()
 call RandomDistAddItem('I03Z',1)
-call RandomDistAddItem(-1,99)
-set itemID=RandomDistChoose()
-if(trigUnit !=null)then
-call UnitDropItem(trigUnit,itemID)
-else
-call WidgetDropItem(trigWidget,itemID)
-endif
-call RandomDistReset()
 call RandomDistAddItem('I04N',1)
-call RandomDistAddItem(-1,99)
-set itemID=RandomDistChoose()
-if(trigUnit !=null)then
-call UnitDropItem(trigUnit,itemID)
-else
-call WidgetDropItem(trigWidget,itemID)
-endif
-call RandomDistReset()
 call RandomDistAddItem('I02M',5)
-call RandomDistAddItem(-1,95)
-set itemID=RandomDistChoose()
-if(trigUnit !=null)then
-call UnitDropItem(trigUnit,itemID)
-else
-call WidgetDropItem(trigWidget,itemID)
-endif
-call RandomDistReset()
 call RandomDistAddItem('I02D',12)
-call RandomDistAddItem(-1,88)
-set itemID=RandomDistChoose()
-if(trigUnit !=null)then
-call UnitDropItem(trigUnit,itemID)
-else
-call WidgetDropItem(trigWidget,itemID)
-endif
-call RandomDistReset()
 call RandomDistAddItem('I00J',24)
-call RandomDistAddItem(-1,76)
-set itemID=RandomDistChoose()
-if(trigUnit !=null)then
-call UnitDropItem(trigUnit,itemID)
-else
-call WidgetDropItem(trigWidget,itemID)
-endif
-call RandomDistReset()
 call RandomDistAddItem('I02I',1)
-call RandomDistAddItem(-1,99)
-set itemID=RandomDistChoose()
-if(trigUnit !=null)then
-call UnitDropItem(trigUnit,itemID)
-else
-call WidgetDropItem(trigWidget,itemID)
-endif
-call RandomDistReset()
 call RandomDistAddItem('I02X',1)
-call RandomDistAddItem(-1,99)
-set itemID=RandomDistChoose()
-if(trigUnit !=null)then
-call UnitDropItem(trigUnit,itemID)
-else
-call WidgetDropItem(trigWidget,itemID)
-endif
-call RandomDistReset()
 call RandomDistAddItem('I008',15)
-call RandomDistAddItem(-1,85)
-set itemID=RandomDistChoose()
-if(trigUnit !=null)then
-call UnitDropItem(trigUnit,itemID)
-else
-call WidgetDropItem(trigWidget,itemID)
-endif
-call RandomDistReset()
 call RandomDistAddItem('fgun',7)
-call RandomDistAddItem(-1,93)
-set itemID=RandomDistChoose()
-if(trigUnit !=null)then
-call UnitDropItem(trigUnit,itemID)
-else
-call WidgetDropItem(trigWidget,itemID)
-endif
-call RandomDistReset()
 call RandomDistAddItem('I05N',28)
-call RandomDistAddItem(-1,72)
-set itemID=RandomDistChoose()
-if(trigUnit !=null)then
-call UnitDropItem(trigUnit,itemID)
-else
-call WidgetDropItem(trigWidget,itemID)
-endif
-call RandomDistReset()
 call RandomDistAddItem('I001',33)
-call RandomDistAddItem(-1,67)
-set itemID=RandomDistChoose()
-if(trigUnit !=null)then
-call UnitDropItem(trigUnit,itemID)
-else
-call WidgetDropItem(trigWidget,itemID)
-endif
-call RandomDistReset()
 call RandomDistAddItem('I018',3)
-call RandomDistAddItem(-1,97)
-set itemID=RandomDistChoose()
-if(trigUnit !=null)then
-call UnitDropItem(trigUnit,itemID)
-else
-call WidgetDropItem(trigWidget,itemID)
-endif
-call RandomDistReset()
 call RandomDistAddItem('I024',3)
-call RandomDistAddItem(-1,97)
-set itemID=RandomDistChoose()
-if(trigUnit !=null)then
-call UnitDropItem(trigUnit,itemID)
-else
-call WidgetDropItem(trigWidget,itemID)
-endif
-call RandomDistReset()
 call RandomDistAddItem('I04B',4)
-call RandomDistAddItem(-1,96)
-set itemID=RandomDistChoose()
-if(trigUnit !=null)then
-call UnitDropItem(trigUnit,itemID)
-else
-call WidgetDropItem(trigWidget,itemID)
-endif
-call RandomDistReset()
 call RandomDistAddItem('I048',3)
-call RandomDistAddItem(-1,97)
-set itemID=RandomDistChoose()
-if(trigUnit !=null)then
-call UnitDropItem(trigUnit,itemID)
-else
-call WidgetDropItem(trigWidget,itemID)
-endif
-call RandomDistReset()
 call RandomDistAddItem('I04I',3)
-call RandomDistAddItem(-1,97)
-set itemID=RandomDistChoose()
-if(trigUnit !=null)then
-call UnitDropItem(trigUnit,itemID)
-else
-call WidgetDropItem(trigWidget,itemID)
-endif
-call RandomDistReset()
 call RandomDistAddItem('I049',3)
-call RandomDistAddItem(-1,97)
-set itemID=RandomDistChoose()
-if(trigUnit !=null)then
-call UnitDropItem(trigUnit,itemID)
-else
-call WidgetDropItem(trigWidget,itemID)
-endif
-call RandomDistReset()
 call RandomDistAddItem('I04C',3)
-call RandomDistAddItem(-1,97)
 set itemID=RandomDistChoose()
 if(trigUnit !=null)then
 call UnitDropItem(trigUnit,itemID)
@@ -9758,268 +6738,35 @@ endif
 if(canDrop)then
 call RandomDistReset()
 call RandomDistAddItem('I029',5)
-call RandomDistAddItem(-1,95)
-set itemID=RandomDistChoose()
-if(trigUnit !=null)then
-call UnitDropItem(trigUnit,itemID)
-else
-call WidgetDropItem(trigWidget,itemID)
-endif
-call RandomDistReset()
 call RandomDistAddItem('I025',3)
-call RandomDistAddItem(-1,97)
-set itemID=RandomDistChoose()
-if(trigUnit !=null)then
-call UnitDropItem(trigUnit,itemID)
-else
-call WidgetDropItem(trigWidget,itemID)
-endif
-call RandomDistReset()
 call RandomDistAddItem('I00Y',10)
-call RandomDistAddItem(-1,90)
-set itemID=RandomDistChoose()
-if(trigUnit !=null)then
-call UnitDropItem(trigUnit,itemID)
-else
-call WidgetDropItem(trigWidget,itemID)
-endif
-call RandomDistReset()
 call RandomDistAddItem('I004',10)
-call RandomDistAddItem(-1,90)
-set itemID=RandomDistChoose()
-if(trigUnit !=null)then
-call UnitDropItem(trigUnit,itemID)
-else
-call WidgetDropItem(trigWidget,itemID)
-endif
-call RandomDistReset()
 call RandomDistAddItem('I00A',18)
-call RandomDistAddItem(-1,82)
-set itemID=RandomDistChoose()
-if(trigUnit !=null)then
-call UnitDropItem(trigUnit,itemID)
-else
-call WidgetDropItem(trigWidget,itemID)
-endif
-call RandomDistReset()
 call RandomDistAddItem('I002',18)
-call RandomDistAddItem(-1,82)
-set itemID=RandomDistChoose()
-if(trigUnit !=null)then
-call UnitDropItem(trigUnit,itemID)
-else
-call WidgetDropItem(trigWidget,itemID)
-endif
-call RandomDistReset()
 call RandomDistAddItem('I00M',19)
-call RandomDistAddItem(-1,81)
-set itemID=RandomDistChoose()
-if(trigUnit !=null)then
-call UnitDropItem(trigUnit,itemID)
-else
-call WidgetDropItem(trigWidget,itemID)
-endif
-call RandomDistReset()
 call RandomDistAddItem('I00L',20)
-call RandomDistAddItem(-1,80)
-set itemID=RandomDistChoose()
-if(trigUnit !=null)then
-call UnitDropItem(trigUnit,itemID)
-else
-call WidgetDropItem(trigWidget,itemID)
-endif
-call RandomDistReset()
 call RandomDistAddItem('I01E',10)
-call RandomDistAddItem(-1,90)
-set itemID=RandomDistChoose()
-if(trigUnit !=null)then
-call UnitDropItem(trigUnit,itemID)
-else
-call WidgetDropItem(trigWidget,itemID)
-endif
-call RandomDistReset()
 call RandomDistAddItem('I01F',22)
-call RandomDistAddItem(-1,78)
-set itemID=RandomDistChoose()
-if(trigUnit !=null)then
-call UnitDropItem(trigUnit,itemID)
-else
-call WidgetDropItem(trigWidget,itemID)
-endif
-call RandomDistReset()
 call RandomDistAddItem('I04A',4)
-call RandomDistAddItem(-1,96)
-set itemID=RandomDistChoose()
-if(trigUnit !=null)then
-call UnitDropItem(trigUnit,itemID)
-else
-call WidgetDropItem(trigWidget,itemID)
-endif
-call RandomDistReset()
 call RandomDistAddItem('I040',1)
-call RandomDistAddItem(-1,99)
-set itemID=RandomDistChoose()
-if(trigUnit !=null)then
-call UnitDropItem(trigUnit,itemID)
-else
-call WidgetDropItem(trigWidget,itemID)
-endif
-call RandomDistReset()
 call RandomDistAddItem('I03Z',1)
-call RandomDistAddItem(-1,99)
-set itemID=RandomDistChoose()
-if(trigUnit !=null)then
-call UnitDropItem(trigUnit,itemID)
-else
-call WidgetDropItem(trigWidget,itemID)
-endif
-call RandomDistReset()
 call RandomDistAddItem('I04N',1)
-call RandomDistAddItem(-1,99)
-set itemID=RandomDistChoose()
-if(trigUnit !=null)then
-call UnitDropItem(trigUnit,itemID)
-else
-call WidgetDropItem(trigWidget,itemID)
-endif
-call RandomDistReset()
 call RandomDistAddItem('I02M',5)
-call RandomDistAddItem(-1,95)
-set itemID=RandomDistChoose()
-if(trigUnit !=null)then
-call UnitDropItem(trigUnit,itemID)
-else
-call WidgetDropItem(trigWidget,itemID)
-endif
-call RandomDistReset()
 call RandomDistAddItem('I02D',12)
-call RandomDistAddItem(-1,88)
-set itemID=RandomDistChoose()
-if(trigUnit !=null)then
-call UnitDropItem(trigUnit,itemID)
-else
-call WidgetDropItem(trigWidget,itemID)
-endif
-call RandomDistReset()
 call RandomDistAddItem('I00J',24)
-call RandomDistAddItem(-1,76)
-set itemID=RandomDistChoose()
-if(trigUnit !=null)then
-call UnitDropItem(trigUnit,itemID)
-else
-call WidgetDropItem(trigWidget,itemID)
-endif
-call RandomDistReset()
 call RandomDistAddItem('I02I',1)
-call RandomDistAddItem(-1,99)
-set itemID=RandomDistChoose()
-if(trigUnit !=null)then
-call UnitDropItem(trigUnit,itemID)
-else
-call WidgetDropItem(trigWidget,itemID)
-endif
-call RandomDistReset()
 call RandomDistAddItem('I02X',1)
-call RandomDistAddItem(-1,99)
-set itemID=RandomDistChoose()
-if(trigUnit !=null)then
-call UnitDropItem(trigUnit,itemID)
-else
-call WidgetDropItem(trigWidget,itemID)
-endif
-call RandomDistReset()
 call RandomDistAddItem('I008',15)
-call RandomDistAddItem(-1,85)
-set itemID=RandomDistChoose()
-if(trigUnit !=null)then
-call UnitDropItem(trigUnit,itemID)
-else
-call WidgetDropItem(trigWidget,itemID)
-endif
-call RandomDistReset()
 call RandomDistAddItem('fgun',7)
-call RandomDistAddItem(-1,93)
-set itemID=RandomDistChoose()
-if(trigUnit !=null)then
-call UnitDropItem(trigUnit,itemID)
-else
-call WidgetDropItem(trigWidget,itemID)
-endif
-call RandomDistReset()
 call RandomDistAddItem('I05N',25)
-call RandomDistAddItem(-1,75)
-set itemID=RandomDistChoose()
-if(trigUnit !=null)then
-call UnitDropItem(trigUnit,itemID)
-else
-call WidgetDropItem(trigWidget,itemID)
-endif
-call RandomDistReset()
 call RandomDistAddItem('I001',33)
-call RandomDistAddItem(-1,67)
-set itemID=RandomDistChoose()
-if(trigUnit !=null)then
-call UnitDropItem(trigUnit,itemID)
-else
-call WidgetDropItem(trigWidget,itemID)
-endif
-call RandomDistReset()
 call RandomDistAddItem('I018',3)
-call RandomDistAddItem(-1,97)
-set itemID=RandomDistChoose()
-if(trigUnit !=null)then
-call UnitDropItem(trigUnit,itemID)
-else
-call WidgetDropItem(trigWidget,itemID)
-endif
-call RandomDistReset()
 call RandomDistAddItem('I024',3)
-call RandomDistAddItem(-1,97)
-set itemID=RandomDistChoose()
-if(trigUnit !=null)then
-call UnitDropItem(trigUnit,itemID)
-else
-call WidgetDropItem(trigWidget,itemID)
-endif
-call RandomDistReset()
 call RandomDistAddItem('I04B',2)
-call RandomDistAddItem(-1,98)
-set itemID=RandomDistChoose()
-if(trigUnit !=null)then
-call UnitDropItem(trigUnit,itemID)
-else
-call WidgetDropItem(trigWidget,itemID)
-endif
-call RandomDistReset()
 call RandomDistAddItem('I048',3)
-call RandomDistAddItem(-1,97)
-set itemID=RandomDistChoose()
-if(trigUnit !=null)then
-call UnitDropItem(trigUnit,itemID)
-else
-call WidgetDropItem(trigWidget,itemID)
-endif
-call RandomDistReset()
 call RandomDistAddItem('I04I',3)
-call RandomDistAddItem(-1,97)
-set itemID=RandomDistChoose()
-if(trigUnit !=null)then
-call UnitDropItem(trigUnit,itemID)
-else
-call WidgetDropItem(trigWidget,itemID)
-endif
-call RandomDistReset()
 call RandomDistAddItem('I049',3)
-call RandomDistAddItem(-1,97)
-set itemID=RandomDistChoose()
-if(trigUnit !=null)then
-call UnitDropItem(trigUnit,itemID)
-else
-call WidgetDropItem(trigWidget,itemID)
-endif
-call RandomDistReset()
 call RandomDistAddItem('I04C',3)
-call RandomDistAddItem(-1,97)
 set itemID=RandomDistChoose()
 if(trigUnit !=null)then
 call UnitDropItem(trigUnit,itemID)
@@ -10056,9 +6803,7 @@ call RandomDistAddItem('I00C',1)
 call RandomDistAddItem('I01F',1)
 call RandomDistAddItem('I00R',1)
 call RandomDistAddItem('I00B',1)
-call RandomDistAddItem(-1,1)
 call RandomDistAddItem('I001',1)
-call RandomDistAddItem(-1,91)
 set itemID=RandomDistChoose()
 if(trigUnit !=null)then
 call UnitDropItem(trigUnit,itemID)
@@ -10089,25 +6834,8 @@ endif
 if(canDrop)then
 call RandomDistReset()
 call RandomDistAddItem('I00Y',5)
-call RandomDistAddItem(-1,95)
-set itemID=RandomDistChoose()
-if(trigUnit !=null)then
-call UnitDropItem(trigUnit,itemID)
-else
-call WidgetDropItem(trigWidget,itemID)
-endif
-call RandomDistReset()
 call RandomDistAddItem('I004',9)
-call RandomDistAddItem(-1,91)
-set itemID=RandomDistChoose()
-if(trigUnit !=null)then
-call UnitDropItem(trigUnit,itemID)
-else
-call WidgetDropItem(trigWidget,itemID)
-endif
-call RandomDistReset()
 call RandomDistAddItem('I001',7)
-call RandomDistAddItem(-1,93)
 set itemID=RandomDistChoose()
 if(trigUnit !=null)then
 call UnitDropItem(trigUnit,itemID)
@@ -10138,37 +6866,12 @@ endif
 if(canDrop)then
 call RandomDistReset()
 call RandomDistAddItem('I04U',25)
-call RandomDistAddItem(-1,75)
-set itemID=RandomDistChoose()
-if(trigUnit !=null)then
-call UnitDropItem(trigUnit,itemID)
-else
-call WidgetDropItem(trigWidget,itemID)
-endif
-call RandomDistReset()
 call RandomDistAddItem('I00L',15)
 call RandomDistAddItem('I03A',5)
-call RandomDistAddItem(-1,80)
-set itemID=RandomDistChoose()
-if(trigUnit !=null)then
-call UnitDropItem(trigUnit,itemID)
-else
-call WidgetDropItem(trigWidget,itemID)
-endif
-call RandomDistReset()
 call RandomDistAddItem('I01J',15)
-call RandomDistAddItem(-1,85)
-set itemID=RandomDistChoose()
-if(trigUnit !=null)then
-call UnitDropItem(trigUnit,itemID)
-else
-call WidgetDropItem(trigWidget,itemID)
-endif
-call RandomDistReset()
 call RandomDistAddItem('I00K',8)
 call RandomDistAddItem('I048',6)
 call RandomDistAddItem('I04I',5)
-call RandomDistAddItem(-1,81)
 set itemID=RandomDistChoose()
 if(trigUnit !=null)then
 call UnitDropItem(trigUnit,itemID)
@@ -10199,37 +6902,12 @@ endif
 if(canDrop)then
 call RandomDistReset()
 call RandomDistAddItem('I04U',25)
-call RandomDistAddItem(-1,75)
-set itemID=RandomDistChoose()
-if(trigUnit !=null)then
-call UnitDropItem(trigUnit,itemID)
-else
-call WidgetDropItem(trigWidget,itemID)
-endif
-call RandomDistReset()
 call RandomDistAddItem('I00L',15)
 call RandomDistAddItem('I03A',5)
-call RandomDistAddItem(-1,80)
-set itemID=RandomDistChoose()
-if(trigUnit !=null)then
-call UnitDropItem(trigUnit,itemID)
-else
-call WidgetDropItem(trigWidget,itemID)
-endif
-call RandomDistReset()
 call RandomDistAddItem('I01J',15)
-call RandomDistAddItem(-1,85)
-set itemID=RandomDistChoose()
-if(trigUnit !=null)then
-call UnitDropItem(trigUnit,itemID)
-else
-call WidgetDropItem(trigWidget,itemID)
-endif
-call RandomDistReset()
 call RandomDistAddItem('I00K',8)
 call RandomDistAddItem('I048',6)
 call RandomDistAddItem('I04I',5)
-call RandomDistAddItem(-1,81)
 set itemID=RandomDistChoose()
 if(trigUnit !=null)then
 call UnitDropItem(trigUnit,itemID)
@@ -10262,7 +6940,6 @@ call RandomDistReset()
 call RandomDistAddItem('I02F',1)
 call RandomDistAddItem('I048',1)
 call RandomDistAddItem('I021',1)
-call RandomDistAddItem(-1,97)
 set itemID=RandomDistChoose()
 if(trigUnit !=null)then
 call UnitDropItem(trigUnit,itemID)
@@ -10325,16 +7002,8 @@ if(canDrop)then
 call RandomDistReset()
 call RandomDistAddItem('I01F',50)
 call RandomDistAddItem('I02D',50)
-set itemID=RandomDistChoose()
-if(trigUnit !=null)then
-call UnitDropItem(trigUnit,itemID)
-else
-call WidgetDropItem(trigWidget,itemID)
-endif
-call RandomDistReset()
 call RandomDistAddItem('I01Z',25)
 call RandomDistAddItem('I025',25)
-call RandomDistAddItem(-1,50)
 set itemID=RandomDistChoose()
 if(trigUnit !=null)then
 call UnitDropItem(trigUnit,itemID)
@@ -10397,7 +7066,6 @@ endif
 if(canDrop)then
 call RandomDistReset()
 call RandomDistAddItem('I00K',10)
-call RandomDistAddItem(-1,90)
 set itemID=RandomDistChoose()
 if(trigUnit !=null)then
 call UnitDropItem(trigUnit,itemID)
@@ -10428,16 +7096,7 @@ endif
 if(canDrop)then
 call RandomDistReset()
 call RandomDistAddItem('I00M',1)
-call RandomDistAddItem(-1,99)
-set itemID=RandomDistChoose()
-if(trigUnit !=null)then
-call UnitDropItem(trigUnit,itemID)
-else
-call WidgetDropItem(trigWidget,itemID)
-endif
-call RandomDistReset()
 call RandomDistAddItem('I004',1)
-call RandomDistAddItem(-1,99)
 set itemID=RandomDistChoose()
 if(trigUnit !=null)then
 call UnitDropItem(trigUnit,itemID)
@@ -10468,37 +7127,12 @@ endif
 if(canDrop)then
 call RandomDistReset()
 call RandomDistAddItem('I04U',25)
-call RandomDistAddItem(-1,75)
-set itemID=RandomDistChoose()
-if(trigUnit !=null)then
-call UnitDropItem(trigUnit,itemID)
-else
-call WidgetDropItem(trigWidget,itemID)
-endif
-call RandomDistReset()
 call RandomDistAddItem('I00L',15)
 call RandomDistAddItem('I03A',5)
-call RandomDistAddItem(-1,80)
-set itemID=RandomDistChoose()
-if(trigUnit !=null)then
-call UnitDropItem(trigUnit,itemID)
-else
-call WidgetDropItem(trigWidget,itemID)
-endif
-call RandomDistReset()
 call RandomDistAddItem('I01J',15)
-call RandomDistAddItem(-1,85)
-set itemID=RandomDistChoose()
-if(trigUnit !=null)then
-call UnitDropItem(trigUnit,itemID)
-else
-call WidgetDropItem(trigWidget,itemID)
-endif
-call RandomDistReset()
 call RandomDistAddItem('I00K',8)
 call RandomDistAddItem('I048',6)
 call RandomDistAddItem('I04I',5)
-call RandomDistAddItem(-1,81)
 set itemID=RandomDistChoose()
 if(trigUnit !=null)then
 call UnitDropItem(trigUnit,itemID)
@@ -10529,295 +7163,38 @@ endif
 if(canDrop)then
 call RandomDistReset()
 call RandomDistAddItem('I029',5)
-call RandomDistAddItem(-1,95)
-set itemID=RandomDistChoose()
-if(trigUnit !=null)then
-call UnitDropItem(trigUnit,itemID)
-else
-call WidgetDropItem(trigWidget,itemID)
-endif
-call RandomDistReset()
 call RandomDistAddItem('I025',3)
-call RandomDistAddItem(-1,97)
-set itemID=RandomDistChoose()
-if(trigUnit !=null)then
-call UnitDropItem(trigUnit,itemID)
-else
-call WidgetDropItem(trigWidget,itemID)
-endif
-call RandomDistReset()
 call RandomDistAddItem('I00Y',10)
-call RandomDistAddItem(-1,90)
-set itemID=RandomDistChoose()
-if(trigUnit !=null)then
-call UnitDropItem(trigUnit,itemID)
-else
-call WidgetDropItem(trigWidget,itemID)
-endif
-call RandomDistReset()
 call RandomDistAddItem('I004',10)
-call RandomDistAddItem(-1,90)
-set itemID=RandomDistChoose()
-if(trigUnit !=null)then
-call UnitDropItem(trigUnit,itemID)
-else
-call WidgetDropItem(trigWidget,itemID)
-endif
-call RandomDistReset()
 call RandomDistAddItem('I00A',18)
-call RandomDistAddItem(-1,82)
-set itemID=RandomDistChoose()
-if(trigUnit !=null)then
-call UnitDropItem(trigUnit,itemID)
-else
-call WidgetDropItem(trigWidget,itemID)
-endif
-call RandomDistReset()
 call RandomDistAddItem('I002',18)
-call RandomDistAddItem(-1,82)
-set itemID=RandomDistChoose()
-if(trigUnit !=null)then
-call UnitDropItem(trigUnit,itemID)
-else
-call WidgetDropItem(trigWidget,itemID)
-endif
-call RandomDistReset()
 call RandomDistAddItem('I00M',19)
-call RandomDistAddItem(-1,81)
-set itemID=RandomDistChoose()
-if(trigUnit !=null)then
-call UnitDropItem(trigUnit,itemID)
-else
-call WidgetDropItem(trigWidget,itemID)
-endif
-call RandomDistReset()
 call RandomDistAddItem('I00L',20)
-call RandomDistAddItem(-1,80)
-set itemID=RandomDistChoose()
-if(trigUnit !=null)then
-call UnitDropItem(trigUnit,itemID)
-else
-call WidgetDropItem(trigWidget,itemID)
-endif
-call RandomDistReset()
 call RandomDistAddItem('I01E',10)
-call RandomDistAddItem(-1,90)
-set itemID=RandomDistChoose()
-if(trigUnit !=null)then
-call UnitDropItem(trigUnit,itemID)
-else
-call WidgetDropItem(trigWidget,itemID)
-endif
-call RandomDistReset()
 call RandomDistAddItem('I01F',22)
-call RandomDistAddItem(-1,78)
-set itemID=RandomDistChoose()
-if(trigUnit !=null)then
-call UnitDropItem(trigUnit,itemID)
-else
-call WidgetDropItem(trigWidget,itemID)
-endif
-call RandomDistReset()
 call RandomDistAddItem('I04A',4)
-call RandomDistAddItem(-1,96)
-set itemID=RandomDistChoose()
-if(trigUnit !=null)then
-call UnitDropItem(trigUnit,itemID)
-else
-call WidgetDropItem(trigWidget,itemID)
-endif
-call RandomDistReset()
 call RandomDistAddItem('I040',1)
-call RandomDistAddItem(-1,99)
-set itemID=RandomDistChoose()
-if(trigUnit !=null)then
-call UnitDropItem(trigUnit,itemID)
-else
-call WidgetDropItem(trigWidget,itemID)
-endif
-call RandomDistReset()
 call RandomDistAddItem('I03Z',1)
-call RandomDistAddItem(-1,99)
-set itemID=RandomDistChoose()
-if(trigUnit !=null)then
-call UnitDropItem(trigUnit,itemID)
-else
-call WidgetDropItem(trigWidget,itemID)
-endif
-call RandomDistReset()
 call RandomDistAddItem('I04N',1)
-call RandomDistAddItem(-1,99)
-set itemID=RandomDistChoose()
-if(trigUnit !=null)then
-call UnitDropItem(trigUnit,itemID)
-else
-call WidgetDropItem(trigWidget,itemID)
-endif
-call RandomDistReset()
 call RandomDistAddItem('I02M',5)
-call RandomDistAddItem(-1,95)
-set itemID=RandomDistChoose()
-if(trigUnit !=null)then
-call UnitDropItem(trigUnit,itemID)
-else
-call WidgetDropItem(trigWidget,itemID)
-endif
-call RandomDistReset()
 call RandomDistAddItem('I02D',12)
-call RandomDistAddItem(-1,88)
-set itemID=RandomDistChoose()
-if(trigUnit !=null)then
-call UnitDropItem(trigUnit,itemID)
-else
-call WidgetDropItem(trigWidget,itemID)
-endif
-call RandomDistReset()
 call RandomDistAddItem('I00J',24)
-call RandomDistAddItem(-1,76)
-set itemID=RandomDistChoose()
-if(trigUnit !=null)then
-call UnitDropItem(trigUnit,itemID)
-else
-call WidgetDropItem(trigWidget,itemID)
-endif
-call RandomDistReset()
 call RandomDistAddItem('I02I',1)
-call RandomDistAddItem(-1,99)
-set itemID=RandomDistChoose()
-if(trigUnit !=null)then
-call UnitDropItem(trigUnit,itemID)
-else
-call WidgetDropItem(trigWidget,itemID)
-endif
-call RandomDistReset()
 call RandomDistAddItem('I02X',1)
-call RandomDistAddItem(-1,99)
-set itemID=RandomDistChoose()
-if(trigUnit !=null)then
-call UnitDropItem(trigUnit,itemID)
-else
-call WidgetDropItem(trigWidget,itemID)
-endif
-call RandomDistReset()
 call RandomDistAddItem('I008',15)
-call RandomDistAddItem(-1,85)
-set itemID=RandomDistChoose()
-if(trigUnit !=null)then
-call UnitDropItem(trigUnit,itemID)
-else
-call WidgetDropItem(trigWidget,itemID)
-endif
-call RandomDistReset()
 call RandomDistAddItem('fgun',7)
-call RandomDistAddItem(-1,93)
-set itemID=RandomDistChoose()
-if(trigUnit !=null)then
-call UnitDropItem(trigUnit,itemID)
-else
-call WidgetDropItem(trigWidget,itemID)
-endif
-call RandomDistReset()
 call RandomDistAddItem('I05D',25)
-call RandomDistAddItem(-1,75)
-set itemID=RandomDistChoose()
-if(trigUnit !=null)then
-call UnitDropItem(trigUnit,itemID)
-else
-call WidgetDropItem(trigWidget,itemID)
-endif
-call RandomDistReset()
 call RandomDistAddItem('I001',33)
-call RandomDistAddItem(-1,67)
-set itemID=RandomDistChoose()
-if(trigUnit !=null)then
-call UnitDropItem(trigUnit,itemID)
-else
-call WidgetDropItem(trigWidget,itemID)
-endif
-call RandomDistReset()
 call RandomDistAddItem('I018',3)
-call RandomDistAddItem(-1,97)
-set itemID=RandomDistChoose()
-if(trigUnit !=null)then
-call UnitDropItem(trigUnit,itemID)
-else
-call WidgetDropItem(trigWidget,itemID)
-endif
-call RandomDistReset()
 call RandomDistAddItem('I024',3)
-call RandomDistAddItem(-1,97)
-set itemID=RandomDistChoose()
-if(trigUnit !=null)then
-call UnitDropItem(trigUnit,itemID)
-else
-call WidgetDropItem(trigWidget,itemID)
-endif
-call RandomDistReset()
 call RandomDistAddItem('I04B',4)
-call RandomDistAddItem(-1,96)
-set itemID=RandomDistChoose()
-if(trigUnit !=null)then
-call UnitDropItem(trigUnit,itemID)
-else
-call WidgetDropItem(trigWidget,itemID)
-endif
-call RandomDistReset()
 call RandomDistAddItem('I048',3)
-call RandomDistAddItem(-1,97)
-set itemID=RandomDistChoose()
-if(trigUnit !=null)then
-call UnitDropItem(trigUnit,itemID)
-else
-call WidgetDropItem(trigWidget,itemID)
-endif
-call RandomDistReset()
 call RandomDistAddItem('I04I',3)
-call RandomDistAddItem(-1,97)
-set itemID=RandomDistChoose()
-if(trigUnit !=null)then
-call UnitDropItem(trigUnit,itemID)
-else
-call WidgetDropItem(trigWidget,itemID)
-endif
-call RandomDistReset()
 call RandomDistAddItem('I049',3)
-call RandomDistAddItem(-1,97)
-set itemID=RandomDistChoose()
-if(trigUnit !=null)then
-call UnitDropItem(trigUnit,itemID)
-else
-call WidgetDropItem(trigWidget,itemID)
-endif
-call RandomDistReset()
 call RandomDistAddItem('I04C',3)
-call RandomDistAddItem(-1,97)
-set itemID=RandomDistChoose()
-if(trigUnit !=null)then
-call UnitDropItem(trigUnit,itemID)
-else
-call WidgetDropItem(trigWidget,itemID)
-endif
-call RandomDistReset()
 call RandomDistAddItem('I034',10)
-call RandomDistAddItem(-1,90)
-set itemID=RandomDistChoose()
-if(trigUnit !=null)then
-call UnitDropItem(trigUnit,itemID)
-else
-call WidgetDropItem(trigWidget,itemID)
-endif
-call RandomDistReset()
 call RandomDistAddItem('I05S',7)
-call RandomDistAddItem(-1,93)
-set itemID=RandomDistChoose()
-if(trigUnit !=null)then
-call UnitDropItem(trigUnit,itemID)
-else
-call WidgetDropItem(trigWidget,itemID)
-endif
-call RandomDistReset()
 call RandomDistAddItem('I08B',3)
-call RandomDistAddItem(-1,97)
 set itemID=RandomDistChoose()
 if(trigUnit !=null)then
 call UnitDropItem(trigUnit,itemID)
@@ -10848,286 +7225,37 @@ endif
 if(canDrop)then
 call RandomDistReset()
 call RandomDistAddItem('I029',5)
-call RandomDistAddItem(-1,95)
-set itemID=RandomDistChoose()
-if(trigUnit !=null)then
-call UnitDropItem(trigUnit,itemID)
-else
-call WidgetDropItem(trigWidget,itemID)
-endif
-call RandomDistReset()
 call RandomDistAddItem('I025',3)
-call RandomDistAddItem(-1,97)
-set itemID=RandomDistChoose()
-if(trigUnit !=null)then
-call UnitDropItem(trigUnit,itemID)
-else
-call WidgetDropItem(trigWidget,itemID)
-endif
-call RandomDistReset()
 call RandomDistAddItem('I00Y',10)
-call RandomDistAddItem(-1,90)
-set itemID=RandomDistChoose()
-if(trigUnit !=null)then
-call UnitDropItem(trigUnit,itemID)
-else
-call WidgetDropItem(trigWidget,itemID)
-endif
-call RandomDistReset()
 call RandomDistAddItem('I004',10)
-call RandomDistAddItem(-1,90)
-set itemID=RandomDistChoose()
-if(trigUnit !=null)then
-call UnitDropItem(trigUnit,itemID)
-else
-call WidgetDropItem(trigWidget,itemID)
-endif
-call RandomDistReset()
 call RandomDistAddItem('I00A',18)
-call RandomDistAddItem(-1,82)
-set itemID=RandomDistChoose()
-if(trigUnit !=null)then
-call UnitDropItem(trigUnit,itemID)
-else
-call WidgetDropItem(trigWidget,itemID)
-endif
-call RandomDistReset()
 call RandomDistAddItem('I002',18)
-call RandomDistAddItem(-1,82)
-set itemID=RandomDistChoose()
-if(trigUnit !=null)then
-call UnitDropItem(trigUnit,itemID)
-else
-call WidgetDropItem(trigWidget,itemID)
-endif
-call RandomDistReset()
 call RandomDistAddItem('I00M',19)
-call RandomDistAddItem(-1,81)
-set itemID=RandomDistChoose()
-if(trigUnit !=null)then
-call UnitDropItem(trigUnit,itemID)
-else
-call WidgetDropItem(trigWidget,itemID)
-endif
-call RandomDistReset()
 call RandomDistAddItem('I00L',20)
-call RandomDistAddItem(-1,80)
-set itemID=RandomDistChoose()
-if(trigUnit !=null)then
-call UnitDropItem(trigUnit,itemID)
-else
-call WidgetDropItem(trigWidget,itemID)
-endif
-call RandomDistReset()
 call RandomDistAddItem('I01E',10)
-call RandomDistAddItem(-1,90)
-set itemID=RandomDistChoose()
-if(trigUnit !=null)then
-call UnitDropItem(trigUnit,itemID)
-else
-call WidgetDropItem(trigWidget,itemID)
-endif
-call RandomDistReset()
 call RandomDistAddItem('I01F',22)
-call RandomDistAddItem(-1,78)
-set itemID=RandomDistChoose()
-if(trigUnit !=null)then
-call UnitDropItem(trigUnit,itemID)
-else
-call WidgetDropItem(trigWidget,itemID)
-endif
-call RandomDistReset()
 call RandomDistAddItem('I04A',4)
-call RandomDistAddItem(-1,96)
-set itemID=RandomDistChoose()
-if(trigUnit !=null)then
-call UnitDropItem(trigUnit,itemID)
-else
-call WidgetDropItem(trigWidget,itemID)
-endif
-call RandomDistReset()
 call RandomDistAddItem('I040',1)
-call RandomDistAddItem(-1,99)
-set itemID=RandomDistChoose()
-if(trigUnit !=null)then
-call UnitDropItem(trigUnit,itemID)
-else
-call WidgetDropItem(trigWidget,itemID)
-endif
-call RandomDistReset()
 call RandomDistAddItem('I03Z',1)
-call RandomDistAddItem(-1,99)
-set itemID=RandomDistChoose()
-if(trigUnit !=null)then
-call UnitDropItem(trigUnit,itemID)
-else
-call WidgetDropItem(trigWidget,itemID)
-endif
-call RandomDistReset()
 call RandomDistAddItem('I04N',1)
-call RandomDistAddItem(-1,99)
-set itemID=RandomDistChoose()
-if(trigUnit !=null)then
-call UnitDropItem(trigUnit,itemID)
-else
-call WidgetDropItem(trigWidget,itemID)
-endif
-call RandomDistReset()
 call RandomDistAddItem('I02M',5)
-call RandomDistAddItem(-1,95)
-set itemID=RandomDistChoose()
-if(trigUnit !=null)then
-call UnitDropItem(trigUnit,itemID)
-else
-call WidgetDropItem(trigWidget,itemID)
-endif
-call RandomDistReset()
 call RandomDistAddItem('I02D',12)
-call RandomDistAddItem(-1,88)
-set itemID=RandomDistChoose()
-if(trigUnit !=null)then
-call UnitDropItem(trigUnit,itemID)
-else
-call WidgetDropItem(trigWidget,itemID)
-endif
-call RandomDistReset()
 call RandomDistAddItem('I00J',24)
-call RandomDistAddItem(-1,76)
-set itemID=RandomDistChoose()
-if(trigUnit !=null)then
-call UnitDropItem(trigUnit,itemID)
-else
-call WidgetDropItem(trigWidget,itemID)
-endif
-call RandomDistReset()
 call RandomDistAddItem('I02I',1)
-call RandomDistAddItem(-1,99)
-set itemID=RandomDistChoose()
-if(trigUnit !=null)then
-call UnitDropItem(trigUnit,itemID)
-else
-call WidgetDropItem(trigWidget,itemID)
-endif
-call RandomDistReset()
 call RandomDistAddItem('I02X',1)
-call RandomDistAddItem(-1,99)
-set itemID=RandomDistChoose()
-if(trigUnit !=null)then
-call UnitDropItem(trigUnit,itemID)
-else
-call WidgetDropItem(trigWidget,itemID)
-endif
-call RandomDistReset()
 call RandomDistAddItem('I008',15)
-call RandomDistAddItem(-1,85)
-set itemID=RandomDistChoose()
-if(trigUnit !=null)then
-call UnitDropItem(trigUnit,itemID)
-else
-call WidgetDropItem(trigWidget,itemID)
-endif
-call RandomDistReset()
 call RandomDistAddItem('fgun',7)
-call RandomDistAddItem(-1,93)
-set itemID=RandomDistChoose()
-if(trigUnit !=null)then
-call UnitDropItem(trigUnit,itemID)
-else
-call WidgetDropItem(trigWidget,itemID)
-endif
-call RandomDistReset()
 call RandomDistAddItem('I05T',25)
-call RandomDistAddItem(-1,75)
-set itemID=RandomDistChoose()
-if(trigUnit !=null)then
-call UnitDropItem(trigUnit,itemID)
-else
-call WidgetDropItem(trigWidget,itemID)
-endif
-call RandomDistReset()
 call RandomDistAddItem('I001',33)
-call RandomDistAddItem(-1,67)
-set itemID=RandomDistChoose()
-if(trigUnit !=null)then
-call UnitDropItem(trigUnit,itemID)
-else
-call WidgetDropItem(trigWidget,itemID)
-endif
-call RandomDistReset()
 call RandomDistAddItem('I018',3)
-call RandomDistAddItem(-1,97)
-set itemID=RandomDistChoose()
-if(trigUnit !=null)then
-call UnitDropItem(trigUnit,itemID)
-else
-call WidgetDropItem(trigWidget,itemID)
-endif
-call RandomDistReset()
 call RandomDistAddItem('I024',3)
-call RandomDistAddItem(-1,97)
-set itemID=RandomDistChoose()
-if(trigUnit !=null)then
-call UnitDropItem(trigUnit,itemID)
-else
-call WidgetDropItem(trigWidget,itemID)
-endif
-call RandomDistReset()
 call RandomDistAddItem('I04B',4)
-call RandomDistAddItem(-1,96)
-set itemID=RandomDistChoose()
-if(trigUnit !=null)then
-call UnitDropItem(trigUnit,itemID)
-else
-call WidgetDropItem(trigWidget,itemID)
-endif
-call RandomDistReset()
 call RandomDistAddItem('I048',3)
-call RandomDistAddItem(-1,97)
-set itemID=RandomDistChoose()
-if(trigUnit !=null)then
-call UnitDropItem(trigUnit,itemID)
-else
-call WidgetDropItem(trigWidget,itemID)
-endif
-call RandomDistReset()
 call RandomDistAddItem('I04I',3)
-call RandomDistAddItem(-1,97)
-set itemID=RandomDistChoose()
-if(trigUnit !=null)then
-call UnitDropItem(trigUnit,itemID)
-else
-call WidgetDropItem(trigWidget,itemID)
-endif
-call RandomDistReset()
 call RandomDistAddItem('I049',3)
-call RandomDistAddItem(-1,97)
-set itemID=RandomDistChoose()
-if(trigUnit !=null)then
-call UnitDropItem(trigUnit,itemID)
-else
-call WidgetDropItem(trigWidget,itemID)
-endif
-call RandomDistReset()
 call RandomDistAddItem('I04C',3)
-call RandomDistAddItem(-1,97)
-set itemID=RandomDistChoose()
-if(trigUnit !=null)then
-call UnitDropItem(trigUnit,itemID)
-else
-call WidgetDropItem(trigWidget,itemID)
-endif
-call RandomDistReset()
 call RandomDistAddItem('I005',20)
-call RandomDistAddItem(-1,80)
-set itemID=RandomDistChoose()
-if(trigUnit !=null)then
-call UnitDropItem(trigUnit,itemID)
-else
-call WidgetDropItem(trigWidget,itemID)
-endif
-call RandomDistReset()
 call RandomDistAddItem('I08B',1)
-call RandomDistAddItem(-1,99)
 set itemID=RandomDistChoose()
 if(trigUnit !=null)then
 call UnitDropItem(trigUnit,itemID)
@@ -13734,36 +9862,43 @@ local trigger t
 local real life
 local location loct
 set tkz_000[0]=CreateUnit(p,'h000',-3550.8,3892.2,337.049)
+call UnitAddAbility(tkz_000[0],'A0HY')
 set t=CreateTrigger()
 call TriggerRegisterUnitEvent(t,tkz_000[0],EVENT_UNIT_DEATH)
 call TriggerRegisterUnitEvent(t,tkz_000[0],EVENT_UNIT_CHANGE_OWNER)
 call TriggerAddAction(t,function Unit000012_DropItems)
 set tkz_000[1]=CreateUnit(p,'h000',-3633.3,3872.9,260.263)
+call UnitAddAbility(tkz_000[1],'A0HY')
 set t=CreateTrigger()
 call TriggerRegisterUnitEvent(t,tkz_000[1],EVENT_UNIT_DEATH)
 call TriggerRegisterUnitEvent(t,tkz_000[1],EVENT_UNIT_CHANGE_OWNER)
 call TriggerAddAction(t,function Unit000013_DropItems)
 set tkz_000[2]=CreateUnit(p,'h000',-3542.2,3973.2,246.475)
+call UnitAddAbility(tkz_000[2],'A0HY')
 set t=CreateTrigger()
 call TriggerRegisterUnitEvent(t,tkz_000[2],EVENT_UNIT_DEATH)
 call TriggerRegisterUnitEvent(t,tkz_000[2],EVENT_UNIT_CHANGE_OWNER)
 call TriggerAddAction(t,function Unit000014_DropItems)
 set tkz_000[3]=CreateUnit(p,'h000',-3631.4,3811.7,242.410)
+call UnitAddAbility(tkz_000[3],'A0HY')
 set t=CreateTrigger()
 call TriggerRegisterUnitEvent(t,tkz_000[3],EVENT_UNIT_DEATH)
 call TriggerRegisterUnitEvent(t,tkz_000[3],EVENT_UNIT_CHANGE_OWNER)
 call TriggerAddAction(t,function Unit000015_DropItems)
 set tkz_000[4]=CreateUnit(p,'h000',-3635.3,3952.9,325.612)
+call UnitAddAbility(tkz_000[4],'A0HY')
 set t=CreateTrigger()
 call TriggerRegisterUnitEvent(t,tkz_000[4],EVENT_UNIT_DEATH)
 call TriggerRegisterUnitEvent(t,tkz_000[4],EVENT_UNIT_CHANGE_OWNER)
 call TriggerAddAction(t,function Unit000016_DropItems)
 set tkz_000[5]=CreateUnit(p,'h000',-3711.7,3863.0,131.873)
+call UnitAddAbility(tkz_000[5],'A0HY')
 set t=CreateTrigger()
 call TriggerRegisterUnitEvent(t,tkz_000[5],EVENT_UNIT_DEATH)
 call TriggerRegisterUnitEvent(t,tkz_000[5],EVENT_UNIT_CHANGE_OWNER)
 call TriggerAddAction(t,function Unit000017_DropItems)
 set tkz_000[6]=CreateUnit(p,'h000',-3711.1,3941.1,88.267)
+call UnitAddAbility(tkz_000[6],'A0HY')
 set t=CreateTrigger()
 call TriggerRegisterUnitEvent(t,tkz_000[6],EVENT_UNIT_DEATH)
 call TriggerRegisterUnitEvent(t,tkz_000[6],EVENT_UNIT_CHANGE_OWNER)
@@ -15834,6 +11969,22 @@ function tkz_Helicopter_completed takes nothing returns nothing
 call PauseUnit(GetTriggerUnit(),false)
 call DisplayTimedTextToPlayer(GetLocalPlayer(),0,0,Tka_Z1,"直升机修理完毕!")
 endfunction
+function JPX_give_rand_item takes unit u returns nothing
+local integer r=GetRandomInt(1,6)
+if(r==1)then
+call UnitAddItemByIdSwapped('I002',u)
+elseif(r==2)then
+call UnitAddItemByIdSwapped('I00M',u)
+elseif(r==3)then
+call UnitAddItemByIdSwapped('I00L',u)
+elseif(r==4)then
+call UnitAddItemByIdSwapped('fgun',u)
+elseif(r==5)then
+call UnitAddItemByIdSwapped('I03A',u)
+else
+call UnitAddItemByIdSwapped('I02D',u)
+endif
+endfunction
 function tkz_Special_Survivors takes integer tkz_z15 returns nothing
 local player tkz_z05=null
 local unit tkz_unit
@@ -15866,6 +12017,7 @@ call SetPlayerTechMaxAllowedSwap('hZZX',1,Player(tkz_z15))
 call SetPlayerTechMaxAllowedSwap('hZZY',1,Player(tkz_z15))
 call SetPlayerTechMaxAllowedSwap('hZZW',1,Player(tkz_z15))
 call SetPlayerTechResearchedSwap('R01A',1,Player(tkz_z15))
+call SetPlayerTechResearchedSwap('R00N',1,Player(tkz_z15))
 call tkz_your_job(tkz_z15)
 return
 endif
@@ -15886,6 +12038,7 @@ endif
 if(GetRandomInt(1,99)==1)then
 call tkz_save_your_job(tkz_z15,"|cffffcc00你是一位私校教师，本来你和学生们一起前去旅行，谁知遇着空难，机上只有你和数名学生幸存，你决定要保护他们并且一起等待救援。")
 call tkz_CreateNUnitsAtLoc(GetRandomInt(3,6),'n00D',Player(tkz_z15),GetUnitLoc(tkz_000[tkz_z15]),bj_UNIT_FACING)
+call JPX_SyncGeneAbilities(Player(tkz_z15),GetPlayerTechCountSimple('R00T',Player(tkz_z15))-1)
 call tkz_your_job(tkz_z15)
 return
 endif
@@ -15893,6 +12046,7 @@ if(GetRandomInt(1,110)==1)then
 call tkz_save_your_job(tkz_z15,"|cffffcc00你是一位研究光学的研究员，今天本来应该已到达北方的军事基地，但运输机失事了，在这个恐怖的岛屿中你相信花费了自己大半人生制作的光学迷彩衣能够让你活下去。")
 call UnitAddItemByIdSwapped('I064',tkz_000[tkz_z15])
 call UnitAddItemByIdSwapped('I06F',tkz_000[tkz_z15])
+call SetPlayerTechResearchedSwap('R000',1,Player(tkz_z15))
 call tkz_your_job(tkz_z15)
 return
 endif
@@ -15911,6 +12065,7 @@ if(GetRandomInt(1,100)==1)then
 call tkz_save_your_job(tkz_z15,"|cffffcc00你是一位时空旅行者，你经常到不同时空旅行，但是这次你的遇到时空风暴，正当你为自己没有死去而松一口气，你便渐渐意识到自己生处的地方多麽危险。")
 call UnitAddItemByIdSwapped('I03T',tkz_000[tkz_z15])
 call UnitAddItemByIdSwapped('I03V',tkz_000[tkz_z15])
+call UnitAddAbilityBJ('A0JE',tkz_000[tkz_z15])
 call tkz_your_job(tkz_z15)
 return
 endif
@@ -15954,6 +12109,9 @@ call UnitAddItemByIdSwapped('I03A',tkz_000[tkz_z15])
 call UnitAddItemByIdSwapped('fgun',tkz_000[tkz_z15])
 call UnitAddItemByIdSwapped('I00M',tkz_000[tkz_z15])
 call UnitAddItemByIdSwapped('I00L',tkz_000[tkz_z15])
+call SetPlayerTechResearchedSwap('R01B',1,Player(tkz_z15))
+call SetPlayerTechResearchedSwap('R01C',1,Player(tkz_z15))
+call SetPlayerTechResearchedSwap('R01D',1,Player(tkz_z15))
 call tkz_your_job(tkz_z15)
 return
 endif
@@ -15962,6 +12120,8 @@ call tkz_save_your_job(tkz_z15,"|cffffcc00你是一位武装组织成员，\n你
 call UnitAddItemByIdSwapped('gobm',tkz_000[tkz_z15])
 call UnitAddItemByIdSwapped('I002',tkz_000[tkz_z15])
 call UnitAddItemByIdSwapped('I00A',tkz_000[tkz_z15])
+call SetPlayerTechResearchedSwap('R00Z',1,Player(tkz_z15))
+call SetPlayerTechResearchedSwap('R018',3,Player(tkz_z15))
 call TriggerSleepAction(3.00)
 call tkz_save_your_job(tkz_z15,"|cffffcc00也许你找到其他幸存者的话，可以混在幸存者中与他们\n一同逃亡，至少逗留在这里远比任何地方危险。")
 call tkz_your_job(tkz_z15)
@@ -15987,6 +12147,7 @@ call tkz_save_your_job(tkz_z15,"|cffffcc00你是一位美食品尝家，\n你发
 call UnitAddItemByIdSwapped('I00C',tkz_000[tkz_z15])
 call UnitAddItemByIdSwapped('I029',tkz_000[tkz_z15])
 call UnitAddItemByIdSwapped('I00D',tkz_000[tkz_z15])
+call UnitAddItemByIdSwapped('I0J9',tkz_000[tkz_z15])
 call tkz_your_job(tkz_z15)
 return
 endif
@@ -16000,6 +12161,7 @@ endif
 if(GetRandomInt(1,94)==1)then
 call tkz_save_your_job(tkz_z15,"|cffffcc00你是一位记者，\n你个人为了让外界知道侏罗纪公园的真相，\n来了实地采访。")
 call UnitAddItemByIdSwapped('I02M',tkz_000[tkz_z15])
+set tkz_jpx_reporter[tkz_z15]=true
 call tkz_your_job(tkz_z15)
 return
 endif
@@ -16032,11 +12194,18 @@ call tkz_save_your_job(tkz_z15,"|cffffcc00你是一位伤者，\n在空难中你
 call UnitRemoveAbilityBJ('A001',tkz_000[tkz_z15])
 call SetUnitLifePercentBJ(tkz_000[tkz_z15],65.00)
 call SetUnitManaPercentBJ(tkz_000[tkz_z15],20.00)
+call SetPlayerTechResearchedSwap('R00V',1,Player(tkz_z15))
+call SetPlayerTechResearchedSwap('R00O',1,Player(tkz_z15))
+call SetPlayerTechResearchedSwap('R00P',1,Player(tkz_z15))
+call SetPlayerTechResearchedSwap('R003',1,Player(tkz_z15))
+call SetPlayerTechResearchedSwap('R002',1,Player(tkz_z15))
+call SetPlayerTechResearchedSwap('R007',1,Player(tkz_z15))
+call SetPlayerTechResearchedSwap('R01N',1,Player(tkz_z15))
 call tkz_your_job(tkz_z15)
 return
 endif
 if(GetRandomInt(1,90)==1)then
-call SetPlayerTechResearchedSwap('R00T',1,Player(tkz_z15))
+call SetPlayerTechResearchedSwap('R00T',4,Player(tkz_z15))
 call tkz_save_your_job(tkz_z15,"|cffffcc00你是一位医生，\n你拥有进阶的治疗技巧－－你能使用急救包\n更有效率地治疗其他伤者。")
 call UnitAddItemByIdSwapped('I025',tkz_000[tkz_z15])
 call tkz_your_job(tkz_z15)
@@ -16055,6 +12224,8 @@ call SetPlayerTechResearchedSwap('R00W',1,Player(tkz_z15))
 call SetPlayerTechResearchedSwap('R00T',5,Player(tkz_z15))
 call SetPlayerTechResearchedSwap('R00G',1,Player(tkz_z15))
 call SetPlayerTechResearchedSwap('R00H',1,Player(tkz_z15))
+call tkz_CreateNUnitsAtLoc(2,'h00P',Player(tkz_z15),GetUnitLoc(tkz_000[tkz_z15]),bj_UNIT_FACING)
+call JPX_SyncGeneAbilities(Player(tkz_z15),3)
 call TriggerSleepAction(3.00)
 call tkz_save_your_job(tkz_z15,"|cffffcc00你是一个拥有强大工作能力的复制人，再度自我复制的\n复制人也会跟你有相同的能力，但你无法研究人类基因工程。")
 call tkz_your_job(tkz_z15)
@@ -16065,6 +12236,7 @@ call tkz_save_your_job(tkz_z15,"|cffffcc00你是一位身份特殊的幸存者�
 call UnitAddItemByIdSwapped('I03B',tkz_000[tkz_z15])
 call UnitAddItemByIdSwapped('fgun',tkz_000[tkz_z15])
 call UnitAddItemByIdSwapped('I02D',tkz_000[tkz_z15])
+call SetPlayerTechResearchedSwap('R00T',3,Player(tkz_z15))
 call tkz_your_job(tkz_z15)
 return
 endif
@@ -16081,6 +12253,8 @@ call tkz_save_your_job(tkz_z15,"|cffffcc00你是一位猎人，\n为了取得珍
 call UnitAddItemByIdSwapped('I003',tkz_000[tkz_z15])
 call UnitAddItemByIdSwapped('I00B',tkz_000[tkz_z15])
 call UnitAddItemByIdSwapped('I001',tkz_000[tkz_z15])
+call SetPlayerTechResearchedSwap('R00Q',1,Player(tkz_z15))
+call SetPlayerTechResearchedSwap('R00S',1,Player(tkz_z15))
 call tkz_your_job(tkz_z15)
 return
 endif
@@ -16139,6 +12313,8 @@ call IssueTargetOrderBJ(tkz_000[tkz_z15],"parasite",tkz_000[tkz_z15])
 call TriggerSleepAction(0.50)
 call UnitRemoveAbilityBJ('A05Q',tkz_000[tkz_z15])
 call SetUnitOwner(tkz_000[tkz_z15],tkz_z05,true)
+call UnitAddAbilityBJ('A0J8',tkz_000[tkz_z15])
+call UnitMakeAbilityPermanent(tkz_000[tkz_z15],true,'A0J8')
 set tkz_z05=null
 call tkz_your_job(tkz_z15)
 return
@@ -16147,12 +12323,16 @@ if(GetRandomInt(1,87)==1)then
 call tkz_save_your_job(tkz_z15,"|cffffcc00你突然感到一阵晕眩，当你醒来你才发现自己被\n困在一个笼子里...\n\n如没人帮助你那麽你只有在笼子内等死...")
 call tkz_CreateNUnitsAtLoc(1,'n009',Player(7),GetUnitLoc(tkz_000[tkz_z15]),bj_UNIT_FACING)
 call IssueTargetOrderBJ(GetLastCreatedUnit(),"devour",tkz_000[tkz_z15])
+call UnitAddItemByIdSwapped('I048',tkz_000[tkz_z15])
+call UnitAddItemByIdSwapped('I04C',tkz_000[tkz_z15])
+call UnitAddItemByIdSwapped('I04C',tkz_000[tkz_z15])
 call tkz_your_job(tkz_z15)
 return
 endif
 if(GetRandomInt(1,87)==1)then
 call tkz_save_your_job(tkz_z15,"|cffffcc00你是一位修理技工\n，你的修理速度比常人快。")
 call IncUnitAbilityLevelSwapped('Ahrp',tkz_000[tkz_z15])
+set tkz_jpx_repair[tkz_z15]=true
 call tkz_your_job(tkz_z15)
 return
 endif
@@ -16160,6 +12340,7 @@ if(GetRandomInt(1,87)==1)then
 call tkz_save_your_job(tkz_z15,"|cffffcc00你是一位建筑大师\n，你的建筑速度及修理速度是大师级的，良好地\n运用你的本能活下去吧")
 call IncUnitAbilityLevelSwapped('Ahrp',tkz_000[tkz_z15])
 call IncUnitAbilityLevelSwapped('Ahrp',tkz_000[tkz_z15])
+set tkz_jpx_builder[tkz_z15]=true
 call tkz_your_job(tkz_z15)
 return
 endif
@@ -16212,6 +12393,8 @@ call SetPlayerTechResearchedSwap('R01D',1,Player(tkz_z15))
 call SetPlayerTechResearchedSwap('R00T',5,Player(tkz_z15))
 call UnitAddAbilityBJ('A09Y',tkz_000[tkz_z15])
 call UnitAddAbilityBJ('A008',tkz_000[tkz_z15])
+call UnitAddAbilityBJ('A0J0',tkz_000[tkz_z15])
+call UnitMakeAbilityPermanent(tkz_000[tkz_z15],true,'A0J0')
 call TriggerSleepAction(3.00)
 call tkz_save_your_job(tkz_z15,"|cffffcc00吞食尸体能让你变得更加强壮，但你无法研究人类基因工程")
 call tkz_your_job(tkz_z15)
@@ -16220,6 +12403,9 @@ endif
 if(GetRandomInt(1,87)==1)then
 call tkz_save_your_job(tkz_z15,"|cffffcc00你是一位罕见的大魔法师，运用魔法活下去\n以向这个世界展示魔法的实用性吧。")
 call UnitAddAbilityBJ('A05K',tkz_000[tkz_z15])
+call UnitAddAbilityBJ('A0J5',tkz_000[tkz_z15])
+call SetUnitAbilityLevel(tkz_000[tkz_z15],'A0J5',3)
+call UnitMakeAbilityPermanent(tkz_000[tkz_z15],true,'A0J5')
 call tkz_your_job(tkz_z15)
 return
 endif
@@ -16275,15 +12461,11 @@ call tkz_save_your_job(tkz_z15,"|cffffcc00你是一位飞行员，你的救援�
 call SetPlayerTechResearchedSwap('R028',1,Player(tkz_z15))
 call UnitAddItemByIdSwapped('I03B',tkz_000[tkz_z15])
 call UnitAddItemByIdSwapped('I008',tkz_000[tkz_z15])
+call UnitAddItemByIdSwapped('I008',tkz_000[tkz_z15])
+call UnitAddItemByIdSwapped('I008',tkz_000[tkz_z15])
 call tkz_SetUnitPositionLoc(tkz_000[tkz_z15],GetRandomLocInRect(gg_rct_Rain))
 set tkz_unit=CreateUnitAtLoc(Player(tkz_z15),'h045',GetUnitLoc(tkz_000[tkz_z15]),GetRandomReal(0,360.))
-call PauseUnit(tkz_unit,true)
-call SetUnitLifePercentBJ(tkz_unit,40.)
-call SetUnitAnimationByIndex(tkz_unit,8)
-call SetUnitTimeScale(tkz_unit,0.)
-set tkz_trigger=CreateTrigger()
-call TriggerRegisterUnitLifeEvent(tkz_trigger,tkz_unit,GREATER_THAN_OR_EQUAL,5000)
-call TriggerAddAction(tkz_trigger,function tkz_Helicopter_completed)
+call SetUnitLifePercentBJ(tkz_unit,100.)
 call tkz_your_job(tkz_z15)
 return
 endif
@@ -16291,6 +12473,8 @@ if(GetRandomInt(1,86)==1)then
 call tkz_save_your_job(tkz_z15,"|cffffcc00你是一位除虫公司职员，你回乡所撘的客机遇到意外，而你醒来已经在这一个可怕的侏罗纪公园上。")
 call UnitAddItemByIdSwapped('I01F',tkz_000[tkz_z15])
 call UnitAddItemByIdSwapped('I01F',tkz_000[tkz_z15])
+call UnitAddItemByIdSwapped('I04H',tkz_000[tkz_z15])
+call UnitAddItemByIdSwapped('I04H',tkz_000[tkz_z15])
 call UnitAddItemByIdSwapped('I04H',tkz_000[tkz_z15])
 call UnitAddItemByIdSwapped('I04H',tkz_000[tkz_z15])
 call tkz_your_job(tkz_z15)
@@ -16329,6 +12513,9 @@ call tkz_CreateNUnitsAtLoc(1,'h00I',Player(tkz_z15),GetUnitLoc(tkz_000[tkz_z15])
 call tkz_CreateNUnitsAtLoc(1,'h004',Player(tkz_z15),GetUnitLoc(tkz_000[tkz_z15]),bj_UNIT_FACING)
 call tkz_CreateNUnitsAtLoc(1,'h00I',Player(tkz_z15),GetUnitLoc(tkz_000[tkz_z15]),bj_UNIT_FACING)
 call tkz_CreateNUnitsAtLoc(1,'h003',Player(tkz_z15),GetUnitLoc(tkz_000[tkz_z15]),bj_UNIT_FACING)
+call tkz_CreateNUnitsAtLoc(1,'h01D',Player(tkz_z15),GetUnitLoc(tkz_000[tkz_z15]),bj_UNIT_FACING)
+call SetPlayerTechResearchedSwap('R00W',1,Player(tkz_z15))
+call SetPlayerTechResearchedSwap('R00C',4,Player(tkz_z15))
 call tkz_your_job(tkz_z15)
 return
 endif
@@ -16393,6 +12580,7 @@ call tkz_save_your_job(tkz_z15,"|cffffcc00你是一位收藏家，你对恐龙�
 call UnitAddItemByIdSwapped('I02M',tkz_000[tkz_z15])
 call UnitAddItemByIdSwapped('I031',tkz_000[tkz_z15])
 call UnitAddItemByIdSwapped('I03H',tkz_000[tkz_z15])
+call UnitAddItemByIdSwapped('I05I',tkz_000[tkz_z15])
 call tkz_your_job(tkz_z15)
 return
 endif
@@ -16425,6 +12613,7 @@ if(GetRandomInt(1,80)==1)then
 call tkz_save_your_job(tkz_z15,"|cffffcc00你和你的家人做了一个严重错误的决定，选择了一个不合适的旅行团，客机还失事了，你决定要保护家人们一起离开并安全的回到家中!!")
 call tkz_CreateNUnitsAtLoc(1,'n00E',Player(tkz_z15),GetUnitLoc(tkz_000[tkz_z15]),bj_UNIT_FACING)
 call tkz_CreateNUnitsAtLoc(GetRandomInt(1,3),'n00D',Player(tkz_z15),GetUnitLoc(tkz_000[tkz_z15]),bj_UNIT_FACING)
+call JPX_SyncGeneAbilities(Player(tkz_z15),GetPlayerTechCountSimple('R00T',Player(tkz_z15))-1)
 call tkz_your_job(tkz_z15)
 return
 endif
@@ -16433,6 +12622,8 @@ call SetUnitAnimation(tkz_000[tkz_z15],"death")
 call tkz_save_your_job(tkz_z15,"|cffffcc00你突然感到一阵晕眩，当你醒来你才发现自己\n已经身处这个迷失的世界...")
 call SetUnitLifePercentBJ(tkz_000[tkz_z15],90.00)
 call SetUnitManaPercentBJ(tkz_000[tkz_z15],3.00)
+call UnitAddItemByIdSwapped('I04C',tkz_000[tkz_z15])
+call UnitAddItemByIdSwapped('I04C',tkz_000[tkz_z15])
 call tkz_your_job(tkz_z15)
 return
 endif
@@ -16463,6 +12654,7 @@ if(GetRandomInt(1,80)==1)then
 call tkz_save_your_job(tkz_z15,"|cffffcc00你的身体不知道为什麽一点一点地燃烧起来，设法地活下去!")
 call UnitAddAbilityBJ('A06S',tkz_000[tkz_z15])
 call UnitAddAbilityBJ('A09W',tkz_000[tkz_z15])
+call UnitAddItemByIdSwapped('I07J',tkz_000[tkz_z15])
 call tkz_your_job(tkz_z15)
 return
 endif
@@ -16472,6 +12664,7 @@ call tkz_save_your_job(tkz_z15,"|cffffcc00你是一位钢铁人，拥有坚固�
 call UnitRemoveAbilityBJ('A001',tkz_000[tkz_z15])
 call SetPlayerTechResearchedSwap('R01G',1,Player(tkz_z15))
 call UnitAddAbilityBJ('A04H',tkz_000[tkz_z15])
+call UnitAddAbilityBJ('ACrk',tkz_000[tkz_z15])
 call tkz_your_job(tkz_z15)
 return
 endif
@@ -16622,6 +12815,8 @@ endif
 if(GetRandomInt(1,70)==1)then
 call tkz_save_your_job(tkz_z15,"|cffffcc00你是一位经历过饥荒的幸存者，当时的你曾吃树皮\n为生，如今再导陷入求生险景的你，必要时也可以\n拿出当时的求生本领让自己存活下去。")
 call UnitAddAbilityBJ('Aeat',tkz_000[tkz_z15])
+call UnitAddAbilityBJ('A0J1',tkz_000[tkz_z15])
+call UnitMakeAbilityPermanent(tkz_000[tkz_z15],true,'A0J1')
 call tkz_your_job(tkz_z15)
 return
 endif
@@ -16681,6 +12876,7 @@ endif
 if(GetRandomInt(1,69)==1)then
 call tkz_save_your_job(tkz_z15,"|cffffcc00你是一位元素召唤师，召唤元素力量让你活下去吧。")
 call UnitAddAbilityBJ('ACwe',tkz_000[tkz_z15])
+call SetUnitAbilityLevel(tkz_000[tkz_z15],'ACwe',2)
 call tkz_your_job(tkz_z15)
 return
 endif
@@ -16704,6 +12900,8 @@ if(GetRandomInt(1,68)==1)then
 call tkz_save_your_job(tkz_z15,"|cffffcc00你是侏罗纪规划局人员之一，自从发生侏罗纪事件後，\n你一直设法支持直到救援的来临，你持有侏罗纪公园\n的地图，对地形了若指掌，懂得地理环境也是建立防守\n的有利因素。")
 call UnitAddItemByIdSwapped('I052',tkz_000[tkz_z15])
 call UnitAddItemByIdSwapped('I04J',tkz_000[tkz_z15])
+call UnitAddAbilityBJ('A0J6',tkz_000[tkz_z15])
+call UnitMakeAbilityPermanent(tkz_000[tkz_z15],true,'A0J6')
 call tkz_your_job(tkz_z15)
 return
 endif
@@ -16717,6 +12915,7 @@ if(GetRandomInt(1,68)==1)then
 call tkz_save_your_job(tkz_z15,"|cffffcc00你是一位月之教徒，这一个神秘教派的教徒都曾经\n喝酒拥有神秘力量的月湖之水，从而让他们可以在\n晚间有惊人的视力。")
 call UnitAddItemByIdSwapped('I02L',tkz_000[tkz_z15])
 call SetPlayerTechResearchedSwap('Reuv',1,Player(tkz_z15))
+set tkz_jpx_moon[tkz_z15]=true
 call tkz_your_job(tkz_z15)
 return
 endif
@@ -16814,6 +13013,7 @@ if(GetRandomInt(1,66)==1)then
 call tkz_save_your_job(tkz_z15,"|cffffcc00你是一位化学家，或许你能够利用你的化学知识来脱离这场浩劫")
 call UnitAddAbilityBJ('A0AD',tkz_000[tkz_z15])
 call UnitAddAbilityBJ('A0AE',tkz_000[tkz_z15])
+call SetPlayerTechResearchedSwap('R00T',3,Player(tkz_z15))
 call tkz_your_job(tkz_z15)
 return
 endif
@@ -16970,7 +13170,9 @@ return
 endif
 if(GetRandomInt(1,53)==1)then
 call tkz_save_your_job(tkz_z15,"|cffffcc00你陷入了昏迷，不快点急救将会有生命危险。")
-call SetUnitLifeBJ(tkz_000[tkz_z15],50.00)
+call SetUnitLifePercentBJ(tkz_000[tkz_z15],100.00)
+call SetPlayerState(Player(tkz_z15),PLAYER_STATE_RESOURCE_GOLD,GetPlayerState(Player(tkz_z15),PLAYER_STATE_RESOURCE_GOLD)+300)
+call JPX_give_rand_item(tkz_000[tkz_z15])
 call tkz_your_job(tkz_z15)
 return
 endif
@@ -16978,6 +13180,7 @@ if(GetRandomInt(1,53)==1)then
 call tkz_save_your_job(tkz_z15,"|cffffcc00你是一位丢失了背包的幸存者，你只能携带极少量的物品在身上。")
 call UnitRemoveAbilityBJ('A00M',tkz_000[tkz_z15])
 call UnitAddAbilityBJ('A00N',tkz_000[tkz_z15])
+call UnitAddItemByIdSwapped('I045',tkz_000[tkz_z15])
 call tkz_your_job(tkz_z15)
 return
 endif
@@ -17282,8 +13485,8 @@ local integer tkz_z15=GetPlayerId(GetEnumPlayer())
 if(GetTimeOfDay()>=18)or(GetTimeOfDay()<6)then//夜间
 if(tkz_Nocturnal_creatures_optimer[tkz_z15])then
 set tkz_Nocturnal_creatures_optimer[tkz_z15]=false
-call UnitRemoveAbilityBJ('A0ZW',tkz_000[tkz_z15])
-call UnitRemoveAbilityBJ('A0ZS',tkz_000[tkz_z15])
+call UnitRemoveAbilityBJ('A0J3',tkz_000[tkz_z15])
+call UnitRemoveAbilityBJ('A0J4',tkz_000[tkz_z15])
 call UnitAddAbilityBJ('A0ZT',tkz_000[tkz_z15])
 call UnitAddAbilityBJ('A0B6',tkz_000[tkz_z15])
 call UnitAddAbilityBJ('A0ZX',tkz_000[tkz_z15])
@@ -17300,11 +13503,10 @@ call UnitRemoveAbilityBJ('A0ZU',tkz_000[tkz_z15])
 call UnitRemoveAbilityBJ('A0ZV',tkz_000[tkz_z15])
 call UnitRemoveAbilityBJ('A0B6',tkz_000[tkz_z15])
 call UnitRemoveAbilityBJ('A0ZT',tkz_000[tkz_z15])
-call UnitAddAbilityBJ('A0ZW',tkz_000[tkz_z15])
-call UnitAddAbilityBJ('A0ZS',tkz_000[tkz_z15])
+call UnitAddAbilityBJ('A0J3',tkz_000[tkz_z15])
+call UnitAddAbilityBJ('A0J4',tkz_000[tkz_z15])
 set tkz_Nocturnal_creatures_timer[tkz_z15]=CreateTimer()
 call SaveInteger(tkz_Jurassic_Park,5,GetHandleId(tkz_Nocturnal_creatures_timer[tkz_z15]),tkz_z15)
-call TimerStart(tkz_Nocturnal_creatures_timer[tkz_z15],0.4,true,function tkz_Nocturnal_creatures_less_life)
 endif
 endif
 endfunction
@@ -17520,6 +13722,140 @@ endfunction
 function tkz_dm_move_attack_unit takes nothing returns nothing
 call IssueTargetOrderBJ(GetEnumUnit(),"attackonce",tkz_000[GetPlayerId(GetTriggerPlayer())])
 endfunction
+//function: 燃烧弹枚举回调，直接摧毁枚举到的可破坏物（范围内所有树木，不做类型白名单过滤）
+//input: 无（通过 GetEnumDestructable 取当前枚举对象）
+//output: 无
+//need: 无
+function JPX_FireBomb_KillTree takes nothing returns nothing
+local destructable tkz_dd=GetEnumDestructable()
+if(tkz_dd!=null)then
+call KillDestructable(tkz_dd)
+call RemoveDestructable(tkz_dd)
+endif
+set tkz_dd=null
+endfunction
+//function: 幸存者双背包切换，先把当前物品栏存入变量再恢复另一物品栏；死亡时引擎只掉落身上(当前栏)物品，变量中另一栏不受影响
+//input: u - 触发切换的幸存者单位
+//output: 无
+//need: JPX_BagCur(当前背包序号0/1), JPX_BagItems/JPX_BagCharge(索引=玩家ID*12+背包序号*6+格子序号0-5)
+function JPX_BagSwap takes unit u returns nothing
+local integer pid=GetPlayerId(GetOwningPlayer(u))
+local integer cur=JPX_BagCur[pid]
+local integer nxt=1-cur
+local integer base
+local integer slot=0
+local item it=null
+set base=pid*12+cur*6
+loop
+exitwhen slot>=6
+set it=UnitItemInSlot(u,slot)
+if(it!=null)then
+set JPX_BagItems[base+slot]=GetItemTypeId(it)
+set JPX_BagCharge[base+slot]=GetItemCharges(it)
+call RemoveItem(it)
+else
+set JPX_BagItems[base+slot]=0
+set JPX_BagCharge[base+slot]=0
+endif
+set slot=slot+1
+endloop
+set base=pid*12+nxt*6
+set slot=0
+loop
+exitwhen slot>=6
+if(JPX_BagItems[base+slot]!=0)then
+set it=CreateItem(JPX_BagItems[base+slot],GetUnitX(u),GetUnitY(u))
+call SetItemCharges(it,JPX_BagCharge[base+slot])
+call UnitAddItem(u,it)
+set JPX_BagItems[base+slot]=0
+set JPX_BagCharge[base+slot]=0
+endif
+set slot=slot+1
+endloop
+set JPX_BagCur[pid]=nxt
+set it=null
+endfunction
+//function: 悬赏物品在40种清单中的序号，找不到返回-1（与JPX_HuntItem表一致）
+//input: iid - 物品类型ID
+//output: 序号0-39 或 -1
+//need: JPX_HuntItem
+function JPX_HuntIdxOfItem takes integer iid returns integer
+local integer idx=0
+loop
+exitwhen idx>=49
+if(JPX_HuntItem[idx]==iid)then
+return idx
+endif
+set idx=idx+1
+endloop
+return -1
+endfunction
+//function: 悬赏目标怪在40种清单中的序号，找不到返回-1（与JPX_HuntUnit表一致）
+//input: tid - 单位类型ID
+//output: 序号0-39 或 -1
+//need: JPX_HuntUnit
+function JPX_HuntIdxOfUnit takes integer tid returns integer
+local integer idx=0
+loop
+exitwhen idx>=49
+if(JPX_HuntUnit[idx]==tid)then
+return idx
+endif
+set idx=idx+1
+endloop
+return -1
+endfunction
+//function: 扫描单个玩家：判定是否拥有高级悬赏商店(h04L)，并扫描其物品栏，首次出现的悬赏物品永久记录且左下角提示（重复不提示）
+//input: pid - 玩家ID(0-6)
+//output: 无
+//need: JPX_HuntAdv, JPX_HuntPerm, JPX_HuntItem, JPX_HuntUnit
+function JPX_HuntScanPlayer takes integer pid returns nothing
+local integer slot=0
+local integer idx=0
+local item it=null
+local group g=CreateGroup()
+local unit s=null
+local boolean adv=false
+call GroupEnumUnitsOfPlayer(g,Player(pid),null)
+loop
+set s=FirstOfGroup(g)
+exitwhen s==null
+call GroupRemoveUnit(g,s)
+if(GetUnitTypeId(s)=='h04L')then
+set adv=true
+set slot=0
+loop
+exitwhen slot>=6
+set it=UnitItemInSlot(s,slot)
+if(it!=null)then
+set idx=JPX_HuntIdxOfItem(GetItemTypeId(it))
+if(idx>=0 and JPX_HuntPerm[pid*49+idx]==false)then
+set JPX_HuntPerm[pid*49+idx]=true
+call DisplayTextToPlayer(Player(pid),0,0,"|cffffcc00[高级悬赏]|r 已永久接取: "+GetObjectName(JPX_HuntUnit[idx]))
+endif
+endif
+set slot=slot+1
+endloop
+endif
+endloop
+set JPX_HuntAdv[pid]=adv
+call DestroyGroup(g)
+set g=null
+set s=null
+set it=null
+endfunction
+//function: 每秒扫描全部玩家的高级悬赏商店（timer回调）
+//input: 无
+//output: 无
+//need: JPX_HuntScanPlayer
+function JPX_HuntScan takes nothing returns nothing
+local integer pid=0
+loop
+exitwhen pid>6
+call JPX_HuntScanPlayer(pid)
+set pid=pid+1
+endloop
+endfunction
 function tkz_unit_spell_effect_action takes nothing returns nothing
 local integer tkz_z15
 local integer tkz_z05
@@ -17536,6 +13872,16 @@ set tkz_z05=GetPlayerId(GetTriggerPlayer())
 set tkz_z15=GetSpellAbilityId()
 set tkz_unit=GetSpellAbilityUnit()
 set tkz_z65=GetSpellTargetUnit()
+if(tkz_z15=='A0HZ')then
+set tkz_l[1]=GetSpellTargetLoc()
+call EnumDestructablesInCircleBJ(1000.00,tkz_l[1],function JPX_FireBomb_KillTree)
+call DestroyEffect(AddSpecialEffectLoc("Abilities\\Spells\\Other\\BreathOfFire\\BreathOfFireDamage.mdl",tkz_l[1]))
+call RemoveLocation(tkz_l[1])
+set tkz_l[1]=null
+endif
+if(tkz_z15=='A0HY' and tkz_unit==tkz_000[tkz_z05])then
+call JPX_BagSwap(tkz_unit)
+endif
 if(tkz_z15=='A0ZO')then
 set tkz_group=CreateGroup()
 set tkz_l[1]=Location(0, 0)
@@ -17660,8 +14006,9 @@ set tkz_group=null
 endfunction
 //当部队获得物品(如子弹 ， 自动化枪械等)
 function JPX_biglumber_action takes nothing returns nothing
-if(GetItemTypeId(GetManipulatedItem())=='I0LW')then//大捆原木:物品自带25木,这里补415木,合计440木
-call AdjustPlayerStateBJ(415,GetTriggerPlayer(),PLAYER_STATE_RESOURCE_LUMBER)
+if(GetItemTypeId(GetManipulatedItem())=='I0LW')then//大捆原木:移除物品,一次性发放440木材
+call RemoveItem(GetManipulatedItem())
+call AdjustPlayerStateBJ(440,GetTriggerPlayer(),PLAYER_STATE_RESOURCE_LUMBER)
 endif
 endfunction
 function tkz_unit_pickup_item_action takes nothing returns nothing
@@ -18276,7 +14623,7 @@ call TriggerRegisterTimerEventPeriodic(tkz_move_attack_unit,0.1)
 call TriggerAddAction(tkz_move_attack_unit,function tkz_move_attack_unit_action)
 call TriggerRegisterAnyUnitEventBJ(tkz_unit_pickup_item,EVENT_PLAYER_UNIT_PICKUP_ITEM)//获得物品
 call TriggerAddAction(tkz_unit_pickup_item,function tkz_unit_pickup_item_action)
-call TriggerRegisterAnyUnitEventBJ(JPX_biglumber_trigger,EVENT_PLAYER_UNIT_PICKUP_ITEM)//大捆原木补415木
+call TriggerRegisterAnyUnitEventBJ(JPX_biglumber_trigger,EVENT_PLAYER_UNIT_PICKUP_ITEM)//大捆原木直接发放440木
 call TriggerAddAction(JPX_biglumber_trigger,function JPX_biglumber_action)
 call TriggerRegisterAnyUnitEventBJ(tkz_unit_drop_item,EVENT_PLAYER_UNIT_DROP_ITEM)//失去物品
 call TriggerAddAction(tkz_unit_drop_item,function tkz_unit_drop_item_action)
@@ -18299,8 +14646,28 @@ call TriggerAddAction(tkz_press_ESC,function tkz_press_ESC_action)//按下ESC键
 set tkz_004=null
 endfunction
 function Trig_EatMeat_Conditions takes nothing returns boolean
-//修复:移除"只有恐龙玩家(8-11)才能触发进化"的限制
-//幸存者驯服/训练得到的恐龙进食同样可以正常进化
+local integer tkz_z15=GetSpellAbilityId()
+local unit tkz_u
+//修复:满血也能吃尸体。A008 已改为通魔(Channel)假技能，这里自己校验200内是否有尸体
+if(tkz_z15=='A008')then
+set tkz_eat_corpse=null
+set tkz_u=GetTriggerUnit()
+if(tkz_u==null)then
+return false
+endif
+call GroupClear(tkz_forage_tmp)
+call GroupEnumUnitsInRange(tkz_forage_tmp,GetUnitX(tkz_u),GetUnitY(tkz_u),200.,tkz_forage_corpse_cond)
+set tkz_eat_corpse=FirstOfGroup(tkz_forage_tmp)
+call GroupClear(tkz_forage_tmp)
+set tkz_u=null
+if(tkz_eat_corpse==null)then
+return false
+endif
+return true
+endif
+if(tkz_z15=='ACcn')then
+return true
+endif
 return false
 endfunction
 function tkz_Dinosaur_Growingup takes integer tkz_id,integer tkz_Probability,integer tkz_upid returns nothing
@@ -18508,6 +14875,7 @@ endfunction
 function Trig_EatMeat_Actions takes nothing returns nothing
 local integer tkz_n=0
 local integer tkz_z15=GetUnitTypeId(GetTriggerUnit())
+set tkz_forage_auto_grow=IsUnitInGroup(GetTriggerUnit(),tkz_forage_meat)
 call AddSpecialEffectTargetUnitBJ("chest",GetTriggerUnit(),"Objects\\Spawnmodels\\Human\\HumanBlood\\BloodElfSpellThiefBlood.mdl")
 call DestroyEffectBJ(GetLastCreatedEffectBJ())
 if(UnitItemInSlotBJ(GetTriggerUnit(),1)!=null)then
@@ -18556,7 +14924,7 @@ return SquareRoot((tkz_x1-tkz_x2)*(tkz_x1-tkz_x2)+(tkz_y1-tkz_y2)*(tkz_y1-tkz_y2
 endfunction
 function tkz_forage_corpse_filter takes nothing returns boolean
 local unit tkz_u=GetFilterUnit()
-if(GetUnitState(tkz_u,UNIT_STATE_LIFE)<=0.)and(not IsUnitType(tkz_u,UNIT_TYPE_STRUCTURE))then
+if(GetUnitState(tkz_u,UNIT_STATE_LIFE)<=0.)and(not IsUnitType(tkz_u,UNIT_TYPE_STRUCTURE))and(not IsUnitType(tkz_u,UNIT_TYPE_HERO))then
 set tkz_u=null
 return true
 endif
@@ -18582,6 +14950,58 @@ call GroupRemoveUnit(tkz_forage_tmp,tkz_u)
 endloop
 set tkz_u=null
 return tkz_best
+endfunction
+function tkz_forage_consume_corpse takes unit tkz_u,unit tkz_c returns nothing
+if(tkz_u==null)or(tkz_c==null)then
+return
+endif
+call RemoveUnit(tkz_c)
+call SaveReal(tkz_forage_hash,4,GetHandleId(tkz_u),LoadReal(tkz_forage_hash,4,GetHandleId(tkz_u))+80.)
+call GroupAddUnit(tkz_forage_heal,tkz_u)
+endfunction
+function tkz_forage_heal_tick takes unit tkz_u returns boolean
+local integer tkz_hid=GetHandleId(tkz_u)
+local real tkz_rem=LoadReal(tkz_forage_hash,4,tkz_hid)
+local real tkz_hp
+local real tkz_mx
+local real tkz_d
+if(tkz_u==null)or(tkz_rem<=0.)then
+call RemoveSavedReal(tkz_forage_hash,4,tkz_hid)
+return false
+endif
+set tkz_d=2.5
+if(tkz_d>tkz_rem)then
+set tkz_d=tkz_rem
+endif
+set tkz_hp=GetUnitState(tkz_u,UNIT_STATE_LIFE)
+set tkz_mx=GetUnitState(tkz_u,UNIT_STATE_MAX_LIFE)
+if(tkz_hp+tkz_d>tkz_mx)then
+set tkz_d=tkz_mx-tkz_hp
+endif
+if(tkz_d>0.)then
+call SetUnitState(tkz_u,UNIT_STATE_LIFE,tkz_hp+tkz_d)
+endif
+set tkz_rem=tkz_rem-2.5
+if(tkz_rem<=0.)then
+call RemoveSavedReal(tkz_forage_hash,4,tkz_hid)
+return false
+endif
+call SaveReal(tkz_forage_hash,4,tkz_hid,tkz_rem)
+return true
+endfunction
+function Trig_tkz_eat_consume_Actions takes nothing returns nothing
+local unit tkz_u=GetTriggerUnit()
+local unit tkz_c=tkz_eat_corpse
+if(tkz_u==null)then
+return
+endif
+set tkz_eat_corpse=null
+if(tkz_c==null)then
+set tkz_c=tkz_forage_find_corpse(GetUnitX(tkz_u),GetUnitY(tkz_u),200.)
+endif
+call tkz_forage_consume_corpse(tkz_u,tkz_c)
+set tkz_c=null
+set tkz_u=null
 endfunction
 function tkz_forage_tree_action takes nothing returns nothing
 local destructable tkz_d=GetEnumDestructable()
@@ -18621,12 +15041,60 @@ call GroupRemoveUnit(tkz_forage_meat,tkz_u)
 call GroupRemoveUnit(tkz_forage_tree,tkz_u)
 call SaveBoolean(tkz_forage_hash,3,GetHandleId(tkz_u),false)
 endfunction
-
+function tkz_forage_meat_fx takes unit tkz_u returns nothing
+call AddSpecialEffectTargetUnitBJ("chest",tkz_u,"Objects\\Spawnmodels\\Human\\HumanBlood\\BloodElfSpellThiefBlood.mdl")
+call DestroyEffectBJ(GetLastCreatedEffectBJ())
+if(GetRandomInt(1,2)==1)then
+call CreateTextTagUnitBJ("Flesh Meat!",tkz_u,0,10,100,100,100,0)
+else
+call CreateTextTagUnitBJ("Yummy!",tkz_u,0,10,100,100,100,0)
+endif
+call SetTextTagPermanentBJ(GetLastCreatedTextTag(),false)
+call SetTextTagLifespanBJ(GetLastCreatedTextTag(),4.00)
+endfunction
+//自动吃肉:直接消耗尸体(不依赖SPELL_FINISH)，并在进化后把新单位继续留在自动觅食组
+function tkz_forage_auto_eat_meat takes unit tkz_u,unit tkz_c returns boolean
+local unit tkz_new
+if(tkz_u==null)or(tkz_c==null)then
+return false
+endif
+call tkz_forage_meat_fx(tkz_u)
+call tkz_forage_consume_corpse(tkz_u,tkz_c)
+set tkz_grow_last=null
+call tkz_EatMeatGrow(tkz_u)
+if(tkz_grow_last!=null)and(GetUnitTypeId(tkz_grow_last)!=0)then
+set tkz_new=tkz_grow_last
+set tkz_grow_last=null
+if(UnitAlive(tkz_new))then
+call tkz_forage_add_meat(tkz_new)
+call SaveReal(tkz_forage_hash,1,GetHandleId(tkz_new),tkz_forage_clock+1.5)
+endif
+set tkz_new=null
+return false
+endif
+set tkz_grow_last=null
+return true
+endfunction
+//手动施法吃肉后，若原本处于自动觅食状态，则把进化后的单位加回自动组
+function tkz_EatMeat_AutoKeeper takes nothing returns nothing
+local unit tkz_new=tkz_grow_last
+if(tkz_forage_auto_grow==false)then
+set tkz_new=null
+return
+endif
+if(tkz_new!=null)and(GetUnitTypeId(tkz_new)!=0)then
+call tkz_forage_add_meat(tkz_new)
+call SaveReal(tkz_forage_hash,1,GetHandleId(tkz_new),tkz_forage_clock+1.5)
+set tkz_grow_last=null
+endif
+set tkz_new=null
+endfunction
 function tkz_forage_act_meat takes unit tkz_u returns boolean
 local unit tkz_c
 local real tkz_lx
 local real tkz_ly
 local real tkz_d
+local boolean tkz_keep
 if(UnitAlive(tkz_u)==false)or(IsUnitLoaded(tkz_u))then
 return false
 endif
@@ -18639,17 +15107,17 @@ endif
 if(tkz_forage_clock<LoadReal(tkz_forage_hash,1,GetHandleId(tkz_u)))then
 return true
 endif
-set tkz_c=tkz_forage_find_corpse(GetUnitX(tkz_u),GetUnitY(tkz_u),1200.)
+set tkz_c=tkz_forage_find_corpse(GetUnitX(tkz_u),GetUnitY(tkz_u),800.)
 if(tkz_c==null)then
 return true
 endif
 set tkz_lx=GetUnitX(tkz_c)
 set tkz_ly=GetUnitY(tkz_c)
 set tkz_d=tkz_forage_dist(GetUnitX(tkz_u),GetUnitY(tkz_u),tkz_lx,tkz_ly)
-if(tkz_d<=120.)then
-call SaveBoolean(tkz_forage_hash,3,GetHandleId(tkz_u),true)
-call IssueImmediateOrder(tkz_u,"cannibalize")
-call SaveReal(tkz_forage_hash,1,GetHandleId(tkz_u),tkz_forage_clock+0.8)
+if(tkz_d<=200.)then
+set tkz_keep=tkz_forage_auto_eat_meat(tkz_u,tkz_c)
+set tkz_c=null
+return tkz_keep
 else
 call SaveBoolean(tkz_forage_hash,3,GetHandleId(tkz_u),true)
 call IssuePointOrder(tkz_u,"move",tkz_lx,tkz_ly)
@@ -18669,9 +15137,6 @@ endif
 if(GetUnitCurrentOrder(tkz_u)!=0)then
 return true
 endif
-if(tkz_forage_clock<LoadReal(tkz_forage_hash,2,GetHandleId(tkz_u)))then
-return true
-endif
 set tkz_d=tkz_forage_find_tree(GetUnitX(tkz_u),GetUnitY(tkz_u),1200.)
 if(tkz_d==null)then
 return true
@@ -18680,7 +15145,6 @@ set tkz_dd=tkz_forage_dist(GetUnitX(tkz_u),GetUnitY(tkz_u),GetDestructableX(tkz_
 if(tkz_dd<=150.)then
 call SaveBoolean(tkz_forage_hash,3,GetHandleId(tkz_u),true)
 call IssueTargetDestructableOrder(tkz_u,"eat",tkz_d)
-call SaveReal(tkz_forage_hash,2,GetHandleId(tkz_u),tkz_forage_clock+12.5)
 else
 call SaveBoolean(tkz_forage_hash,3,GetHandleId(tkz_u),true)
 call IssuePointOrder(tkz_u,"move",GetDestructableX(tkz_d),GetDestructableY(tkz_d))
@@ -18706,6 +15170,20 @@ set tkz_u=null
 set tkz_tu=null
 set tkz_td=null
 return
+endif
+if(tkz_id==852188)then
+if(tkz_forage_has_meat(tkz_u))then
+call tkz_forage_add_meat(tkz_u)
+call SaveReal(tkz_forage_hash,1,GetHandleId(tkz_u),tkz_forage_clock+0.8)
+endif
+endif
+//右键/手动点树时(吃树指令 852187)开启自动吃树
+if(tkz_id==852187)then
+if(tkz_td!=null)then
+if(tkz_forage_is_tree(GetDestructableTypeId(tkz_td)))and(GetDestructableLife(tkz_td)>0.)and(tkz_forage_has_tree(tkz_u))then
+call tkz_forage_add_tree(tkz_u)
+endif
+endif
 endif
 if(tkz_id==851971)then
 if(tkz_tu!=null)then
@@ -18746,7 +15224,6 @@ call tkz_forage_add_meat(tkz_u)
 call SaveReal(tkz_forage_hash,1,GetHandleId(tkz_u),tkz_forage_clock+0.8)
 elseif((tkz_id=='Aeat')or(tkz_id=='A0DK')or(tkz_id=='A0DM')or(tkz_id=='A0DL')or(tkz_id=='A0DP'))and(tkz_forage_has_tree(tkz_u))then
 call tkz_forage_add_tree(tkz_u)
-call SaveReal(tkz_forage_hash,2,GetHandleId(tkz_u),tkz_forage_clock+12.5)
 endif
 set tkz_u=null
 endfunction
@@ -18776,6 +15253,17 @@ set tkz_u=null
 endloop
 call GroupAddGroup(tkz_forage_keep,tkz_forage_tree)
 call GroupClear(tkz_forage_keep)
+loop
+set tkz_u=FirstOfGroup(tkz_forage_heal)
+exitwhen tkz_u==null
+call GroupRemoveUnit(tkz_forage_heal,tkz_u)
+if(tkz_forage_heal_tick(tkz_u))then
+call GroupAddUnit(tkz_forage_keep,tkz_u)
+endif
+set tkz_u=null
+endloop
+call GroupAddGroup(tkz_forage_keep,tkz_forage_heal)
+call GroupClear(tkz_forage_keep)
 set tkz_u=null
 endfunction
 function InitTrig_tkz_forage takes nothing returns nothing
@@ -18783,6 +15271,7 @@ set tkz_forage_meat=CreateGroup()
 set tkz_forage_tree=CreateGroup()
 set tkz_forage_keep=CreateGroup()
 set tkz_forage_tmp=CreateGroup()
+set tkz_forage_heal=CreateGroup()
 set tkz_forage_hash=InitHashtable()
 set tkz_forage_corpse_cond=Condition(function tkz_forage_corpse_filter)
 set tkz_forage_order=CreateTrigger()
@@ -18799,9 +15288,11 @@ call TriggerAddAction(tkz_forage_timer,function tkz_forage_tick)
 endfunction
 function InitTrig_EatMeat takes nothing returns nothing
 set gg_trg_EatMeat=CreateTrigger()
-call TriggerRegisterAnyUnitEventBJ(gg_trg_EatMeat,EVENT_PLAYER_UNIT_SPELL_FINISH)
+call TriggerRegisterAnyUnitEventBJ(gg_trg_EatMeat,EVENT_PLAYER_UNIT_SPELL_EFFECT)
 call TriggerAddCondition(gg_trg_EatMeat,Condition(function Trig_EatMeat_Conditions))
+call TriggerAddAction(gg_trg_EatMeat,function Trig_tkz_eat_consume_Actions)
 call TriggerAddAction(gg_trg_EatMeat,function Trig_EatMeat_Actions)
+call TriggerAddAction(gg_trg_EatMeat,function tkz_EatMeat_AutoKeeper)
 endfunction
 //======================================================
 //tkz food heal: meat/feed items now use a full-HP-safe base ability (AIps),
@@ -18843,63 +15334,68 @@ function InitTrig_tkz_foodheal takes nothing returns nothing
     set t=null
 endfunction
 function Trig_EatTree_Conditions takes nothing returns boolean
+local integer tkz_z15=GetSpellAbilityId()
 //修复:移除"只有恐龙玩家(8-11)才能触发进化"的限制
 //幸存者驯服/训练得到的恐龙吃树同样可以正常进化
+if(tkz_z15=='Aeat')or(tkz_z15=='A0DK')or(tkz_z15=='A0DM')or(tkz_z15=='A0DL')or(tkz_z15=='A0DP')then
+return true
+endif
 return false
 endfunction
 function tkz_EatTreeGrow takes unit tkz_u returns nothing
 local integer tkz_z15=GetUnitTypeId(tkz_u)
 //恐龙进化函数 (进化前的部队类型,机率,进化後的部队类型)[草食性]
 //白雪猫头鹰
-call tkz_Grow(tkz_u,'nsno',6,'n00O')
-call tkz_Grow(tkz_u,'n00O',12,'n00P')
+call tkz_Grow(tkz_u,'nsno',3,'n00O')
+call tkz_Grow(tkz_u,'n00O',6,'n00P')
 //长毛象
-call tkz_Grow(tkz_u,'n00S',12,'n00T')
-call tkz_Grow(tkz_u,'n00T',32,'n00U')
+call tkz_Grow(tkz_u,'n00S',6,'n00T')
+call tkz_Grow(tkz_u,'n00T',16,'n00U')
 //腕龙
-call tkz_Grow(tkz_u,'o04A',17,'o04B')
-call tkz_Grow(tkz_u,'o04B',24,'o04C')
-call tkz_Grow(tkz_u,'o04C',35,'o04E')
+call tkz_Grow(tkz_u,'o04A',9,'o04B')
+call tkz_Grow(tkz_u,'o04B',12,'o04C')
+call tkz_Grow(tkz_u,'o04C',18,'o04E')
 //训练过的三角龙
-call tkz_Grow(tkz_u,'oZZD',4,'o00E')
-call tkz_Grow(tkz_u,'o00E',7,'o01W')
-call tkz_Grow(tkz_u,'o01W',18,'oZZA')
-call tkz_Grow(tkz_u,'oZZA',22,'oZZB')
-call tkz_Grow(tkz_u,'oZZB',26,'oZZC')
+call tkz_Grow(tkz_u,'oZZD',2,'o00E')
+call tkz_Grow(tkz_u,'o00E',4,'o01W')
+call tkz_Grow(tkz_u,'o01W',9,'oZZA')
+call tkz_Grow(tkz_u,'oZZA',11,'oZZB')
+call tkz_Grow(tkz_u,'oZZB',13,'oZZC')
 //三角龙
-call tkz_Grow(tkz_u,'o027',5,'o00B')
-call tkz_Grow(tkz_u,'o00B',15,'o01Q')
-call tkz_Grow(tkz_u,'o01Q',18,'o026')
-if(GetRandomInt(1,20)==1)then
+call tkz_Grow(tkz_u,'o027',3,'o00B')
+call tkz_Grow(tkz_u,'o00B',8,'o01Q')
+call tkz_Grow(tkz_u,'o01Q',9,'o026')
+if(GetRandomInt(1,10)==1)then
 call tkz_Grow(tkz_u,'o026',1,'o02B')
-elseif(GetRandomInt(1,200)==1)then
+elseif(GetRandomInt(1,100)==1)then
 call tkz_Grow(tkz_u,'o026',1,'o036')
 endif
-call tkz_Grow(tkz_u,'o02B',26,'o02X')
+call tkz_Grow(tkz_u,'o02B',13,'o02X')
 //剑龙
-call tkz_Grow(tkz_u,'o02F',3,'o006')
-if(GetRandomInt(1,6)==1)then
+call tkz_Grow(tkz_u,'o02F',2,'o006')
+if(GetRandomInt(1,3)==1)then
 call tkz_Grow(tkz_u,'o006',1,'o02M')
-elseif(GetRandomInt(1,60)==1)then
+elseif(GetRandomInt(1,30)==1)then
 call tkz_Grow(tkz_u,'o006',1,'o03X')
 endif
-call tkz_Grow(tkz_u,'o02M',16,'o02N')
-call tkz_Grow(tkz_u,'o02N',21,'o02U')
-call tkz_Grow(tkz_u,'o02U',33,'o02W')
-call tkz_Grow(tkz_u,'o02W',33,'oJXX')
+call tkz_Grow(tkz_u,'o02M',8,'o02N')
+call tkz_Grow(tkz_u,'o02N',11,'o02U')
+call tkz_Grow(tkz_u,'o02U',17,'o02W')
+call tkz_Grow(tkz_u,'o02W',17,'oJXX')
 call tkz_Grow(tkz_u,'o03X',1,'oJXY')
-call tkz_Grow(tkz_u,'o02X',26,'oJXU')
+call tkz_Grow(tkz_u,'o02X',13,'oJXU')
 call tkz_Grow(tkz_u,'o036',1,'oJXV')
-call tkz_Grow(tkz_u,'oZZC',26,'oJY6')
-call tkz_Grow(tkz_u,'o04E',35,'oJY4')
-call tkz_Grow(tkz_u,'n00U',32,'oJXH')
-call tkz_Grow(tkz_u,'n00P',12,'oJXI')
+call tkz_Grow(tkz_u,'oZZC',13,'oJY6')
+call tkz_Grow(tkz_u,'o04E',18,'oJY4')
+call tkz_Grow(tkz_u,'n00U',16,'oJXH')
+call tkz_Grow(tkz_u,'n00P',6,'oJXI')
 endfunction
 function Trig_EatTree_Actions takes nothing returns nothing
 local unit tkz_unit=GetTriggerUnit()
 local integer tkz_z15=GetUnitTypeId(tkz_unit)
 local integer krm_z15=GetSpellAbilityId()
 local integer tkz_destructable_id=LoadInteger(tkz_Jurassic_Park,17,GetHandleId(tkz_unit))
+local boolean tkz_auto=IsUnitInGroup(tkz_unit,tkz_forage_tree)
 if(tkz_bug_tree==false)then
 if(LoadBoolean(tkz_Jurassic_Park,15,GetHandleId(tkz_unit))!=true)or(tkz_destructable_id==0)or(LoadBoolean(tkz_Jurassic_Park,16,tkz_destructable_id)!=true)then
 call DisplayTimedTextToPlayer(GetOwningPlayer(tkz_unit),0,0,10.,"此版本禁止卡树! 如想卡树请要求场主输入-bt")
@@ -18928,7 +15424,12 @@ call UnitUseItem(tkz_unit,GetItemOfTypeFromUnitBJ(tkz_unit,'I02J'))
 endif
 call TriggerSleepAction(0.00)
 call IssueTargetItemOrder(tkz_unit,"smart",GetLastRemovedItem())
+set tkz_grow_last=null
 call tkz_EatTreeGrow(tkz_unit)
+if(tkz_auto)and(tkz_grow_last!=null)and(GetUnitTypeId(tkz_grow_last)!=0)then
+call tkz_forage_add_tree(tkz_grow_last)
+set tkz_grow_last=null
+endif
 set tkz_unit=null
 endfunction
 function Trig_EatTree_Actions_debug_1 takes nothing returns nothing
@@ -34016,10 +30517,6 @@ return (GetSpellAbilityId()=='A000')and(udg_NetCoolDown[GetConvertedPlayerId(Get
 endfunction
 function Trig_NettedUnitUncatchable_Actions takes nothing returns nothing//网技触发-1
 local item tkz_item=GetItemOfTypeFromUnitBJ(GetTriggerUnit(),'I001')
-call SetItemCharges(tkz_item,GetItemCharges(tkz_item)-1)
-if(GetItemCharges(tkz_item)==0)then
-call RemoveItem(tkz_item)
-endif
 set tkz_item=null
 if(GetRandomInt(1,1000)<=5)then
 call MakeUnitRescuableToForceBJ(GetSpellTargetUnit(),true,GetForceOfPlayer(GetTriggerPlayer()))
@@ -34872,10 +31369,6 @@ call tkz_Capture_Dinosaurs_chances('nsno',100,100,100,100,100)//雪鹰(白雪猫
 call tkz_Capture_Dinosaurs_chances('necr',100,100,100,100,100)//兔子
 call tkz_Capture_Dinosaurs_chances('o043',100,100,100,100,100)//始祖鸟
 set tkz_item=GetItemOfTypeFromUnitBJ(GetTriggerUnit(),'I001')
-call SetItemCharges(tkz_item,GetItemCharges(tkz_item)-1)
-if(GetItemCharges(tkz_item)==0)then
-call RemoveItem(tkz_item)
-endif
 endif
 endfunction
 function InitTrig_tkz_catch_dinosaur takes nothing returns nothing
@@ -40776,7 +37269,6 @@ exitwhen tkz_z15/2==5
 endloop
 set tkz_effect=null
 call PauseUnit(tkz_unit[1],false)
-if(tkz_playerhavesave[tkz_Z75]==false)then
 call ShowUnit(tkz_000[tkz_Z75],true)
 call SetUnitInvulnerable(tkz_000[tkz_Z75],false)
 call SetUnitPosition(tkz_000[tkz_Z75],GetUnitX(tkz_unit[2]),GetUnitY(tkz_unit[2]))
@@ -40786,13 +37278,8 @@ call SetUnitMoveSpeed(tkz_000[tkz_Z75],205)
 set tkz_effect=AddSpecialEffect("Abilities\\Spells\\Human\\Resurrect\\ResurrectTarget.mdl",GetUnitX(tkz_000[tkz_Z75]),GetUnitY(tkz_000[tkz_Z75]))
 call DestroyEffect(tkz_effect)
 set tkz_effect=null
-call SetUnitState(tkz_unit[1],UNIT_STATE_LIFE,GetUnitState(tkz_unit[1],UNIT_STATE_LIFE)-150)
 set tkz_playerhavesave[tkz_Z75]=true
 set udg_IsAlive[tkz_Z75+1]=0
-else
-call SetUnitState(tkz_unit[1],UNIT_STATE_LIFE,GetUnitState(tkz_unit[1],UNIT_STATE_LIFE)-150)
-call DisplayTimedTextToPlayer(GetLocalPlayer(),0,0,Tka_Z1,"由於 "+tkz_Player_color[tkz_Z75]+GetPlayerName(GetOwningPlayer(tkz_unit[2]))+" |r的灵魂过於虚弱，还魂法术施放期间灰飞烟灭了！")
-endif
 call KillUnit(tkz_unit[2])
 elseif(tkz_z15=='AZZW')and(tkz_Z75!='e00H')then
 call DisplayTimedTextToPlayer(GetTriggerPlayer(),0,0,Tka_Z1,"此部队并非玩家的亡魂！")
@@ -45571,6 +42058,12 @@ return false
 endif
 return true
 endfunction
+function Trig_SurvivorKills_Func019Func004C takes nothing returns boolean
+if(not(GetRandomInt(1,140)==1))then
+return false
+endif
+return true
+endfunction
 function Trig_SurvivorKills_Func019C takes nothing returns boolean
 if(not Trig_SurvivorKills_Func019Func001C())then
 return false
@@ -45783,6 +42276,9 @@ call tkz_CreateItemLoc('I08H',GetUnitLoc(GetDyingUnit()))
 endif
 if(Trig_SurvivorKills_Func019Func003C())then
 call tkz_CreateItemLoc('I08G',GetUnitLoc(GetDyingUnit()))
+endif
+if(Trig_SurvivorKills_Func019Func004C())then
+call tkz_CreateItemLoc('I08S',GetUnitLoc(GetDyingUnit()))
 endif
 endif
 if(Trig_SurvivorKills_Func020C())then
@@ -52860,6 +49356,7 @@ call UnitRemoveAbilityBJ('A01X',tkz_000[tkz_z15])
 call UnitAddAbilityBJ('A01Y',tkz_000[tkz_z15])
 call UnitMakeAbilityPermanent(tkz_000[tkz_z15],true,'A01Y')
 endif
+call JPX_SyncGeneAbilities(GetTriggerPlayer(),tkz_Z75-1)
 endfunction
 function InitTrig_SurvivorGeneResearch takes nothing returns nothing
 set gg_trg_SurvivorGeneResearch=CreateTrigger()
@@ -58246,6 +54743,51 @@ set udg_Hunt_Unit[udg_a]='o01Y'
 set udg_QM[udg_a]=50
 set udg_QPP[udg_a]=4
 endif
+if(GetItemTypeId(GetManipulatedItem())=='I09D')then
+set udg_Hunt_Unit[udg_a]='o02R'
+set udg_QM[udg_a]=250
+set udg_QPP[udg_a]=50
+endif
+if(GetItemTypeId(GetManipulatedItem())=='I09E')then
+set udg_Hunt_Unit[udg_a]='o040'
+set udg_QM[udg_a]=120
+set udg_QPP[udg_a]=12
+endif
+if(GetItemTypeId(GetManipulatedItem())=='I09F')then
+set udg_Hunt_Unit[udg_a]='o045'
+set udg_QM[udg_a]=60
+set udg_QPP[udg_a]=6
+endif
+if(GetItemTypeId(GetManipulatedItem())=='I09G')then
+set udg_Hunt_Unit[udg_a]='u045'
+set udg_QM[udg_a]=60
+set udg_QPP[udg_a]=6
+endif
+if(GetItemTypeId(GetManipulatedItem())=='I09H')then
+set udg_Hunt_Unit[udg_a]='oJX6'
+set udg_QM[udg_a]=50
+set udg_QPP[udg_a]=5
+endif
+if(GetItemTypeId(GetManipulatedItem())=='I09I')then
+set udg_Hunt_Unit[udg_a]='o02A'
+set udg_QM[udg_a]=80
+set udg_QPP[udg_a]=8
+endif
+if(GetItemTypeId(GetManipulatedItem())=='I09J')then
+set udg_Hunt_Unit[udg_a]='o03V'
+set udg_QM[udg_a]=40
+set udg_QPP[udg_a]=4
+endif
+if(GetItemTypeId(GetManipulatedItem())=='I09K')then
+set udg_Hunt_Unit[udg_a]='o02Y'
+set udg_QM[udg_a]=80
+set udg_QPP[udg_a]=8
+endif
+if(GetItemTypeId(GetManipulatedItem())=='I09L')then
+set udg_Hunt_Unit[udg_a]='o047'
+set udg_QM[udg_a]=30
+set udg_QPP[udg_a]=3
+endif
 call tkz_CreateNUnitsAtLoc(1,udg_Hunt_Unit[udg_a],Player(PLAYER_NEUTRAL_PASSIVE),GetRectCenter(gg_rct_FarAway),bj_UNIT_FACING)
 call ShowUnitHide(GetLastCreatedUnit())
 call MultiboardSetItemValueBJ(tkz_JurassicPark_mb,6,(GetConvertedPlayerId(GetTriggerPlayer())+1),GetUnitName(GetLastCreatedUnit()))
@@ -58328,6 +54870,15 @@ set udg_Q_Item[63]='I07C'
 set udg_Q_Item[66]='I08E'
 set udg_Q_Item[67]='I09B'
 set udg_Q_Item[68]='I09B'
+set udg_Q_Item[69]='I09D'
+set udg_Q_Item[70]='I09E'
+set udg_Q_Item[71]='I09F'
+set udg_Q_Item[72]='I09G'
+set udg_Q_Item[73]='I09H'
+set udg_Q_Item[74]='I09I'
+set udg_Q_Item[75]='I09J'
+set udg_Q_Item[76]='I09K'
+set udg_Q_Item[77]='I09L'
 endfunction
 function InitTrig_S57 takes nothing returns nothing
 set gg_trg_S57=CreateTrigger()
@@ -58414,6 +54965,24 @@ elseif(tkz_i=='I08I')then
 return 'o046'
 elseif(tkz_i=='I09B')then
 return 'o01G'
+elseif(tkz_i=='I09D')then
+return 'o02R'
+elseif(tkz_i=='I09E')then
+return 'o040'
+elseif(tkz_i=='I09F')then
+return 'o045'
+elseif(tkz_i=='I09G')then
+return 'u045'
+elseif(tkz_i=='I09H')then
+return 'oJX6'
+elseif(tkz_i=='I09I')then
+return 'o02A'
+elseif(tkz_i=='I09J')then
+return 'o03V'
+elseif(tkz_i=='I09K')then
+return 'o02Y'
+elseif(tkz_i=='I09L')then
+return 'o047'
 endif
 return 0
 endfunction
@@ -58499,8 +55068,753 @@ elseif(tkz_i=='I08I')then
 return 3002
 elseif(tkz_i=='I09B')then
 return 10033
+elseif(tkz_i=='I09D')then
+return 25050
+elseif(tkz_i=='I09E')then
+return 12012
+elseif(tkz_i=='I09F')then
+return 6006
+elseif(tkz_i=='I09G')then
+return 6006
+elseif(tkz_i=='I09H')then
+return 5005
+elseif(tkz_i=='I09I')then
+return 8008
+elseif(tkz_i=='I09J')then
+return 4004
+elseif(tkz_i=='I09K')then
+return 8008
+elseif(tkz_i=='I09L')then
+return 3003
 endif
 return 0
+endfunction
+//function: 悬赏高级化初始化：填40种悬赏物品表并预计算目标怪/奖励，启动1秒周期扫描（位置须在tkz_hunt_unit_of_item/reward_of_item之后）
+//input: 无
+//output: 无
+//need: JPX_HuntItem, JPX_HuntUnit, JPX_HuntRwd, tkz_hunt_unit_of_item, tkz_hunt_reward_of_item
+//==== 职业加强系统 Batch D ====
+function JPX_DRegisterTarget takes unit u returns nothing
+local integer id=GetHandleId(u)
+if LoadInteger(tkz_jpx_hash,3,id)!=1 then
+call SaveInteger(tkz_jpx_hash,3,id,1)
+call TriggerRegisterUnitEvent(tkz_jpx_trg_damage,u,EVENT_UNIT_DAMAGED)
+endif
+endfunction
+
+function JPX_DOnAttack takes nothing returns nothing
+local unit a=GetAttacker()
+local unit t=GetTriggerUnit()
+local integer pid
+if(a==null)or(t==null)then
+set a=null
+set t=null
+return
+endif
+set pid=GetPlayerId(GetOwningPlayer(a))
+if(GetUnitAbilityLevel(a,'ACtn')>0)or(GetUnitAbilityLevel(a,'ACvs')>0)or(tkz_acc_zombie[pid])then
+call JPX_DRegisterTarget(t)
+endif
+set a=null
+set t=null
+endfunction
+
+function JPX_DOnDamaged takes nothing returns nothing
+local unit t=GetTriggerUnit()
+local unit a=GetEventDamageSource()
+local integer tid
+local integer aid
+local integer pid
+local integer pid2
+local integer st
+local real now
+local real dmg
+local real heal
+if(t==null)or(a==null)then
+set t=null
+set a=null
+return
+endif
+set dmg=GetEventDamage()
+if(dmg<=0.0)then
+set t=null
+set a=null
+return
+endif
+set tid=GetHandleId(t)
+if LoadInteger(tkz_jpx_hash,10,tid)==1 then
+set t=null
+set a=null
+return
+endif
+set aid=GetHandleId(a)
+set pid=GetPlayerId(GetOwningPlayer(a))
+set now=TimerGetElapsed(krm_gametimer)
+//触手魔人：吸血10%并减速目标
+if GetUnitAbilityLevel(a,'ACtn')>0 then
+if(GetUnitState(a,UNIT_STATE_LIFE)>0.0)then
+set heal=dmg*0.1
+call SetUnitState(a,UNIT_STATE_LIFE,RMinBJ(GetUnitState(a,UNIT_STATE_MAX_LIFE),GetUnitState(a,UNIT_STATE_LIFE)+heal))
+endif
+if(GetUnitAbilityLevel(t,'A0J3')==0)then
+call UnitAddAbility(t,'A0J3')
+endif
+call SaveReal(tkz_jpx_hash,30,tid,now+2.0)
+if tkz_jpx_group!=null then
+call GroupAddUnit(tkz_jpx_group,t)
+endif
+endif
+//涂毒猎人：叠毒3层爆炸
+if GetUnitAbilityLevel(a,'ACvs')>0 then
+if(LoadReal(tkz_jpx_hash,6,tid)<now)then
+call SaveInteger(tkz_jpx_hash,5,tid,0)
+endif
+set st=LoadInteger(tkz_jpx_hash,5,tid)+1
+call SaveInteger(tkz_jpx_hash,5,tid,st)
+call SaveReal(tkz_jpx_hash,6,tid,now+8.0)
+if(st>=3)then
+call SaveInteger(tkz_jpx_hash,5,tid,0)
+call SaveInteger(tkz_jpx_hash,10,tid,1)
+call UnitDamageTarget(a,t,dmg*2.0,true,false,ATTACK_TYPE_NORMAL,DAMAGE_TYPE_UNKNOWN,WEAPON_TYPE_WHOKNOWS)
+call SaveInteger(tkz_jpx_hash,10,tid,0)
+call DestroyEffect(AddSpecialEffectTarget("Abilities\\Weapons\\PoisonSting\\PoisonStingTarget.mdl",t,"chest"))
+endif
+endif
+//寄生虫：额外50%伤害
+if GetUnitAbilityLevel(a,'A0J8')>0 then
+call SaveInteger(tkz_jpx_hash,10,tid,1)
+call UnitDamageTarget(a,t,dmg*0.5,true,false,ATTACK_TYPE_NORMAL,DAMAGE_TYPE_UNKNOWN,WEAPON_TYPE_WHOKNOWS)
+call SaveInteger(tkz_jpx_hash,10,tid,0)
+endif
+//白昼虚弱：造成伤害-25%（回补目标）
+if GetUnitAbilityLevel(a,'A0J4')>0 then
+if(GetUnitState(t,UNIT_STATE_LIFE)>0.0)then
+call SetUnitState(t,UNIT_STATE_LIFE,RMinBJ(GetUnitState(t,UNIT_STATE_MAX_LIFE),GetUnitState(t,UNIT_STATE_LIFE)+dmg*0.25))
+endif
+endif
+//丧尸：破甲叠加
+if(tkz_acc_zombie[pid])and(pid<7)then
+set st=LoadInteger(tkz_jpx_hash,1,tid)
+if(st<100)then
+set st=st+1
+call SaveInteger(tkz_jpx_hash,1,tid,st)
+call SaveReal(tkz_jpx_hash,2,tid,now+40.0)
+if(GetUnitAbilityLevel(t,'A0J2')==0)then
+call UnitAddAbility(t,'A0J2')
+endif
+call SetUnitAbilityLevel(t,'A0J2',st)
+if tkz_jpx_group!=null then
+call GroupAddUnit(tkz_jpx_group,t)
+endif
+endif
+call SaveReal(tkz_jpx_hash,31,pid,now)
+endif
+//丧尸自身受击也重置脱战计时
+set pid2=GetPlayerId(GetOwningPlayer(t))
+if(tkz_acc_zombie[pid2])and(pid2<7)then
+call SaveReal(tkz_jpx_hash,31,pid2,now)
+endif
+set t=null
+set a=null
+endfunction
+
+function JPX_DOnCast takes nothing returns nothing
+local integer sid=GetSpellAbilityId()
+local unit u=GetTriggerUnit()
+local unit tg=GetSpellTargetUnit()
+local integer lv
+if(u==null)then
+set u=null
+set tg=null
+return
+endif
+//食人族吞尸：攻击叠加
+if((sid=='A008')or(sid=='ACcn'))then
+if(GetUnitAbilityLevel(u,'A0J0')>0)then
+set lv=GetUnitAbilityLevel(u,'A0J0')
+if(lv<100)then
+call SetUnitAbilityLevel(u,'A0J0',lv+1)
+endif
+endif
+endif
+//饥荒吃树：护甲叠加
+if((sid=='Aeat')or(sid=='A0DK')or(sid=='A0DM')or(sid=='A0DL')or(sid=='A0DP'))then
+if(GetUnitAbilityLevel(u,'A0J1')>0)then
+set lv=GetUnitAbilityLevel(u,'A0J1')
+if(lv<100)then
+call SetUnitAbilityLevel(u,'A0J1',lv+1)
+endif
+endif
+endif
+//吸魂：登记15秒死亡窗口
+if(sid=='A0DN')and(tg!=null)then
+call SaveReal(tkz_jpx_hash,4,GetHandleId(tg),TimerGetElapsed(krm_gametimer)+15.0)
+endif
+//虚无修行者：放逐即秒杀（非英雄非建筑）
+if(sid=='A07E')and(tg!=null)then
+if(IsUnitEnemy(tg,GetOwningPlayer(u)))and(IsUnitType(tg,UNIT_TYPE_HERO)==false)and(IsUnitType(tg,UNIT_TYPE_STRUCTURE)==false)and(GetUnitState(tg,UNIT_STATE_LIFE)>0.0)then
+call KillUnit(tg)
+endif
+endif
+set u=null
+set tg=null
+endfunction
+
+function JPX_DOnDeath takes nothing returns nothing
+local unit d=GetTriggerUnit()
+local unit k=GetKillingUnit()
+local integer id
+local real now
+local integer pid
+if(d==null)then
+set d=null
+set k=null
+return
+endif
+set id=GetHandleId(d)
+set now=TimerGetElapsed(krm_gametimer)
+//吸魂窗口
+if(LoadReal(tkz_jpx_hash,4,id)>now)then
+if(k!=null)and(GetUnitAbilityLevel(k,'A0J0')>0)then
+if(GetUnitAbilityLevel(k,'A0J0')<100)then
+call SetUnitAbilityLevel(k,'A0J0',GetUnitAbilityLevel(k,'A0J0')+1)
+endif
+endif
+call SaveReal(tkz_jpx_hash,4,id,0.0)
+endif
+//黑暗怪物夜间击杀回血5%
+if(k!=null)then
+set pid=GetPlayerId(GetOwningPlayer(k))
+if(pid<7)and(IsPlayerInForce(GetOwningPlayer(k),tkz_Nocturnal_creatures_force))then
+if(GetTimeOfDay()>=18)or(GetTimeOfDay()<6)then
+call SetUnitState(k,UNIT_STATE_LIFE,RMinBJ(GetUnitState(k,UNIT_STATE_MAX_LIFE),GetUnitState(k,UNIT_STATE_LIFE)+GetUnitState(k,UNIT_STATE_MAX_LIFE)*0.05))
+endif
+endif
+endif
+set d=null
+set k=null
+endfunction
+
+function JPX_BuildGold takes integer id returns real
+if(id=='hZZX')then
+return 325.0
+elseif(id=='hZZY')then
+return 375.0
+elseif(id=='hZZW')then
+return 273.0
+elseif(id=='h02K')then
+return 8.0
+elseif(id=='h02R')then
+return 20.0
+elseif(id=='h03L')then
+return 38.0
+elseif(id=='h018')then
+return 55.0
+elseif(id=='h019')then
+return 75.0
+elseif(id=='h031')then
+return 125.0
+elseif(id=='h01G')then
+return 50.0
+elseif(id=='h01O')then
+return 75.0
+elseif(id=='h01T')then
+return 175.0
+elseif(id=='h03E')then
+return 35.0
+elseif(id=='h00I')then
+return 28.0
+elseif(id=='h017')then
+return 40.0
+elseif(id=='h03B')then
+return 28.0
+elseif(id=='h01Y')then
+return 61.0
+elseif(id=='h042')then
+return 96.0
+elseif(id=='h03K')then
+return 123.0
+elseif(id=='hatw')then
+return 48.0
+elseif(id=='h00M')then
+return 35.0
+elseif(id=='h03U')then
+return 63.0
+elseif(id=='h047')then
+return 30.0
+elseif(id=='h03F')then
+return 18.0
+endif
+return 0.0
+endfunction
+
+function JPX_BuildWood takes integer id returns real
+if(id=='hZZX')then
+return 375.0
+elseif(id=='hZZY')then
+return 325.0
+elseif(id=='hZZW')then
+return 273.0
+elseif(id=='h005')then
+return 18.0
+elseif(id=='h03D')then
+return 18.0
+elseif(id=='h02K')then
+return 28.0
+elseif(id=='h02R')then
+return 42.0
+elseif(id=='h03L')then
+return 60.0
+elseif(id=='h018')then
+return 55.0
+elseif(id=='h019')then
+return 75.0
+elseif(id=='h031')then
+return 175.0
+elseif(id=='h01G')then
+return 50.0
+elseif(id=='h01O')then
+return 75.0
+elseif(id=='h01T')then
+return 125.0
+elseif(id=='h03E')then
+return 35.0
+elseif(id=='h00I')then
+return 28.0
+elseif(id=='h017')then
+return 40.0
+elseif(id=='h03B')then
+return 28.0
+elseif(id=='h01Y')then
+return 61.0
+elseif(id=='h042')then
+return 96.0
+elseif(id=='h03K')then
+return 123.0
+elseif(id=='hatw')then
+return 48.0
+elseif(id=='h00M')then
+return 35.0
+elseif(id=='h03U')then
+return 63.0
+elseif(id=='h047')then
+return 50.0
+elseif(id=='h03F')then
+return 18.0
+endif
+return 0.0
+endfunction
+
+function JPX_DOnBuild takes nothing returns nothing
+local unit u=GetTriggerUnit()
+local integer pid
+local integer id
+local real g
+local real w
+if(u==null)then
+return
+endif
+set pid=GetPlayerId(GetOwningPlayer(u))
+if(tkz_jpx_builder[pid])then
+set id=GetUnitTypeId(u)
+set g=JPX_BuildGold(id)*0.1
+set w=JPX_BuildWood(id)*0.1
+if(g>=1.0)then
+call AdjustPlayerStateBJ(R2I(g),GetOwningPlayer(u),PLAYER_STATE_RESOURCE_GOLD)
+endif
+if(w>=1.0)then
+call AdjustPlayerStateBJ(R2I(w),GetOwningPlayer(u),PLAYER_STATE_RESOURCE_LUMBER)
+endif
+call UnitAddAbility(u,'A0JG')
+call UnitMakeAbilityPermanent(u,true,'A0JG')
+endif
+set u=null
+endfunction
+
+function JPX_DOnItemUse takes nothing returns nothing
+local item it=GetManipulatedItem()
+local unit u=GetTriggerUnit()
+local item ni
+local integer ch
+if(it==null)then
+set u=null
+return
+endif
+if(GetItemTypeId(it)=='I0J9')then
+set ch=GetItemCharges(it)
+if(ch>0)then
+if(ch>99)then
+set ch=99
+endif
+call RemoveItem(it)
+set ni=UnitAddItemById(u,'I066')
+if(ni!=null)then
+call SetItemCharges(ni,ch)
+endif
+set ni=null
+endif
+endif
+set it=null
+set u=null
+endfunction
+
+function JPX_DTickUnits takes nothing returns nothing
+local unit u
+local integer id
+local real now
+local boolean keep
+set now=TimerGetElapsed(krm_gametimer)
+call GroupClear(tkz_jpx_keep)
+loop
+set u=FirstOfGroup(tkz_jpx_group)
+exitwhen(u==null)
+call GroupRemoveUnit(tkz_jpx_group,u)
+set id=GetHandleId(u)
+set keep=false
+if(LoadReal(tkz_jpx_hash,30,id)>0.0)then
+if(now>=LoadReal(tkz_jpx_hash,30,id))then
+call UnitRemoveAbility(u,'A0J3')
+call SaveReal(tkz_jpx_hash,30,id,0.0)
+else
+set keep=true
+endif
+endif
+if(LoadInteger(tkz_jpx_hash,1,id)>0)then
+if(now>=LoadReal(tkz_jpx_hash,2,id))then
+call SaveInteger(tkz_jpx_hash,1,id,0)
+call UnitRemoveAbility(u,'A0J2')
+else
+set keep=true
+endif
+endif
+if keep then
+call GroupAddUnit(tkz_jpx_keep,u)
+endif
+set u=null
+endloop
+loop
+set u=FirstOfGroup(tkz_jpx_keep)
+exitwhen(u==null)
+call GroupRemoveUnit(tkz_jpx_keep,u)
+call GroupAddUnit(tkz_jpx_group,u)
+set u=null
+endloop
+endfunction
+
+function JPX_DMoon takes integer pid returns nothing
+local unit u
+local boolean night
+local integer st
+set u=tkz_000[pid]
+if(u==null)then
+return
+endif
+if(GetUnitState(u,UNIT_STATE_LIFE)<=0.0)then
+set u=null
+return
+endif
+if(GetTimeOfDay()>=18)or(GetTimeOfDay()<6)then
+set night=true
+else
+set night=false
+endif
+set st=LoadInteger(tkz_jpx_hash,20,pid)
+if night then
+if(st!=1)then
+call SaveInteger(tkz_jpx_hash,20,pid,1)
+call UnitAddAbility(u,'A0J9')
+call UnitAddAbility(u,'A0JA')
+call UnitAddAbility(u,'A0JB')
+endif
+else
+if(st!=0)then
+call SaveInteger(tkz_jpx_hash,20,pid,0)
+call UnitRemoveAbility(u,'A0J9')
+call UnitRemoveAbility(u,'A0JA')
+call UnitRemoveAbility(u,'A0JB')
+endif
+endif
+set u=null
+endfunction
+
+function JPX_DBible takes integer pid returns nothing
+local unit u
+local integer i
+local boolean hb
+local group g
+local unit t
+local real dx
+local real dy
+local real mx
+set u=tkz_000[pid]
+if(u==null)then
+return
+endif
+set i=0
+set hb=false
+loop
+exitwhen(i>5)
+if(GetItemTypeId(UnitItemInSlot(u,i))=='I03C')then
+set hb=true
+endif
+set i=i+1
+endloop
+if(hb==false)then
+set u=null
+return
+endif
+set g=CreateGroup()
+call GroupEnumUnitsOfPlayer(g,Player(pid),null)
+loop
+set t=FirstOfGroup(g)
+exitwhen(t==null)
+call GroupRemoveUnit(g,t)
+if(GetUnitState(t,UNIT_STATE_LIFE)>0.0)then
+set dx=GetUnitX(t)-GetUnitX(u)
+set dy=GetUnitY(t)-GetUnitY(u)
+if(dx*dx+dy*dy<=1440000.0)then
+set mx=GetUnitState(t,UNIT_STATE_MAX_LIFE)
+call SetUnitState(t,UNIT_STATE_LIFE,RMinBJ(mx,GetUnitState(t,UNIT_STATE_LIFE)+mx*0.01))
+endif
+endif
+set t=null
+endloop
+call DestroyGroup(g)
+set g=null
+set u=null
+endfunction
+
+function JPX_DSheep takes integer pid returns nothing
+local group g
+local unit t
+local integer n
+set g=CreateGroup()
+set n=0
+call GroupEnumUnitsOfPlayer(g,Player(pid),null)
+loop
+set t=FirstOfGroup(g)
+exitwhen(t==null)
+call GroupRemoveUnit(g,t)
+if(GetUnitTypeId(t)=='n00K')then
+set n=n+1
+endif
+set t=null
+endloop
+call DestroyGroup(g)
+set g=null
+if(n>0)then
+call AdjustPlayerStateBJ(n,Player(pid),PLAYER_STATE_RESOURCE_GOLD)
+endif
+endfunction
+
+function JPX_DCook takes integer pid returns nothing
+local group g
+local unit t
+local item it
+local integer i
+local integer ch
+set g=CreateGroup()
+call GroupEnumUnitsOfPlayer(g,Player(pid),null)
+loop
+set t=FirstOfGroup(g)
+exitwhen(t==null)
+call GroupRemoveUnit(g,t)
+set i=0
+loop
+exitwhen(i>5)
+set it=UnitItemInSlot(t,i)
+if(it!=null)then
+if(GetItemTypeId(it)=='I0J9')then
+set ch=GetItemCharges(it)
+if(ch<99)then
+call SetItemCharges(it,ch+1)
+endif
+endif
+set it=null
+endif
+set i=i+1
+endloop
+set t=null
+endloop
+call DestroyGroup(g)
+set g=null
+endfunction
+
+function JPX_DRepair takes integer pid returns nothing
+local group g
+local unit t
+local integer n
+set g=CreateGroup()
+set n=0
+call GroupEnumUnitsOfPlayer(g,Player(pid),null)
+loop
+set t=FirstOfGroup(g)
+exitwhen(t==null)
+call GroupRemoveUnit(g,t)
+if((GetUnitCurrentOrder(t)==852665)or(GetUnitCurrentOrder(t)==852025)or(GetUnitCurrentOrder(t)==852666)or(GetUnitCurrentOrder(t)==852667))then
+set n=n+1
+endif
+set t=null
+endloop
+call DestroyGroup(g)
+set g=null
+if(n>5)then
+set n=5
+endif
+if(n>0)then
+call AdjustPlayerStateBJ(n*3,Player(pid),PLAYER_STATE_RESOURCE_GOLD)
+call AdjustPlayerStateBJ(n*3,Player(pid),PLAYER_STATE_RESOURCE_LUMBER)
+endif
+endfunction
+
+function JPX_DZombieRegen takes integer pid,real now returns nothing
+local group g
+local unit t
+local real mx
+if(now-LoadReal(tkz_jpx_hash,31,pid)<5.0)then
+return
+endif
+set g=CreateGroup()
+call GroupEnumUnitsOfPlayer(g,Player(pid),null)
+loop
+set t=FirstOfGroup(g)
+exitwhen(t==null)
+call GroupRemoveUnit(g,t)
+if(GetUnitState(t,UNIT_STATE_LIFE)>0.0)then
+set mx=GetUnitState(t,UNIT_STATE_MAX_LIFE)
+call SetUnitState(t,UNIT_STATE_LIFE,RMinBJ(mx,GetUnitState(t,UNIT_STATE_LIFE)+mx*0.02))
+endif
+set t=null
+endloop
+call DestroyGroup(g)
+set g=null
+endfunction
+
+function JPX_DTick takes nothing returns nothing
+local integer i
+local real now
+if(tkz_jpx_group==null)then
+return
+endif
+set now=TimerGetElapsed(krm_gametimer)
+call JPX_DTickUnits()
+set i=0
+loop
+exitwhen(i>6)
+if tkz_jpx_moon[i] then
+call JPX_DMoon(i)
+endif
+if tkz_acc_zombie[i] then
+call JPX_DZombieRegen(i,now)
+endif
+call JPX_DBible(i)
+call JPX_DSheep(i)
+if tkz_jpx_repair[i] then
+call JPX_DRepair(i)
+endif
+set i=i+1
+endloop
+set tkz_jpx_cookcnt=tkz_jpx_cookcnt+1
+if(tkz_jpx_cookcnt>=30)then
+set tkz_jpx_cookcnt=0
+set i=0
+loop
+exitwhen(i>6)
+call JPX_DCook(i)
+set i=i+1
+endloop
+endif
+endfunction
+
+function JPX_DInit takes nothing returns nothing
+if(tkz_jpx_inited)then
+return
+endif
+set tkz_jpx_inited=true
+set tkz_jpx_hash=InitHashtable()
+set tkz_jpx_group=CreateGroup()
+set tkz_jpx_keep=CreateGroup()
+set tkz_jpx_trg_damage=CreateTrigger()
+call TriggerAddAction(tkz_jpx_trg_damage,function JPX_DOnDamaged)
+set tkz_jpx_trg_attack=CreateTrigger()
+call TriggerRegisterAnyUnitEventBJ(tkz_jpx_trg_attack,EVENT_PLAYER_UNIT_ATTACKED)
+call TriggerAddAction(tkz_jpx_trg_attack,function JPX_DOnAttack)
+set tkz_jpx_trg_death=CreateTrigger()
+call TriggerRegisterAnyUnitEventBJ(tkz_jpx_trg_death,EVENT_PLAYER_UNIT_DEATH)
+call TriggerAddAction(tkz_jpx_trg_death,function JPX_DOnDeath)
+set tkz_jpx_trg_cast=CreateTrigger()
+call TriggerRegisterAnyUnitEventBJ(tkz_jpx_trg_cast,EVENT_PLAYER_UNIT_SPELL_EFFECT)
+call TriggerAddAction(tkz_jpx_trg_cast,function JPX_DOnCast)
+set tkz_jpx_trg_build=CreateTrigger()
+call TriggerRegisterAnyUnitEventBJ(tkz_jpx_trg_build,EVENT_PLAYER_UNIT_CONSTRUCT_FINISH)
+call TriggerAddAction(tkz_jpx_trg_build,function JPX_DOnBuild)
+set tkz_jpx_trg_itemuse=CreateTrigger()
+call TriggerRegisterAnyUnitEventBJ(tkz_jpx_trg_itemuse,EVENT_PLAYER_UNIT_USE_ITEM)
+call TriggerAddAction(tkz_jpx_trg_itemuse,function JPX_DOnItemUse)
+set tkz_jpx_timer=CreateTimer()
+call TimerStart(tkz_jpx_timer,1.0,true,function JPX_DTick)
+endfunction
+
+function JPX_HuntInit takes nothing returns nothing
+local integer idx=0
+local timer t=CreateTimer()
+set JPX_HuntItem[0]='I06S'
+set JPX_HuntItem[1]='I06T'
+set JPX_HuntItem[2]='I06U'
+set JPX_HuntItem[3]='I06V'
+set JPX_HuntItem[4]='I06W'
+set JPX_HuntItem[5]='I06X'
+set JPX_HuntItem[6]='I06Y'
+set JPX_HuntItem[7]='I06Z'
+set JPX_HuntItem[8]='I070'
+set JPX_HuntItem[9]='I071'
+set JPX_HuntItem[10]='I072'
+set JPX_HuntItem[11]='I073'
+set JPX_HuntItem[12]='I074'
+set JPX_HuntItem[13]='I075'
+set JPX_HuntItem[14]='I076'
+set JPX_HuntItem[15]='I077'
+set JPX_HuntItem[16]='I078'
+set JPX_HuntItem[17]='I079'
+set JPX_HuntItem[18]='I07A'
+set JPX_HuntItem[19]='I07B'
+set JPX_HuntItem[20]='I07C'
+set JPX_HuntItem[21]='I07D'
+set JPX_HuntItem[22]='I07E'
+set JPX_HuntItem[23]='I07F'
+set JPX_HuntItem[24]='I07G'
+set JPX_HuntItem[25]='I07H'
+set JPX_HuntItem[26]='I07I'
+set JPX_HuntItem[27]='I07K'
+set JPX_HuntItem[28]='I07L'
+set JPX_HuntItem[29]='I07M'
+set JPX_HuntItem[30]='I07N'
+set JPX_HuntItem[31]='I07O'
+set JPX_HuntItem[32]='I07P'
+set JPX_HuntItem[33]='I07Q'
+set JPX_HuntItem[34]='I07R'
+set JPX_HuntItem[35]='I07S'
+set JPX_HuntItem[36]='I081'
+set JPX_HuntItem[37]='I08E'
+set JPX_HuntItem[38]='I08I'
+set JPX_HuntItem[39]='I09B'
+set JPX_HuntItem[40]='I09D'
+set JPX_HuntItem[41]='I09E'
+set JPX_HuntItem[42]='I09F'
+set JPX_HuntItem[43]='I09G'
+set JPX_HuntItem[44]='I09H'
+set JPX_HuntItem[45]='I09I'
+set JPX_HuntItem[46]='I09J'
+set JPX_HuntItem[47]='I09K'
+set JPX_HuntItem[48]='I09L'
+loop
+exitwhen idx>=49
+set JPX_HuntUnit[idx]=tkz_hunt_unit_of_item(JPX_HuntItem[idx])
+set JPX_HuntRwd[idx]=tkz_hunt_reward_of_item(JPX_HuntItem[idx])
+set idx=idx+1
+endloop
+call TimerStart(t,1.00,true,function JPX_HuntScan)
+set t=null
 endfunction
 
 function tkz_bounty_gain_tag takes player tkz_p,integer tkz_gold,integer tkz_pp returns nothing
@@ -58541,6 +55855,7 @@ local integer tkz_eb_r
 local integer tkz_eb_gold
 local integer tkz_eb_pp
 local integer tkz_eb_i
+local integer tkz_eb_idx
 local group tkz_eb_g
 local unit tkz_eb_s
 local item tkz_eb_it
@@ -58557,6 +55872,21 @@ return
 endif
 set tkz_eb_tid=GetUnitTypeId(tkz_eb_t)
 if(tkz_eb_tid==0)then
+return
+endif
+call JPX_HuntScanPlayer(tkz_eb_pid-1)
+set tkz_eb_idx=JPX_HuntIdxOfUnit(tkz_eb_tid)
+if(tkz_eb_idx>=0 and JPX_HuntPerm[(tkz_eb_pid-1)*49+tkz_eb_idx])then
+set tkz_eb_r=JPX_HuntRwd[tkz_eb_idx]
+set tkz_eb_gold=tkz_eb_r/100
+set tkz_eb_pp=tkz_eb_r-((tkz_eb_r/100)*100)
+call AdjustPlayerStateBJ(tkz_eb_gold,tkz_eb_p,PLAYER_STATE_RESOURCE_GOLD)
+set udg_QPP_AllPlayer[tkz_eb_pid]=udg_QPP_AllPlayer[tkz_eb_pid]+tkz_eb_pp
+call MultiboardSetItemValueBJ(tkz_JurassicPark_mb,3,(tkz_eb_pid+1),I2S(udg_QPP_AllPlayer[tkz_eb_pid]))
+call tkz_bounty_gain_tag(tkz_eb_p,tkz_eb_gold,tkz_eb_pp)
+set tkz_eb_k=null
+set tkz_eb_t=null
+set tkz_eb_p=null
 return
 endif
 set tkz_eb_it=null
@@ -59231,8 +56561,8 @@ call UnitAddItemByIdSwapped(udg_Q_Item[GetRandomInt(1,29)],GetTriggerUnit())
 call UnitAddItemByIdSwapped(udg_Q_Item[GetRandomInt(1,29)],GetTriggerUnit())
 call UnitAddItemByIdSwapped(udg_Q_Item[GetRandomInt(21,45)],GetTriggerUnit())
 call UnitAddItemByIdSwapped(udg_Q_Item[GetRandomInt(21,45)],GetTriggerUnit())
-call UnitAddItemByIdSwapped(udg_Q_Item[GetRandomInt(41,68)],GetTriggerUnit())
-call UnitAddItemByIdSwapped(udg_Q_Item[GetRandomInt(41,68)],GetTriggerUnit())
+call UnitAddItemByIdSwapped(udg_Q_Item[GetRandomInt(41,77)],GetTriggerUnit())
+call UnitAddItemByIdSwapped(udg_Q_Item[GetRandomInt(41,77)],GetTriggerUnit())
 endif
 endif
 endfunction
@@ -59277,6 +56607,75 @@ call TriggerRegisterAnyUnitEventBJ(gg_trg_S60,EVENT_PLAYER_UNIT_PICKUP_ITEM)
 call TriggerAddCondition(gg_trg_S60,Condition(function Trig_S60_Conditions))
 call TriggerAddAction(gg_trg_S60,function Trig_S60_Actions)
 endfunction
+function JPX_GiveRandomSupply takes unit u returns nothing
+    local integer r=GetRandomInt(1,32)
+    if(r==1)then
+        call UnitAddItemByIdSwapped('I03A',u)
+    elseif(r==2)then
+        call UnitAddItemByIdSwapped('I05M',u)
+    elseif(r==3)then
+        call UnitAddItemByIdSwapped('I05O',u)
+    elseif(r==4)then
+        call UnitAddItemByIdSwapped('I06O',u)
+    elseif(r==5)then
+        call UnitAddItemByIdSwapped('I07J',u)
+    elseif(r==6)then
+        call UnitAddItemByIdSwapped('I03G',u)
+    elseif(r==7)then
+        call UnitAddItemByIdSwapped('I03Z',u)
+    elseif(r==8)then
+        call UnitAddItemByIdSwapped('I05H',u)
+    elseif(r==9)then
+        call UnitAddItemByIdSwapped('I03H',u)
+    elseif(r==10)then
+        call UnitAddItemByIdSwapped('I040',u)
+    elseif(r==11)then
+        call UnitAddItemByIdSwapped('I05I',u)
+    elseif(r==12)then
+        call UnitAddItemByIdSwapped('I05F',u)
+    elseif(r==13)then
+        call UnitAddItemByIdSwapped('I05G',u)
+    elseif(r==14)then
+        call UnitAddItemByIdSwapped('I05L',u)
+    elseif(r==15)then
+        call UnitAddItemByIdSwapped('I05C',u)
+    elseif(r==16)then
+        call UnitAddItemByIdSwapped('I05B',u)
+    elseif(r==17)then
+        call UnitAddItemByIdSwapped('I05J',u)
+    elseif(r==18)then
+        call UnitAddItemByIdSwapped('I08F',u)
+    elseif(r==19)then
+        call UnitAddItemByIdSwapped('I08H',u)
+    elseif(r==20)then
+        call UnitAddItemByIdSwapped('I08G',u)
+    elseif(r==21)then
+        call UnitAddItemByIdSwapped('I04N',u)
+    elseif(r==22)then
+        call UnitAddItemByIdSwapped('ratc',u)
+    elseif(r==23)then
+        call UnitAddItemByIdSwapped('I04K',u)
+    elseif(r==24)then
+        call UnitAddItemByIdSwapped('I04O',u)
+    elseif(r==25)then
+        call UnitAddItemByIdSwapped('I04L',u)
+    elseif(r==26)then
+        call UnitAddItemByIdSwapped('I08C',u)
+    elseif(r==27)then
+        call UnitAddItemByIdSwapped('I08D',u)
+    elseif(r==28)then
+        call UnitAddItemByIdSwapped('I050',u)
+    elseif(r==29)then
+        call UnitAddItemByIdSwapped('I063',u)
+    elseif(r==30)then
+        call UnitAddItemByIdSwapped('I03P',u)
+    elseif(r==31)then
+        call UnitAddItemByIdSwapped('I03T',u)
+    else
+        call UnitAddItemByIdSwapped('I045',u)
+    endif
+endfunction
+
 function Trig_S61_Func001C takes nothing returns boolean
 if((GetUnitTypeId(GetSellingUnit())=='h04N'))then
 return true
@@ -59547,6 +56946,18 @@ call DestroyEffectBJ(GetLastCreatedEffectBJ())
 call UnitAddItemByIdSwapped('I02O',GetBuyingUnit())
 else
 call DisplayTextToForce(GetPlayersMatching(Condition(function Trig_S61_Func010Func001Func008001001)),"积分不足")
+endif
+endif
+if(GetItemTypeId(GetSoldItem())=='I0AA')then
+if(udg_QPP_AllPlayer[udg_a]>=200)then
+set udg_QPP_AllPlayer[udg_a]=(udg_QPP_AllPlayer[udg_a]-200)
+call MultiboardSetItemValueBJ(tkz_JurassicPark_mb,3,(udg_a+1),I2S(udg_QPP_AllPlayer[udg_a]))
+call DisplayTextToForce(GetPlayersMatching(Condition(function Trig_S61_Func003Func001Func005001001)),"兑换成功!")
+call AddSpecialEffectTargetUnitBJ("origin",GetBuyingUnit(),"Abilities\\Spells\\Items\\AIsm\\AIsmTarget.mdl")
+call DestroyEffectBJ(GetLastCreatedEffectBJ())
+call JPX_GiveRandomSupply(GetBuyingUnit())
+else
+call DisplayTextToForce(GetPlayersMatching(Condition(function Trig_S61_Func003Func001Func001001001)),"积分不足")
 endif
 endif
 call RemoveItem(GetSoldItem())
@@ -65847,6 +63258,10 @@ function JPX_CleanupBoss takes integer slot returns nothing
         call DestroyEffect(JPX_BossAura[slot])
         set JPX_BossAura[slot]=null
     endif
+    if JPX_BossFlame[slot]!=null then
+        call DestroyEffect(JPX_BossFlame[slot])
+        set JPX_BossFlame[slot]=null
+    endif
 endfunction
 
 function JPX_ApplyDebuff takes unit u returns nothing
@@ -65897,22 +63312,8 @@ function JPX_OnBossDamaged takes nothing returns nothing
         set src=null
         return
     endif
-    if JPX_BossFinal[slot] then
+    if JPX_BossFinal[slot] and JPX_BossType[slot]!=2 then
         call SetUnitState(b,UNIT_STATE_LIFE,RMinBJ(GetUnitState(b,UNIT_STATE_MAX_LIFE),GetUnitState(b,UNIT_STATE_LIFE)+dmg*0.2))
-    endif
-    if JPX_BossType[slot]==2 then
-        if src!=null then
-            if JPX_IsPlayerUnit(src) and IsUnitAliveBJ(src) then
-                if not IsUnitType(src,UNIT_TYPE_RANGED_ATTACKER) then
-                    set id=GetHandleId(src)
-                    if LoadInteger(JPX_hash,8,id)!=1 then
-                        call SaveInteger(JPX_hash,8,id,1)
-                        call UnitDamageTarget(b,src,dmg*0.3,true,false,ATTACK_TYPE_NORMAL,DAMAGE_TYPE_UNKNOWN,WEAPON_TYPE_WHOKNOWS)
-                        call SaveInteger(JPX_hash,8,id,0)
-                    endif
-                endif
-            endif
-        endif
     endif
     set b=null
     set src=null
@@ -66000,34 +63401,9 @@ endfunction
 function JPX_Stomp takes integer slot returns nothing
     local unit b=JPX_BossUnit[slot]
     local location loc=GetUnitLoc(b)
-    local group g=CreateGroup()
-    local unit u
-    local integer id
-    set JPX_FilterMode=0
-    call GroupEnumUnitsInRangeOfLoc(g,loc,800.0,JPX_filter)
-    loop
-        set u=FirstOfGroup(g)
-        exitwhen u==null
-        call GroupRemoveUnit(g,u)
-        call UnitDamageTarget(b,u,1200.0,true,false,ATTACK_TYPE_MAGIC,DAMAGE_TYPE_UNKNOWN,WEAPON_TYPE_WHOKNOWS)
-        if IsUnitAliveBJ(u) then
-            set id=GetHandleId(u)
-            if not IsUnitInGroup(u,JPX_BossSlowG[slot]) then
-                if not HaveSavedReal(JPX_hash,2,id) then
-                    call SaveReal(JPX_hash,2,id,GetUnitMoveSpeed(u))
-                endif
-                call SetUnitMoveSpeed(u,GetUnitMoveSpeed(u)*0.6)
-                call GroupAddUnit(JPX_BossSlowG[slot],u)
-            endif
-        endif
-    endloop
-    set JPX_BossSlowT[slot]=TimerGetElapsed(krm_gametimer)+5.0
     call DestroyEffect(AddSpecialEffectLoc("Abilities\\Spells\\Orc\\WarStomp\\WarStompCaster.mdl",loc))
-    call DestroyGroup(g)
     call RemoveLocation(loc)
-    set g=null
     set loc=null
-    set u=null
     set b=null
 endfunction
 
@@ -66036,6 +63412,10 @@ function JPX_Flame takes integer slot returns nothing
     local location loc=GetUnitLoc(b)
     local group g=CreateGroup()
     local unit u
+    local real bx=GetUnitX(b)
+    local real by=GetUnitY(b)
+    local real ang
+    local integer i=0
     set JPX_FilterMode=0
     call GroupEnumUnitsInRangeOfLoc(g,loc,700.0,JPX_filter)
     loop
@@ -66048,7 +63428,21 @@ function JPX_Flame takes integer slot returns nothing
         endif
     endloop
     set JPX_BossBurnT[slot]=TimerGetElapsed(krm_gametimer)+5.5
-    call DestroyEffect(AddSpecialEffectLoc("Abilities\\Spells\\Human\\FlameStrike\\FlameStrikeTarget.mdl",loc))
+    // 火焰特效：外圈18个(640码)+内圈6个(330码)，覆盖700实际伤害范围
+    loop
+        exitwhen i>=18
+        set ang=I2R(i)*20.0*0.017453292
+        call DestroyEffect(AddSpecialEffect("Abilities\\Spells\\Other\\ImmolationRed\\ImmolationRedTarget.mdl",bx+Cos(ang)*640.0,by+Sin(ang)*640.0))
+        set i=i+1
+    endloop
+    set i=0
+    loop
+        exitwhen i>=6
+        set ang=I2R(i)*60.0*0.017453292
+        call DestroyEffect(AddSpecialEffect("Abilities\\Spells\\Other\\ImmolationRed\\ImmolationRedTarget.mdl",bx+Cos(ang)*330.0,by+Sin(ang)*330.0))
+        set i=i+1
+    endloop
+    call DestroyEffect(AddSpecialEffect("Abilities\\Spells\\Human\\FlameStrike\\FlameStrikeTarget.mdl",bx,by))
     call DestroyGroup(g)
     call RemoveLocation(loc)
     set g=null
@@ -66123,6 +63517,150 @@ function JPX_Split takes unit b returns nothing
     local real y=GetUnitY(b)
     call CreateUnit(Player(10),'ucs1',x+80.0,y,270.0)
     call CreateUnit(Player(10),'ucs1',x-80.0,y,270.0)
+endfunction
+
+function JPX_DigestTick takes nothing returns nothing
+    local unit u
+    if FirstOfGroup(JPX_digest_g)==null then
+        return
+    endif
+    call GroupClear(JPX_digest_tmp)
+    call GroupAddGroup(JPX_digest_g,JPX_digest_tmp)
+    call GroupClear(JPX_digest_g)
+    loop
+        set u=FirstOfGroup(JPX_digest_tmp)
+        exitwhen u==null
+        call GroupRemoveUnit(JPX_digest_tmp,u)
+        // 只有真正被吞进胃里（单位已被隐藏/装载）才持续掉血，体外或吐出来后停止
+        if IsUnitAliveBJ(u) and (GetUnitAbilityLevel(u,'B02S')>0) and (IsUnitHidden(u) or IsUnitLoaded(u)) then
+            call UnitDamageTarget(null,u,GetUnitState(u,UNIT_STATE_MAX_LIFE)*0.003+100.0,false,false,ATTACK_TYPE_CHAOS,DAMAGE_TYPE_UNIVERSAL,WEAPON_TYPE_WHOKNOWS)
+            call GroupAddUnit(JPX_digest_g,u)
+        endif
+    endloop
+    set u=null
+endfunction
+
+function JPX_Devour takes integer slot returns boolean
+    local unit b=JPX_BossUnit[slot]
+    local group g=CreateGroup()
+    local unit u
+    local unit best=null
+    local real bx
+    local real by
+    local real dx
+    local real dy
+    local real d
+    local real bestd=0.0
+    local boolean ok=false
+    if b==null then
+        call DestroyGroup(g)
+        set g=null
+        return false
+    endif
+    set bx=GetUnitX(b)
+    set by=GetUnitY(b)
+    set JPX_FilterMode=0
+    call GroupEnumUnitsInRange(g,bx,by,600.0,JPX_filter)
+    loop
+        set u=FirstOfGroup(g)
+        exitwhen u==null
+        call GroupRemoveUnit(g,u)
+        if IsUnitAliveBJ(u) and (not IsUnitHidden(u)) and (not IsUnitLoaded(u)) then
+            set dx=GetUnitX(u)-bx
+            set dy=GetUnitY(u)-by
+            set d=dx*dx+dy*dy
+            if (best==null) or (d<bestd) then
+                set best=u
+                set bestd=d
+            endif
+        endif
+    endloop
+    if best!=null then
+        call GroupAddUnit(JPX_digest_g,best)
+        set ok=IssueTargetOrder(b,"devour",best)
+    endif
+    call DestroyGroup(g)
+    set g=null
+    set u=null
+    set best=null
+    set b=null
+    return ok
+endfunction
+
+function JPX_NearestPlayerUnit takes unit b, real r returns unit
+    local group g=CreateGroup()
+    local unit u
+    local unit best=null
+    local real bx=GetUnitX(b)
+    local real by=GetUnitY(b)
+    local real dx
+    local real dy
+    local real d
+    local real bestd=0.0
+    if b==null then
+        call DestroyGroup(g)
+        set g=null
+        return null
+    endif
+    set JPX_FilterMode=0
+    call GroupEnumUnitsInRange(g,bx,by,r,JPX_filter)
+    loop
+        set u=FirstOfGroup(g)
+        exitwhen u==null
+        call GroupRemoveUnit(g,u)
+        if (not IsUnitHidden(u)) and (not IsUnitLoaded(u)) then
+            set dx=GetUnitX(u)-bx
+            set dy=GetUnitY(u)-by
+            set d=dx*dx+dy*dy
+            if (best==null) or (d<bestd) then
+                set best=u
+                set bestd=d
+            endif
+        endif
+    endloop
+    call DestroyGroup(g)
+    set g=null
+    set u=null
+    return best
+endfunction
+
+// 主动技能：统一下达真实技能命令，伤害/控制/冷却全部由引擎结算
+function JPX_CastActive takes integer slot returns boolean
+    local unit b=JPX_BossUnit[slot]
+    local integer t=JPX_BossType[slot]
+    local unit u=null
+    local boolean ok=false
+    if b==null then
+        return false
+    endif
+    if t==0 then
+        set u=JPX_NearestPlayerUnit(b,700.0)
+        if u!=null then
+            set ok=IssueTargetOrder(b,"cyclone",u)
+        endif
+    elseif t==1 then
+        set ok=IssueImmediateOrder(b,"howlofterror")
+    elseif t==2 then
+        set ok=IssueImmediateOrder(b,"battleroar")
+    elseif t==3 then
+        set ok=IssueImmediateOrder(b,"stomp")
+    elseif t==4 then
+        set u=JPX_NearestPlayerUnit(b,800.0)
+        if u!=null then
+            set ok=IssuePointOrder(b,"flamestrike",GetUnitX(u),GetUnitY(u))
+        endif
+    elseif t==5 then
+        set ok=IssueImmediateOrder(b,"stomp")
+    elseif t==6 then
+        set ok=IssueImmediateOrder(b,"stomp")
+    elseif t==7 then
+        set ok=IssueImmediateOrder(b,"locustswarm")
+    elseif t==8 then
+        set ok=JPX_Devour(slot)
+    endif
+    set u=null
+    set b=null
+    return ok
 endfunction
 
 function JPX_BossHunt takes integer slot returns nothing
@@ -66222,68 +63760,60 @@ function JPX_BossAI takes integer slot, real now returns nothing
             set g=null
         endif
     endif
-    // 主动技能
+    // 主动技能：按各自技能CD下达施法命令，由引擎结算
     if t==0 then
-        if JPX_BossT1[slot]>=10.0 then
-            set JPX_BossT1[slot]=0.0
-            call JPX_Cyclone(slot)
+        if JPX_BossT1[slot]>=35.0 then
+            if JPX_CastActive(slot) then
+                set JPX_BossT1[slot]=0.0
+            endif
         endif
     elseif t==1 then
-        if hp<mx*0.3 then
-            if JPX_BossT1[slot]>=15.0 then
+        if JPX_BossT1[slot]>=30.0 then
+            if JPX_CastActive(slot) then
                 set JPX_BossT1[slot]=0.0
-                call JPX_Fear(slot)
-            endif
-        else
-            if JPX_BossT1[slot]>=25.0 then
-                set JPX_BossT1[slot]=0.0
-                call JPX_Fear(slot)
             endif
         endif
     elseif t==2 then
-        if not JPX_BossPhase[slot] then
-            if hp<mx*0.5 then
-                set JPX_BossPhase[slot]=true
-                call DestroyEffect(AddSpecialEffectTarget("Abilities\\Spells\\Orc\\Bloodlust\\BloodlustTarget.mdl",b,"overhead"))
-                call DisplayTimedTextToForce(GetPlayersAll(),6.0,"|cffff0000【棘龙】狂暴！|r 开始疯狂吸血！")
+        if JPX_BossT1[slot]>=30.0 then
+            if JPX_CastActive(slot) then
+                set JPX_BossT1[slot]=0.0
             endif
         endif
-        if JPX_BossPhase[slot] then
-            call SetUnitState(b,UNIT_STATE_LIFE,RMinBJ(mx,GetUnitState(b,UNIT_STATE_LIFE)+mx*0.03))
-        endif
     elseif t==3 then
-        if JPX_BossT1[slot]>=18.0 then
-            set JPX_BossT1[slot]=0.0
-            call JPX_Stomp(slot)
+        if JPX_BossT1[slot]>=20.0 then
+            if JPX_CastActive(slot) then
+                set JPX_BossT1[slot]=0.0
+            endif
         endif
     elseif t==4 then
-        if JPX_BossT1[slot]>=20.0 then
-            set JPX_BossT1[slot]=0.0
-            call JPX_Flame(slot)
+        if JPX_BossT1[slot]>=25.0 then
+            if JPX_CastActive(slot) then
+                set JPX_BossT1[slot]=0.0
+            endif
         endif
     elseif t==5 then
-        set JPX_BossMana[slot]=JPX_BossMana[slot]+1
-        if JPX_BossMana[slot]>20 then
-            set JPX_BossMana[slot]=20
-        endif
-        call SetUnitState(b,UNIT_STATE_MANA,I2R(JPX_BossMana[slot]))
-        if JPX_BossT1[slot]>=10.0 then
-            set JPX_BossT1[slot]=0.0
-            if JPX_BossMana[slot]>=10 then
-                set JPX_BossMana[slot]=JPX_BossMana[slot]-10
-                call SetUnitState(b,UNIT_STATE_MANA,I2R(JPX_BossMana[slot]))
-                call JPX_Explosion(slot)
+        if JPX_BossT1[slot]>=22.0 then
+            if JPX_CastActive(slot) then
+                set JPX_BossT1[slot]=0.0
             endif
         endif
     elseif t==6 then
-        if JPX_BossT1[slot]>=10.0 then
-            set JPX_BossT1[slot]=0.0
-            call JPX_Freeze(slot)
+        if JPX_BossT1[slot]>=20.0 then
+            if JPX_CastActive(slot) then
+                set JPX_BossT1[slot]=0.0
+            endif
         endif
     elseif t==7 then
-        if JPX_BossT1[slot]>=30.0 then
-            set JPX_BossT1[slot]=0.0
-            call JPX_Summon(slot)
+        if JPX_BossT1[slot]>=60.0 then
+            if JPX_CastActive(slot) then
+                set JPX_BossT1[slot]=0.0
+            endif
+        endif
+    elseif t==8 then
+        if JPX_BossT1[slot]>=60.0 then
+            if JPX_CastActive(slot) then
+                set JPX_BossT1[slot]=0.0
+            endif
         endif
     endif
     // 终局威压视觉效果
@@ -66320,6 +63850,7 @@ function JPX_BossLoop takes real now returns nothing
         endif
         set i=i+1
     endloop
+    call JPX_DigestTick()
     set b=null
 endfunction
 
@@ -66342,6 +63873,10 @@ function JPX_SpawnBoss takes integer slot, integer t, boolean term, location loc
     set JPX_BossFearT[slot]=0.0
     set JPX_BossSlowT[slot]=0.0
     set JPX_BossBurnT[slot]=0.0
+    // 焰角龙：常驻燃烧特效
+    if t==4 then
+        set JPX_BossFlame[slot]=AddSpecialEffectTarget("Abilities\\Spells\\Other\\ImmolationRed\\ImmolationRedTarget.mdl",b,"origin")
+    endif
     call TriggerRegisterUnitEvent(JPX_dmgTrig,b,EVENT_UNIT_DAMAGED)
     if term then
         set JPX_FinalSpawned=true
@@ -70156,6 +67691,7 @@ endloop
 call TriggerAddAction(Tka_t,function MoZ_Action)
 set Tka_t=null
 call JPX_Start()
+call ExecuteFunc("JPX_DInit")
 endfunction
 //function tkz_trigger_set_action takes nothing returns nothing
 //call DisplayTimedTextToPlayer(GetLocalPlayer(),0,0,30,OrderId2StringBJ(GetIssuedOrderIdBJ()))
@@ -70218,33 +67754,6 @@ function InitTrig_tkz_rad_regen takes nothing returns nothing
 set tkz_rad_timer=CreateTimer()
 call TimerStart(tkz_rad_timer,1.0,true,function tkz_rad_regen_tick)
 endfunction
-function tkz_burn_bomb_tree takes nothing returns nothing
-local destructable tkz_d=GetEnumDestructable()
-if(tkz_forage_is_tree(GetDestructableTypeId(tkz_d)))then
-if(GetDestructableLife(tkz_d)>0.0)then
-call KillDestructable(tkz_d)
-call RemoveDestructable(tkz_d)
-endif
-endif
-set tkz_d=null
-endfunction
-function Trig_tkz_burn_bomb_Conditions takes nothing returns boolean
-return(GetSpellAbilityId()=='A0A1')
-endfunction
-function Trig_tkz_burn_bomb_Actions takes nothing returns nothing
-local location tkz_l=GetSpellTargetLoc()
-if(tkz_l!=null)then
-call EnumDestructablesInCircleBJ(1000.00,tkz_l,function tkz_burn_bomb_tree)
-call RemoveLocation(tkz_l)
-set tkz_l=null
-endif
-endfunction
-function InitTrig_tkz_burn_bomb takes nothing returns nothing
-set tkz_burn_bomb_trigger=CreateTrigger()
-call TriggerRegisterAnyUnitEventBJ(tkz_burn_bomb_trigger,EVENT_PLAYER_UNIT_SPELL_EFFECT)
-call TriggerAddCondition(tkz_burn_bomb_trigger,Condition(function Trig_tkz_burn_bomb_Conditions))
-call TriggerAddAction(tkz_burn_bomb_trigger,function Trig_tkz_burn_bomb_Actions)
-endfunction
 //===========================================================================
 // Trigger: kuangbao
 //===========================================================================
@@ -70264,6 +67773,32 @@ function Trig_kuangbaoActions takes nothing returns nothing
     call DestroyEffect(AddSpecialEffectTarget("Abilities\\Spells\\Undead\\Possession\\PossessionCaster.mdl", GetAttackedUnitBJ(), "overhead"))
 endfunction
 //===========================================================================
+//机械兵升级护甲同步：把 R02D(机械兵升级) 的等级同步到隐藏科技 R02M(每级+4护甲)
+//input: 无
+//output: 无
+//need: 无
+function Trig_JPX_MechArmorSync_Actions takes nothing returns nothing
+local integer tkz_mi=0
+local integer tkz_mc
+loop
+exitwhen tkz_mi>11
+set tkz_mc=GetPlayerTechCount(Player(tkz_mi),'R02D',true)
+if(tkz_mc>0)then
+if(GetPlayerTechCount(Player(tkz_mi),'R02M',true)!=tkz_mc)then
+call SetPlayerTechResearched(Player(tkz_mi),'R02M',tkz_mc)
+endif
+endif
+set tkz_mi=tkz_mi+1
+endloop
+endfunction
+//===========================================================================
+function InitTrig_JPX_MechArmorSync takes nothing returns nothing
+local trigger tkz_mech_armor_sync=CreateTrigger()
+call TriggerRegisterTimerEvent(tkz_mech_armor_sync,1.00,true)
+call TriggerAddAction(tkz_mech_armor_sync,function Trig_JPX_MechArmorSync_Actions)
+set tkz_mech_armor_sync=null
+endfunction
+//===========================================================================
 function InitTrig_kuangbao takes nothing returns nothing
     set gg_trg_kuangbao=CreateTrigger()
     call TriggerRegisterAnyUnitEventBJ(gg_trg_kuangbao, EVENT_PLAYER_UNIT_ATTACKED)
@@ -70275,10 +67810,10 @@ function main takes nothing returns nothing
 //local trigger tkz_trigger_set=CreateTrigger()
 local integer tkz_z15
 call InitTrig_kuangbao()
+call InitTrig_JPX_MechArmorSync()
 call ExecuteFunc("Tka_z09Z")
 call InitTrig_MoZ_CookedMeat()
 call InitTrig_tkz_rad_regen()
-call InitTrig_tkz_burn_bomb()
 //call TriggerRegisterAnyUnitEventBJ(tkz_trigger_set,EVENT_PLAYER_UNIT_ISSUED_TARGET_ORDER)
 //call TriggerRegisterAnyUnitEventBJ(tkz_trigger_set,EVENT_PLAYER_UNIT_ISSUED_ORDER)
 //call TriggerRegisterAnyUnitEventBJ(tkz_trigger_set,EVENT_PLAYER_UNIT_ISSUED_POINT_ORDER)
@@ -70526,6 +68061,7 @@ call SetStartLocPrio(11,7,7,MAP_LOC_PRIO_HIGH)
 call SetStartLocPrio(11,8,8,MAP_LOC_PRIO_HIGH)
 call SetStartLocPrio(11,9,9,MAP_LOC_PRIO_HIGH)
 call SetStartLocPrio(11,10,10,MAP_LOC_PRIO_HIGH)
+call JPX_HuntInit()
 endfunction
 function config takes nothing returns nothing
 call SetMapName("|CFFF97C00侏罗纪公园-始祖复苏")
