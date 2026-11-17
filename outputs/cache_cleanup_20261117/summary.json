@@ -1,0 +1,147 @@
+{
+  "cutoff": "2026-11-12T11:44:36.026Z",
+  "deleteCount": 3015,
+  "deleteBytes": 2350658181,
+  "mapAndReferenceChecks": 1431,
+  "topDirectories": [
+    [
+      "meat2",
+      {
+        "count": 307,
+        "bytes": 300166140
+      }
+    ],
+    [
+      "forage_autocast",
+      {
+        "count": 164,
+        "bytes": 166151196
+      }
+    ],
+    [
+      "bossctl_20261110",
+      {
+        "count": 174,
+        "bytes": 153572521
+      }
+    ],
+    [
+      "jobesc_20261111",
+      {
+        "count": 55,
+        "bytes": 125812415
+      }
+    ],
+    [
+      "bagfix2_20261110",
+      {
+        "count": 191,
+        "bytes": 123974759
+      }
+    ],
+    [
+      "mosa_20261111",
+      {
+        "count": 118,
+        "bytes": 94340657
+      }
+    ],
+    [
+      "targetfix",
+      {
+        "count": 71,
+        "bytes": 77585214
+      }
+    ],
+    [
+      "terr5_20261110",
+      {
+        "count": 227,
+        "bytes": 73105898
+      }
+    ],
+    [
+      "d98_stats_20261111",
+      {
+        "count": 109,
+        "bytes": 46290367
+      }
+    ],
+    [
+      "bossrefactor",
+      {
+        "count": 44,
+        "bytes": 40201466
+      }
+    ],
+    [
+      "bag5_20261110",
+      {
+        "count": 59,
+        "bytes": 28991848
+      }
+    ],
+    [
+      "escrevert_20261111",
+      {
+        "count": 41,
+        "bytes": 28494216
+      }
+    ],
+    [
+      "bag10_20261111",
+      {
+        "count": 55,
+        "bytes": 24432632
+      }
+    ],
+    [
+      "bag8_20261110",
+      {
+        "count": 42,
+        "bytes": 22044664
+      }
+    ],
+    [
+      "diag_lobby_1109",
+      {
+        "count": 51,
+        "bytes": 21488625
+      }
+    ]
+  ],
+  "examples": [
+    {
+      "remove": "D98T6_侏罗纪公园T6/02_临时/patch/real/war3map.j",
+      "retain": "D98T6_侏罗纪公园T6/02_临时/lni_latest/map/war3map.j"
+    },
+    {
+      "remove": "D98T6_侏罗纪公园T6/02_临时/deploy_war3map_v2.j",
+      "retain": "D98T6_侏罗纪公园T6/02_临时/lni_latest/map/war3map.j"
+    },
+    {
+      "remove": "D98T6_侏罗纪公园T6/02_临时/deploy_war3map.j",
+      "retain": "D98T6_侏罗纪公园T6/02_临时/lni_latest/map/war3map.j"
+    },
+    {
+      "remove": "D98T6_侏罗纪公园T6/02_临时/verify_jpx.j",
+      "retain": "D98T6_侏罗纪公园T6/02_临时/lni_latest/map/war3map.j"
+    },
+    {
+      "remove": "D98T6_侏罗纪公园T6/02_临时/patch7/verify/war3map.j",
+      "retain": "D98T6_侏罗纪公园T6/02_临时/air_probe2/war3map.j"
+    },
+    {
+      "remove": "D98T6_侏罗纪公园T6/02_临时/patch7/war3map.j",
+      "retain": "D98T6_侏罗纪公园T6/02_临时/air_probe2/war3map.j"
+    },
+    {
+      "remove": "D98T6_侏罗纪公园T6/02_临时/boxsel3/war3map.j",
+      "retain": "D98T6_侏罗纪公园T6/02_临时/forage_autocast/pre6/war3map.j"
+    },
+    {
+      "remove": "D98T6_侏罗纪公园T6/02_临时/boxsel3/verify/war3map.j",
+      "retain": "D98T6_侏罗纪公园T6/02_临时/forage_autocast/pre6/war3map.j"
+    }
+  ]
+}

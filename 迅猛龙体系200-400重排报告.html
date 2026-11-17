@@ -1,0 +1,657 @@
+<!DOCTYPE html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>迅猛龙体系 200→400 重排报告</title>
+<style>
+:root{--bg:#0f1410;--panel:#161d17;--line:#26312a;--text:#e6efe6;--dim:#8ea294;--brand:#57c06a;--brand2:#2e8f43;--warn:#e0b341;--bad:#d9655f;--blue:#5b9bd5}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font-family:"Microsoft YaHei","PingFang SC",system-ui,sans-serif;line-height:1.6}
+.wrap{max-width:1080px;margin:0 auto;padding:32px 24px 64px}
+h1{font-size:26px;margin:0 0 6px}h2{font-size:18px;margin:34px 0 12px;padding-left:10px;border-left:3px solid var(--brand)}
+.sub{color:var(--dim);font-size:13px;margin-bottom:22px}
+.kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin:18px 0 6px}
+.kpi{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:14px 16px}
+.kpi .v{font-size:24px;font-weight:700;color:var(--brand)}.kpi .k{font-size:12px;color:var(--dim)}
+.panel{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:18px 20px;margin:14px 0}
+table{width:100%;border-collapse:collapse;font-size:13px}
+th{position:sticky;top:0;background:#1b241c;color:#b9cbbd;font-weight:600;text-align:left;padding:8px 8px;border-bottom:1px solid var(--line);white-space:nowrap}
+td{padding:6px 8px;border-bottom:1px solid #1e2820;vertical-align:middle}
+tr:hover td{background:#1a231b}
+.code{font-family:Consolas,monospace;color:#9fd3a9}
+.chain{color:#cdd9cf;white-space:nowrap}.tier{color:var(--dim);white-space:nowrap}
+.dim{color:var(--dim);font-size:12px}
+.up{color:var(--warn);font-weight:600}.down{color:#8fb9de;font-weight:600}.flat{color:var(--brand);font-weight:600}
+.scroll{max-height:560px;overflow:auto;border-radius:8px;border:1px solid var(--line)}
+.note{font-size:13px;color:var(--dim);margin:8px 0 0}
+.formula{font-family:Consolas,monospace;background:#121912;border:1px solid var(--line);border-radius:8px;padding:14px 16px;font-size:13px;color:#b8e0be;white-space:pre-wrap}
+svg{display:block;width:100%;height:auto}
+.grid{stroke:#233026;stroke-width:1}.axis{fill:#8ea294;font-size:11px}.lbl{fill:#dfe9e1;font-size:12px}
+.dotA{fill:#e0b341}.dotS{fill:#57c06a}
+.legend{display:flex;gap:18px;font-size:12px;color:var(--dim);margin-top:6px}
+.legend i{display:inline-block;width:10px;height:10px;border-radius:2px;margin-right:6px}
+.b1{fill:#4a6b52}.b2{fill:#57c06a}
+.badge{display:inline-block;padding:1px 8px;border-radius:999px;font-size:11px;border:1px solid var(--line);color:var(--dim)}
+</style></head><body><div class="wrap">
+<h1>迅猛龙体系重排：移速 200→400 / 攻击 →200</h1>
+<div class="sub">JPT6 · 侏罗纪公园-始祖复苏 · 2026-11-13 · 24 条成长链 + 17 个独立变种</div>
+
+<div class="kpis">
+<div class="kpi"><div class="v">200</div><div class="k">T1 幼体 实战移速（极猎 +0）</div></div>
+<div class="kpi"><div class="v">400</div><div class="k">T4 满级 实战移速（基础 300 +100）</div></div>
+<div class="kpi"><div class="v">200</div><div class="k">T4 满级 实战攻击（基础 80 +120）</div></div>
+<div class="kpi"><div class="v">522</div><div class="k">War3 移速硬上限，400 未触及</div></div>
+</div>
+
+<h2>换算规则（war3map.j · tkz_ub_jiemi_tick）</h2>
+<div class="panel">
+<div class="formula">set spd = 基础移速 + (基础移速 - 200)      // 幼体 200 → +0；满级 300 → +100
+if spd > 522 then spd = 522
+set bonus = R2I((spd - 200.0) * (spd - 200.0) * 0.003)
+clamp(bonus, 0, 400)
+SetUnitAbilityLevel(u, 'A0Z5', (bonus + 3) / 4)   // 每级 +4 攻击</div>
+<p class="note">档位由基础移速自然决定，不再按 700 范围内同伴数量叠加；因此实战值可精确对齐锚点，也不会因人多突破上限。旧规则（同伴 ×17 移速、攻击 = 移速 −122、最低 +4）已整体替换。</p>
+</div>
+
+<h2>四档实战曲线</h2>
+<div class="panel">
+<svg viewBox="0 0 640 260" role="img" aria-label="四档移速与攻击曲线">
+<line x1="52" y1="216.0" x2="616" y2="216.0" class="grid"/><text x="44" y="220.0" class="axis" text-anchor="end">0</text><line x1="52" y1="168.0" x2="616" y2="168.0" class="grid"/><text x="44" y="172.0" class="axis" text-anchor="end">50</text><line x1="52" y1="120.0" x2="616" y2="120.0" class="grid"/><text x="44" y="124.0" class="axis" text-anchor="end">100</text><line x1="52" y1="72.0" x2="616" y2="72.0" class="grid"/><text x="44" y="76.0" class="axis" text-anchor="end">150</text><line x1="52" y1="24.0" x2="616" y2="24.0" class="grid"/><text x="44" y="28.0" class="axis" text-anchor="end">200</text><text x="622" y="220.0" class="axis" text-anchor="start">150</text><text x="622" y="156.0" class="axis" text-anchor="start">250</text><text x="622" y="92.0" class="axis" text-anchor="start">350</text><text x="622" y="28.0" class="axis" text-anchor="start">450</text>
+<path d="M52.0,184.0 L240.0,139.2 L428.0,100.8 L616.0,56.0" fill="none" stroke="#57c06a" stroke-width="2.5" stroke-linecap="round"/>
+<path d="M52.0,179.5 L240.0,162.2 L428.0,123.8 L616.0,24.0" fill="none" stroke="#e0b341" stroke-width="2.5" stroke-linecap="round"/>
+<circle cx="52.0" cy="184.0" r="4.5" class="dotS"/><text x="52.0" y="204.0" class="lbl" text-anchor="middle">200</text><circle cx="240.0" cy="139.2" r="4.5" class="dotS"/><text x="240.0" y="159.2" class="lbl" text-anchor="middle">270</text><circle cx="428.0" cy="100.8" r="4.5" class="dotS"/><text x="428.0" y="120.8" class="lbl" text-anchor="middle">330</text><circle cx="616.0" cy="56.0" r="4.5" class="dotS"/><text x="616.0" y="76.0" class="lbl" text-anchor="middle">400</text><circle cx="52.0" cy="179.5" r="4.5" class="dotA"/><text x="52.0" y="167.5" class="lbl" text-anchor="middle">38</text><circle cx="240.0" cy="162.2" r="4.5" class="dotA"/><text x="240.0" y="150.2" class="lbl" text-anchor="middle">56</text><circle cx="428.0" cy="123.8" r="4.5" class="dotA"/><text x="428.0" y="111.8" class="lbl" text-anchor="middle">96</text><circle cx="616.0" cy="24.0" r="4.5" class="dotA"/><text x="616.0" y="12.0" class="lbl" text-anchor="middle">200</text><text x="52.0" y="246" class="axis" text-anchor="middle">T1 幼体</text><text x="240.0" y="246" class="axis" text-anchor="middle">T2</text><text x="428.0" y="246" class="axis" text-anchor="middle">T3</text><text x="616.0" y="246" class="axis" text-anchor="middle">T4 满级</text>
+</svg>
+<div class="legend"><span><i style="background:#57c06a"></i>实战移速（右轴 150-450）</span><span><i style="background:#e0b341"></i>实战攻击（左轴 0-200）</span></div>
+</div>
+
+<h2>24 条成长链逐档对照（基础移速 / 极猎加成 / 实战移速 / 攻击）</h2>
+<div class="panel"><div class="scroll"><table>
+<thead><tr><th>链</th><th>档位</th><th>rawcode</th><th>基础移速 前→后</th><th>极猎移速加成</th><th>实战移速</th><th>基础攻击 前→后</th><th>极猎攻击加成</th><th>实战攻击</th><th>攻击变化</th></tr></thead>
+<tbody>
+<tr>
+<td class="chain">迅猛龙亡灵</td><td class="tier">T1</td><td class="code">o03N</td>
+<td>90 → <b>200</b></td><td>+0</td><td><b>200</b> <span class="dim">(+110)</span></td>
+<td>2 → <b>38</b></td><td>+0</td><td><b>38</b> <span class="dim">()</span></td>
+<td class="up">+36</td></tr>
+<tr>
+<td class="chain">迅猛龙亡灵</td><td class="tier">T2</td><td class="code">j003</td>
+<td>90 → <b>235</b></td><td>+35</td><td><b>270</b> <span class="dim">(+180)</span></td>
+<td>4 → <b>40</b></td><td>+16</td><td><b>56</b> <span class="dim">()</span></td>
+<td class="up">+52</td></tr>
+<tr>
+<td class="chain">迅猛龙亡灵</td><td class="tier">T3</td><td class="code">j004</td>
+<td>90 → <b>265</b></td><td>+65</td><td><b>330</b> <span class="dim">(+240)</span></td>
+<td>7 → <b>44</b></td><td>+52</td><td><b>96</b> <span class="dim">()</span></td>
+<td class="up">+89</td></tr>
+<tr>
+<td class="chain">迅猛龙亡灵</td><td class="tier">T4</td><td class="code">j005</td>
+<td>350 → <b>300</b></td><td>+100</td><td><b>400</b> <span class="dim">(+33)</span></td>
+<td>11 → <b>80</b></td><td>+120</td><td><b>200</b> <span class="dim">()</span></td>
+<td class="down">-59</td></tr>
+<tr>
+<td class="chain">狂暴迅猛龙愚弄者</td><td class="tier">T1</td><td class="code">o02S</td>
+<td>90 → <b>200</b></td><td>+0</td><td><b>200</b> <span class="dim">(+110)</span></td>
+<td>11 → <b>38</b></td><td>+0</td><td><b>38</b> <span class="dim">()</span></td>
+<td class="up">+27</td></tr>
+<tr>
+<td class="chain">狂暴迅猛龙愚弄者</td><td class="tier">T2</td><td class="code">j012</td>
+<td>90 → <b>235</b></td><td>+35</td><td><b>270</b> <span class="dim">(+180)</span></td>
+<td>24 → <b>40</b></td><td>+16</td><td><b>56</b> <span class="dim">()</span></td>
+<td class="up">+32</td></tr>
+<tr>
+<td class="chain">狂暴迅猛龙愚弄者</td><td class="tier">T3</td><td class="code">j013</td>
+<td>90 → <b>265</b></td><td>+65</td><td><b>330</b> <span class="dim">(+240)</span></td>
+<td>44 → <b>44</b></td><td>+52</td><td><b>96</b> <span class="dim">()</span></td>
+<td class="up">+52</td></tr>
+<tr>
+<td class="chain">狂暴迅猛龙愚弄者</td><td class="tier">T4</td><td class="code">j014</td>
+<td>440 → <b>300</b></td><td>+100</td><td><b>400</b> <span class="dim">(-57)</span></td>
+<td>76 → <b>80</b></td><td>+120</td><td><b>200</b> <span class="dim">()</span></td>
+<td class="down">-212</td></tr>
+<tr>
+<td class="chain">狂暴迅猛龙吞噬者</td><td class="tier">T1</td><td class="code">o01L</td>
+<td>90 → <b>200</b></td><td>+0</td><td><b>200</b> <span class="dim">(+110)</span></td>
+<td>11 → <b>38</b></td><td>+0</td><td><b>38</b> <span class="dim">()</span></td>
+<td class="up">+27</td></tr>
+<tr>
+<td class="chain">狂暴迅猛龙吞噬者</td><td class="tier">T2</td><td class="code">j015</td>
+<td>90 → <b>235</b></td><td>+35</td><td><b>270</b> <span class="dim">(+180)</span></td>
+<td>24 → <b>40</b></td><td>+16</td><td><b>56</b> <span class="dim">()</span></td>
+<td class="up">+32</td></tr>
+<tr>
+<td class="chain">狂暴迅猛龙吞噬者</td><td class="tier">T3</td><td class="code">j016</td>
+<td>90 → <b>265</b></td><td>+65</td><td><b>330</b> <span class="dim">(+240)</span></td>
+<td>43 → <b>44</b></td><td>+52</td><td><b>96</b> <span class="dim">()</span></td>
+<td class="up">+53</td></tr>
+<tr>
+<td class="chain">狂暴迅猛龙吞噬者</td><td class="tier">T4</td><td class="code">j017</td>
+<td>410 → <b>300</b></td><td>+100</td><td><b>400</b> <span class="dim">(-27)</span></td>
+<td>75 → <b>80</b></td><td>+120</td><td><b>200</b> <span class="dim">()</span></td>
+<td class="down">-183</td></tr>
+<tr>
+<td class="chain">迅猛龙吞噬者</td><td class="tier">T1</td><td class="code">o010</td>
+<td>90 → <b>200</b></td><td>+0</td><td><b>200</b> <span class="dim">(+110)</span></td>
+<td>3 → <b>38</b></td><td>+0</td><td><b>38</b> <span class="dim">()</span></td>
+<td class="up">+35</td></tr>
+<tr>
+<td class="chain">迅猛龙吞噬者</td><td class="tier">T2</td><td class="code">j024</td>
+<td>90 → <b>235</b></td><td>+35</td><td><b>270</b> <span class="dim">(+180)</span></td>
+<td>6 → <b>40</b></td><td>+16</td><td><b>56</b> <span class="dim">()</span></td>
+<td class="up">+50</td></tr>
+<tr>
+<td class="chain">迅猛龙吞噬者</td><td class="tier">T3</td><td class="code">j025</td>
+<td>90 → <b>265</b></td><td>+65</td><td><b>330</b> <span class="dim">(+240)</span></td>
+<td>10 → <b>44</b></td><td>+52</td><td><b>96</b> <span class="dim">()</span></td>
+<td class="up">+86</td></tr>
+<tr>
+<td class="chain">迅猛龙吞噬者</td><td class="tier">T4</td><td class="code">j026</td>
+<td>355 → <b>300</b></td><td>+100</td><td><b>400</b> <span class="dim">(+28)</span></td>
+<td>17 → <b>80</b></td><td>+120</td><td><b>200</b> <span class="dim">()</span></td>
+<td class="down">-69</td></tr>
+<tr>
+<td class="chain">远古迅猛龙</td><td class="tier">T1</td><td class="code">oJXN</td>
+<td>90 → <b>200</b></td><td>+0</td><td><b>200</b> <span class="dim">(+110)</span></td>
+<td>3 → <b>38</b></td><td>+0</td><td><b>38</b> <span class="dim">()</span></td>
+<td class="up">+35</td></tr>
+<tr>
+<td class="chain">远古迅猛龙</td><td class="tier">T2</td><td class="code">j075</td>
+<td>90 → <b>235</b></td><td>+35</td><td><b>270</b> <span class="dim">(+180)</span></td>
+<td>7 → <b>40</b></td><td>+16</td><td><b>56</b> <span class="dim">()</span></td>
+<td class="up">+49</td></tr>
+<tr>
+<td class="chain">远古迅猛龙</td><td class="tier">T3</td><td class="code">j076</td>
+<td>90 → <b>265</b></td><td>+65</td><td><b>330</b> <span class="dim">(+240)</span></td>
+<td>13 → <b>44</b></td><td>+52</td><td><b>96</b> <span class="dim">()</span></td>
+<td class="up">+83</td></tr>
+<tr>
+<td class="chain">远古迅猛龙</td><td class="tier">T4</td><td class="code">j077</td>
+<td>350 → <b>300</b></td><td>+100</td><td><b>400</b> <span class="dim">(+33)</span></td>
+<td>22 → <b>80</b></td><td>+120</td><td><b>200</b> <span class="dim">()</span></td>
+<td class="down">-70</td></tr>
+<tr>
+<td class="chain">迅猛龙保卫者</td><td class="tier">T1</td><td class="code">oJXP</td>
+<td>90 → <b>200</b></td><td>+0</td><td><b>200</b> <span class="dim">(+110)</span></td>
+<td>6 → <b>38</b></td><td>+0</td><td><b>38</b> <span class="dim">()</span></td>
+<td class="up">+32</td></tr>
+<tr>
+<td class="chain">迅猛龙保卫者</td><td class="tier">T2</td><td class="code">j081</td>
+<td>90 → <b>235</b></td><td>+35</td><td><b>270</b> <span class="dim">(+180)</span></td>
+<td>13 → <b>40</b></td><td>+16</td><td><b>56</b> <span class="dim">()</span></td>
+<td class="up">+43</td></tr>
+<tr>
+<td class="chain">迅猛龙保卫者</td><td class="tier">T3</td><td class="code">j082</td>
+<td>90 → <b>265</b></td><td>+65</td><td><b>330</b> <span class="dim">(+240)</span></td>
+<td>24 → <b>44</b></td><td>+52</td><td><b>96</b> <span class="dim">()</span></td>
+<td class="up">+72</td></tr>
+<tr>
+<td class="chain">迅猛龙保卫者</td><td class="tier">T4</td><td class="code">j083</td>
+<td>350 → <b>300</b></td><td>+100</td><td><b>400</b> <span class="dim">(+33)</span></td>
+<td>42 → <b>80</b></td><td>+120</td><td><b>200</b> <span class="dim">()</span></td>
+<td class="down">-90</td></tr>
+<tr>
+<td class="chain">远古迅猛龙恢复者</td><td class="tier">T1</td><td class="code">oJXR</td>
+<td>90 → <b>200</b></td><td>+0</td><td><b>200</b> <span class="dim">(+110)</span></td>
+<td>17 → <b>38</b></td><td>+0</td><td><b>38</b> <span class="dim">()</span></td>
+<td class="up">+21</td></tr>
+<tr>
+<td class="chain">远古迅猛龙恢复者</td><td class="tier">T2</td><td class="code">j084</td>
+<td>90 → <b>235</b></td><td>+35</td><td><b>270</b> <span class="dim">(+180)</span></td>
+<td>18 → <b>40</b></td><td>+16</td><td><b>56</b> <span class="dim">()</span></td>
+<td class="up">+38</td></tr>
+<tr>
+<td class="chain">远古迅猛龙恢复者</td><td class="tier">T3</td><td class="code">j085</td>
+<td>90 → <b>265</b></td><td>+65</td><td><b>330</b> <span class="dim">(+240)</span></td>
+<td>23 → <b>44</b></td><td>+52</td><td><b>96</b> <span class="dim">()</span></td>
+<td class="up">+73</td></tr>
+<tr>
+<td class="chain">远古迅猛龙恢复者</td><td class="tier">T4</td><td class="code">j086</td>
+<td>350 → <b>300</b></td><td>+100</td><td><b>400</b> <span class="dim">(+33)</span></td>
+<td>40 → <b>80</b></td><td>+120</td><td><b>200</b> <span class="dim">()</span></td>
+<td class="down">-88</td></tr>
+<tr>
+<td class="chain">远古大迅猛龙吞噬者</td><td class="tier">T1</td><td class="code">oJXS</td>
+<td>90 → <b>200</b></td><td>+0</td><td><b>200</b> <span class="dim">(+110)</span></td>
+<td>28 → <b>38</b></td><td>+0</td><td><b>38</b> <span class="dim">()</span></td>
+<td class="up">+10</td></tr>
+<tr>
+<td class="chain">远古大迅猛龙吞噬者</td><td class="tier">T2</td><td class="code">j087</td>
+<td>90 → <b>235</b></td><td>+35</td><td><b>270</b> <span class="dim">(+180)</span></td>
+<td>44 → <b>40</b></td><td>+16</td><td><b>56</b> <span class="dim">()</span></td>
+<td class="up">+12</td></tr>
+<tr>
+<td class="chain">远古大迅猛龙吞噬者</td><td class="tier">T3</td><td class="code">j088</td>
+<td>90 → <b>265</b></td><td>+65</td><td><b>330</b> <span class="dim">(+240)</span></td>
+<td>79 → <b>44</b></td><td>+52</td><td><b>96</b> <span class="dim">()</span></td>
+<td class="up">+17</td></tr>
+<tr>
+<td class="chain">远古大迅猛龙吞噬者</td><td class="tier">T4</td><td class="code">j089</td>
+<td>370 → <b>300</b></td><td>+100</td><td><b>400</b> <span class="dim">(+13)</span></td>
+<td>138 → <b>80</b></td><td>+120</td><td><b>200</b> <span class="dim">()</span></td>
+<td class="down">-206</td></tr>
+<tr>
+<td class="chain">巨噬迅猛龙</td><td class="tier">T1</td><td class="code">oJXT</td>
+<td>90 → <b>200</b></td><td>+0</td><td><b>200</b> <span class="dim">(+110)</span></td>
+<td>38 → <b>38</b></td><td>+0</td><td><b>38</b> <span class="dim">()</span></td>
+<td class="flat">持平</td></tr>
+<tr>
+<td class="chain">巨噬迅猛龙</td><td class="tier">T2</td><td class="code">j090</td>
+<td>90 → <b>235</b></td><td>+35</td><td><b>270</b> <span class="dim">(+180)</span></td>
+<td>43 → <b>40</b></td><td>+16</td><td><b>56</b> <span class="dim">()</span></td>
+<td class="up">+13</td></tr>
+<tr>
+<td class="chain">巨噬迅猛龙</td><td class="tier">T3</td><td class="code">j091</td>
+<td>90 → <b>265</b></td><td>+65</td><td><b>330</b> <span class="dim">(+240)</span></td>
+<td>77 → <b>44</b></td><td>+52</td><td><b>96</b> <span class="dim">()</span></td>
+<td class="up">+19</td></tr>
+<tr>
+<td class="chain">巨噬迅猛龙</td><td class="tier">T4</td><td class="code">j092</td>
+<td>385 → <b>300</b></td><td>+100</td><td><b>400</b> <span class="dim">(-2)</span></td>
+<td>134 → <b>80</b></td><td>+120</td><td><b>200</b> <span class="dim">()</span></td>
+<td class="down">-214</td></tr>
+<tr>
+<td class="chain">远古迅猛龙抹杀者</td><td class="tier">T1</td><td class="code">oJXZ</td>
+<td>90 → <b>200</b></td><td>+0</td><td><b>200</b> <span class="dim">(+110)</span></td>
+<td>32 → <b>38</b></td><td>+0</td><td><b>38</b> <span class="dim">()</span></td>
+<td class="up">+6</td></tr>
+<tr>
+<td class="chain">远古迅猛龙抹杀者</td><td class="tier">T2</td><td class="code">j108</td>
+<td>90 → <b>235</b></td><td>+35</td><td><b>270</b> <span class="dim">(+180)</span></td>
+<td>51 → <b>40</b></td><td>+16</td><td><b>56</b> <span class="dim">()</span></td>
+<td class="up">+5</td></tr>
+<tr>
+<td class="chain">远古迅猛龙抹杀者</td><td class="tier">T3</td><td class="code">j109</td>
+<td>90 → <b>265</b></td><td>+65</td><td><b>330</b> <span class="dim">(+240)</span></td>
+<td>91 → <b>44</b></td><td>+52</td><td><b>96</b> <span class="dim">()</span></td>
+<td class="up">+5</td></tr>
+<tr>
+<td class="chain">远古迅猛龙抹杀者</td><td class="tier">T4</td><td class="code">j110</td>
+<td>375 → <b>300</b></td><td>+100</td><td><b>400</b> <span class="dim">(+8)</span></td>
+<td>158 → <b>80</b></td><td>+120</td><td><b>200</b> <span class="dim">()</span></td>
+<td class="down">-230</td></tr>
+<tr>
+<td class="chain">迅猛龙撕裂者</td><td class="tier">T1</td><td class="code">o032</td>
+<td>90 → <b>200</b></td><td>+0</td><td><b>200</b> <span class="dim">(+110)</span></td>
+<td>13 → <b>38</b></td><td>+0</td><td><b>38</b> <span class="dim">()</span></td>
+<td class="up">+25</td></tr>
+<tr>
+<td class="chain">迅猛龙撕裂者</td><td class="tier">T2</td><td class="code">j135</td>
+<td>90 → <b>235</b></td><td>+35</td><td><b>270</b> <span class="dim">(+180)</span></td>
+<td>27 → <b>40</b></td><td>+16</td><td><b>56</b> <span class="dim">()</span></td>
+<td class="up">+29</td></tr>
+<tr>
+<td class="chain">迅猛龙撕裂者</td><td class="tier">T3</td><td class="code">j136</td>
+<td>90 → <b>265</b></td><td>+65</td><td><b>330</b> <span class="dim">(+240)</span></td>
+<td>48 → <b>44</b></td><td>+52</td><td><b>96</b> <span class="dim">()</span></td>
+<td class="up">+48</td></tr>
+<tr>
+<td class="chain">迅猛龙撕裂者</td><td class="tier">T4</td><td class="code">j137</td>
+<td>515 → <b>300</b></td><td>+100</td><td><b>400</b> <span class="dim">(-122)</span></td>
+<td>84 → <b>80</b></td><td>+120</td><td><b>200</b> <span class="dim">()</span></td>
+<td class="down">-284</td></tr>
+<tr>
+<td class="chain">迅猛龙复仇者</td><td class="tier">T1</td><td class="code">o031</td>
+<td>90 → <b>200</b></td><td>+0</td><td><b>200</b> <span class="dim">(+110)</span></td>
+<td>10 → <b>38</b></td><td>+0</td><td><b>38</b> <span class="dim">()</span></td>
+<td class="up">+28</td></tr>
+<tr>
+<td class="chain">迅猛龙复仇者</td><td class="tier">T2</td><td class="code">j138</td>
+<td>90 → <b>235</b></td><td>+35</td><td><b>270</b> <span class="dim">(+180)</span></td>
+<td>21 → <b>40</b></td><td>+16</td><td><b>56</b> <span class="dim">()</span></td>
+<td class="up">+35</td></tr>
+<tr>
+<td class="chain">迅猛龙复仇者</td><td class="tier">T3</td><td class="code">j139</td>
+<td>90 → <b>265</b></td><td>+65</td><td><b>330</b> <span class="dim">(+240)</span></td>
+<td>38 → <b>44</b></td><td>+52</td><td><b>96</b> <span class="dim">()</span></td>
+<td class="up">+58</td></tr>
+<tr>
+<td class="chain">迅猛龙复仇者</td><td class="tier">T4</td><td class="code">j140</td>
+<td>515 → <b>300</b></td><td>+100</td><td><b>400</b> <span class="dim">(-122)</span></td>
+<td>66 → <b>80</b></td><td>+120</td><td><b>200</b> <span class="dim">()</span></td>
+<td class="down">-266</td></tr>
+<tr>
+<td class="chain">迅猛龙怒奔者</td><td class="tier">T1</td><td class="code">o030</td>
+<td>90 → <b>200</b></td><td>+0</td><td><b>200</b> <span class="dim">(+110)</span></td>
+<td>6 → <b>38</b></td><td>+0</td><td><b>38</b> <span class="dim">()</span></td>
+<td class="up">+32</td></tr>
+<tr>
+<td class="chain">迅猛龙怒奔者</td><td class="tier">T2</td><td class="code">j141</td>
+<td>90 → <b>235</b></td><td>+35</td><td><b>270</b> <span class="dim">(+180)</span></td>
+<td>13 → <b>40</b></td><td>+16</td><td><b>56</b> <span class="dim">()</span></td>
+<td class="up">+43</td></tr>
+<tr>
+<td class="chain">迅猛龙怒奔者</td><td class="tier">T3</td><td class="code">j142</td>
+<td>90 → <b>265</b></td><td>+65</td><td><b>330</b> <span class="dim">(+240)</span></td>
+<td>23 → <b>44</b></td><td>+52</td><td><b>96</b> <span class="dim">()</span></td>
+<td class="up">+73</td></tr>
+<tr>
+<td class="chain">迅猛龙怒奔者</td><td class="tier">T4</td><td class="code">j143</td>
+<td>406 → <b>300</b></td><td>+100</td><td><b>400</b> <span class="dim">(-23)</span></td>
+<td>39 → <b>80</b></td><td>+120</td><td><b>200</b> <span class="dim">()</span></td>
+<td class="down">-143</td></tr>
+<tr>
+<td class="chain">迅猛龙幸存者</td><td class="tier">T1</td><td class="code">o00D</td>
+<td>90 → <b>200</b></td><td>+0</td><td><b>200</b> <span class="dim">(+110)</span></td>
+<td>2 → <b>38</b></td><td>+0</td><td><b>38</b> <span class="dim">()</span></td>
+<td class="up">+36</td></tr>
+<tr>
+<td class="chain">迅猛龙幸存者</td><td class="tier">T2</td><td class="code">j144</td>
+<td>90 → <b>235</b></td><td>+35</td><td><b>270</b> <span class="dim">(+180)</span></td>
+<td>4 → <b>40</b></td><td>+16</td><td><b>56</b> <span class="dim">()</span></td>
+<td class="up">+52</td></tr>
+<tr>
+<td class="chain">迅猛龙幸存者</td><td class="tier">T3</td><td class="code">j145</td>
+<td>90 → <b>265</b></td><td>+65</td><td><b>330</b> <span class="dim">(+240)</span></td>
+<td>7 → <b>44</b></td><td>+52</td><td><b>96</b> <span class="dim">()</span></td>
+<td class="up">+89</td></tr>
+<tr>
+<td class="chain">迅猛龙幸存者</td><td class="tier">T4</td><td class="code">j146</td>
+<td>335 → <b>300</b></td><td>+100</td><td><b>400</b> <span class="dim">(+48)</span></td>
+<td>13 → <b>80</b></td><td>+120</td><td><b>200</b> <span class="dim">()</span></td>
+<td class="down">-45</td></tr>
+<tr>
+<td class="chain">绝影掠食者</td><td class="tier">T1</td><td class="code">oJXQ</td>
+<td>90 → <b>200</b></td><td>+0</td><td><b>200</b> <span class="dim">(+110)</span></td>
+<td>25 → <b>38</b></td><td>+0</td><td><b>38</b> <span class="dim">()</span></td>
+<td class="up">+13</td></tr>
+<tr>
+<td class="chain">绝影掠食者</td><td class="tier">T2</td><td class="code">j192</td>
+<td>90 → <b>235</b></td><td>+35</td><td><b>270</b> <span class="dim">(+180)</span></td>
+<td>54 → <b>40</b></td><td>+16</td><td><b>56</b> <span class="dim">()</span></td>
+<td class="up">+2</td></tr>
+<tr>
+<td class="chain">绝影掠食者</td><td class="tier">T3</td><td class="code">j193</td>
+<td>90 → <b>265</b></td><td>+65</td><td><b>330</b> <span class="dim">(+240)</span></td>
+<td>97 → <b>44</b></td><td>+52</td><td><b>96</b> <span class="dim">()</span></td>
+<td class="down">-1</td></tr>
+<tr>
+<td class="chain">绝影掠食者</td><td class="tier">T4</td><td class="code">j194</td>
+<td>515 → <b>300</b></td><td>+100</td><td><b>400</b> <span class="dim">(-122)</span></td>
+<td>168 → <b>80</b></td><td>+120</td><td><b>200</b> <span class="dim">()</span></td>
+<td class="down">-368</td></tr>
+<tr>
+<td class="chain">迅猛龙</td><td class="tier">T1</td><td class="code">o004</td>
+<td>90 → <b>200</b></td><td>+0</td><td><b>200</b> <span class="dim">(+110)</span></td>
+<td>6 → <b>38</b></td><td>+0</td><td><b>38</b> <span class="dim">()</span></td>
+<td class="up">+32</td></tr>
+<tr>
+<td class="chain">迅猛龙</td><td class="tier">T2</td><td class="code">j276</td>
+<td>90 → <b>235</b></td><td>+35</td><td><b>270</b> <span class="dim">(+180)</span></td>
+<td>7 → <b>40</b></td><td>+16</td><td><b>56</b> <span class="dim">()</span></td>
+<td class="up">+49</td></tr>
+<tr>
+<td class="chain">迅猛龙</td><td class="tier">T3</td><td class="code">j277</td>
+<td>90 → <b>265</b></td><td>+65</td><td><b>330</b> <span class="dim">(+240)</span></td>
+<td>8 → <b>44</b></td><td>+52</td><td><b>96</b> <span class="dim">()</span></td>
+<td class="up">+88</td></tr>
+<tr>
+<td class="chain">迅猛龙</td><td class="tier">T4</td><td class="code">j278</td>
+<td>350 → <b>300</b></td><td>+100</td><td><b>400</b> <span class="dim">(+33)</span></td>
+<td>11 → <b>80</b></td><td>+120</td><td><b>200</b> <span class="dim">()</span></td>
+<td class="down">-59</td></tr>
+<tr>
+<td class="chain">训练过的迅猛龙</td><td class="tier">T1</td><td class="code">o00K</td>
+<td>90 → <b>200</b></td><td>+0</td><td><b>200</b> <span class="dim">(+110)</span></td>
+<td>16 → <b>38</b></td><td>+0</td><td><b>38</b> <span class="dim">()</span></td>
+<td class="up">+22</td></tr>
+<tr>
+<td class="chain">训练过的迅猛龙</td><td class="tier">T2</td><td class="code">j279</td>
+<td>90 → <b>235</b></td><td>+35</td><td><b>270</b> <span class="dim">(+180)</span></td>
+<td>17 → <b>40</b></td><td>+16</td><td><b>56</b> <span class="dim">()</span></td>
+<td class="up">+39</td></tr>
+<tr>
+<td class="chain">训练过的迅猛龙</td><td class="tier">T3</td><td class="code">j280</td>
+<td>90 → <b>265</b></td><td>+65</td><td><b>330</b> <span class="dim">(+240)</span></td>
+<td>18 → <b>44</b></td><td>+52</td><td><b>96</b> <span class="dim">()</span></td>
+<td class="up">+78</td></tr>
+<tr>
+<td class="chain">训练过的迅猛龙</td><td class="tier">T4</td><td class="code">j281</td>
+<td>350 → <b>300</b></td><td>+100</td><td><b>400</b> <span class="dim">(+33)</span></td>
+<td>21 → <b>80</b></td><td>+120</td><td><b>200</b> <span class="dim">()</span></td>
+<td class="down">-69</td></tr>
+<tr>
+<td class="chain">迅猛龙猎杀者</td><td class="tier">T1</td><td class="code">k000</td>
+<td>90 → <b>200</b></td><td>+0</td><td><b>200</b> <span class="dim">(+110)</span></td>
+<td>30 → <b>38</b></td><td>+0</td><td><b>38</b> <span class="dim">()</span></td>
+<td class="up">+8</td></tr>
+<tr>
+<td class="chain">迅猛龙猎杀者</td><td class="tier">T2</td><td class="code">j282</td>
+<td>90 → <b>235</b></td><td>+35</td><td><b>270</b> <span class="dim">(+180)</span></td>
+<td>35 → <b>40</b></td><td>+16</td><td><b>56</b> <span class="dim">()</span></td>
+<td class="up">+21</td></tr>
+<tr>
+<td class="chain">迅猛龙猎杀者</td><td class="tier">T3</td><td class="code">j283</td>
+<td>90 → <b>265</b></td><td>+65</td><td><b>330</b> <span class="dim">(+240)</span></td>
+<td>43 → <b>44</b></td><td>+52</td><td><b>96</b> <span class="dim">()</span></td>
+<td class="up">+53</td></tr>
+<tr>
+<td class="chain">迅猛龙猎杀者</td><td class="tier">T4</td><td class="code">j284</td>
+<td>350 → <b>300</b></td><td>+100</td><td><b>400</b> <span class="dim">(+33)</span></td>
+<td>56 → <b>80</b></td><td>+120</td><td><b>200</b> <span class="dim">()</span></td>
+<td class="down">-104</td></tr>
+<tr>
+<td class="chain">迅猛龙抹杀者</td><td class="tier">T1</td><td class="code">k001</td>
+<td>90 → <b>200</b></td><td>+0</td><td><b>200</b> <span class="dim">(+110)</span></td>
+<td>31 → <b>38</b></td><td>+0</td><td><b>38</b> <span class="dim">()</span></td>
+<td class="up">+7</td></tr>
+<tr>
+<td class="chain">迅猛龙抹杀者</td><td class="tier">T2</td><td class="code">j285</td>
+<td>90 → <b>235</b></td><td>+35</td><td><b>270</b> <span class="dim">(+180)</span></td>
+<td>36 → <b>40</b></td><td>+16</td><td><b>56</b> <span class="dim">()</span></td>
+<td class="up">+20</td></tr>
+<tr>
+<td class="chain">迅猛龙抹杀者</td><td class="tier">T3</td><td class="code">j286</td>
+<td>90 → <b>265</b></td><td>+65</td><td><b>330</b> <span class="dim">(+240)</span></td>
+<td>44 → <b>44</b></td><td>+52</td><td><b>96</b> <span class="dim">()</span></td>
+<td class="up">+52</td></tr>
+<tr>
+<td class="chain">迅猛龙抹杀者</td><td class="tier">T4</td><td class="code">j287</td>
+<td>375 → <b>300</b></td><td>+100</td><td><b>400</b> <span class="dim">(+8)</span></td>
+<td>76 → <b>80</b></td><td>+120</td><td><b>200</b> <span class="dim">()</span></td>
+<td class="down">-148</td></tr>
+<tr>
+<td class="chain">迅猛龙恢复者</td><td class="tier">T1</td><td class="code">o01U</td>
+<td>90 → <b>200</b></td><td>+0</td><td><b>200</b> <span class="dim">(+110)</span></td>
+<td>16 → <b>38</b></td><td>+0</td><td><b>38</b> <span class="dim">()</span></td>
+<td class="up">+22</td></tr>
+<tr>
+<td class="chain">迅猛龙恢复者</td><td class="tier">T2</td><td class="code">j288</td>
+<td>90 → <b>235</b></td><td>+35</td><td><b>270</b> <span class="dim">(+180)</span></td>
+<td>17 → <b>40</b></td><td>+16</td><td><b>56</b> <span class="dim">()</span></td>
+<td class="up">+39</td></tr>
+<tr>
+<td class="chain">迅猛龙恢复者</td><td class="tier">T3</td><td class="code">j289</td>
+<td>90 → <b>265</b></td><td>+65</td><td><b>330</b> <span class="dim">(+240)</span></td>
+<td>18 → <b>44</b></td><td>+52</td><td><b>96</b> <span class="dim">()</span></td>
+<td class="up">+78</td></tr>
+<tr>
+<td class="chain">迅猛龙恢复者</td><td class="tier">T4</td><td class="code">j290</td>
+<td>350 → <b>300</b></td><td>+100</td><td><b>400</b> <span class="dim">(+33)</span></td>
+<td>20 → <b>80</b></td><td>+120</td><td><b>200</b> <span class="dim">()</span></td>
+<td class="down">-68</td></tr>
+<tr>
+<td class="chain">中迅猛龙吞噬者</td><td class="tier">T1</td><td class="code">o02K</td>
+<td>90 → <b>200</b></td><td>+0</td><td><b>200</b> <span class="dim">(+110)</span></td>
+<td>26 → <b>38</b></td><td>+0</td><td><b>38</b> <span class="dim">()</span></td>
+<td class="up">+12</td></tr>
+<tr>
+<td class="chain">中迅猛龙吞噬者</td><td class="tier">T2</td><td class="code">j294</td>
+<td>90 → <b>235</b></td><td>+35</td><td><b>270</b> <span class="dim">(+180)</span></td>
+<td>30 → <b>40</b></td><td>+16</td><td><b>56</b> <span class="dim">()</span></td>
+<td class="up">+26</td></tr>
+<tr>
+<td class="chain">中迅猛龙吞噬者</td><td class="tier">T3</td><td class="code">j295</td>
+<td>90 → <b>265</b></td><td>+65</td><td><b>330</b> <span class="dim">(+240)</span></td>
+<td>36 → <b>44</b></td><td>+52</td><td><b>96</b> <span class="dim">()</span></td>
+<td class="up">+60</td></tr>
+<tr>
+<td class="chain">中迅猛龙吞噬者</td><td class="tier">T4</td><td class="code">j296</td>
+<td>355 → <b>300</b></td><td>+100</td><td><b>400</b> <span class="dim">(+28)</span></td>
+<td>47 → <b>80</b></td><td>+120</td><td><b>200</b> <span class="dim">()</span></td>
+<td class="down">-99</td></tr>
+<tr>
+<td class="chain">大迅猛龙吞噬者</td><td class="tier">T1</td><td class="code">o02Y</td>
+<td>90 → <b>200</b></td><td>+0</td><td><b>200</b> <span class="dim">(+110)</span></td>
+<td>27 → <b>38</b></td><td>+0</td><td><b>38</b> <span class="dim">()</span></td>
+<td class="up">+11</td></tr>
+<tr>
+<td class="chain">大迅猛龙吞噬者</td><td class="tier">T2</td><td class="code">j297</td>
+<td>90 → <b>235</b></td><td>+35</td><td><b>270</b> <span class="dim">(+180)</span></td>
+<td>31 → <b>40</b></td><td>+16</td><td><b>56</b> <span class="dim">()</span></td>
+<td class="up">+25</td></tr>
+<tr>
+<td class="chain">大迅猛龙吞噬者</td><td class="tier">T3</td><td class="code">j298</td>
+<td>90 → <b>265</b></td><td>+65</td><td><b>330</b> <span class="dim">(+240)</span></td>
+<td>38 → <b>44</b></td><td>+52</td><td><b>96</b> <span class="dim">()</span></td>
+<td class="up">+58</td></tr>
+<tr>
+<td class="chain">大迅猛龙吞噬者</td><td class="tier">T4</td><td class="code">j299</td>
+<td>370 → <b>300</b></td><td>+100</td><td><b>400</b> <span class="dim">(+13)</span></td>
+<td>66 → <b>80</b></td><td>+120</td><td><b>200</b> <span class="dim">()</span></td>
+<td class="down">-134</td></tr>
+<tr>
+<td class="chain">训练过的中迅猛龙吞噬者</td><td class="tier">T1</td><td class="code">o02J</td>
+<td>90 → <b>200</b></td><td>+0</td><td><b>200</b> <span class="dim">(+110)</span></td>
+<td>36 → <b>38</b></td><td>+0</td><td><b>38</b> <span class="dim">()</span></td>
+<td class="up">+2</td></tr>
+<tr>
+<td class="chain">训练过的中迅猛龙吞噬者</td><td class="tier">T2</td><td class="code">j300</td>
+<td>90 → <b>235</b></td><td>+35</td><td><b>270</b> <span class="dim">(+180)</span></td>
+<td>40 → <b>40</b></td><td>+16</td><td><b>56</b> <span class="dim">()</span></td>
+<td class="up">+16</td></tr>
+<tr>
+<td class="chain">训练过的中迅猛龙吞噬者</td><td class="tier">T3</td><td class="code">j301</td>
+<td>90 → <b>265</b></td><td>+65</td><td><b>330</b> <span class="dim">(+240)</span></td>
+<td>46 → <b>44</b></td><td>+52</td><td><b>96</b> <span class="dim">()</span></td>
+<td class="up">+50</td></tr>
+<tr>
+<td class="chain">训练过的中迅猛龙吞噬者</td><td class="tier">T4</td><td class="code">j302</td>
+<td>385 → <b>300</b></td><td>+100</td><td><b>400</b> <span class="dim">(-2)</span></td>
+<td>56 → <b>80</b></td><td>+120</td><td><b>200</b> <span class="dim">()</span></td>
+<td class="down">-136</td></tr>
+<tr>
+<td class="chain">训练过的大迅猛龙吞噬者</td><td class="tier">T1</td><td class="code">o02Z</td>
+<td>90 → <b>200</b></td><td>+0</td><td><b>200</b> <span class="dim">(+110)</span></td>
+<td>37 → <b>38</b></td><td>+0</td><td><b>38</b> <span class="dim">()</span></td>
+<td class="up">+1</td></tr>
+<tr>
+<td class="chain">训练过的大迅猛龙吞噬者</td><td class="tier">T2</td><td class="code">j303</td>
+<td>90 → <b>235</b></td><td>+35</td><td><b>270</b> <span class="dim">(+180)</span></td>
+<td>41 → <b>40</b></td><td>+16</td><td><b>56</b> <span class="dim">()</span></td>
+<td class="up">+15</td></tr>
+<tr>
+<td class="chain">训练过的大迅猛龙吞噬者</td><td class="tier">T3</td><td class="code">j304</td>
+<td>90 → <b>265</b></td><td>+65</td><td><b>330</b> <span class="dim">(+240)</span></td>
+<td>47 → <b>44</b></td><td>+52</td><td><b>96</b> <span class="dim">()</span></td>
+<td class="up">+49</td></tr>
+<tr>
+<td class="chain">训练过的大迅猛龙吞噬者</td><td class="tier">T4</td><td class="code">j305</td>
+<td>385 → <b>300</b></td><td>+100</td><td><b>400</b> <span class="dim">(-2)</span></td>
+<td>66 → <b>80</b></td><td>+120</td><td><b>200</b> <span class="dim">()</span></td>
+<td class="down">-146</td></tr>
+</tbody></table></div>
+<p class="note">T1 已摘除极猎（加成 0）；T2/T3/T4 挂回极猎 + 可见外壳 A100。攻击列为期望值（基础 + 骰子期望 + 极猎加成）。</p></div>
+
+<h2>17 个独立变种（单列一组）</h2>
+<div class="panel"><table>
+<thead><tr><th>rawcode</th><th>名称</th><th>基础移速 前→后</th><th>极猎移速加成</th><th>实战移速</th><th>基础攻击 前→后</th><th>极猎攻击加成</th><th>实战攻击</th><th>攻击变化</th></tr></thead>
+<tbody>
+<tr><td class="code">o035</td><td>迅猛龙愚弄者</td><td>440 → <b>265</b></td><td>+65</td><td><b>330</b> <span class="dim">(-127)</span></td><td>16 → <b>16</b></td><td>+52</td><td><b>68</b></td><td class="down">-284</td></tr>
+<tr><td class="code">o01N</td><td>迅猛龙征服者</td><td>390 → <b>265</b></td><td>+65</td><td><b>330</b> <span class="dim">(-77)</span></td><td>28 → <b>28</b></td><td>+52</td><td><b>80</b></td><td class="down">-236</td></tr>
+<tr><td class="code">o042</td><td>狂暴迅猛龙守护者</td><td>360 → <b>265</b></td><td>+65</td><td><b>330</b> <span class="dim">(-47)</span></td><td>21 → <b>21</b></td><td>+52</td><td><b>73</b></td><td class="down">-204</td></tr>
+<tr><td class="code">o02V</td><td>迅猛龙恢复者</td><td>350 → <b>265</b></td><td>+65</td><td><b>330</b> <span class="dim">(-37)</span></td><td>29 → <b>29</b></td><td>+52</td><td><b>81</b></td><td class="down">-196</td></tr>
+<tr><td class="code">o00R</td><td>训练过的精英迅猛龙</td><td>350 → <b>265</b></td><td>+65</td><td><b>330</b> <span class="dim">(-37)</span></td><td>29 → <b>29</b></td><td>+52</td><td><b>81</b></td><td class="down">-196</td></tr>
+<tr><td class="code">o00S</td><td>训练过的迅猛龙守护者</td><td>350 → <b>265</b></td><td>+65</td><td><b>330</b> <span class="dim">(-37)</span></td><td>27 → <b>27</b></td><td>+52</td><td><b>79</b></td><td class="down">-196</td></tr>
+<tr><td class="code">o00U</td><td>训练过的迅猛龙看守者</td><td>350 → <b>265</b></td><td>+65</td><td><b>330</b> <span class="dim">(-37)</span></td><td>25 → <b>25</b></td><td>+52</td><td><b>77</b></td><td class="down">-196</td></tr>
+<tr><td class="code">o00T</td><td>训练过的狂暴迅猛龙</td><td>350 → <b>265</b></td><td>+65</td><td><b>330</b> <span class="dim">(-37)</span></td><td>25 → <b>25</b></td><td>+52</td><td><b>77</b></td><td class="down">-196</td></tr>
+<tr><td class="code">o041</td><td>狂暴迅猛龙看守者</td><td>350 → <b>265</b></td><td>+65</td><td><b>330</b> <span class="dim">(-37)</span></td><td>20 → <b>20</b></td><td>+52</td><td><b>72</b></td><td class="down">-196</td></tr>
+<tr><td class="code">o00Q</td><td>精英迅猛龙</td><td>350 → <b>265</b></td><td>+65</td><td><b>330</b> <span class="dim">(-37)</span></td><td>19 → <b>19</b></td><td>+52</td><td><b>71</b></td><td class="down">-196</td></tr>
+<tr><td class="code">o00P</td><td>迅猛龙守护者</td><td>350 → <b>265</b></td><td>+65</td><td><b>330</b> <span class="dim">(-37)</span></td><td>17 → <b>17</b></td><td>+52</td><td><b>69</b></td><td class="down">-196</td></tr>
+<tr><td class="code">o044</td><td>迅猛龙伏击者</td><td>350 → <b>265</b></td><td>+65</td><td><b>330</b> <span class="dim">(-37)</span></td><td>15 → <b>15</b></td><td>+52</td><td><b>67</b></td><td class="down">-196</td></tr>
+<tr><td class="code">o03C</td><td>迅猛龙育幼者</td><td>350 → <b>265</b></td><td>+65</td><td><b>330</b> <span class="dim">(-37)</span></td><td>15 → <b>15</b></td><td>+52</td><td><b>67</b></td><td class="down">-196</td></tr>
+<tr><td class="code">o00N</td><td>狂暴迅猛龙</td><td>350 → <b>265</b></td><td>+65</td><td><b>330</b> <span class="dim">(-37)</span></td><td>15 → <b>15</b></td><td>+52</td><td><b>67</b></td><td class="down">-196</td></tr>
+<tr><td class="code">o01R</td><td>迅猛龙育幼者</td><td>350 → <b>265</b></td><td>+65</td><td><b>330</b> <span class="dim">(-37)</span></td><td>10 → <b>10</b></td><td>+52</td><td><b>62</b></td><td class="down">-196</td></tr>
+<tr><td class="code">o01E</td><td>迅猛龙守护者</td><td>350 → <b>265</b></td><td>+65</td><td><b>330</b> <span class="dim">(-37)</span></td><td>10 → <b>10</b></td><td>+52</td><td><b>62</b></td><td class="down">-196</td></tr>
+<tr><td class="code">o00Y</td><td>狂暴迅猛龙</td><td>350 → <b>265</b></td><td>+65</td><td><b>330</b> <span class="dim">(-37)</span></td><td>10 → <b>10</b></td><td>+52</td><td><b>62</b></td><td class="down">-196</td></tr>
+</tbody></table>
+<p class="note">这些变种统一按第三档处理（基础 265 → 实战 330），不再作为例外保留；全部实战攻击 &lt; 100。</p></div>
+
+<h2>其余低阶迅猛龙（不在 24 链内）</h2>
+<div class="panel"><table>
+<thead><tr><th>rawcode</th><th>名称</th><th>基础移速 前→后</th><th>极猎移速加成</th><th>实战移速</th><th>基础攻击 前→后</th><th>极猎攻击加成</th><th>实战攻击</th></tr></thead>
+<tbody>
+<tr><td class="code">o03B</td><td>迅猛龙捕杀者</td><td>90 → <b>200</b></td><td>+0</td><td><b>200</b></td><td>29 → <b>29</b></td><td>+0</td><td><b>29</b></td></tr>
+<tr><td class="code">o020</td><td>训练过的迅猛龙吞噬者</td><td>90 → <b>200</b></td><td>+0</td><td><b>200</b></td><td>35 → <b>35</b></td><td>+0</td><td><b>35</b></td></tr>
+<tr><td class="code">o01Z</td><td>迅猛龙吞噬者</td><td>90 → <b>200</b></td><td>+0</td><td><b>200</b></td><td>25 → <b>25</b></td><td>+0</td><td><b>25</b></td></tr>
+<tr><td class="code">o01F</td><td>小迅猛龙</td><td>90 → <b>200</b></td><td>+0</td><td><b>200</b></td><td>3 → <b>3</b></td><td>+0</td><td><b>3</b></td></tr>
+<tr><td class="code">o011</td><td>小迅猛龙</td><td>90 → <b>200</b></td><td>+0</td><td><b>200</b></td><td>5 → <b>5</b></td><td>+0</td><td><b>5</b></td></tr>
+<tr><td class="code">o00O</td><td>迅猛龙看守者</td><td>90 → <b>200</b></td><td>+0</td><td><b>200</b></td><td>15 → <b>15</b></td><td>+0</td><td><b>15</b></td></tr>
+<tr><td class="code">o00A</td><td>训练过的小迅猛龙</td><td>90 → <b>200</b></td><td>+0</td><td><b>200</b></td><td>15 → <b>15</b></td><td>+0</td><td><b>15</b></td></tr>
+<tr><td class="code">o008</td><td>小迅猛龙</td><td>90 → <b>200</b></td><td>+0</td><td><b>200</b></td><td>5 → <b>5</b></td><td>+0</td><td><b>5</b></td></tr>
+</tbody></table>
+<p class="note">仅抬到最低档 200，不挂极猎，攻击保持原值（均 ≤ 37，低于 T1 的 38，进化不会倒挂）。</p></div>
+
+<h2>满级攻击改前 / 改后（24 条链）</h2>
+<div class="panel">
+<svg viewBox="0 0 900 300" role="img" aria-label="满级攻击前后对比">
+<line x1="46" y1="208.0" x2="884" y2="208.0" class="grid"/><text x="38" y="212.0" class="axis" text-anchor="end">0</text><line x1="46" y1="171.8" x2="884" y2="171.8" class="grid"/><text x="38" y="175.8" class="axis" text-anchor="end">100</text><line x1="46" y1="135.7" x2="884" y2="135.7" class="grid"/><text x="38" y="139.7" class="axis" text-anchor="end">200</text><line x1="46" y1="99.5" x2="884" y2="99.5" class="grid"/><text x="38" y="103.5" class="axis" text-anchor="end">300</text><line x1="46" y1="63.4" x2="884" y2="63.4" class="grid"/><text x="38" y="67.4" class="axis" text-anchor="end">400</text><line x1="46" y1="27.2" x2="884" y2="27.2" class="grid"/><text x="38" y="31.2" class="axis" text-anchor="end">500</text><rect x="49" y="2.6461538461538794" width="13.458333333333332" height="205.35384615384612" class="b1"><title>绝影掠食者 改前 568</title></rect>
+<rect x="64.45833333333333" y="135.69230769230768" width="13.458333333333332" height="72.3076923076923" class="b2"><title>绝影掠食者 改后 200</title></rect>
+<text x="63.45833333333333" y="220" class="axis" text-anchor="end" transform="rotate(-42 63.45833333333333 220)">绝影掠食者</text><rect x="83.91666666666666" y="33.01538461538462" width="13.458333333333332" height="174.98461538461538" class="b1"><title>迅猛龙撕裂者 改前 484</title></rect>
+<rect x="99.37499999999999" y="135.69230769230768" width="13.458333333333332" height="72.3076923076923" class="b2"><title>迅猛龙撕裂者 改后 200</title></rect>
+<text x="98.37499999999999" y="220" class="axis" text-anchor="end" transform="rotate(-42 98.37499999999999 220)">迅猛龙撕裂者</text><rect x="118.83333333333333" y="39.52307692307693" width="13.458333333333332" height="168.47692307692307" class="b1"><title>迅猛龙复仇者 改前 466</title></rect>
+<rect x="134.29166666666666" y="135.69230769230768" width="13.458333333333332" height="72.3076923076923" class="b2"><title>迅猛龙复仇者 改后 200</title></rect>
+<text x="133.29166666666666" y="220" class="axis" text-anchor="end" transform="rotate(-42 133.29166666666666 220)">迅猛龙复仇者</text><rect x="153.75" y="52.53846153846155" width="13.458333333333332" height="155.46153846153845" class="b1"><title>远古迅猛龙抹杀者 改前 430</title></rect>
+<rect x="169.20833333333334" y="135.69230769230768" width="13.458333333333332" height="72.3076923076923" class="b2"><title>远古迅猛龙抹杀者 改后 200</title></rect>
+<text x="168.20833333333334" y="220" class="axis" text-anchor="end" transform="rotate(-42 168.20833333333334 220)">远古迅猛龙抹杀者</text><rect x="188.66666666666666" y="58.32307692307694" width="13.458333333333332" height="149.67692307692306" class="b1"><title>巨噬迅猛龙 改前 414</title></rect>
+<rect x="204.125" y="135.69230769230768" width="13.458333333333332" height="72.3076923076923" class="b2"><title>巨噬迅猛龙 改后 200</title></rect>
+<text x="203.125" y="220" class="axis" text-anchor="end" transform="rotate(-42 203.125 220)">巨噬迅猛龙</text><rect x="223.58333333333331" y="59.04615384615386" width="13.458333333333332" height="148.95384615384614" class="b1"><title>狂暴迅猛龙愚弄者 改前 412</title></rect>
+<rect x="239.04166666666666" y="135.69230769230768" width="13.458333333333332" height="72.3076923076923" class="b2"><title>狂暴迅猛龙愚弄者 改后 200</title></rect>
+<text x="238.04166666666666" y="220" class="axis" text-anchor="end" transform="rotate(-42 238.04166666666666 220)">狂暴迅猛龙愚弄者</text><rect x="258.5" y="61.21538461538461" width="13.458333333333332" height="146.7846153846154" class="b1"><title>远古大迅猛龙吞噬者 改前 406</title></rect>
+<rect x="273.9583333333333" y="135.69230769230768" width="13.458333333333332" height="72.3076923076923" class="b2"><title>远古大迅猛龙吞噬者 改后 200</title></rect>
+<text x="272.9583333333333" y="220" class="axis" text-anchor="end" transform="rotate(-42 272.9583333333333 220)">远古大迅猛龙吞噬者</text><rect x="293.41666666666663" y="69.53076923076921" width="13.458333333333332" height="138.4692307692308" class="b1"><title>狂暴迅猛龙吞噬者 改前 383</title></rect>
+<rect x="308.87499999999994" y="135.69230769230768" width="13.458333333333332" height="72.3076923076923" class="b2"><title>狂暴迅猛龙吞噬者 改后 200</title></rect>
+<text x="307.87499999999994" y="220" class="axis" text-anchor="end" transform="rotate(-42 307.87499999999994 220)">狂暴迅猛龙吞噬者</text><rect x="328.3333333333333" y="82.1846153846154" width="13.458333333333332" height="125.8153846153846" class="b1"><title>迅猛龙抹杀者 改前 348</title></rect>
+<rect x="343.79166666666663" y="135.69230769230768" width="13.458333333333332" height="72.3076923076923" class="b2"><title>迅猛龙抹杀者 改后 200</title></rect>
+<text x="342.79166666666663" y="220" class="axis" text-anchor="end" transform="rotate(-42 342.79166666666663 220)">迅猛龙抹杀者</text><rect x="363.25" y="82.90769230769232" width="13.458333333333332" height="125.09230769230768" class="b1"><title>训练过的大迅猛龙吞噬者 改前 346</title></rect>
+<rect x="378.7083333333333" y="135.69230769230768" width="13.458333333333332" height="72.3076923076923" class="b2"><title>训练过的大迅猛龙吞噬者 改后 200</title></rect>
+<text x="377.7083333333333" y="220" class="axis" text-anchor="end" transform="rotate(-42 377.7083333333333 220)">训练过的大迅猛龙吞噬者</text><rect x="398.16666666666663" y="83.99230769230769" width="13.458333333333332" height="124.00769230769231" class="b1"><title>迅猛龙怒奔者 改前 343</title></rect>
+<rect x="413.62499999999994" y="135.69230769230768" width="13.458333333333332" height="72.3076923076923" class="b2"><title>迅猛龙怒奔者 改后 200</title></rect>
+<text x="412.62499999999994" y="220" class="axis" text-anchor="end" transform="rotate(-42 412.62499999999994 220)">迅猛龙怒奔者</text><rect x="433.0833333333333" y="86.52307692307691" width="13.458333333333332" height="121.47692307692309" class="b1"><title>训练过的中迅猛龙吞噬者 改前 336</title></rect>
+<rect x="448.54166666666663" y="135.69230769230768" width="13.458333333333332" height="72.3076923076923" class="b2"><title>训练过的中迅猛龙吞噬者 改后 200</title></rect>
+<text x="447.54166666666663" y="220" class="axis" text-anchor="end" transform="rotate(-42 447.54166666666663 220)">训练过的中迅猛龙吞噬者</text><rect x="468" y="87.24615384615383" width="13.458333333333332" height="120.75384615384617" class="b1"><title>大迅猛龙吞噬者 改前 334</title></rect>
+<rect x="483.4583333333333" y="135.69230769230768" width="13.458333333333332" height="72.3076923076923" class="b2"><title>大迅猛龙吞噬者 改后 200</title></rect>
+<text x="482.4583333333333" y="220" class="axis" text-anchor="end" transform="rotate(-42 482.4583333333333 220)">大迅猛龙吞噬者</text><rect x="502.91666666666663" y="98.09230769230768" width="13.458333333333332" height="109.90769230769232" class="b1"><title>迅猛龙猎杀者 改前 304</title></rect>
+<rect x="518.375" y="135.69230769230768" width="13.458333333333332" height="72.3076923076923" class="b2"><title>迅猛龙猎杀者 改后 200</title></rect>
+<text x="517.375" y="220" class="axis" text-anchor="end" transform="rotate(-42 517.375 220)">迅猛龙猎杀者</text><rect x="537.8333333333333" y="99.9" width="13.458333333333332" height="108.1" class="b1"><title>中迅猛龙吞噬者 改前 299</title></rect>
+<rect x="553.2916666666666" y="135.69230769230768" width="13.458333333333332" height="72.3076923076923" class="b2"><title>中迅猛龙吞噬者 改后 200</title></rect>
+<text x="552.2916666666666" y="220" class="axis" text-anchor="end" transform="rotate(-42 552.2916666666666 220)">中迅猛龙吞噬者</text><rect x="572.75" y="103.15384615384615" width="13.458333333333332" height="104.84615384615385" class="b1"><title>迅猛龙保卫者 改前 290</title></rect>
+<rect x="588.2083333333334" y="135.69230769230768" width="13.458333333333332" height="72.3076923076923" class="b2"><title>迅猛龙保卫者 改后 200</title></rect>
+<text x="587.2083333333334" y="220" class="axis" text-anchor="end" transform="rotate(-42 587.2083333333334 220)">迅猛龙保卫者</text><rect x="607.6666666666666" y="103.87692307692308" width="13.458333333333332" height="104.12307692307692" class="b1"><title>远古迅猛龙恢复者 改前 288</title></rect>
+<rect x="623.125" y="135.69230769230768" width="13.458333333333332" height="72.3076923076923" class="b2"><title>远古迅猛龙恢复者 改后 200</title></rect>
+<text x="622.125" y="220" class="axis" text-anchor="end" transform="rotate(-42 622.125 220)">远古迅猛龙恢复者</text><rect x="642.5833333333333" y="110.38461538461537" width="13.458333333333332" height="97.61538461538463" class="b1"><title>远古迅猛龙 改前 270</title></rect>
+<rect x="658.0416666666666" y="135.69230769230768" width="13.458333333333332" height="72.3076923076923" class="b2"><title>远古迅猛龙 改后 200</title></rect>
+<text x="657.0416666666666" y="220" class="axis" text-anchor="end" transform="rotate(-42 657.0416666666666 220)">远古迅猛龙</text><rect x="677.5" y="110.74615384615383" width="13.458333333333332" height="97.25384615384617" class="b1"><title>迅猛龙吞噬者 改前 269</title></rect>
+<rect x="692.9583333333334" y="135.69230769230768" width="13.458333333333332" height="72.3076923076923" class="b2"><title>迅猛龙吞噬者 改后 200</title></rect>
+<text x="691.9583333333334" y="220" class="axis" text-anchor="end" transform="rotate(-42 691.9583333333334 220)">迅猛龙吞噬者</text><rect x="712.4166666666666" y="110.74615384615383" width="13.458333333333332" height="97.25384615384617" class="b1"><title>训练过的迅猛龙 改前 269</title></rect>
+<rect x="727.875" y="135.69230769230768" width="13.458333333333332" height="72.3076923076923" class="b2"><title>训练过的迅猛龙 改后 200</title></rect>
+<text x="726.875" y="220" class="axis" text-anchor="end" transform="rotate(-42 726.875 220)">训练过的迅猛龙</text><rect x="747.3333333333333" y="111.10769230769232" width="13.458333333333332" height="96.89230769230768" class="b1"><title>迅猛龙恢复者 改前 268</title></rect>
+<rect x="762.7916666666666" y="135.69230769230768" width="13.458333333333332" height="72.3076923076923" class="b2"><title>迅猛龙恢复者 改后 200</title></rect>
+<text x="761.7916666666666" y="220" class="axis" text-anchor="end" transform="rotate(-42 761.7916666666666 220)">迅猛龙恢复者</text><rect x="782.25" y="114.36153846153846" width="13.458333333333332" height="93.63846153846154" class="b1"><title>迅猛龙亡灵 改前 259</title></rect>
+<rect x="797.7083333333334" y="135.69230769230768" width="13.458333333333332" height="72.3076923076923" class="b2"><title>迅猛龙亡灵 改后 200</title></rect>
+<text x="796.7083333333334" y="220" class="axis" text-anchor="end" transform="rotate(-42 796.7083333333334 220)">迅猛龙亡灵</text><rect x="817.1666666666666" y="114.36153846153846" width="13.458333333333332" height="93.63846153846154" class="b1"><title>迅猛龙 改前 259</title></rect>
+<rect x="832.625" y="135.69230769230768" width="13.458333333333332" height="72.3076923076923" class="b2"><title>迅猛龙 改后 200</title></rect>
+<text x="831.625" y="220" class="axis" text-anchor="end" transform="rotate(-42 831.625 220)">迅猛龙</text><rect x="852.0833333333333" y="119.42307692307692" width="13.458333333333332" height="88.57692307692308" class="b1"><title>迅猛龙幸存者 改前 245</title></rect>
+<rect x="867.5416666666666" y="135.69230769230768" width="13.458333333333332" height="72.3076923076923" class="b2"><title>迅猛龙幸存者 改后 200</title></rect>
+<text x="866.5416666666666" y="220" class="axis" text-anchor="end" transform="rotate(-42 866.5416666666666 220)">迅猛龙幸存者</text>
+</svg>
+<div class="legend"><span><i style="background:#4a6b52"></i>改前实战攻击（含旧极猎）</span><span><i style="background:#57c06a"></i>改后实战攻击（统一 200）</span></div>
+</div>
+
+<h2>校验与部署</h2>
+<div class="panel">
+<table><tbody>
+<tr><td>约束校验</td><td>24 链攻击单调递增、满级跳幅最大、移速单调；0 错误</td></tr>
+<tr><td>独立复核</td><td>回读 89 个极猎持有者、0 个持有者移速 &lt;200；T1 均无极猎；0 错误</td></tr>
+<tr><td>pjass</td><td>73,135 行，0 errors</td></tr>
+<tr><td>文件</td><td>war3map.w3u / war3map.w3a / war3map.j 三处均回读一致</td></tr>
+<tr><td>地图</td><td>8,832,328 B · MD5 9AF06C454CCF8DFBFE6758B96D583645</td></tr>
+<tr><td>备份</td><td>JPT6_before_anchor200_20261113_204001.w3x（8,832,442 B · 2EEBAA85…）</td></tr>
+</tbody></table>
+</div>
+</div></body></html>

@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="zh-CN"><head><meta charset="utf-8">
+<title>一键拾取 / 一键丢弃：三单位挂载</title>
+<style>
+:root{--card:#171c22;--line:#26303a;--fg:#e6edf3;--dim:#8b98a5;--acc:#4ade80;--blue:#60a5fa}
+*{box-sizing:border-box}
+body{margin:0;padding:40px 28px 64px;background:radial-gradient(1200px 600px at 20% -10%,#1b2530 0%,#0f1216 60%);color:var(--fg);
+font:15px/1.7 "Microsoft YaHei","Segoe UI",system-ui,sans-serif}
+.wrap{max-width:1080px;margin:0 auto}
+h1{font-size:25px;margin:0 0 6px}
+.sub{color:var(--dim);font-size:13px;margin-bottom:26px}
+h2{font-size:17px;margin:32px 0 12px;padding-left:11px;border-left:3px solid var(--acc)}
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:18px 20px;margin-bottom:14px}
+table{width:100%;border-collapse:collapse;font-size:13.5px;font-variant-numeric:tabular-nums}
+th,td{padding:9px 10px;text-align:left;border-bottom:1px solid var(--line);vertical-align:top}
+thead th{background:#1d242c;color:#cbd5e1;font-size:12.5px}
+td.c{text-align:center}
+td.hi{background:#16241c;color:#bbf7d0;font-weight:700;text-align:center}
+ul{margin:8px 0 0;padding-left:20px}li{margin:6px 0}
+code{background:#11161b;border:1px solid var(--line);border-radius:5px;padding:1px 6px;font-size:12.5px;color:#93c5fd}
+.ok{color:var(--acc);font-weight:600}
+.warn{color:#fbbf24;font-weight:600}
+.note{color:var(--dim);font-size:12.5px;margin-top:10px}
+.units{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.unitbox{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px}
+.uname{font-size:13.5px;font-weight:600;margin-bottom:10px}
+.grid{display:grid;grid-template-columns:repeat(4,1fr);grid-template-rows:repeat(3,52px);gap:6px}
+.slot{border:1px solid var(--line);border-radius:7px;background:#12171c;display:flex;align-items:center;justify-content:center;
+text-align:center;font-size:11px;line-height:1.35;color:#cbd5e1}
+.slot span{color:var(--dim);font-size:10px}
+.slot.empty{border-style:dashed;border-color:#1e262e;background:transparent}
+.slot.new{background:#143021;border-color:#2f6b45;color:#bbf7d0;box-shadow:0 0 0 1px #2f6b45 inset}
+.slot.hid{color:#64748b}
+</style></head><body><div class="wrap">
+<h1>一键拾取 / 一键丢弃：挂到基础复制人、进阶复制人、侦察兵</h1>
+<div class="sub">参考实现 <code>Afws</code> + <code>Addf</code>，原样克隆到 <code>war3map.w3a</code>，并把两个 rawcode 写进三个单位的 <code>uabi</code>，同时补上触发脚本。</div>
+
+<h2>1. 参考实现（逐项）</h2>
+<div class="card">
+<table>
+<thead><tr><th>项目</th><th>一键拾取</th><th>一键丢弃</th></tr></thead>
+<tbody>
+<tr><td>rawcode</td><td><code>Afws</code></td><td><code>Addf</code></td></tr>
+<tr><td>名称 anam</td><td>范围拾取物品</td><td>定点放置物品</td></tr>
+<tr><td>提示文案 atp1</td><td>范围拾取物品(|cffffcc00T|r)</td><td>定点放置物品(|cffffcc00Y|r)</td></tr>
+<tr><td>说明 aub1</td><td>拾取指定地点200码范围内的物品。</td><td>将背包内的物品放置在300码范围内的指定地点。</td></tr>
+<tr><td>按钮位置 abpx/abpy</td><td class="c">(0, 2)</td><td class="c">(1, 2)</td></tr>
+<tr><td>热键 ahky</td><td class="c">T</td><td class="c">Y</td></tr>
+<tr><td>图标 aart</td><td>BTNLoad.blp</td><td>BTNUnload.blp</td></tr>
+<tr><td>施法距离 / 作用半径</td><td>800 / <b>200</b></td><td>800 / <b>300</b></td></tr>
+<tr><td>冷却 acdn</td><td class="c">未设置（0 秒）</td><td class="c">未设置（0 秒）</td></tr>
+<tr><td>目标类型</td><td>点目标，atar=item</td><td>点目标，atar=item</td></tr>
+<tr><td>基类</td><td>ANcl（通魔）</td><td>ANcl（通魔）</td></tr>
+<tr><td>等级数</td><td class="c">1</td><td class="c">1</td></tr>
+<tr><td>触发路径</td><td colspan="2"><code>tkz_unit_spell_effect_action</code> 按 <code>GetSpellAbilityId()</code> 分派 → <code>Trig_RangeSelect_Actions</code> / <code>Trig_ItemsPlace_Actions</code>；拾取用 <code>EnumItemsInRectBJ</code> + <code>UnitAddItemSwapped</code>，丢弃对 0~5 号格逐个 <code>SetItemPosition</code> 到目标点。</td></tr>
+</tbody></table>
+<div class="note">参考数据取自 <b>巨兽纪元 2.7.75</b>（T6 续作）——本机唯一一处让 h00P / h01R / h038 同时带这两个技能的地图。八灾守卫分支图、八灾终焉 v4.4 两份参考里都没有这两个技能，与你说的"八灾复制人"命名的对应关系请再确认一次；若你指的是别的地图，把路径给我，我按那边重新对齐按钮与文案。</div>
+</div>
+
+<h2>2. 三个单位的技能栏（3 行 × 4 列）</h2>
+<div class="units">
+<div class="unitbox"><div class="uname">基础复制人 h00P</div><div class="grid"><div class="cardgrid"><div class="slot " style="grid-column:1;grid-row:1">采收<br><span>Ahar</span></div><div class="slot empty" style="grid-column:2;grid-row:1"></div><div class="slot empty" style="grid-column:3;grid-row:1"></div><div class="slot " style="grid-column:4;grid-row:1">修复<br><span>Ahrp</span></div><div class="slot empty" style="grid-column:1;grid-row:2"></div><div class="slot empty" style="grid-column:2;grid-row:2"></div><div class="slot empty" style="grid-column:3;grid-row:2"></div><div class="slot empty" style="grid-column:4;grid-row:2"></div><div class="slot new" style="grid-column:1;grid-row:3">一键拾取<br><span>Afws · T</span></div><div class="slot new" style="grid-column:2;grid-row:3">一键丢弃<br><span>Addf · Y</span></div><div class="slot empty" style="grid-column:3;grid-row:3"></div><div class="slot empty" style="grid-column:4;grid-row:3"></div></div></div>
+<div class="unitbox"><div class="uname">进阶复制人 h01R</div><div class="grid"><div class="cardgrid"><div class="slot " style="grid-column:1;grid-row:1">采收<br><span>Ahar</span></div><div class="slot empty" style="grid-column:2;grid-row:1"></div><div class="slot empty" style="grid-column:3;grid-row:1"></div><div class="slot " style="grid-column:4;grid-row:1">修复<br><span>Ahrp</span></div><div class="slot empty" style="grid-column:1;grid-row:2"></div><div class="slot empty" style="grid-column:2;grid-row:2"></div><div class="slot empty" style="grid-column:3;grid-row:2"></div><div class="slot empty" style="grid-column:4;grid-row:2"></div><div class="slot new" style="grid-column:1;grid-row:3">一键拾取<br><span>Afws · T</span></div><div class="slot new" style="grid-column:2;grid-row:3">一键丢弃<br><span>Addf · Y</span></div><div class="slot empty" style="grid-column:3;grid-row:3"></div><div class="slot empty" style="grid-column:4;grid-row:3"></div></div></div>
+<div class="unitbox"><div class="uname">侦察兵 h038</div><div class="grid"><div class="cardgrid"><div class="slot " style="grid-column:1;grid-row:1">防御罩<br><span>A06O</span></div><div class="slot " style="grid-column:2;grid-row:1">诱导<br><span>A08R</span></div><div class="slot empty" style="grid-column:3;grid-row:1"></div><div class="slot empty" style="grid-column:4;grid-row:1"></div><div class="slot empty" style="grid-column:1;grid-row:2"></div><div class="slot empty" style="grid-column:2;grid-row:2"></div><div class="slot empty" style="grid-column:3;grid-row:2"></div><div class="slot empty" style="grid-column:4;grid-row:2"></div><div class="slot new" style="grid-column:1;grid-row:3">一键拾取<br><span>Afws · T</span></div><div class="slot new" style="grid-column:2;grid-row:3">一键丢弃<br><span>Addf · Y</span></div><div class="slot empty" style="grid-column:3;grid-row:3"></div><div class="slot empty" style="grid-column:4;grid-row:3"></div></div></div>
+</div>
+<div class="note">绿色为本次新增。A00M 是 AInv 派生的物品栏，不占按钮；Aspi 是被动，不占按钮。三个单位原有可见按钮全部落在第 0 行（y=0），新技能固定在第 2 行 (0,2)、(1,2)，<b>没有撞位，也没有覆盖任何既有按钮</b>。</div>
+
+<h2>3. rawcode 清单</h2>
+<div class="card">
+<table>
+<thead><tr><th>单位</th><th>名称</th><th>改前 uabi</th><th>改后 uabi</th></tr></thead>
+<tbody>
+<tr><td><code>h00P</code></td><td>幸存者的基础复制人</td><td>Ahar,Ahrp,A00M</td><td class="hi">Addf,Afws,Ahar,Ahrp,A00M</td></tr>
+<tr><td><code>h01R</code></td><td>幸存者的进阶复制人</td><td>Aspi,Ahar,Ahrp,A00M</td><td class="hi">Addf,Afws,Aspi,Ahar,Ahrp,A00M</td></tr>
+<tr><td><code>h038</code></td><td>侦察兵</td><td>A00M,A06O,A08R</td><td class="hi">Addf,Afws,A00M,A06O,A08R</td></tr>
+</tbody></table>
+<div class="note">两个技能都插在 uabi 最前面：既有技能的相对顺序完全不变；且两者都带显式坐标，不参与引擎的自动排位，不会把原有按钮挤走。每个单位各出现 1 次，全图仅这 3 个单位挂载，无重复。</div>
+</div>
+
+<h2>4. 脚本改动与"白名单"</h2>
+<div class="card">
+<ul>
+<li>新增 3 个函数：<code>tkz_ItemPickupAll</code>（15477）、<code>tkz_PickupRange</code>（15486）、<code>tkz_DropAllItems</code>（15492）。</li>
+<li>分派插在 <code>tkz_unit_spell_effect_action</code> 的局部变量之后：<code>Afws</code> 15509-15512、<code>Addf</code> 15513-15516，处理完立即 <code>return</code>，不进原有分支。</li>
+<li><b>没有单位类型白名单。</b>参考实现只认技能 ID，任何带技能的复制人/侦察兵都能用。真正会拦人的是紧随其后的 <code>if(GetPlayerId(GetTriggerPlayer())&gt;6) return</code>（原 15486 → 现 15517）；我把两个分派放在这道判断<b>之前</b>，所以叛乱时被转交给 Player(12) 的复制人也照样能用。</li>
+<li>函数名统一加了 <code>tkz_</code> 前缀，未与既有 3 万行脚本中的任何符号冲突（pjass 已确认）。</li>
+</ul>
+</div>
+
+<h2>5. 校验</h2>
+<div class="card">
+<ul>
+<li>w3a：对象 1195 → <b>1197</b>（只多 Afws、Addf），既有 1195 个技能对象逐字段比对 <b>0 处改动</b>。</li>
+<li>w3u：三个单位 uabi 各改 1 条，其余对象未动；三个单位各含 Afws/Addf 恰好 1 次。</li>
+<li>pjass：war3map.j 73,218 行 Parse successful，<span class="ok">0 错误</span>。</li>
+<li>回读 MD5：w3u / w3a / war3map.j 三件全部 MATCH；新图 <b>8,834,009 B</b>，MD5 <code>E172907CE773E19EF5A1A3EB58191877</code>。</li>
+<li>三处同步：工作图 / 根目录发布件 / 游戏 Maps 均为同一 MD5；备份 <code>JPT6_before_pickdrop_20261113_231512.w3x</code>（= 9B2A4BCF…）。</li>
+<li><span class="ok">VERIFY OK: 0 errors</span></li>
+</ul>
+</div>
+</div></body></html>

@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>开局剧情崩溃修复 + 伏击者 / 狂暴守护者 移速下调</title>
+<style>
+:root{--bg:#f6f7f5;--surface:#fff;--line:#e3e6e1;--text:#1f2521;--muted:#6b746c;--brand:#2f9e6e;--green:#1c8a5a}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);font:14px/1.65 "Microsoft YaHei","PingFang SC",system-ui,sans-serif}
+.wrap{max-width:1120px;margin:0 auto;padding:32px 20px 64px}
+h1{font-size:23px;margin:0 0 6px}
+h2{font-size:17px;margin:30px 0 10px;padding-left:9px;border-left:3px solid var(--brand)}
+p{margin:8px 0;color:#3d453f}
+.lead{color:var(--muted)}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:14px 18px;margin:12px 0}
+table{width:100%;border-collapse:collapse;font-size:13px;background:var(--surface);border:1px solid var(--line);border-radius:10px;overflow:hidden;margin:10px 0}
+th,td{padding:7px 8px;border-bottom:1px solid var(--line);text-align:center;white-space:nowrap}
+thead th{background:#f0f2ef;font-weight:600;font-size:12px;color:#39413b}
+td.u{text-align:left;font-weight:600}
+td.u .sub{color:var(--muted);font-weight:400;font-size:11px}
+td.n{font-variant-numeric:tabular-nums} td.soft{color:#8a938b} td.strong{font-weight:600} td.green{color:var(--green);font-weight:600}
+tbody tr:hover{background:#fafbf9}
+.chart{width:100%;height:auto;display:block}
+.grid{stroke:#e6e9e4;stroke-width:1} .ax{fill:#7a827b;font-size:11px} .val{font-size:11px;font-weight:600}
+ul{margin:6px 0 6px 18px;padding:0} li{margin:3px 0}
+code{background:#eef1ed;padding:1px 5px;border-radius:4px;font-size:12.5px}
+.foot{margin-top:28px;color:var(--muted);font-size:12px}
+</style></head><body><div class="wrap">
+<h1>开局剧情崩溃修复 · 伏击者 / 狂暴迅猛龙守护者 移速下调</h1>
+<p class="lead">一次交付：失效句柄加固 + 两个独立变种的数值下调。数值取自部署后地图回读。</p>
+
+<h2>一、崩溃链路与结论</h2>
+<div class="card">
+<p><strong>定位到“左中出生 + 上方龙进攻”的是剧情 9</strong>（<code>tkz_opening_story_9</code>，L40787-40894）：把存活者放到 <code>gg_rct_CaveM</code>（x 为负=左、y≈8128=上），随后从 CaveM 依次刷 <code>o000 → o010×1~5 → o03B</code>，中间夹 <code>TriggerSleepAction(111~222s)</code>。</p>
+<p><strong>确定的缺陷（不是疑似）：</strong>主触发 <code>Trig_Create_Survivors_Actions</code> 在 L40940-40954 对非游戏状态玩家执行 <code>RemoveUnit(tkz_000[i])</code> 后，L40946 仍对同一句柄 <code>SetUnitOwner</code>；L40985-40992 的收尾循环又对全部 7 个 <code>tkz_000[i]</code> 调 <code>GetUnitLoc</code> / <code>SelectUnitForPlayerSingle</code>；L40895-40902 的 120 秒定时清理还会对已移除单位 <code>UnitRemoveAbility</code>。单人/少人开局时这条路径<strong>每次必走</strong>。</p>
+<p><strong>与 Crash.txt 的关系：</strong>18:45.04、18:45.46、19:01.52、19:15.25 四份日志的异常地址逻辑偏移一致（Game.dll +0x17AFF0），指令 <code>8B 41 20</code>（<code>mov eax,[ecx+0x20]</code>，ECX=0），属同一崩溃点；栈内存含 <code>A0Z5</code> / <code>Iatt</code> 等技能数据字符串，说明崩在“技能等级数据”访问路径上。全图只有 0.5 秒 tick 会写 <code>A0Z5</code> 等级，因此修复同时覆盖两处：剧情侧的失效句柄操作，以及 tick 在写等级前对句柄的校验。</p>
+</div>
+
+<h2>二、本轮修复点（7 处，纯保护判断，不改流程）</h2>
+<div class="card"><ul>
+<li>L40943-40946：<code>RemoveUnit</code> 后把数组位置置空，并在 <code>SetUnitOwner</code> 前加 <code>GetUnitTypeId()!=0</code> 判断</li>
+<li>L40985-40992：收尾的摧毁物枚举 / 镜头 / 选中整段包进有效性判断</li>
+<li>L40895-40902：120 秒清理 <code>A0ZP</code> 前加有效性判断</li>
+<li>L40880-40886：剧情 9 的 7 条镜头逐条加有效性判断</li>
+<li>L72694 附近：极猎 tick 写 <code>SetUnitAbilityLevel('A0Z5')</code> 前包有效性判断；过滤函数先判 <code>GetUnitTypeId(f)!=0</code></li>
+</ul>
+<p class="lead">没有重写剧情、没有改动九段分支结构、没有删除出生点——按“能局部修就不删”处理。</p></div>
+
+<h2>三、移速下调（同一套机制，无特例逻辑）</h2>
+<p>两只是独立变种，原基础移速 330（不是成长链档位）。下调到 <strong>310</strong>：落在成长链 270（T2）与 330（T3）之间，不与任何档位倒挂；极猎仍是 <code>(当前移速-200)×0.6</code>，移速降了攻击自然跟着降。</p>
+<table><thead><tr><th rowspan="2">单位</th><th rowspan="2">白字<br>攻击</th><th rowspan="2">改前<br>基础移速</th><th colspan="3">改前 n=1</th><th colspan="3">改前 n=4</th><th rowspan="2">改后<br>基础移速</th><th colspan="3">改后 n=1</th><th colspan="3">改后 n=4</th></tr>
+<tr><th>实战移速</th><th>极猎绿字</th><th>实战攻击</th><th>实战移速</th><th>极猎绿字</th><th>实战攻击</th><th>实战移速</th><th>极猎绿字</th><th>实战攻击</th><th>实战移速</th><th>极猎绿字</th><th>实战攻击</th></tr></thead>
+<tbody><tr><td class="u">o044<span class="sub"> 迅猛龙伏击者</span></td><td class="n">15</td><td class="n">330</td>
+<td class="n soft">330</td><td class="n green">+80</td><td class="n strong">95</td>
+<td class="n soft">381</td><td class="n green">+108</td><td class="n strong">123</td>
+<td class="n strong">310</td>
+<td class="n soft">310</td><td class="n green">+68</td><td class="n strong">83</td>
+<td class="n soft">361</td><td class="n green">+96</td><td class="n strong">111</td></tr><tr><td class="u">o042<span class="sub"> 狂暴迅猛龙守护者</span></td><td class="n">21</td><td class="n">330</td>
+<td class="n soft">330</td><td class="n green">+80</td><td class="n strong">101</td>
+<td class="n soft">381</td><td class="n green">+108</td><td class="n strong">129</td>
+<td class="n strong">310</td>
+<td class="n soft">310</td><td class="n green">+68</td><td class="n strong">89</td>
+<td class="n soft">361</td><td class="n green">+96</td><td class="n strong">117</td></tr></tbody></table>
+<p class="lead">两只都靠同一套“忠诚给移速、极猎换算绿字”的机制降攻击，没有为它们加任何特例判断。</p>
+
+<h2>四、改动前后对比图</h2>
+<div class="card"><svg viewBox="0 0 620 220" class="chart"><line x1="46" y1="176.0" x2="604" y2="176.0" class="grid"/><text x="40" y="180.0" class="ax" text-anchor="end">0</text><line x1="46" y1="153.9" x2="604" y2="153.9" class="grid"/><text x="40" y="157.9" class="ax" text-anchor="end">50</text><line x1="46" y1="131.9" x2="604" y2="131.9" class="grid"/><text x="40" y="135.9" class="ax" text-anchor="end">100</text><line x1="46" y1="109.8" x2="604" y2="109.8" class="grid"/><text x="40" y="113.8" class="ax" text-anchor="end">150</text><line x1="46" y1="87.8" x2="604" y2="87.8" class="grid"/><text x="40" y="91.8" class="ax" text-anchor="end">200</text><line x1="46" y1="65.7" x2="604" y2="65.7" class="grid"/><text x="40" y="69.7" class="ax" text-anchor="end">250</text><line x1="46" y1="43.6" x2="604" y2="43.6" class="grid"/><text x="40" y="47.6" class="ax" text-anchor="end">300</text><rect x="86" y="134.1" width="34" height="41.9" rx="3" fill="#8a9a90"/><text x="103" y="128.1" class="val" text-anchor="middle" fill="#39413b">95</text><rect x="126" y="139.4" width="34" height="36.6" rx="3" fill="#3f7fa8"/><text x="143" y="133.4" class="val" text-anchor="middle" fill="#39413b">83</text><rect x="166" y="127.0" width="34" height="49.0" rx="3" fill="#2f9e6e"/><text x="183" y="121.0" class="val" text-anchor="middle" fill="#39413b">111</text><text x="143" y="196" class="ax" text-anchor="middle">迅猛龙伏击者</text><text x="143" y="210" class="ax" text-anchor="middle">o044</text><rect x="266" y="131.4" width="34" height="44.6" rx="3" fill="#8a9a90"/><text x="283" y="125.4" class="val" text-anchor="middle" fill="#39413b">101</text><rect x="306" y="136.7" width="34" height="39.3" rx="3" fill="#3f7fa8"/><text x="323" y="130.7" class="val" text-anchor="middle" fill="#39413b">89</text><rect x="346" y="124.4" width="34" height="51.6" rx="3" fill="#2f9e6e"/><text x="363" y="118.4" class="val" text-anchor="middle" fill="#39413b">117</text><text x="323" y="196" class="ax" text-anchor="middle">狂暴迅猛龙守护者</text><text x="323" y="210" class="ax" text-anchor="middle">o042</text><g transform="translate(56,12)"><rect width="12" height="10" rx="2" fill="#8a9a90"/><text x="17" y="9" class="ax">改前 n=1</text><rect x="86" width="12" height="10" rx="2" fill="#3f7fa8"/><text x="103" y="9" class="ax">改后 n=1</text><rect x="172" width="12" height="10" rx="2" fill="#2f9e6e"/><text x="189" y="9" class="ax">改后 n=4</text></g></svg></div>
+
+<h2>五、部署信息</h2>
+<div class="card"><ul>
+<li>地图：<code>JPT6.w3x</code>，8,833,191 字节</li>
+<li>MD5：<code>85EF75D562CEB4689296761B8FD47EB1</code></li>
+<li>pjass：73,187 行，0 错误</li>
+<li>三处同步：工作图 / 根目录发布件 / 游戏 Maps 目录，MD5 一致</li>
+<li>回读：w3u / w3a / war3map.j 与地图内提取件 MD5 逐一相同</li>
+<li>备份：<code>JPT6_before_crashfix_20261113_214400.w3x</code></li>
+</ul></div>
+<p class="foot">生成时间：2026/11/13 21:44:52</p>
+</div></body></html>

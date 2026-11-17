@@ -1,0 +1,3 @@
+﻿[warning] war3map.j:18427 ERROR_REDEFINE_GLOBAL | local destructable tkz_destructable=GetSpellTargetDestructable()
+[warning] war3map.j:18439 ERROR_REDEFINE_GLOBAL | local destructable tkz_destructable=GetSpellTargetDestructable()
+RESULT errors=0 warnings=2

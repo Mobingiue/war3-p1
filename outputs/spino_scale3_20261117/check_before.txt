@@ -1,0 +1,1 @@
+﻿C:\Users\Mobingiue\Desktop\war3_p1\outputs\spino_scale3_20261117\patched.w3u: version=2 original=204 custom=1051 levelBytes=0 byteExact=true

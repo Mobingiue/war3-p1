@@ -1,0 +1,12 @@
+const fs=require('fs'),path=require('path'),assert=require('assert');
+let t=fs.readFileSync(path.join(__dirname,'../hormone_far_fallback_20261117/test_fallback.js'),'utf8');
+const old="{name:'water until 6000, hidden far land',visible:(x,y)=>Math.hypot(x,y)<2500,land:(x,y)=>Math.hypot(x,y)>6000,far:true}";
+assert(t.includes(old));t=t.replace(old,"{name:'only legal terrain beyond 6000: must cancel',visible:()=>false,land:(x,y)=>Math.hypot(x,y)>6000,empty:true}");
+t=t.replace("{name:'fully revealed map'","{name:'only hidden spots beyond 4500: must cancel',visible:(x,y)=>Math.hypot(x,y)<=4500,land:()=>true,empty:true},\n+ {name:'fully revealed map'".replace('\n+ ','\n '));
+const anchor='for(const u of created){';assert(t.includes(anchor));
+t=t.replace(anchor,anchor+'assert(Math.hypot(u.x-(c.dead?0:target.x),u.y-(c.dead?0:target.y))<=4500+1e-8);');
+t=t.replace('PASS: 7 scenarios','PASS: 8 scenarios').replace('map corner, far terrain, and dead target','map corner, out-of-range terrain, exact 4500 limit, and dead target');
+fs.writeFileSync(path.join(__dirname,'test_radius.js'),t);
+let ps=fs.readFileSync(path.join(__dirname,'../wave_no_half_20261117/deploy.ps1'),'utf8');
+ps=ps.replaceAll('wave_no_half_and_cap200','hormone_4500_no_expansion').replace('Five-minute wave: remove post-30-minute halving','Hormone search and jitter bounded by 4500 units').replace('Natural five-minute wave: skip when live count >200','No expansion; no visible fallback; cancel on 40 failed attempts');
+fs.writeFileSync(path.join(__dirname,'deploy.ps1'),ps.startsWith('\uFEFF')?ps:'\uFEFF'+ps);

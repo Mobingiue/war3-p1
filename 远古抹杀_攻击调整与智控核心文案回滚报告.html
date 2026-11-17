@@ -1,0 +1,284 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>远古抹杀攻击调整 · 智控核心文案回滚报告</title>
+<style>
+  :root{
+    --bg:#f6f7f9; --card:#fff; --ink:#1b2330; --sub:#5b6675; --line:#e3e7ee;
+    --brand:#2f6fed; --ok:#12805c; --warn:#b45309; --bad:#b42318;
+    --okbg:#e8f6f0; --warnbg:#fdf3e4; --badbg:#fdeceb; --brandbg:#eaf1ff;
+  }
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--ink);font:14px/1.7 "Segoe UI","Microsoft YaHei",system-ui,sans-serif}
+  .wrap{max-width:1120px;margin:0 auto;padding:28px 20px 60px}
+  header.hero{background:linear-gradient(135deg,#1f2b44,#2f4a7a 60%,#3d6bb5);color:#fff;border-radius:16px;padding:26px 28px;box-shadow:0 10px 30px rgba(31,43,68,.18)}
+  header.hero h1{margin:0 0 6px;font-size:23px;letter-spacing:.5px}
+  header.hero p{margin:0;color:#c9d8f2;font-size:13px}
+  .badges{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
+  .badge{background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.22);padding:4px 10px;border-radius:999px;font-size:12px}
+  .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px;margin:18px 0}
+  .stat{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px 16px}
+  .stat .k{font-size:12px;color:var(--sub)}
+  .stat .v{font-size:17px;font-weight:700;margin-top:3px;word-break:break-all}
+  .stat .v.mono{font-family:Consolas,monospace;font-size:13px}
+  section{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:22px 24px;margin:16px 0}
+  h2{font-size:17px;margin:0 0 12px;padding-left:10px;border-left:4px solid var(--brand)}
+  h3{font-size:14px;margin:18px 0 8px;color:#2b3646}
+  p{margin:8px 0}
+  .muted{color:var(--sub)}
+  code{background:#f1f3f7;border:1px solid var(--line);border-radius:5px;padding:1px 5px;font-family:Consolas,monospace;font-size:12.5px}
+  table{width:100%;border-collapse:collapse;margin:10px 0;font-size:13px}
+  th,td{border:1px solid var(--line);padding:8px 10px;text-align:left;vertical-align:top}
+  th{background:#f3f6fb;font-weight:600;color:#33415a}
+  tr:nth-child(even) td{background:#fbfcfe}
+  .pill{display:inline-block;padding:1px 8px;border-radius:999px;font-size:12px;font-weight:600}
+  .pill.ok{background:var(--okbg);color:var(--ok)}
+  .pill.bad{background:var(--badbg);color:var(--bad)}
+  .pill.warn{background:var(--warnbg);color:var(--warn)}
+  .pill.info{background:var(--brandbg);color:var(--brand)}
+  .callout{border-radius:10px;padding:12px 14px;margin:12px 0;font-size:13px}
+  .callout.ok{background:var(--okbg);border-left:4px solid var(--ok)}
+  .callout.warn{background:var(--warnbg);border-left:4px solid var(--warn)}
+  .callout.info{background:var(--brandbg);border-left:4px solid var(--brand)}
+  .svgbox{overflow-x:auto;padding:6px 0}
+  .legend{display:flex;flex-wrap:wrap;gap:14px;font-size:12px;color:var(--sub);margin-top:6px}
+  .dot{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:5px;vertical-align:middle}
+  .quote{background:#f8f9fc;border:1px dashed #cfd7e6;border-radius:8px;padding:10px 12px;font-size:13px;margin:8px 0}
+  footer{text-align:center;color:var(--sub);font-size:12px;margin-top:22px}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<header class="hero">
+  <h1>远古抹杀攻击调整 · 智控核心文案回滚报告</h1>
+  <p>侏罗纪公园-始祖复苏 · JPT6.w3x · 2026-11-14</p>
+  <div class="badges">
+    <span class="badge">远古抹杀：白字 200 + 1d9</span>
+    <span class="badge">整条成长链 12 个形态</span>
+    <span class="badge">智控核心文案逐字回滚</span>
+    <span class="badge">pjass 0 错误</span>
+    <span class="badge">回读 MATCH</span>
+    <span class="badge">地形 w3e/wpm 未回退</span>
+  </div>
+</header>
+
+<div class="grid">
+  <div class="stat"><div class="k">部署后 MD5</div><div class="v mono">A1788F0DF7000436E03E94D1090E42C9</div></div>
+  <div class="stat"><div class="k">文件体积</div><div class="v">8,835,314 B</div></div>
+  <div class="stat"><div class="k">改动文件</div><div class="v" style="font-size:14px">war3map.w3u / war3map.w3t</div></div>
+  <div class="stat"><div class="k">写盘基线（含地形8）</div><div class="v mono">ED89C14727D5129B7C3F520889AB4E3F</div></div>
+  <div class="stat"><div class="k">pjass</div><div class="v">0 错误 · 73,246 行</div></div>
+  <div class="stat"><div class="k">三处同步</div><div class="v" style="font-size:14px">工作图 / 根目录 / 游戏 Maps 一致</div></div>
+</div>
+
+<section>
+  <h2>一、结论先行</h2>
+  <div class="callout ok">
+    <strong>远古抹杀线已落地：</strong>终档「远古迅猛龙抹杀者」白字 <code>200 / 1 / 9</code>（面板 201~209），
+    低档保持递增 <code>120 → 160 → 200</code>，没有把低档顶成 200。
+    整条链 12 个形态（3 档 × 4 个背包档位变体）全部同步，避免带背包进化后攻击回落到旧值。
+  </div>
+  <div class="callout info">
+    <strong>智控核心文案已逐字回滚：</strong>上一批只改过物品 <code>I0ZK</code> 的 <code>utub</code> / <code>ides</code> 两个字段，
+    已按备份原文恢复；技能 <code>A0ZA</code> 本来就没有 <code>atp1/aub1</code> 文案字段，本次未改。
+    攻速效果（20 段 <code>A1Z0</code>-<code>A1ZJ</code>）原样保留。
+  </div>
+  <div class="callout warn">
+    <strong>原有递增关系的实情：</strong>改前这条链三档的白字其实都是「平均 38」（36+2 / 32+6 / 20+12×1.5），
+    并没有随档位递增；真正的递增来自背包档位变体（+2 / +6 / +42）与极猎绿字。
+    因此本次把「递增」重建在成长链维度（120 &lt; 160 &lt; 200），背包档位差改由极猎绿字体现（+0 / +44 / +80 / +120）。
+  </div>
+</section>
+
+<section>
+  <h2>二、成长链定位</h2>
+  <p class="muted">链路由 <code>tkz_Grow</code>（吃肉进化）串起，背包档位变体由 <code>JPX_BagVarId(idx×3+tier-2)</code> 决定。</p>
+  <table>
+    <tr><th style="width:86px">rawcode</th><th style="width:150px">名称</th><th style="width:110px">档位</th><th>关系来源</th></tr>
+    <tr><td><code>k000</code></td><td>迅猛龙猎杀者</td><td>一档（起点）</td><td><code>tkz_Grow(tkz_u,'k000',30,'k001')</code> — <a href="file:///c:/Users/Mobingiue/jpt6diag/live26/war3map.j#L16681">war3map.j L16681</a></td></tr>
+    <tr><td><code>k001</code></td><td>迅猛龙抹杀者</td><td>二档</td><td><code>tkz_Grow(tkz_u,'k001',30,'oJXZ')</code> — <a href="file:///c:/Users/Mobingiue/jpt6diag/live26/war3map.j#L16822">war3map.j L16822</a></td></tr>
+    <tr><td><code>oJXZ</code></td><td>远古迅猛龙抹杀者</td><td>终档</td><td>链条终点；同时是地面恐龙表 <code>tkz_land_dino[146]</code></td></tr>
+    <tr><td><code>j282/j283/j284</code></td><td>迅猛龙猎杀者</td><td>一档 · 1/2/3 包</td><td><code>JPX_BagBase[94]='k000'</code> → <code>JPX_BagVar[282..284]</code></td></tr>
+    <tr><td><code>j285/j286/j287</code></td><td>迅猛龙抹杀者</td><td>二档 · 1/2/3 包</td><td><code>JPX_BagBase[95]='k001'</code> → <code>JPX_BagVar[285..287]</code></td></tr>
+    <tr><td><code>j108/j109/j110</code></td><td>远古迅猛龙抹杀者</td><td>终档 · 1/2/3 包</td><td><code>JPX_BagBase[36]='oJXZ'</code> → <code>JPX_BagVar[108..110]</code></td></tr>
+  </table>
+
+  <div class="svgbox">
+  <svg viewBox="0 0 1040 330" width="100%" height="330" role="img" aria-label="远古抹杀成长链">
+    <defs>
+      <marker id="ar" markerWidth="9" markerHeight="9" refX="8" refY="4.5" orient="auto"><path d="M0,0 L9,4.5 L0,9 z" fill="#8a97ab"/></marker>
+    </defs>
+    <text x="20" y="26" font-size="13" fill="#5b6675">成长链（每 30 次吃肉按概率进化）</text>
+    <rect x="20" y="46" width="290" height="86" rx="10" fill="#eef3ff" stroke="#2f6fed"/>
+    <text x="38" y="70" font-size="13" font-weight="700">k000 迅猛龙猎杀者</text>
+    <text x="38" y="92" font-size="12" fill="#5b6675">白字 36/2/1 → 38</text>
+    <text x="38" y="112" font-size="12" fill="#12805c" font-weight="700">改后 120/1/9 → 121~129</text>
+
+    <rect x="375" y="46" width="290" height="86" rx="10" fill="#eef3ff" stroke="#2f6fed"/>
+    <text x="393" y="70" font-size="13" font-weight="700">k001 迅猛龙抹杀者</text>
+    <text x="393" y="92" font-size="12" fill="#5b6675">白字 32/6/1 → 38</text>
+    <text x="393" y="112" font-size="12" fill="#12805c" font-weight="700">改后 160/1/9 → 161~169</text>
+
+    <rect x="730" y="46" width="290" height="86" rx="10" fill="#fdeceb" stroke="#b42318"/>
+    <text x="748" y="70" font-size="13" font-weight="700">oJXZ 远古迅猛龙抹杀者</text>
+    <text x="748" y="92" font-size="12" fill="#5b6675">白字 20/12/2 → 32~44</text>
+    <text x="748" y="112" font-size="12" fill="#b42318" font-weight="700">改后 200/1/9 → 201~209</text>
+
+    <path d="M310,89 L373,89" stroke="#8a97ab" stroke-width="1.8" marker-end="url(#ar)"/>
+    <text x="341" y="80" text-anchor="middle" font-size="11" fill="#5b6675">30 次</text>
+    <path d="M665,89 L728,89" stroke="#8a97ab" stroke-width="1.8" marker-end="url(#ar)"/>
+    <text x="696" y="80" text-anchor="middle" font-size="11" fill="#5b6675">30 次</text>
+
+    <text x="20" y="176" font-size="13" fill="#5b6675">背包档位变体（同种、不同物品栏格数；随进化迁移）</text>
+    <g font-size="11.5">
+      <rect x="20" y="192" width="290" height="74" rx="8" fill="#f8f9fc" stroke="#cfd7e6"/>
+      <text x="34" y="214" fill="#1b2330">j282 / j283 / j284</text>
+      <text x="34" y="234" fill="#5b6675">移速 270 / 330 / 400</text>
+      <text x="34" y="253" fill="#12805c">白字同为 120，极猎绿字 +44/+80/+120</text>
+
+      <rect x="375" y="192" width="290" height="74" rx="8" fill="#f8f9fc" stroke="#cfd7e6"/>
+      <text x="389" y="214" fill="#1b2330">j285 / j286 / j287</text>
+      <text x="389" y="234" fill="#5b6675">移速 270 / 330 / 400</text>
+      <text x="389" y="253" fill="#12805c">白字同为 160，极猎绿字 +44/+80/+120</text>
+
+      <rect x="730" y="192" width="290" height="74" rx="8" fill="#f8f9fc" stroke="#cfd7e6"/>
+      <text x="744" y="214" fill="#1b2330">j108 / j109 / j110</text>
+      <text x="744" y="234" fill="#5b6675">移速 270 / 330 / 400</text>
+      <text x="744" y="253" fill="#12805c">白字同为 200，极猎绿字 +44/+80/+120</text>
+    </g>
+    <text x="20" y="300" font-size="11.5" fill="#8a97ab">注：改前同一档的背包变体为 +2 / +6 / +42 白字差（38 / 40 / 44 / 80）；本次为保证「远古抹杀=200」在任何背包数量下都成立，白字统一到档位值。</text>
+  </svg>
+  </div>
+  <div class="legend">
+    <span><i class="dot" style="background:#eef3ff;border:1px solid #2f6fed"></i>基础形态</span>
+    <span><i class="dot" style="background:#fdeceb;border:1px solid #b42318"></i>终态</span>
+    <span><i class="dot" style="background:#f8f9fc;border:1px solid #cfd7e6"></i>背包档位变体</span>
+  </div>
+</section>
+
+<section>
+  <h2>三、逐形态「改前 → 改后」</h2>
+  <p class="muted">只改了 <code>ua1b</code>（基础伤害）/ <code>ua1d</code>（骰数）/ <code>ua1s</code>（面数）；攻速 <code>ua1c</code>、移速 <code>umvs</code>、生命 <code>uhpm</code>、护甲 <code>udef</code> 一个都没动。</p>
+  <table>
+    <tr><th>rawcode</th><th>形态</th><th>改前 ua1b/ua1d/ua1s</th><th>改前区间</th><th>改后 ua1b/ua1d/ua1s</th><th>改后白字区间</th><th>移速</th><th>极猎绿字</th><th>实战合计</th></tr>
+    <tr><td><code>k000</code></td><td>一档</td><td>36 / 2 / 1</td><td>38</td><td>120 / 1 / 9</td><td>121~129</td><td>200</td><td>+0</td><td>121~129</td></tr>
+    <tr><td><code>j282</code></td><td>一档 · 1 包</td><td>38 / 2 / 1</td><td>40</td><td>120 / 1 / 9</td><td>121~129</td><td>270</td><td>+44</td><td>165~173</td></tr>
+    <tr><td><code>j283</code></td><td>一档 · 2 包</td><td>42 / 2 / 1</td><td>44</td><td>120 / 1 / 9</td><td>121~129</td><td>330</td><td>+80</td><td>201~209</td></tr>
+    <tr><td><code>j284</code></td><td>一档 · 3 包</td><td>78 / 2 / 1</td><td>80</td><td>120 / 1 / 9</td><td>121~129</td><td>400</td><td>+120</td><td>241~249</td></tr>
+    <tr><td><code>k001</code></td><td>二档</td><td>32 / 6 / 1</td><td>38</td><td>160 / 1 / 9</td><td>161~169</td><td>200</td><td>+0</td><td>161~169</td></tr>
+    <tr><td><code>j285</code></td><td>二档 · 1 包</td><td>34 / 6 / 1</td><td>40</td><td>160 / 1 / 9</td><td>161~169</td><td>270</td><td>+44</td><td>205~213</td></tr>
+    <tr><td><code>j286</code></td><td>二档 · 2 包</td><td>38 / 6 / 1</td><td>44</td><td>160 / 1 / 9</td><td>161~169</td><td>330</td><td>+80</td><td>241~249</td></tr>
+    <tr><td><code>j287</code></td><td>二档 · 3 包</td><td>74 / 6 / 1</td><td>80</td><td>160 / 1 / 9</td><td>161~169</td><td>400</td><td>+120</td><td>281~289</td></tr>
+    <tr><td><code>oJXZ</code></td><td>终档</td><td>20 / 12 / 2</td><td>32~44</td><td>200 / 1 / 9</td><td>201~209</td><td>200</td><td>+0</td><td>201~209</td></tr>
+    <tr><td><code>j108</code></td><td>终档 · 1 包</td><td>22 / 12 / 2</td><td>34~46</td><td>200 / 1 / 9</td><td>201~209</td><td>270</td><td>+44</td><td>245~253</td></tr>
+    <tr><td><code>j109</code></td><td>终档 · 2 包</td><td>26 / 12 / 2</td><td>38~50</td><td>200 / 1 / 9</td><td>201~209</td><td>330</td><td>+80</td><td>281~289</td></tr>
+    <tr><td><code>j110</code></td><td>终档 · 3 包</td><td>62 / 12 / 2</td><td>74~86</td><td>200 / 1 / 9</td><td>201~209</td><td>400</td><td>+120</td><td>321~329</td></tr>
+  </table>
+  <div class="callout info">
+    <strong>「浮动 9」的写法：</strong>全图伤害浮动只有 <code>ua1b / ua1d / ua1s</code> 这一套（基础 + 骰数×面数），
+    没有其它约定；<code>1d9</code> 就是 <code>ua1b=200、ua1d=1、ua1s=9</code>，面板显示 201~209，均值 205。
+  </div>
+</section>
+
+<section>
+  <h2>四、叠加极猎绿字后的实战值</h2>
+  <p>极猎 <code>A0Z5</code>（<a href="file:///c:/Users/Mobingiue/jpt6diag/live26/war3map.j#L72725">war3map.j L72725</a>，每 0.5 秒刷新）按当前移速换算绿字，与白字纯加法：</p>
+  <div class="quote">
+    绿字 = (当前移速 − 200) × 0.6，向下取整后按 4 的倍数向上取整<br>
+    等级 = (绿字 + 3) ÷ 4 + 1；A0Z5 每级 <code>Iatt</code> = 4 点 → 实际绿字 = 4×(等级−1)
+  </div>
+  <div class="svgbox">
+  <svg viewBox="0 0 1040 250" width="100%" height="250" role="img" aria-label="极猎绿字换算">
+    <line x1="70" y1="205" x2="1010" y2="205" stroke="#cfd7e6"/>
+    <g font-size="11.5" fill="#5b6675">
+      <text x="70" y="224" text-anchor="middle">移速 200</text>
+      <text x="305" y="224" text-anchor="middle">270（1 包）</text>
+      <text x="540" y="224" text-anchor="middle">330（2 包）</text>
+      <text x="775" y="224" text-anchor="middle">400（3 包）</text>
+      <text x="1000" y="224" text-anchor="middle">522（忠诚满）</text>
+    </g>
+    <g>
+      <rect x="50" y="195" width="40" height="10" fill="#2f6fed"/>
+      <text x="70" y="184" text-anchor="middle" font-size="12" fill="#2f6fed" font-weight="700">+0</text>
+      <rect x="285" y="189" width="40" height="16" fill="#2f6fed"/>
+      <text x="305" y="178" text-anchor="middle" font-size="12" fill="#2f6fed" font-weight="700">+44</text>
+      <rect x="520" y="175" width="40" height="30" fill="#2f6fed"/>
+      <text x="540" y="164" text-anchor="middle" font-size="12" fill="#2f6fed" font-weight="700">+80</text>
+      <rect x="755" y="158" width="40" height="47" fill="#2f6fed"/>
+      <text x="775" y="147" text-anchor="middle" font-size="12" fill="#2f6fed" font-weight="700">+120</text>
+      <rect x="980" y="130" width="40" height="75" fill="#12805c"/>
+      <text x="1000" y="119" text-anchor="middle" font-size="12" fill="#12805c" font-weight="700">+196</text>
+    </g>
+    <line x1="50" y1="205" x2="1030" y2="205" stroke="#e3e7ee"/>
+    <text x="70" y="42" font-size="13" fill="#1b2330" font-weight="700">极猎绿字（攻击面板绿色数字）随移速增长</text>
+    <text x="70" y="64" font-size="11.5" fill="#8a97ab">白字固定 120/160/200 + 1d9；绿字只受移速影响，与白字相加后才是面板总攻击。</text>
+  </svg>
+  </div>
+  <table>
+    <tr><th>档位</th><th>白字均值</th><th>无背包/无同伴</th><th>3 包（移速 400）</th><th>忠诚拉满（移速 522）</th></tr>
+    <tr><td>一档 k000 系</td><td>125</td><td>121~129</td><td>241~249</td><td>317~325</td></tr>
+    <tr><td>二档 k001 系</td><td>165</td><td>161~169</td><td>281~289</td><td>357~365</td></tr>
+    <tr><td>终档 oJXZ 系</td><td>205</td><td>201~209</td><td>321~329</td><td>397~405</td></tr>
+  </table>
+  <p class="muted">忠诚（<code>A107</code>，<a href="file:///c:/Users/Mobingiue/jpt6diag/live26/war3map.j#L72719">L72719</a>）每多 1 个 700 内同玩家单位 +17 移速，上限 522；极猎按刷新时的实际移速计算，所以带同伴时绿字会继续涨。</p>
+</section>
+
+<section>
+  <h2>五、智控核心文案回滚</h2>
+  <p class="muted">逐对象比对「改动前备份 <code>JPT6_before_burrow_20261114_010827.w3x</code>」与当前图：上一批的文案改动只有下面两处，均在物品 <code>I0ZK</code> 上。</p>
+  <table>
+    <tr><th style="width:120px">对象.字段</th><th>我上次写入的新文案</th><th>恢复后的原文</th></tr>
+    <tr>
+      <td><code>I0ZK.utub</code><br><span class="muted">物品提示</span></td>
+      <td>放入我方顶级防御塔的物品栏后，由该塔点用：攻击力永久 +100、<strong>攻击速度永久 +80%，均可无限叠加</strong>。|n|cffffcc00仅限我方顶级防御塔，成功才消耗|r</td>
+      <td>放入我方顶级防御塔的物品栏后，由该塔点用：攻击力永久 +100，可无限叠加。|n|cffffcc00仅限我方顶级防御塔，成功才消耗|r</td>
+    </tr>
+    <tr>
+      <td><code>I0ZK.ides</code><br><span class="muted">物品描述</span></td>
+      <td>为顶级防御塔永久增加 100 点攻击力<strong>与 80% 攻击速度</strong>，可无限叠加。</td>
+      <td>为顶级防御塔永久增加 100 点攻击力，可无限叠加。</td>
+    </tr>
+  </table>
+  <table>
+    <tr><th style="width:150px">对象</th><th>核查结果</th></tr>
+    <tr><td><code>A0ZA</code>（智控核心使用技能）</td><td>原始模板 <code>AIxs</code>，文本字段只有 <code>anam=ZhikongUse</code>（技能内部名），<strong>没有 <code>atp1/aub1</code> 提示/说明</strong>；本次未改，与备份逐字节一致，没有可回滚的文案。</td></tr>
+    <tr><td><code>A1Z0</code>-<code>A1ZJ</code>（20 个攻速被动）</td><td>本次新增，<strong>全部保留</strong>（每级 <code>Isx1=0.8×等级</code>）。其 <code>atp1/aub1</code> 里含“+80%”说明，但属于内部被动、没有图标位置，不进入玩家 UI；若要求连编辑器文案一并清掉，可再单独处理。</td></tr>
+    <tr><td>原物品提示是否本来就有攻速字样</td><td><span class="pill bad">没有</span> 备份原文只有“攻击力 +100，可无限叠加”，全字段无“攻速/攻击速度”字样。所以回滚后玩家不会再从文案上看到攻速效果，这与你的要求一致。</td></tr>
+  </table>
+  <div class="callout ok">
+    攻速效果链路未受影响：<code>JPX_ApplyZhikong</code> 仍按层数 <code>seg</code> 循环挂载 <code>A1Z0</code>-<code>A1ZJ</code> 并 <code>UnitMakeAbilityPermanent</code>，仅回滚了两个字符串字段。
+  </div>
+</section>
+
+<section>
+  <h2>六、写盘与校验</h2>
+  <div class="callout info">
+    <strong>写盘协调：</strong>进入写盘时主图已被地形线更新为 <code>ED89C14727D5129B7C3F520889AB4E3F</code>（8,835,326 B，地形8已合并）；
+    本批以该最新版本为基线，现场重新解包 w3u/w3t 后叠加，没有用早前副本整包覆盖；等 <code>.map_lock</code> 释放后才写入。
+  </div>
+  <table>
+    <tr><th style="width:220px">校验项</th><th>结果</th></tr>
+    <tr><td>pjass（common.j + blizzard.j + war3map.j）</td><td><span class="pill ok">Parse successful</span> 0 错误，war3map.j 73,246 行</td></tr>
+    <tr><td>war3map.w3u 回读</td><td><span class="pill ok">MATCH</span> <code>E63CD21EE8F4293A100454A056C0CB99</code></td></tr>
+    <tr><td>war3map.w3t 回读</td><td><span class="pill ok">MATCH</span> <code>347C0B4E59C9813A107AF9CBA66CF6F2</code></td></tr>
+    <tr><td>地形 war3map.w3e</td><td><span class="pill ok">未回退</span> 写前/写后均 <code>F86496066DE6D0385DFEB745A844D7BB</code></td></tr>
+    <tr><td>地形 war3map.wpm</td><td><span class="pill ok">未回退</span> 写前/写后均 <code>86FFF9DB27D772342AEAA078DC6C2706</code></td></tr>
+    <tr><td>脚本 war3map.j</td><td><span class="pill ok">未改动</span> 写前/写后均 <code>267CE6DACA088D5750CE1DE5FB3BD064</code></td></tr>
+    <tr><td>文件头</td><td><span class="pill ok">HM3W</span> + MPQ 签名 <code>4D 50 51 1A</code> @512</td></tr>
+    <tr><td>备份</td><td><code>01_工作图\JPT6_before_ancient_zktext_20261114_013050.w3x</code>（8,835,326 B，MD5 <code>ED89C147…</code>）</td></tr>
+    <tr><td>三处同步</td><td>工作图 / 根目录 <code>侏罗纪公园-始祖复苏.w3x</code> / 游戏 Maps <code>…1.0.3.10.w3x</code> 均为 8,835,314 B、<code>A1788F0D…</code></td></tr>
+  </table>
+  <div class="quote">
+    <strong>新 MD5：</strong><code>A1788F0DF7000436E03E94D1090E42C9</code>　
+    <strong>体积：</strong>8,835,314 B　
+    <strong>改动：</strong>war3map.w3u（12 个形态 × 3 个攻击字段）、war3map.w3t（I0ZK 2 个文案字段）
+  </div>
+</section>
+
+<footer>侏罗纪公园-始祖复苏 · 远古抹杀攻击 200/1d9 · 智控核心文案回滚 · 2026-11-14</footer>
+</div>
+</body>
+</html>

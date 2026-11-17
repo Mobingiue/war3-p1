@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="zh-CN"><head><meta charset="utf-8">
+<title>伏击者 / 守护者 归入普通迅猛龙最低档</title>
+<style>
+:root{--bg:#0f1216;--card:#171c22;--line:#26303a;--fg:#e6edf3;--dim:#8b98a5;--acc:#4ade80;--old:#f87171}
+*{box-sizing:border-box}
+body{margin:0;padding:40px 28px 64px;background:radial-gradient(1200px 600px at 20% -10%,#1b2530 0%,#0f1216 60%);color:var(--fg);
+font:15px/1.7 "Microsoft YaHei","Segoe UI",system-ui,sans-serif}
+.wrap{max-width:1180px;margin:0 auto}
+h1{font-size:26px;margin:0 0 6px;letter-spacing:.5px}
+.sub{color:var(--dim);font-size:13px;margin-bottom:28px}
+h2{font-size:17px;margin:34px 0 12px;padding-left:11px;border-left:3px solid var(--acc)}
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:18px 20px}
+table{width:100%;border-collapse:collapse;font-size:13.5px;font-variant-numeric:tabular-nums}
+th,td{padding:9px 10px;text-align:center;border-bottom:1px solid var(--line);white-space:nowrap}
+thead th{background:#1d242c;color:#cbd5e1;font-weight:600;font-size:12.5px}
+th.g1{background:#1f2a20}th.g2{background:#20303a}
+td.l{text-align:left}
+.oid{display:block;color:var(--dim);font-size:11px;font-weight:400}
+td.hi{background:#16241c;color:#bbf7d0;font-weight:600}
+.old{color:var(--old);text-decoration:line-through}
+ul{margin:8px 0 0;padding-left:20px}
+li{margin:5px 0}
+code{background:#11161b;border:1px solid var(--line);border-radius:5px;padding:1px 6px;font-size:12.5px;color:#93c5fd}
+.ok{color:var(--acc);font-weight:600}
+.badge{display:inline-block;padding:2px 10px;border-radius:999px;font-size:12px;background:#16241c;color:var(--acc);border:1px solid #2b4a35}
+.note{color:var(--dim);font-size:12.5px;margin-top:10px}
+</style></head><body><div class="wrap">
+<h1>伏击者 / 狂暴迅猛龙守护者：归入普通迅猛龙最低档</h1>
+<div class="sub">基础移速 310 → 200，极猎绿字归零；技能与被动原样保留，只改 <code>umvs</code>，无特例逻辑。</div>
+
+<h2>结论</h2>
+<div class="card">
+<ul>
+<li>两只定位为<b>普通迅猛龙</b>，按成长链最低档 <b>T1 / 200 速</b> 处理，与全图现有 200 速档的 34 只迅猛龙同档（回读统计）。</li>
+<li>极猎是纯转换器：<code>绿字 = 4 × (⌊(R2I((移速-200)×0.6)+3)/4⌋)</code>，移速 200 时绿字 <b>0</b>，单只实战攻击 = 白字（<b>15 / 21</b>）。</li>
+<li>忠诚每名 +17 仍在生效：n=4 时两只都是 251 速、绿字 +32、攻击 47 / 53。</li>
+<li>技能与被动未动：两只仍带 <code>A0Z5</code>（极猎载体）、<code>A100</code>（极猎图标）、<code>A107</code>（忠诚图标）。</li>
+<li>上一版的 7 处开局崩溃守卫与本版 w3a、war3map.j 逐字节一致，未回退。</li>
+</ul>
+</div>
+
+<h2>改前 / 改后对照（n = 忠诚范围内迅猛龙数量，含自身）</h2>
+<div class="card">
+<table>
+<thead>
+<tr><th rowspan="2" class="l">单位</th><th rowspan="2">白字攻击</th><th rowspan="2">基础移速</th>
+<th colspan="3" class="g1">改前 310</th><th colspan="3" class="g1">改前 310</th>
+<th colspan="3" class="g2">改后 200</th><th colspan="3" class="g2">改后 200</th></tr>
+<tr><th class="g1">n=1 移速</th><th class="g1">绿字</th><th class="g1">攻击</th>
+<th class="g1">n=4 移速</th><th class="g1">绿字</th><th class="g1">攻击</th>
+<th class="g2">n=1 移速</th><th class="g2">绿字</th><th class="g2">攻击</th>
+<th class="g2">n=4 移速</th><th class="g2">绿字</th><th class="g2">攻击</th></tr>
+</thead>
+<tbody><tr>
+  <td class="l"><b>迅猛龙伏击者</b><span class="oid">o044</span></td>
+  <td>15</td>
+  <td><span class="old">310</span> → <b>200</b></td>
+  <td>310</td><td>68</td><td>83</td>
+  <td>361</td><td>100</td><td>115</td>
+  <td class="hi">200</td><td class="hi">0</td><td class="hi">15</td>
+  <td class="hi">251</td><td class="hi">32</td><td class="hi">47</td>
+</tr><tr>
+  <td class="l"><b>狂暴迅猛龙守护者</b><span class="oid">o042</span></td>
+  <td>21</td>
+  <td><span class="old">310</span> → <b>200</b></td>
+  <td>310</td><td>68</td><td>89</td>
+  <td>361</td><td>100</td><td>121</td>
+  <td class="hi">200</td><td class="hi">0</td><td class="hi">21</td>
+  <td class="hi">251</td><td class="hi">32</td><td class="hi">53</td>
+</tr></tbody>
+</table>
+<div class="note">白字攻击 = ua1b + ua1d×(ua1s+1)/2，两只均未改动；绿字由 A0Z5 等级映射到 <code>Iatt = 4×(等级-1)</code>，属物品攻击加成，显示在面板绿色部分。</div>
+</div>
+
+<h2>为什么是 200 而不是 T2 / 270</h2>
+<div class="card">
+<ul>
+<li><b>200 是唯一能让单只绿字归零的档位。</b>270 时绿字 = <b>+44</b>（攻击 59 / 65），仍明显高于白字，与"普通迅猛龙"定位不符。</li>
+<li>200 与现有 8 只低阶迅猛龙的基础移速完全一致，不会产生新的档位断层。</li>
+<li>若后续想让它们略强于幼体，可单独选 T2/270，但那必然带回 +44 绿字，需要另行确认。</li>
+</ul>
+</div>
+
+<h2>校验</h2>
+<div class="card">
+<ul>
+<li><span class="ok">pjass 0 错误</span>：war3map.j 73,187 行 Parse successful。</li>
+<li>回读 w3u：<code>o044.umvs=200</code>、<code>o042.umvs=200</code>；白字组件 13/2/1 与 18/2/2 均未变。</li>
+<li>三件套回读 MD5 MATCH：w3u <code>ED28F2DF1B2126CE287AD39EC6025BEF</code>、w3a <code>A4DBCE4FE881CED3AB5B723575044D02</code>、war3map.j <code>52718386C2BC9D7BFD01CD65FC7FD503</code>。</li>
+<li>新图 8,833,192 B，MD5 <code>2028C67D700AB1C427D2C7B83F0CEBC1</code>；工作图 / 根目录发布件 / 游戏 Maps 三处同 MD5。</li>
+<li><span class="ok">VERIFY OK: 0 errors</span></li>
+</ul>
+</div>
+</div></body></html>
