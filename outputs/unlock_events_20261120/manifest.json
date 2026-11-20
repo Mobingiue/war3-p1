@@ -1,0 +1,214 @@
+{
+  "files": [
+    {
+      "entry": "war3map.j",
+      "source": "patched.j"
+    }
+  ],
+  "targets": [
+    "steal_area",
+    "relife",
+    "moon",
+    "weapon_area",
+    "food_area",
+    "THUNDER",
+    "fire",
+    "story",
+    "bizzard",
+    "T1TRAP",
+    "typhoon",
+    "wind",
+    "sunny",
+    "weting",
+    "carpark_area",
+    "TREASURE",
+    "cloud",
+    "incomemusic3",
+    "incomemusic2",
+    "incomemusic",
+    "incomemusic4",
+    "Incoming12",
+    "locust",
+    "Incomingnear",
+    "Incomingnearbaby",
+    "unclear_weapon_______u"
+  ],
+  "changed": [
+    {
+      "name": "Trig_RandomEvent_Actions",
+      "unlocked": [
+        "gg_trg_steal_area",
+        "gg_trg_relife",
+        "gg_trg_moon",
+        "gg_trg_weapon_area",
+        "gg_trg_food_area",
+        "gg_trg_carpark_area",
+        "gg_trg_TREASURE",
+        "gg_trg_cloud",
+        "gg_trg_THUNDER",
+        "gg_trg_fire",
+        "gg_trg_story",
+        "gg_trg_bizzard",
+        "gg_trg_T1TRAP",
+        "gg_trg_typhoon",
+        "gg_trg_wind",
+        "gg_trg_sunny",
+        "gg_trg_weting"
+      ],
+      "retained": [
+        "gg_trg_vhill",
+        "gg_trg_Goods_area",
+        "gg_trg_digside_area"
+      ]
+    },
+    {
+      "name": "Trig_RandomEvent_Rmin_Actions",
+      "unlocked": [
+        "gg_trg_steal_area",
+        "gg_trg_moon",
+        "gg_trg_weapon_area",
+        "gg_trg_food_area",
+        "gg_trg_carpark_area",
+        "gg_trg_TREASURE",
+        "gg_trg_cloud",
+        "gg_trg_THUNDER",
+        "gg_trg_fire",
+        "gg_trg_locust",
+        "gg_trg_story",
+        "gg_trg_bizzard",
+        "gg_trg_T1TRAP",
+        "gg_trg_wind",
+        "gg_trg_typhoon",
+        "gg_trg_sunny",
+        "gg_trg_weting"
+      ],
+      "retained": [
+        "gg_trg_ship_area",
+        "gg_trg_vhill",
+        "gg_trg_Goods_area",
+        "gg_trg_digside_area"
+      ]
+    },
+    {
+      "name": "Trig_RandomEvent_15min_Actions",
+      "unlocked": [
+        "gg_trg_steal_area",
+        "gg_trg_moon",
+        "gg_trg_weapon_area",
+        "gg_trg_food_area",
+        "gg_trg_carpark_area",
+        "gg_trg_TREASURE",
+        "gg_trg_cloud",
+        "gg_trg_Incomingnear",
+        "gg_trg_Incomingnearbaby",
+        "gg_trg_THUNDER",
+        "gg_trg_fire",
+        "gg_trg_story",
+        "gg_trg_bizzard",
+        "gg_trg_T1TRAP",
+        "gg_trg_wind",
+        "gg_trg_sunny",
+        "gg_trg_weting"
+      ],
+      "retained": [
+        "gg_trg_vhill",
+        "gg_trg_Goods_area"
+      ]
+    },
+    {
+      "name": "Trig_RandomEvent_30min_Actions",
+      "unlocked": [
+        "gg_trg_Incomingnearbaby",
+        "gg_trg_steal_area",
+        "gg_trg_moon",
+        "gg_trg_weapon_area",
+        "gg_trg_food_area",
+        "gg_trg_carpark_area",
+        "gg_trg_TREASURE",
+        "gg_trg_cloud",
+        "gg_trg_THUNDER",
+        "gg_trg_fire",
+        "gg_trg_locust",
+        "gg_trg_story",
+        "gg_trg_bizzard",
+        "gg_trg_T1TRAP",
+        "gg_trg_wind",
+        "gg_trg_sunny",
+        "gg_trg_weting",
+        "gg_trg_unclear_weapon_______u"
+      ],
+      "retained": [
+        "gg_trg_ship_area",
+        "gg_trg_vhill",
+        "gg_trg_Goods_area",
+        "gg_trg_digside_area",
+        "gg_trg_T1TRAP_2"
+      ]
+    },
+    {
+      "name": "Trig_RandomEvent_45min_Actions",
+      "unlocked": [
+        "gg_trg_Incomingnearbaby",
+        "gg_trg_steal_area",
+        "gg_trg_moon",
+        "gg_trg_weapon_area",
+        "gg_trg_food_area",
+        "gg_trg_carpark_area",
+        "gg_trg_TREASURE",
+        "gg_trg_cloud",
+        "gg_trg_THUNDER",
+        "gg_trg_fire",
+        "gg_trg_locust",
+        "gg_trg_story",
+        "gg_trg_bizzard",
+        "gg_trg_incomemusic3",
+        "gg_trg_incomemusic2",
+        "gg_trg_incomemusic",
+        "gg_trg_incomemusic4",
+        "gg_trg_wind",
+        "gg_trg_sunny",
+        "gg_trg_weting"
+      ],
+      "retained": [
+        "gg_trg_ship_area",
+        "gg_trg_vhill",
+        "gg_trg_Goods_area",
+        "gg_trg_digside_area"
+      ]
+    },
+    {
+      "name": "Trig_RandomEvent_60min_Actions",
+      "unlocked": [
+        "gg_trg_Incomingnearbaby",
+        "gg_trg_steal_area",
+        "gg_trg_moon",
+        "gg_trg_weapon_area",
+        "gg_trg_food_area",
+        "gg_trg_carpark_area",
+        "gg_trg_Incomingnear",
+        "gg_trg_cloud",
+        "gg_trg_THUNDER",
+        "gg_trg_fire",
+        "gg_trg_locust",
+        "gg_trg_story",
+        "gg_trg_bizzard",
+        "gg_trg_Incoming12",
+        "gg_trg_wind",
+        "gg_trg_sunny",
+        "gg_trg_weting"
+      ],
+      "retained": [
+        "gg_trg_ship_area",
+        "gg_trg_vhill",
+        "gg_trg_Goods_area",
+        "gg_trg_digside_area",
+        "gg_trg_T1TRAP_2"
+      ]
+    }
+  ],
+  "checks": {
+    "unchangedOtherFunctions": true,
+    "unchangedBranchStatements": true,
+    "all26TargetsUnlocked": true
+  }
+}
