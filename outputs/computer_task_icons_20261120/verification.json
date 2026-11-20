@@ -1,0 +1,11 @@
+{
+  "before": "6bc5af0decbe44125cfe9d2ce8e1f58e",
+  "after": "d5f79c7263bc7108a97caeff2f4cf7dd",
+  "units": [
+    "hBmt",
+    "hBtr"
+  ],
+  "icon": "ReplaceableTextures\\CommandButtons\\BTNGlyph.blp",
+  "archiveDiff": "DIFF\t(attributes)\t8492\t8492\r\nDIFF\twar3map.w3u\t932901\t932875\r\nRESULT entries=302 content_diffs=2 added=0 removed=0\r\n",
+  "inGameTested": false
+}
