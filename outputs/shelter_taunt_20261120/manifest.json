@@ -1,0 +1,16 @@
+{
+  "files": [
+    {
+      "entry": "war3map.j",
+      "source": "patched.j"
+    },
+    {
+      "entry": "war3map.w3u",
+      "source": "patched.w3u"
+    }
+  ],
+  "units": [
+    "o02O",
+    "o0RF"
+  ]
+}

@@ -1,0 +1,11 @@
+{
+  "singleTimerForMultiplePassengers": true,
+  "emptyUnloadedTransferredDeadStop": true,
+  "occupiedUpgradeSupported": true,
+  "onlyTwoFinalTiersTaunt": true,
+  "enemyRangeAndCap": true,
+  "intervalSeconds": 5,
+  "radius": 450,
+  "targetCap": 10,
+  "inGameTested": false
+}
