@@ -1,0 +1,8 @@
+{
+  "files": [
+    {
+      "entry": "war3map.j",
+      "source": "patched.j"
+    }
+  ]
+}

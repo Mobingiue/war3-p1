@@ -1,0 +1,14 @@
+{
+  "groundItemsRemoved": true,
+  "inventoryItemsRetained": true,
+  "onlyItemDeletion": true,
+  "exactCommandRouting": true,
+  "autoCleanupTimesSeconds": [
+    1800,
+    2100,
+    2400
+  ],
+  "manualDoesNotResetSchedule": true,
+  "worldBoundsReleased": true,
+  "inGameTested": false
+}

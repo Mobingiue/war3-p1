@@ -1,0 +1,10 @@
+{
+  "oldSynchronousOrderHazardDemonstrated": true,
+  "deferredNativeOrders": true,
+  "duplicate100RequestsCoalesced": true,
+  "newAttackOrderPreserved": true,
+  "deadRemovedTransferredLoadedUnitsSkipped": true,
+  "aiTreeOrdersAlsoDeferred": true,
+  "playerAutoEatingPreserved": true,
+  "inGameCrashReproduced": false
+}

@@ -1,0 +1,16 @@
+const fs=require('fs'),path=require('path'),assert=require('assert');
+const file=n=>path.join(__dirname,n),read=n=>fs.readFileSync(file(n),'utf8'),write=(n,s)=>fs.writeFileSync(file(n),s);
+let j=read('current.j');assert(!j.includes('tkz_forage_order_guard'));
+j=j.replace(/^endglobals/m,'hashtable tkz_forage_order_guard=null\nendglobals');
+const old=j.match(/^function tkz_forage_ai_eat_off takes[\s\S]*?^endfunction/m);assert(old);j=j.replace(old[0],read('deferred.j').trimEnd());
+const match=j.match(/^function tkz_forage_order_action takes[\s\S]*?^endfunction/m);assert(match);let action=match[0];
+const internal='if(tkz_forage_internal)then\nset tkz_u=null\nreturn\nendif\n';assert(action.includes(internal));action=action.replace(internal,'');
+const nullCheck='if(tkz_u==null)then\nreturn\nendif\n';assert(action.includes(nullCheck));action=action.replace(nullCheck,nullCheck+internal);
+assert.equal(action.split('call IssueImmediateOrder(tkz_u,"stop")').length,2);action=action.replace('call IssueImmediateOrder(tkz_u,"stop")','call tkz_forage_ai_eat_off(tkz_u)');
+j=j.replace(match[0],action);write('patched.j',j);
+write('manifest.json',JSON.stringify({files:[{entry:'war3map.j',source:'patched.j'}]},null,2));
+let deploy=fs.readFileSync(path.join(__dirname,'../computer_breeding_20261120/deploy.ps1'),'utf8');
+deploy=deploy.replace('4E8B3E1FF3BBB83D553DD0ED3884728E','8D34080354B41CD3A32B39EF1B8B75BD').replace(/computer_breeding/g,'forage_order_crash');
+deploy=deploy.replace("@('j','w3u','w3q')","@('j')").replace("'war3map.j','war3map.w3u','war3map.w3q'","'war3map.j'");write('deploy.ps1',deploy);
+fs.copyFileSync(path.join(__dirname,'../computer_breeding_20261120/compare_maps.lua'),file('compare_maps.lua'));
+console.log('Deferred AI eating cancellation; protected order-handler reentry.');

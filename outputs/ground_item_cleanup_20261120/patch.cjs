@@ -1,0 +1,13 @@
+const fs=require('fs'),path=require('path'),assert=require('assert');
+const file=n=>path.join(__dirname,n),read=n=>fs.readFileSync(file(n),'utf8'),write=(n,s)=>fs.writeFileSync(file(n),s);
+let j=read('current.j');assert(!j.includes('tkz_ground_cleanup_'));
+j=j.replace(/^endglobals/m,'integer tkz_ground_cleanup_count=0\nendglobals');
+const anchor='function InitTrig_AutoComputerEnsurer takes nothing returns nothing';assert.equal(j.split(anchor).length,2);
+j=j.replace(anchor,read('cleanup.j')+'\n'+anchor+'\ncall tkz_ground_cleanup_init()');
+const cmd='if(StringCase(MoZ_c,false)=="-qc")then';assert.equal(j.split(cmd).length,2);
+j=j.replace(cmd,'if(StringCase(MoZ_c,false)=="-qc1")then\ncall tkz_ground_cleanup_run(GetTriggerPlayer())\nreturn\nendif\n'+cmd);
+write('patched.j',j);write('manifest.json',JSON.stringify({files:[{entry:'war3map.j',source:'patched.j'}]},null,2));
+let deploy=fs.readFileSync(path.join(__dirname,'../forage_order_crash_20261120/deploy.ps1'),'utf8');
+deploy=deploy.replace('8D34080354B41CD3A32B39EF1B8B75BD','3641452DE9ABE3F68460D6C9DC0DC4C4').replace(/forage_order_crash/g,'ground_item_cleanup');write('deploy.ps1',deploy);
+fs.copyFileSync(path.join(__dirname,'../computer_breeding_20261120/compare_maps.lua'),file('compare_maps.lua'));
+console.log('Added exact -qc1 item-only cleanup; schedule 30,35,40... minutes.');
