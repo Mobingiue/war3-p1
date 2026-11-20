@@ -1,0 +1,8 @@
+{
+  "before": "e118fa32797765bb9657998a4b4b4569",
+  "after": "97077b12ebca9ef56e16a099a192b3ab",
+  "changedFunction": "tkz_shelter_taunt_cast",
+  "removed": "visual effect only",
+  "archiveDiff": "DIFF\t(attributes)\t8548\t8548\r\nDIFF\twar3map.j\t3175391\t3175249\r\nRESULT entries=304 content_diffs=2 added=0 removed=0\r\n",
+  "inGameTested": false
+}
