@@ -1,0 +1,17 @@
+{
+  "sprintOnIdempotent": true,
+  "repeated100OnOffCycles": true,
+  "noPeriodicBaseSpeedOverwrite": true,
+  "exhaustionAndStaleAuraCleanup": true,
+  "nonRunningAbilitiesExcluded": true,
+  "qcallRedOnly": true,
+  "qcRetired": true,
+  "qc1AllPlayersPreserved": true,
+  "longFistAndPriorFixesUnchanged": true,
+  "scaledVariants": 4,
+  "modelScale": [
+    4.16,
+    2.08
+  ],
+  "inGameTested": false
+}
