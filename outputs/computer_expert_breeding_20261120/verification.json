@@ -1,0 +1,8 @@
+{
+  "before": "d5f79c7263bc7108a97caeff2f4cf7dd",
+  "after": "af2378de32a7fade4e28a785a56897a7",
+  "profession": "计算机专家",
+  "unlockedResearch": "RBbr",
+  "archiveDiff": "DIFF\t(attributes)\t8492\t8492\r\nDIFF\twar3map.j\t3162851\t3162910\r\nRESULT entries=302 content_diffs=2 added=0 removed=0\r\n",
+  "inGameTested": false
+}
