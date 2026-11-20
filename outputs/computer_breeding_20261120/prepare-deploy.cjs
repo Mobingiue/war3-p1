@@ -1,0 +1,10 @@
+const fs=require('fs'),path=require('path');
+let s=fs.readFileSync(path.join(__dirname,'../unlock_events_20261120/deploy.ps1'),'utf8');
+s=s.replace('0980D692A5EB7B3A8F08724452308850','4E8B3E1FF3BBB83D553DD0ED3884728E').replace(/unlock_events/g,'computer_breeding');
+const start=s.indexOf(" $backup=Join-Path"),end=s.indexOf(" foreach($ext",start);
+if(start<0||end<0)throw Error('anchors');
+s=s.slice(0,start)+' $backup=$map\r\n'+s.slice(end);
+s=s.replace("foreach($ext in @('j'))","foreach($ext in @('j','w3u','w3q'))");
+s=s.replace("@('war3map.j','(attributes)','(listfile)')","@('war3map.j','war3map.w3u','war3map.w3q','(attributes)','(listfile)')");
+fs.writeFileSync(path.join(__dirname,'deploy.ps1'),'\ufeff'+s.replace(/^\ufeff/,''));
+fs.copyFileSync(path.join(__dirname,'../unlock_events_20261120/compare_maps.lua'),path.join(__dirname,'compare_maps.lua'));
