@@ -1,0 +1,10 @@
+{
+  "before": "64f3937340d3c4606b435677d0ae78e6",
+  "after": "90e2bb71e48ce2d71906569a0f3b3271",
+  "item": "I0ZK",
+  "icon": "ReplaceableTextures\\CommandButtons\\BTNWhiteCore.tga",
+  "sourceMD5": "aea7eaa37acb4c30e996de380d1355da",
+  "sourcePixelsPreserved": true,
+  "archiveDiff": "DIFF\t(attributes)\t8492\t8548\r\nDIFF\t(listfile)\t11267\t11384\r\nADDED\tReplaceableTextures\\CommandButtonsDisabled\\DISBTNWhiteCore.tga\r\nADDED\tReplaceableTextures\\CommandButtons\\BTNWhiteCore.tga\r\nDIFF\twar3map.w3t\t149080\t149101\r\nRESULT entries=304 content_diffs=3 added=2 removed=0\r\n",
+  "inGameTested": false
+}
