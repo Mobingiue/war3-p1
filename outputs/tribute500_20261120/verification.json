@@ -1,0 +1,8 @@
+{
+  "before": "76386bd7c73151d950110e4cf131983a",
+  "after": "64f3937340d3c4606b435677d0ae78e6",
+  "TradingIncLarge": 500,
+  "TradingIncSmall": 10,
+  "archiveDiff": "DIFF\t(attributes)\t8492\t8492\r\nDIFF\twar3mapMisc.txt\t720\t721\r\nRESULT entries=302 content_diffs=2 added=0 removed=0\r\n",
+  "inGameTested": false
+}
