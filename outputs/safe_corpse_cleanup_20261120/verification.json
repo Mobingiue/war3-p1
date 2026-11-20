@@ -1,0 +1,21 @@
+{
+  "normalCorpsesAndDroppedItemsRemoved": true,
+  "inventoryRetained": true,
+  "invalidLivingHeroStructureHiddenLoadedPausedLocustReservedAndSurvivorUnitsSkipped": true,
+  "fiveSecondDeathGrace": true,
+  "recentDeathStateReleased": true,
+  "warningTimesSeconds": [
+    1770,
+    2070,
+    2370
+  ],
+  "cleanupTimesSeconds": [
+    1800,
+    2100,
+    2400
+  ],
+  "redOnlyAutomaticDisable": true,
+  "pendingCleanupCancelled": true,
+  "manualCommandsStillWork": true,
+  "inGameTested": false
+}
