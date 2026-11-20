@@ -1,0 +1,28 @@
+{
+  "files": [
+    {
+      "entry": "war3map.j",
+      "source": "patched.j"
+    },
+    {
+      "entry": "war3map.w3u",
+      "source": "patched.w3u"
+    },
+    {
+      "entry": "war3map.w3q",
+      "source": "patched.w3q"
+    }
+  ],
+  "units": [
+    "hUAI"
+  ],
+  "research": "RUAI",
+  "removedFromShops": [
+    "h035",
+    "h034",
+    "h033",
+    "h032",
+    "h029",
+    "h01C"
+  ]
+}

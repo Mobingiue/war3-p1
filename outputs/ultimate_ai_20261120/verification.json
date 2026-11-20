@@ -1,0 +1,24 @@
+{
+  "resourceBoundaryCases": "passed",
+  "repeatCycles": "passed",
+  "deadBuildingAndMissingTech": "passed",
+  "otherTasksUnaffected": "passed",
+  "itemCreationFailure": "passed",
+  "changedExistingFunctions": [
+    "InitTrig_AutoComputerEnsurer",
+    "JPX_InitTowerBag"
+  ],
+  "changedExistingObjects": {
+    "w3u": [
+      "h00S",
+      "h011",
+      "h01C",
+      "h029",
+      "h032",
+      "h033",
+      "h034",
+      "h035"
+    ],
+    "w3q": []
+  }
+}
