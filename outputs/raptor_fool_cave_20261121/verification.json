@@ -1,0 +1,31 @@
+{
+  "before": "97077b12ebca9ef56e16a099a192b3ab",
+  "after": "6086c2ba556daa774fce9f712c2bcbf8",
+  "installed": true,
+  "unit": "oC35",
+  "baseUnit": "o035",
+  "spawn": {
+    "region": "gg_rct_AAA",
+    "landmark": "gg_dest_ZTd6_3873",
+    "x": -6400,
+    "y": -9216,
+    "mode": "nightmare",
+    "ignoresWildSpawnCap": true,
+    "ignoresSpawnRegionAndPathingValidation": true
+  },
+  "movement": {
+    "type": "fly",
+    "height": 0,
+    "pathing": false,
+    "targetClassificationPreserved": true
+  },
+  "originalUnitsUnchanged": true,
+  "existingFunctionsChanged": [
+    "JPX_TID",
+    "Trig_DialogDetect1_Actions"
+  ],
+  "syntax": "[warning] war3map.j:19289 ERROR_REDEFINE_GLOBAL | local destructable tkz_destructable=GetSpellTargetDestructable()\r\n[warning] war3map.j:19307 ERROR_REDEFINE_GLOBAL | local destructable tkz_destructable=GetSpellTargetDestructable()\r\nRESULT errors=0 warnings=2\r\n",
+  "pjass": "Parse successful:     2418 lines: C:/Users/Mobingiue/Desktop/Games/War3_1.27a/YDWE_1.32.13/YDWE_1.32.13/compiler/jass/24/common.j\r\nParse successful:     6539 lines: C:\\Users\\Mobingiue\\Desktop\\war3_p1\\outputs\\raptor_fool_cave_20261121\\blizzard.j\r\nParse successful:    77024 lines: C:\\Users\\Mobingiue\\Desktop\\war3_p1\\outputs\\raptor_fool_cave_20261121\\patched.j\r\nParse successful:    85981 lines: <total>\r\n",
+  "archiveDiff": "DIFF\t(attributes)\t8548\t8548\r\nDIFF\twar3map.j\t3175249\t3175557\r\nDIFF\twar3map.w3u\t933963\t934905\r\nRESULT entries=304 content_diffs=3 added=0 removed=0\r\n",
+  "inGameTested": false
+}
