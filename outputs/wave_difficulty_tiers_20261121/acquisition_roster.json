@@ -1,0 +1,224 @@
+[
+  {
+    "id": "oZZD",
+    "name": "训练过的小三角龙",
+    "base": "otau",
+    "range": null
+  },
+  {
+    "id": "oJXM",
+    "name": "远古风神翼龙",
+    "base": "ownr",
+    "range": 20000
+  },
+  {
+    "id": "oJXL",
+    "name": "远古翼手龙王",
+    "base": "ownr",
+    "range": 20000
+  },
+  {
+    "id": "o8Q2",
+    "name": "远古奇翼龙",
+    "base": "ownr",
+    "range": 20000
+  },
+  {
+    "id": "o8Q1",
+    "name": "奇翼龙",
+    "base": "ownr",
+    "range": 20000
+  },
+  {
+    "id": "o8L2",
+    "name": "幼镰刀龙",
+    "base": "otau",
+    "range": null
+  },
+  {
+    "id": "o8L1",
+    "name": "小镰刀龙",
+    "base": "otau",
+    "range": null
+  },
+  {
+    "id": "o8C1",
+    "name": "小沧龙",
+    "base": "otau",
+    "range": null
+  },
+  {
+    "id": "o04G",
+    "name": "小恐爪龙",
+    "base": "otau",
+    "range": null
+  },
+  {
+    "id": "o04B",
+    "name": "幼腕龙",
+    "base": "otau",
+    "range": null
+  },
+  {
+    "id": "o04A",
+    "name": "小腕龙",
+    "base": "otau",
+    "range": null
+  },
+  {
+    "id": "o048",
+    "name": "幼恐爪龙",
+    "base": "otau",
+    "range": null
+  },
+  {
+    "id": "o03Q",
+    "name": "小中国鸟龙",
+    "base": "otau",
+    "range": null
+  },
+  {
+    "id": "o03F",
+    "name": "风神翼龙",
+    "base": "ownr",
+    "range": 20000
+  },
+  {
+    "id": "o039",
+    "name": "翼手龙亡灵",
+    "base": "ownr",
+    "range": null
+  },
+  {
+    "id": "o034",
+    "name": "巨翼手龙",
+    "base": "ownr",
+    "range": 20000
+  },
+  {
+    "id": "o02Q",
+    "name": "翼手龙王",
+    "base": "ownr",
+    "range": 20000
+  },
+  {
+    "id": "o02F",
+    "name": "小剑龙",
+    "base": "otau",
+    "range": null
+  },
+  {
+    "id": "o02C",
+    "name": "小双脊龙",
+    "base": "otau",
+    "range": null
+  },
+  {
+    "id": "o029",
+    "name": "幼帆背龙",
+    "base": "otau",
+    "range": null
+  },
+  {
+    "id": "o028",
+    "name": "小帆背龙",
+    "base": "otau",
+    "range": null
+  },
+  {
+    "id": "o027",
+    "name": "小三角龙",
+    "base": "otau",
+    "range": null
+  },
+  {
+    "id": "o01X",
+    "name": "训练过的幼雷克斯暴龙",
+    "base": "otau",
+    "range": null
+  },
+  {
+    "id": "o01F",
+    "name": "小迅猛龙",
+    "base": "otau",
+    "range": 3900
+  },
+  {
+    "id": "o018",
+    "name": "三角龙防御者",
+    "base": "otau",
+    "range": 20000
+  },
+  {
+    "id": "o017",
+    "name": "翼手龙",
+    "base": "ownr",
+    "range": 100
+  },
+  {
+    "id": "o011",
+    "name": "小迅猛龙",
+    "base": "otau",
+    "range": null
+  },
+  {
+    "id": "o00Z",
+    "name": "小翼手龙",
+    "base": "ownr",
+    "range": 20000
+  },
+  {
+    "id": "o00W",
+    "name": "巨翼手龙",
+    "base": "ownr",
+    "range": 20000
+  },
+  {
+    "id": "o00G",
+    "name": "翼手龙",
+    "base": "ownr",
+    "range": null
+  },
+  {
+    "id": "o00A",
+    "name": "训练过的小迅猛龙",
+    "base": "otau",
+    "range": null
+  },
+  {
+    "id": "o009",
+    "name": "训练过的小雷克斯暴龙",
+    "base": "otau",
+    "range": null
+  },
+  {
+    "id": "o008",
+    "name": "小迅猛龙",
+    "base": "otau",
+    "range": null
+  },
+  {
+    "id": "o007",
+    "name": "小雷克斯暴龙",
+    "base": "otau",
+    "range": null
+  },
+  {
+    "id": "o005",
+    "name": "小翼手龙",
+    "base": "ownr",
+    "range": null
+  },
+  {
+    "id": "o001",
+    "name": "幼雷克斯暴龙",
+    "base": "otau",
+    "range": null
+  },
+  {
+    "id": "ow2F",
+    "name": "小副栉龙",
+    "base": "otau",
+    "range": 500
+  }
+]

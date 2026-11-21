@@ -1,0 +1,26 @@
+{
+  "before": "8a54878f64ade6ccff7aa9dfcbaf3e62",
+  "after": "917838f08481bbeee0dda42a0e3da619",
+  "installed": true,
+  "behavior": {
+    "passed": true,
+    "classifications": 5368,
+    "forcedWaveScenarios": 5376,
+    "nightmareWushengIdenticalSeedScenarios": 640,
+    "acquisitionCases": 4248,
+    "safeCommonPool": 103,
+    "capacityAndFailedSpawnVerified": true,
+    "unrelatedFunctionsPreserved": true
+  },
+  "objects": {
+    "baseTypes": 37,
+    "includingInventoryVariants": 79,
+    "modified": 75,
+    "onlyAcquireRangeChanged": true,
+    "existingSmallerRangePreserved": true
+  },
+  "syntax": "[warning] war3map.j:19335 ERROR_REDEFINE_GLOBAL | local destructable tkz_destructable=GetSpellTargetDestructable()\r\n[warning] war3map.j:19353 ERROR_REDEFINE_GLOBAL | local destructable tkz_destructable=GetSpellTargetDestructable()\r\nRESULT errors=0 warnings=2\r\n",
+  "pjass": "Parse successful:     2418 lines: C:/Users/Mobingiue/Desktop/Games/War3_1.27a/YDWE_1.32.13/YDWE_1.32.13/compiler/jass/24/common.j\r\nParse successful:     6539 lines: C:\\Users\\Mobingiue\\Desktop\\war3_p1\\outputs\\wave_difficulty_tiers_20261121\\blizzard.j\r\nParse successful:    77226 lines: C:\\Users\\Mobingiue\\Desktop\\war3_p1\\outputs\\wave_difficulty_tiers_20261121\\patched.j\r\nParse successful:    86183 lines: <total>\r\n",
+  "archiveDiff": "DIFF\t(attributes)\t8548\t8548\r\nDIFF\twar3map.j\t3182020\t3184683\r\nDIFF\twar3map.w3u\t935093\t935813\r\nRESULT entries=304 content_diffs=3 added=0 removed=0\r\n",
+  "inGameTested": false
+}
