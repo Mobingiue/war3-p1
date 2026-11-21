@@ -1,0 +1,20 @@
+const assert=require('assert/strict'),vm=require('vm');
+module.exports=function(before,after){
+ const funcs=s=>new Map([...s.matchAll(/^function (\w+) takes[\s\S]*?^endfunction/gm)].map(m=>[m[1],m[0]]));
+ const a=funcs(after),b=funcs(before);
+ assert.equal(a.size,b.size+1);
+ assert.deepEqual([...b.keys()].filter(k=>a.get(k)!==b.get(k)),['Trig_DialogDetect1_Actions']);
+ assert.equal(a.get('Trig_DialogDetect1_Actions').replace('call JPX_SpawnWushengDevourers()\n',''),b.get('Trig_DialogDetect1_Actions'));
+ const helper=a.get('JPX_SpawnWushengDevourers');assert(helper);
+ assert.equal(after.replace(helper+'\n','').replace('call JPX_SpawnWushengDevourers()\n',''),before);
+ assert.equal((after.match(/call JPX_SpawnWushengDevourers\(\)/g)||[]).length,1);
+ const js=helper.split('\n').slice(1,-1).join('\n').replace(/\/\/[^\n]*/g,'').replace(/\blocal (integer|location) /g,'let ').replace(/\bset /g,'').replace(/\bcall /g,'').replace(/\bnot\b/g,'!').replace(/^if (.*) then$/gm,'if ($1) {').replace(/^endif$/gm,'}').replace(/^loop$/gm,'while (true) {').replace(/^endloop$/gm,'}').replace(/^exitwhen (.*)$/gm,'if ($1) break;');
+ let locations=[],created=[],removed=[];
+ const ctx={JPX_Wusheng:false,gg_rct_Rain:{},bj_UNIT_FACING:270,Player:i=>i,JPX_PathableLocInRect:r=>{assert.equal(r,ctx.gg_rct_Rain);const l={id:locations.length};locations.push(l);return l},CreateUnitAtLoc:(p,id,l,f)=>created.push({p,id,l,f}),RemoveLocation:l=>removed.push(l)};
+ vm.createContext(ctx);vm.runInContext('function spawn(){\n'+js+'\n}',ctx);
+ ctx.spawn();assert.equal(locations.length,0);assert.equal(created.length,0);
+ ctx.JPX_Wusheng=true;ctx.spawn();assert.equal(created.length,5);assert.equal(locations.length,5);assert.deepEqual(removed,locations);
+ for(let i=0;i<5;i++)assert.deepEqual(created[i],{p:7,id:'o010',l:locations[i],f:270});
+ const dialog=a.get('Trig_DialogDetect1_Actions');assert(dialog.indexOf('set JPX_Wusheng=')<dialog.indexOf('call JPX_SpawnWushengDevourers()'));assert(dialog.indexOf('call JPX_SpawnWushengDevourers()')<dialog.indexOf('call TriggerSleepAction('));
+ return {passed:true,unit:'o010',additionalCount:5,independentRandomLocations:5,normalModesCreateNone:true,locationHandlesReleased:true,existingSpawnsUnchanged:true,ignoresWildSpawnCapAndDifficultyScaling:true,inGameTested:false};
+};

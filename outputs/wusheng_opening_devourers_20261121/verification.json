@@ -1,0 +1,20 @@
+{
+  "before": "d29c748cdf3208ac7bb6ad5d1c3b967a",
+  "after": "b5b4dbb907860a7725bc55509e13f55b",
+  "installed": true,
+  "behavior": {
+    "passed": true,
+    "unit": "o010",
+    "additionalCount": 5,
+    "independentRandomLocations": 5,
+    "normalModesCreateNone": true,
+    "locationHandlesReleased": true,
+    "existingSpawnsUnchanged": true,
+    "ignoresWildSpawnCapAndDifficultyScaling": true,
+    "inGameTested": false
+  },
+  "syntax": "[warning] war3map.j:19291 ERROR_REDEFINE_GLOBAL | local destructable tkz_destructable=GetSpellTargetDestructable()\r\n[warning] war3map.j:19309 ERROR_REDEFINE_GLOBAL | local destructable tkz_destructable=GetSpellTargetDestructable()\r\nRESULT errors=0 warnings=2\r\n",
+  "pjass": "Parse successful:     2418 lines: C:/Users/Mobingiue/Desktop/Games/War3_1.27a/YDWE_1.32.13/YDWE_1.32.13/compiler/jass/24/common.j\r\nParse successful:     6539 lines: C:\\Users\\Mobingiue\\Desktop\\war3_p1\\outputs\\wusheng_opening_devourers_20261121\\blizzard.j\r\nParse successful:    77059 lines: C:\\Users\\Mobingiue\\Desktop\\war3_p1\\outputs\\wusheng_opening_devourers_20261121\\patched.j\r\nParse successful:    86016 lines: <total>\r\n",
+  "archiveDiff": "DIFF\t(attributes)\t8548\t8548\r\nDIFF\twar3map.j\t3176442\t3176977\r\nRESULT entries=304 content_diffs=2 added=0 removed=0\r\n",
+  "inGameTested": false
+}

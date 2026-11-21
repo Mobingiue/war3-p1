@@ -1,0 +1,13 @@
+{
+  "before": "1a18b2dee2e9620d44cac9ede89fdc11",
+  "after": "538db2a82fbc021b9ce186a92b285d9d",
+  "installed": true,
+  "behavior": {
+    "onlyDifficultyButtonLabelChanged": true,
+    "label": "无生（实验难度，无人生还）"
+  },
+  "syntax": "[warning] war3map.j:19292 ERROR_REDEFINE_GLOBAL | local destructable tkz_destructable=GetSpellTargetDestructable()\r\n[warning] war3map.j:19310 ERROR_REDEFINE_GLOBAL | local destructable tkz_destructable=GetSpellTargetDestructable()\r\nRESULT errors=0 warnings=2\r\n",
+  "pjass": "Parse successful:     2418 lines: C:/Users/Mobingiue/Desktop/Games/War3_1.27a/YDWE_1.32.13/YDWE_1.32.13/compiler/jass/24/common.j\r\nParse successful:     6539 lines: C:\\Users\\Mobingiue\\Desktop\\war3_p1\\outputs\\wusheng_difficulty_label_20261121\\blizzard.j\r\nParse successful:    77086 lines: C:\\Users\\Mobingiue\\Desktop\\war3_p1\\outputs\\wusheng_difficulty_label_20261121\\patched.j\r\nParse successful:    86043 lines: <total>\r\n",
+  "archiveDiff": "DIFF\t(attributes)\t8548\t8548\r\nDIFF\twar3map.j\t3178147\t3178180\r\nRESULT entries=304 content_diffs=2 added=0 removed=0\r\n",
+  "inGameTested": false
+}
