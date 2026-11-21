@@ -1,0 +1,11 @@
+[
+  {"id":1,"name":"山道通讯塔求救","start":"hill","available":"GetItemTypeId(gg_item_I02E_0041)!=0","endings":["hill_end"]},
+  {"id":2,"name":"摧毁异形母体","start":"Enderevent","available":"true","endings":["EndereventEnd"]},
+  {"id":3,"name":"污染水源消灭恐龙","start":"WaterFall","available":"IsUnitAliveBJ(gg_unit_n00Q_0103)","endings":["WaterFall2"]},
+  {"id":4,"name":"修复邮轮撤离","start":"unshiprepar","available":"IsUnitAliveBJ(gg_unit_ojgn_0096)","endings":["unship_end_finish"]},
+  {"id":5,"name":"修复装甲车撤离","start":"tankstart","available":"IsUnitAliveBJ(gg_unit_h021_0027)","endings":["tank_end","tank_end2_finish"]},
+  {"id":6,"name":"西南岛屿架桥撤离","start":"swisland","available":"IsUnitAliveBJ(gg_unit_o019_0038) and IsUnitAliveBJ(gg_unit_o019_0039)","endings":["swislandend"]},
+  {"id":7,"name":"孵化翼手龙撤离","start":"airdragon","available":"true","special":{"trigger":"Rikka0[11]","action":"flyflyfly_win"}},
+  {"id":8,"name":"氢气球撤离","start":"airflyspace","available":"IsUnitAliveBJ(gg_unit_nzep_0040)","special":{"trigger":"Rikka0[14]","action":"airflyspace_win"}},
+  {"id":9,"name":"摧毁全部恐龙巢穴","start":"ISLANDHOMESTART","available":"CountLivingPlayerUnitsOfTypeId('o00H',Player(9))>0","endings":["ISLANDHOME"]}
+]
