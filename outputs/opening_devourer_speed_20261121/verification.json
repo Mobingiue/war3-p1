@@ -1,0 +1,59 @@
+{
+  "before": "3dd5c99c93643d638c991198a1e15663",
+  "after": "e71f0294f1afce9f2da9ced67d6611f3",
+  "groups": [
+    [
+      "迅猛龙吞噬者",
+      [
+        "o010",
+        "j024",
+        "j025",
+        "j026"
+      ]
+    ]
+  ],
+  "changedObjects": 4,
+  "changes": [
+    {
+      "id": "o010",
+      "name": "迅猛龙吞噬者",
+      "previousSkills": "A04V,Aion,A03I,ACev,A0Z5,A100,A107",
+      "skills": "A04V,Aion,A03I,ACev",
+      "previousSpeed": 250,
+      "speed": 360
+    },
+    {
+      "id": "j026",
+      "name": "迅猛龙吞噬者",
+      "previousSkills": "A04V,A0SP,A03I,ACev,A0Z5,A100,A107",
+      "skills": "A04V,A0SP,A03I,ACev",
+      "previousSpeed": 400,
+      "speed": 400
+    },
+    {
+      "id": "j025",
+      "name": "迅猛龙吞噬者",
+      "previousSkills": "A04V,A0SO,A03I,ACev,A0Z5,A100,A107",
+      "skills": "A04V,A0SO,A03I,ACev",
+      "previousSpeed": 330,
+      "speed": 360
+    },
+    {
+      "id": "j024",
+      "name": "迅猛龙吞噬者",
+      "previousSkills": "A04V,A0SN,A03I,ACev,A0Z5,A100,A107",
+      "skills": "A04V,A0SN,A03I,ACev",
+      "previousSpeed": 270,
+      "speed": 360
+    }
+  ],
+  "onlyAbilityListAndBaseSpeedChanged": true,
+  "removedAbilities": [
+    "A0Z5",
+    "A100",
+    "A107"
+  ],
+  "scriptAndMovementTypesUnchanged": true,
+  "archiveDiff": "DIFF\t(attributes)\t8548\t8548\r\nDIFF\twar3map.w3u\t934921\t934861\r\nRESULT entries=304 content_diffs=2 added=0 removed=0\r\n",
+  "inGameTested": false
+}
