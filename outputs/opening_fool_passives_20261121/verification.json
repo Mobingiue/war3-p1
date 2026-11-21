@@ -1,0 +1,32 @@
+{
+  "before": "e8000b96d01ceb61a31afb421c4fc47f",
+  "after": "d29c748cdf3208ac7bb6ad5d1c3b967a",
+  "groups": [
+    [
+      "迅猛龙愚弄者（开局独立单位）",
+      [
+        "oC35"
+      ]
+    ]
+  ],
+  "changedObjects": 1,
+  "changes": [
+    {
+      "id": "oC35",
+      "name": "迅猛龙愚弄者（开局独立单位）",
+      "previousSkills": "A008,A06R,Aion,A00C,A03I,ACev,ANtr,ANb2,A1E1,A0Z5,A100,A107",
+      "skills": "A008,A06R,Aion,A00C,A03I,ACev,ANtr,ANb2,A1E1",
+      "previousSpeed": 330,
+      "speed": 330
+    }
+  ],
+  "onlyOpeningFoolAbilityListChanged": true,
+  "removedAbilities": [
+    "A0Z5",
+    "A100",
+    "A107"
+  ],
+  "scriptAndMovementTypesUnchanged": true,
+  "archiveDiff": "DIFF\t(attributes)\t8548\t8548\r\nDIFF\twar3map.w3u\t934861\t934846\r\nRESULT entries=304 content_diffs=2 added=0 removed=0\r\n",
+  "inGameTested": false
+}
