@@ -1,0 +1,61 @@
+{
+  "before": "a65bec516abb9ea2d9e0e3da02d15229",
+  "after": "00333ab6eb62881f7548fde8eba232aa",
+  "installed": true,
+  "behavior": {
+    "groundAssembly": {
+      "id": "h045",
+      "oldBase": "hgyr",
+      "base": "hars",
+      "source": "h04B",
+      "buildTime": 500,
+      "gold": 1000,
+      "lumber": 1000,
+      "movement": "none",
+      "height": 0,
+      "modelPreserved": true,
+      "driverAbilityPreserved": true
+    },
+    "inventory": {
+      "ability": "AH6P",
+      "slots": 6,
+      "units": [
+        "h045",
+        "h046",
+        "h04H",
+        "hgyr"
+      ],
+      "changes": [
+        {
+          "id": "h045",
+          "previousAbilities": "A0BR,A0C2,A0BH",
+          "abilities": "A0BR,A0C2,AH6P"
+        },
+        {
+          "id": "h046",
+          "previousAbilities": "A0BR,A0C2",
+          "abilities": "A0BR,A0C2,AH6P"
+        },
+        {
+          "id": "h04H",
+          "previousAbilities": "A0DT,A0CZ,A0DS,A0C2",
+          "abilities": "A0DT,A0CZ,A0DS,A0C2,AH6P"
+        },
+        {
+          "id": "hgyr",
+          "previousAbilities": "A0CZ,A0C2",
+          "abilities": "A0CZ,A0C2,AH6P"
+        }
+      ]
+    },
+    "sharedInventoryAbilitiesUnchanged": true,
+    "scriptUnchanged": true,
+    "flyCommandAbsent": true,
+    "crashReproducedInEngine": false,
+    "inGameCancellationTestRequired": true
+  },
+  "syntax": "[warning] war3map.j:19293 ERROR_REDEFINE_GLOBAL | local destructable tkz_destructable=GetSpellTargetDestructable()\r\n[warning] war3map.j:19311 ERROR_REDEFINE_GLOBAL | local destructable tkz_destructable=GetSpellTargetDestructable()\r\nRESULT errors=0 warnings=2\r\n",
+  "pjass": "Parse successful:     2418 lines: C:/Users/Mobingiue/Desktop/Games/War3_1.27a/YDWE_1.32.13/YDWE_1.32.13/compiler/jass/24/common.j\r\nParse successful:     6539 lines: C:\\Users\\Mobingiue\\Desktop\\war3_p1\\outputs\\helicopter_construction_inventory_20261121\\blizzard.j\r\nParse successful:    77098 lines: C:\\Users\\Mobingiue\\Desktop\\war3_p1\\outputs\\helicopter_construction_inventory_20261121\\patched.j\r\nParse successful:    86055 lines: <total>\r\n",
+  "archiveDiff": "DIFF\t(attributes)\t8548\t8548\r\nDIFF\twar3map.w3a\t521427\t521565\r\nDIFF\twar3map.w3u\t934846\t935093\r\nRESULT entries=304 content_diffs=3 added=0 removed=0\r\n",
+  "inGameTested": false
+}
