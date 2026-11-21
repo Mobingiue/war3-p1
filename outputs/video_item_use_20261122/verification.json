@@ -1,0 +1,53 @@
+{
+  "before": "afd6dfcaaeeb8b0534b1cda61a5135ab",
+  "after": "9ae1b599fb5c4cb4cf3dcce3664729bf",
+  "installed": true,
+  "behavior": {
+    "passed": true,
+    "behaviorScenarios": 39,
+    "distinctSpellToItemMapping": 4,
+    "mixedInventoryVerified": true,
+    "oneItemPerActivation": true,
+    "legacyUseEventCannotDoubleSummon": true,
+    "failedSummonDoesNotConsume": true,
+    "original120SecondLifeAndFeedingRestrictionsPreserved": true,
+    "maxStringLiteralBytes": 891,
+    "inGameTested": false
+  },
+  "objects": {
+    "passed": true,
+    "newInstantItemChannelAbilities": 4,
+    "itemAbilityFieldsChanged": 4,
+    "allOtherObjectDataUnchanged": true,
+    "mapping": [
+      {
+        "item": "I02P",
+        "ability": "A1VP",
+        "unit": "o00X",
+        "name": "雷克斯暴龙录像"
+      },
+      {
+        "item": "I02Q",
+        "ability": "A1VQ",
+        "unit": "o02B",
+        "name": "三角龙录像"
+      },
+      {
+        "item": "I02R",
+        "ability": "A1VS",
+        "unit": "o02K",
+        "name": "迅猛龙录像"
+      },
+      {
+        "item": "I031",
+        "ability": "A1VT",
+        "unit": "random",
+        "name": "模糊恐龙录像"
+      }
+    ]
+  },
+  "syntax": "[warning] war3map.j:19375 ERROR_REDEFINE_GLOBAL | local destructable tkz_destructable=GetSpellTargetDestructable()\r\n[warning] war3map.j:19393 ERROR_REDEFINE_GLOBAL | local destructable tkz_destructable=GetSpellTargetDestructable()\r\nRESULT errors=0 warnings=2\r\n",
+  "pjass": "Parse successful:     2418 lines: C:/Users/Mobingiue/Desktop/Games/War3_1.27a/YDWE_1.32.13/YDWE_1.32.13/compiler/jass/24/common.j\r\nParse successful:     6539 lines: C:\\Users\\Mobingiue\\Desktop\\war3_p1\\outputs\\video_item_use_20261122\\blizzard.j\r\nParse successful:    77529 lines: C:\\Users\\Mobingiue\\Desktop\\war3_p1\\outputs\\video_item_use_20261122\\patched.j\r\nParse successful:    86486 lines: <total>\r\n",
+  "archiveDiff": "DIFF\t(attributes)\t8548\t8548\r\nDIFF\twar3map.j\t3196028\t3196747\r\nDIFF\twar3map.w3a\t521565\t524301\r\nDIFF\twar3map.w3t\t149101\t149101\r\nRESULT entries=304 content_diffs=4 added=0 removed=0\r\n",
+  "inGameTested": false
+}
