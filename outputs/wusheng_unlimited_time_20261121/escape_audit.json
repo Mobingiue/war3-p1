@@ -1,0 +1,72 @@
+{
+  "passed": true,
+  "sourceMapMD5": "a65bec516abb9ea2d9e0e3da02d15229",
+  "scope": "Script execution with engine APIs stubbed, not an in-game test",
+  "difficultyCases": [
+    {
+      "difficulty": 1,
+      "partialBoardingTimeout": "boarded wins, other player loses",
+      "allBoarded": "early departure",
+      "noneBoarded": "defeat"
+    },
+    {
+      "difficulty": 2,
+      "partialBoardingTimeout": "boarded wins, other player loses",
+      "allBoarded": "early departure",
+      "noneBoarded": "defeat"
+    },
+    {
+      "difficulty": 3,
+      "partialBoardingTimeout": "boarded wins, other player loses",
+      "allBoarded": "early departure",
+      "noneBoarded": "defeat"
+    },
+    {
+      "difficulty": 4,
+      "partialBoardingTimeout": "boarded wins, other player loses",
+      "allBoarded": "early departure",
+      "noneBoarded": "defeat"
+    },
+    {
+      "difficulty": 5,
+      "partialBoardingTimeout": "boarded wins, other player loses",
+      "allBoarded": "early departure",
+      "noneBoarded": "defeat"
+    },
+    {
+      "difficulty": 6,
+      "partialBoardingTimeout": "boarded wins, other player loses",
+      "allBoarded": "early departure",
+      "noneBoarded": "defeat"
+    },
+    {
+      "difficulty": 7,
+      "partialBoardingTimeout": "boarded wins, other player loses",
+      "allBoarded": "early departure",
+      "noneBoarded": "defeat"
+    },
+    {
+      "difficulty": 8,
+      "partialBoardingTimeout": "boarded wins, other player loses",
+      "allBoarded": "early departure",
+      "noneBoarded": "defeat"
+    },
+    {
+      "difficulty": 9,
+      "partialBoardingTimeout": "boarded wins, other player loses",
+      "allBoarded": "early departure",
+      "noneBoarded": "defeat"
+    }
+  ],
+  "workingEntrances": [
+    "Trig_Five_Minutes_Left_Actions",
+    "Trig_airflyreadytowin_Actions",
+    "Trig_airflyoilreadyout_Actions"
+  ],
+  "confirmedMissingActivation": {
+    "function": "Trig_S38_Actions",
+    "prerequisite": "No earlier rescue event has set tkz_escape_active=true",
+    "effect": "Other survivors cannot board; pilot is counted as boarded, but timer expiry returns from WinCheck without victory/defeat",
+    "modified": false
+  }
+}
