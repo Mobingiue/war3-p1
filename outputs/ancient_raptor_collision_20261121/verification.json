@@ -1,0 +1,256 @@
+{
+  "before": "6086c2ba556daa774fce9f712c2bcbf8",
+  "after": "3dd5c99c93643d638c991198a1e15663",
+  "groups": [
+    [
+      "远古迅猛龙",
+      [
+        "oJXN",
+        "j075",
+        "j076",
+        "j077"
+      ]
+    ],
+    [
+      "远古迅猛龙恢复者",
+      [
+        "oJXR",
+        "j084",
+        "j085",
+        "j086"
+      ]
+    ],
+    [
+      "远古大迅猛龙吞噬者",
+      [
+        "oJXS",
+        "j087",
+        "j088",
+        "j089"
+      ]
+    ],
+    [
+      "远古迅猛龙抹杀者",
+      [
+        "oJXZ",
+        "j108",
+        "j109",
+        "j110"
+      ]
+    ],
+    [
+      "远古狂暴迅猛龙愚弄者",
+      [
+        "o05A"
+      ]
+    ],
+    [
+      "迅猛龙保卫者",
+      [
+        "oJXP",
+        "j081",
+        "j082",
+        "j083"
+      ]
+    ],
+    [
+      "绝影掠食者",
+      [
+        "oJXQ",
+        "j192",
+        "j193",
+        "j194"
+      ]
+    ],
+    [
+      "巨噬迅猛龙",
+      [
+        "oJXT",
+        "j090",
+        "j091",
+        "j092"
+      ]
+    ]
+  ],
+  "changedObjects": 29,
+  "changes": [
+    {
+      "id": "oJXZ",
+      "name": "远古迅猛龙抹杀者",
+      "previousOverride": 18,
+      "collisionSize": 0
+    },
+    {
+      "id": "oJXT",
+      "name": "巨噬迅猛龙",
+      "previousOverride": 18,
+      "collisionSize": 0
+    },
+    {
+      "id": "oJXS",
+      "name": "远古大迅猛龙吞噬者",
+      "previousOverride": 18,
+      "collisionSize": 0
+    },
+    {
+      "id": "oJXR",
+      "name": "远古迅猛龙恢复者",
+      "previousOverride": 18,
+      "collisionSize": 0
+    },
+    {
+      "id": "oJXQ",
+      "name": "绝影掠食者",
+      "previousOverride": 20,
+      "collisionSize": 0
+    },
+    {
+      "id": "oJXP",
+      "name": "迅猛龙保卫者",
+      "previousOverride": 18,
+      "collisionSize": 0
+    },
+    {
+      "id": "oJXN",
+      "name": "远古迅猛龙",
+      "previousOverride": 18,
+      "collisionSize": 0
+    },
+    {
+      "id": "j194",
+      "name": "绝影掠食者",
+      "previousOverride": 20,
+      "collisionSize": 0
+    },
+    {
+      "id": "j193",
+      "name": "绝影掠食者",
+      "previousOverride": 20,
+      "collisionSize": 0
+    },
+    {
+      "id": "j192",
+      "name": "绝影掠食者",
+      "previousOverride": 20,
+      "collisionSize": 0
+    },
+    {
+      "id": "j110",
+      "name": "远古迅猛龙抹杀者",
+      "previousOverride": 18,
+      "collisionSize": 0
+    },
+    {
+      "id": "j109",
+      "name": "远古迅猛龙抹杀者",
+      "previousOverride": 18,
+      "collisionSize": 0
+    },
+    {
+      "id": "j108",
+      "name": "远古迅猛龙抹杀者",
+      "previousOverride": 18,
+      "collisionSize": 0
+    },
+    {
+      "id": "j092",
+      "name": "巨噬迅猛龙",
+      "previousOverride": 18,
+      "collisionSize": 0
+    },
+    {
+      "id": "j091",
+      "name": "巨噬迅猛龙",
+      "previousOverride": 18,
+      "collisionSize": 0
+    },
+    {
+      "id": "j090",
+      "name": "巨噬迅猛龙",
+      "previousOverride": 18,
+      "collisionSize": 0
+    },
+    {
+      "id": "j089",
+      "name": "远古大迅猛龙吞噬者",
+      "previousOverride": 18,
+      "collisionSize": 0
+    },
+    {
+      "id": "j088",
+      "name": "远古大迅猛龙吞噬者",
+      "previousOverride": 18,
+      "collisionSize": 0
+    },
+    {
+      "id": "j087",
+      "name": "远古大迅猛龙吞噬者",
+      "previousOverride": 18,
+      "collisionSize": 0
+    },
+    {
+      "id": "j086",
+      "name": "远古迅猛龙恢复者",
+      "previousOverride": 18,
+      "collisionSize": 0
+    },
+    {
+      "id": "j085",
+      "name": "远古迅猛龙恢复者",
+      "previousOverride": 18,
+      "collisionSize": 0
+    },
+    {
+      "id": "j084",
+      "name": "远古迅猛龙恢复者",
+      "previousOverride": 18,
+      "collisionSize": 0
+    },
+    {
+      "id": "j083",
+      "name": "迅猛龙保卫者",
+      "previousOverride": 18,
+      "collisionSize": 0
+    },
+    {
+      "id": "j082",
+      "name": "迅猛龙保卫者",
+      "previousOverride": 18,
+      "collisionSize": 0
+    },
+    {
+      "id": "j081",
+      "name": "迅猛龙保卫者",
+      "previousOverride": 18,
+      "collisionSize": 0
+    },
+    {
+      "id": "j077",
+      "name": "远古迅猛龙",
+      "previousOverride": 18,
+      "collisionSize": 0
+    },
+    {
+      "id": "j076",
+      "name": "远古迅猛龙",
+      "previousOverride": 18,
+      "collisionSize": 0
+    },
+    {
+      "id": "j075",
+      "name": "远古迅猛龙",
+      "previousOverride": 18,
+      "collisionSize": 0
+    },
+    {
+      "id": "o05A",
+      "name": "远古狂暴迅猛龙愚弄者",
+      "previousOverride": null,
+      "collisionSize": 0
+    }
+  ],
+  "onlyCollisionSizeChanged": true,
+  "scriptAndMovementTypesUnchanged": true,
+  "archiveDiff": "DIFF\t(attributes)\t8548\t8548\r\nDIFF\twar3map.w3u\t934905\t934921\r\nRESULT entries=304 content_diffs=2 added=0 removed=0\r\n",
+  "inGameTested": false
+}
