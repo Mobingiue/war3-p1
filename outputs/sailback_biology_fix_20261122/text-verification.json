@@ -1,0 +1,10 @@
+{
+  "before": "0d7ab606e4528fbcbe7133119bbdc4c9",
+  "after": "287e71a6de534041871340f9fd8d9d0a",
+  "installed": true,
+  "field": "A104.aub1[1]",
+  "text": "帆背龙彼此守望，族群越兴旺，个体便越坚韧。更完善的饲养与照料，也能让这份生命力愈发旺盛。",
+  "onlyTooltipChanged": true,
+  "readbackVerified": true,
+  "archiveDiff": "DIFF\t(attributes)\t8548\t8548\r\nDIFF\twar3map.w3a\t528067\t527876\r\nRESULT entries=304 content_diffs=2 added=0 removed=0\r\n"
+}

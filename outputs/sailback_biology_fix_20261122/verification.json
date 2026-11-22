@@ -1,0 +1,86 @@
+{
+  "before": "7062a0c7011148cba1fd9d686bbece05",
+  "after": "7d0ea2947113f424b0a909f0b9aa8ab9",
+  "installed": true,
+  "changes": [
+    {
+      "id": "j099",
+      "field": "udef",
+      "before": 22,
+      "after": 42
+    },
+    {
+      "id": "j099",
+      "field": "ua1b",
+      "before": 54,
+      "after": 190
+    },
+    {
+      "id": "j099",
+      "field": "ua1s",
+      "before": 2,
+      "after": 13
+    },
+    {
+      "id": "j099",
+      "field": "ua1d",
+      "before": null,
+      "after": 1
+    },
+    {
+      "id": "j100",
+      "field": "udef",
+      "before": 22,
+      "after": 42
+    },
+    {
+      "id": "j100",
+      "field": "ua1b",
+      "before": 54,
+      "after": 190
+    },
+    {
+      "id": "j100",
+      "field": "ua1s",
+      "before": 2,
+      "after": 13
+    },
+    {
+      "id": "j100",
+      "field": "ua1d",
+      "before": null,
+      "after": 1
+    },
+    {
+      "id": "j101",
+      "field": "udef",
+      "before": 22,
+      "after": 42
+    },
+    {
+      "id": "j101",
+      "field": "ua1b",
+      "before": 54,
+      "after": 190
+    },
+    {
+      "id": "j101",
+      "field": "ua1s",
+      "before": 2,
+      "after": 13
+    },
+    {
+      "id": "j101",
+      "field": "ua1d",
+      "before": null,
+      "after": 1
+    }
+  ],
+  "onlyIntendedFieldsChanged": true,
+  "roundTripExact": true,
+  "readbackVerified": true,
+  "archiveDiff": "DIFF\t(attributes)\t8548\t8548\r\nDIFF\twar3map.w3u\t936975\t937023\r\nRESULT entries=304 content_diffs=2 added=0 removed=0\r\n",
+  "biologyAlreadyLinked": true,
+  "healthIssueResolved": false,
+  "inGameTested": false
+}

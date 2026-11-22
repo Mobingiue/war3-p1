@@ -1,0 +1,41 @@
+{
+  "before": "7d0ea2947113f424b0a909f0b9aa8ab9",
+  "after": "0d7ab606e4528fbcbe7133119bbdc4c9",
+  "installed": true,
+  "behavior": {
+    "cases": 3780,
+    "repeatTickHasNoAccumulation": true,
+    "oldFixedBonusRemoved": true,
+    "allyCountAndResearchTransitions": true,
+    "lifeRatioAndOtherBonusesPreserved": true,
+    "nativeAbilitiesRequireGameTest": true
+  },
+  "syntax": "[warning] war3map.j:19392 ERROR_REDEFINE_GLOBAL | local destructable tkz_destructable=GetSpellTargetDestructable()\r\n[warning] war3map.j:19410 ERROR_REDEFINE_GLOBAL | local destructable tkz_destructable=GetSpellTargetDestructable()\r\nRESULT errors=0 warnings=2\r\n",
+  "pjass": "Parse successful:     2418 lines: C:/Users/Mobingiue/Desktop/Games/War3_1.27a/YDWE_1.32.13/YDWE_1.32.13/compiler/jass/24/common.j\r\nParse successful:     6539 lines: C:\\Users\\Mobingiue\\Desktop\\war3_p1\\outputs\\sailback_biology_fix_20261122\\blizzard.j\r\nParse successful:    77817 lines: C:\\Users\\Mobingiue\\Desktop\\war3_p1\\outputs\\sailback_biology_fix_20261122\\health-patched.j\r\nParse successful:    86774 lines: <total>\r\n",
+  "archiveDiff": "DIFF\t(attributes)\t8548\t8548\r\nDIFF\twar3map.j\t3205376\t3207142\r\nDIFF\twar3map.w3a\t525992\t528067\r\nRESULT entries=304 content_diffs=3 added=0 removed=0\r\n",
+  "newAbilities": [
+    "A3H0",
+    "A3H1",
+    "A3H2",
+    "A3H3",
+    "A3H4",
+    "A3H5",
+    "A3H6",
+    "A3H7",
+    "A3H8",
+    "A3H9",
+    "A3HA",
+    "A3HB",
+    "A3HC",
+    "A3HD",
+    "A3HE",
+    "A3HF",
+    "A3HG",
+    "A3HH",
+    "A3HI",
+    "A3HJ"
+  ],
+  "tooltipUpdated": "A104",
+  "readbackVerified": true,
+  "inGameTested": false
+}
