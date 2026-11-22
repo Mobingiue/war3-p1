@@ -1,0 +1,77 @@
+{
+  "before": "ccc4ffcdc931e428aaaa908c1ad57456",
+  "after": "915afdf7fbde99b1bc7f12d0a422751c",
+  "installed": true,
+  "terminalIds": [
+    "oJZ9",
+    "oJZa",
+    "oJZb",
+    "oJZc",
+    "oJZd",
+    "oJZe",
+    "oJZf",
+    "oJZg",
+    "oJZh"
+  ],
+  "backpackVariants": [],
+  "changes": [
+    {
+      "id": "oJZ9",
+      "name": "长空之翼·始祖风神",
+      "before": 0.699999988079071,
+      "after": 0.30000001192092896
+    },
+    {
+      "id": "oJZc",
+      "name": "大地长者·始祖腕龙",
+      "before": 1.149999976158142,
+      "after": 0.30000001192092896
+    },
+    {
+      "id": "oJZd",
+      "name": "烬土之角·始祖焰角龙",
+      "before": 1.2999999523162842,
+      "after": 0.30000001192092896
+    },
+    {
+      "id": "oJZe",
+      "name": "裂颚巨魁·始祖望齿龙",
+      "before": 1,
+      "after": 0.30000001192092896
+    },
+    {
+      "id": "oJZf",
+      "name": "永冻棘冠·始祖冰棘龙",
+      "before": 0.8500000238418579,
+      "after": 0.30000001192092896
+    },
+    {
+      "id": "oJZg",
+      "name": "琥珀虫母·始祖甲虫",
+      "before": 0.699999988079071,
+      "after": 0.30000001192092896
+    },
+    {
+      "id": "oJZh",
+      "name": "噬骸角皇·始祖三角龙",
+      "before": 1,
+      "after": 0.30000001192092896
+    }
+  ],
+  "unchanged": [
+    {
+      "id": "oJZa",
+      "name": "初代暴君·始祖暴龙",
+      "interval": 0.15000000596046448
+    },
+    {
+      "id": "oJZb",
+      "name": "血帆猎王·始祖棘龙",
+      "interval": 0.10000000149011612
+    }
+  ],
+  "onlyPrimaryAttackIntervalChanged": true,
+  "readbackVerified": true,
+  "archiveDiff": "DIFF\t(attributes)\t8548\t8548\r\nDIFF\twar3map.w3u\t937108\t937108\r\nRESULT entries=304 content_diffs=2 added=0 removed=0\r\n",
+  "inGameTested": false
+}
