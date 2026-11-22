@@ -1,0 +1,994 @@
+{
+  "maps": [
+    {
+      "path": "侏罗纪公园-始祖复苏.w3x",
+      "md5": "91e703eb62982e914bddf6655d734f32"
+    },
+    {
+      "path": "D98T6_侏罗纪公园T6/01_工作图/JPT6.w3x",
+      "md5": "91e703eb62982e914bddf6655d734f32"
+    }
+  ],
+  "missing": [
+    {
+      "id": "o8Y2",
+      "name": "远古鹦鹉嘴龙",
+      "base": "otau",
+      "upgr": ""
+    },
+    {
+      "id": "o8Y1",
+      "name": "鹦鹉嘴龙",
+      "base": "otau",
+      "upgr": ""
+    },
+    {
+      "id": "o8S2",
+      "name": "远古伤齿龙",
+      "base": "otau",
+      "upgr": ""
+    },
+    {
+      "id": "o8S1",
+      "name": "伤齿龙",
+      "base": "otau",
+      "upgr": ""
+    },
+    {
+      "id": "o8Q2",
+      "name": "远古奇翼龙",
+      "base": "ownr",
+      "upgr": null
+    },
+    {
+      "id": "o8Q1",
+      "name": "奇翼龙",
+      "base": "ownr",
+      "upgr": null
+    },
+    {
+      "id": "o8L5",
+      "name": "远古镰刀龙",
+      "base": "otau",
+      "upgr": ""
+    },
+    {
+      "id": "o8L4",
+      "name": "成年镰刀龙",
+      "base": "otau",
+      "upgr": ""
+    },
+    {
+      "id": "o8L3",
+      "name": "中型镰刀龙",
+      "base": "otau",
+      "upgr": ""
+    },
+    {
+      "id": "o8L2",
+      "name": "幼镰刀龙",
+      "base": "otau",
+      "upgr": ""
+    },
+    {
+      "id": "o8L1",
+      "name": "小镰刀龙",
+      "base": "otau",
+      "upgr": ""
+    },
+    {
+      "id": "o8J4",
+      "name": "巨型刺甲龙",
+      "base": "otau",
+      "upgr": ""
+    },
+    {
+      "id": "o8J3",
+      "name": "成年刺甲龙",
+      "base": "otau",
+      "upgr": ""
+    },
+    {
+      "id": "o8J2",
+      "name": "中型刺甲龙",
+      "base": "otau",
+      "upgr": ""
+    },
+    {
+      "id": "o8J1",
+      "name": "刺甲龙",
+      "base": "otau",
+      "upgr": ""
+    },
+    {
+      "id": "o8E4",
+      "name": "远古鳄龙",
+      "base": "otau",
+      "upgr": ""
+    },
+    {
+      "id": "o8E3",
+      "name": "巨型鳄龙",
+      "base": "otau",
+      "upgr": ""
+    },
+    {
+      "id": "o8E2",
+      "name": "大鳄龙",
+      "base": "otau",
+      "upgr": ""
+    },
+    {
+      "id": "o8E1",
+      "name": "鳄龙",
+      "base": "otau",
+      "upgr": ""
+    },
+    {
+      "id": "o8C5",
+      "name": "远古沧龙",
+      "base": "ownr",
+      "upgr": null
+    },
+    {
+      "id": "o8C4",
+      "name": "巨型沧龙",
+      "base": "ownr",
+      "upgr": null
+    },
+    {
+      "id": "o8C3",
+      "name": "大型沧龙",
+      "base": "ownr",
+      "upgr": null
+    },
+    {
+      "id": "o8C2",
+      "name": "中型沧龙",
+      "base": "otau",
+      "upgr": ""
+    },
+    {
+      "id": "o8C1",
+      "name": "小沧龙",
+      "base": "otau",
+      "upgr": ""
+    },
+    {
+      "id": "o8B2",
+      "name": "远古暴虐龙",
+      "base": "otau",
+      "upgr": ""
+    },
+    {
+      "id": "o8B1",
+      "name": "暴虐龙",
+      "base": "otau",
+      "upgr": ""
+    },
+    {
+      "id": "o8J5",
+      "name": "远古刺甲龙",
+      "base": "otau",
+      "upgr": ""
+    }
+  ],
+  "roster": {
+    "total": 176,
+    "missing": [
+      "o8B1",
+      "o8C1",
+      "o8C2",
+      "o8C3",
+      "o8C4",
+      "o8E1",
+      "o8E2",
+      "o8E3",
+      "o8J1",
+      "o8J2",
+      "o8J3",
+      "o8J4",
+      "o8L1",
+      "o8L2",
+      "o8L3",
+      "o8L4",
+      "o8Q1",
+      "o8S1",
+      "o8Y1",
+      "o8J5"
+    ]
+  },
+  "bags": {
+    "bases": 171,
+    "variants": 513,
+    "losses": [],
+    "newSeriesMapped": []
+  },
+  "research": {
+    "base": "Rgfo",
+    "mods": [
+      {
+        "field": "gar1",
+        "level": 1,
+        "value": "ReplaceableTextures\\CommandButtons\\BTNDust.blp"
+      },
+      {
+        "field": "gar1",
+        "level": 2,
+        "value": "ReplaceableTextures\\CommandButtons\\BTNDust.blp"
+      },
+      {
+        "field": "gar1",
+        "level": 3,
+        "value": "ReplaceableTextures\\CommandButtons\\BTNDust.blp"
+      },
+      {
+        "field": "gba1",
+        "level": 0,
+        "value": 0.10000000149011612
+      },
+      {
+        "field": "gba2",
+        "level": 0,
+        "value": 1
+      },
+      {
+        "field": "gba3",
+        "level": 0,
+        "value": 0.10000000149011612
+      },
+      {
+        "field": "gba4",
+        "level": 0,
+        "value": 0.05000000074505806
+      },
+      {
+        "field": "gbpx",
+        "level": 0,
+        "value": 2
+      },
+      {
+        "field": "gef1",
+        "level": 0,
+        "value": "rhpr"
+      },
+      {
+        "field": "gef2",
+        "level": 0,
+        "value": "ratx"
+      },
+      {
+        "field": "gef3",
+        "level": 0,
+        "value": "rhpo"
+      },
+      {
+        "field": "gef4",
+        "level": 0,
+        "value": "rats"
+      },
+      {
+        "field": "gglb",
+        "level": 0,
+        "value": 10
+      },
+      {
+        "field": "gglm",
+        "level": 0,
+        "value": 15
+      },
+      {
+        "field": "glmb",
+        "level": 0,
+        "value": 10
+      },
+      {
+        "field": "glmm",
+        "level": 0,
+        "value": 15
+      },
+      {
+        "field": "glvl",
+        "level": 0,
+        "value": 20
+      },
+      {
+        "field": "gmo1",
+        "level": 0,
+        "value": 0.07999999821186066
+      },
+      {
+        "field": "gmo2",
+        "level": 0,
+        "value": 2
+      },
+      {
+        "field": "gmo3",
+        "level": 0,
+        "value": 0.07999999821186066
+      },
+      {
+        "field": "gmo4",
+        "level": 0,
+        "value": 0.019999999552965164
+      },
+      {
+        "field": "gnam",
+        "level": 1,
+        "value": "生物学研究: 恐龙饮食 Lv1"
+      },
+      {
+        "field": "gnam",
+        "level": 2,
+        "value": "生物学研究: 恐龙饮食 Lv2"
+      },
+      {
+        "field": "gnam",
+        "level": 3,
+        "value": "生物学研究: 恐龙饮食 Lv3"
+      },
+      {
+        "field": "gnam",
+        "level": 4,
+        "value": "生物学研究: 恐龙饮食 Lv4"
+      },
+      {
+        "field": "gnam",
+        "level": 5,
+        "value": "生物学研究: 恐龙饮食 Lv5"
+      },
+      {
+        "field": "gnam",
+        "level": 6,
+        "value": "生物学研究: 恐龙饮食 Lv6"
+      },
+      {
+        "field": "gnam",
+        "level": 7,
+        "value": "生物学研究: 恐龙饮食 Lv7"
+      },
+      {
+        "field": "gnam",
+        "level": 8,
+        "value": "生物学研究: 恐龙饮食 Lv8"
+      },
+      {
+        "field": "gnam",
+        "level": 9,
+        "value": "生物学研究: 恐龙饮食 Lv9"
+      },
+      {
+        "field": "gnam",
+        "level": 10,
+        "value": "生物学研究: 恐龙饮食 Lv10"
+      },
+      {
+        "field": "gnam",
+        "level": 11,
+        "value": "生物学研究: 恐龙饮食 Lv11"
+      },
+      {
+        "field": "gnam",
+        "level": 12,
+        "value": "生物学研究: 恐龙饮食 Lv12"
+      },
+      {
+        "field": "gnam",
+        "level": 13,
+        "value": "生物学研究: 恐龙饮食 Lv13"
+      },
+      {
+        "field": "gnam",
+        "level": 14,
+        "value": "生物学研究: 恐龙饮食 Lv14"
+      },
+      {
+        "field": "gnam",
+        "level": 15,
+        "value": "生物学研究: 恐龙饮食 Lv15"
+      },
+      {
+        "field": "gnam",
+        "level": 16,
+        "value": "生物学研究: 恐龙饮食 Lv16"
+      },
+      {
+        "field": "gnam",
+        "level": 17,
+        "value": "生物学研究: 恐龙饮食 Lv17"
+      },
+      {
+        "field": "gnam",
+        "level": 18,
+        "value": "生物学研究: 恐龙饮食 Lv18"
+      },
+      {
+        "field": "gnam",
+        "level": 19,
+        "value": "生物学研究: 恐龙饮食 Lv19"
+      },
+      {
+        "field": "gnam",
+        "level": 20,
+        "value": "生物学研究: 恐龙饮食 Lv20"
+      },
+      {
+        "field": "grac",
+        "level": 0,
+        "value": "orc"
+      },
+      {
+        "field": "greq",
+        "level": 1,
+        "value": "R00W"
+      },
+      {
+        "field": "greq",
+        "level": 2,
+        "value": "R00W"
+      },
+      {
+        "field": "greq",
+        "level": 3,
+        "value": "R00W"
+      },
+      {
+        "field": "greq",
+        "level": 4,
+        "value": "R00W"
+      },
+      {
+        "field": "greq",
+        "level": 5,
+        "value": "R00W"
+      },
+      {
+        "field": "greq",
+        "level": 6,
+        "value": "R00W"
+      },
+      {
+        "field": "greq",
+        "level": 7,
+        "value": "R00W"
+      },
+      {
+        "field": "greq",
+        "level": 8,
+        "value": "R00W"
+      },
+      {
+        "field": "greq",
+        "level": 9,
+        "value": "R00W"
+      },
+      {
+        "field": "greq",
+        "level": 10,
+        "value": "R00W"
+      },
+      {
+        "field": "greq",
+        "level": 11,
+        "value": "R00W"
+      },
+      {
+        "field": "greq",
+        "level": 12,
+        "value": "R00W"
+      },
+      {
+        "field": "greq",
+        "level": 13,
+        "value": "R00W"
+      },
+      {
+        "field": "greq",
+        "level": 14,
+        "value": "R00W"
+      },
+      {
+        "field": "greq",
+        "level": 15,
+        "value": "R00W"
+      },
+      {
+        "field": "greq",
+        "level": 16,
+        "value": "R00W"
+      },
+      {
+        "field": "greq",
+        "level": 17,
+        "value": "R00W"
+      },
+      {
+        "field": "greq",
+        "level": 18,
+        "value": "R00W"
+      },
+      {
+        "field": "greq",
+        "level": 19,
+        "value": "R00W"
+      },
+      {
+        "field": "greq",
+        "level": 20,
+        "value": "R00W"
+      },
+      {
+        "field": "gtib",
+        "level": 0,
+        "value": 20
+      },
+      {
+        "field": "gtim",
+        "level": 0,
+        "value": 4
+      },
+      {
+        "field": "gtp1",
+        "level": 1,
+        "value": "生物学研究: 恐龙饮食 Lv1"
+      },
+      {
+        "field": "gtp1",
+        "level": 2,
+        "value": "生物学研究: 恐龙饮食 Lv2"
+      },
+      {
+        "field": "gtp1",
+        "level": 3,
+        "value": "生物学研究: 恐龙饮食 Lv3"
+      },
+      {
+        "field": "gtp1",
+        "level": 4,
+        "value": "生物学研究: 恐龙饮食 Lv4"
+      },
+      {
+        "field": "gtp1",
+        "level": 5,
+        "value": "生物学研究: 恐龙饮食 Lv5"
+      },
+      {
+        "field": "gtp1",
+        "level": 6,
+        "value": "生物学研究: 恐龙饮食 Lv6"
+      },
+      {
+        "field": "gtp1",
+        "level": 7,
+        "value": "生物学研究: 恐龙饮食 Lv7"
+      },
+      {
+        "field": "gtp1",
+        "level": 8,
+        "value": "生物学研究: 恐龙饮食 Lv8"
+      },
+      {
+        "field": "gtp1",
+        "level": 9,
+        "value": "生物学研究: 恐龙饮食 Lv9"
+      },
+      {
+        "field": "gtp1",
+        "level": 10,
+        "value": "生物学研究: 恐龙饮食 Lv10"
+      },
+      {
+        "field": "gtp1",
+        "level": 11,
+        "value": "生物学研究: 恐龙饮食 Lv11"
+      },
+      {
+        "field": "gtp1",
+        "level": 12,
+        "value": "生物学研究: 恐龙饮食 Lv12"
+      },
+      {
+        "field": "gtp1",
+        "level": 13,
+        "value": "生物学研究: 恐龙饮食 Lv13"
+      },
+      {
+        "field": "gtp1",
+        "level": 14,
+        "value": "生物学研究: 恐龙饮食 Lv14"
+      },
+      {
+        "field": "gtp1",
+        "level": 15,
+        "value": "生物学研究: 恐龙饮食 Lv15"
+      },
+      {
+        "field": "gtp1",
+        "level": 16,
+        "value": "生物学研究: 恐龙饮食 Lv16"
+      },
+      {
+        "field": "gtp1",
+        "level": 17,
+        "value": "生物学研究: 恐龙饮食 Lv17"
+      },
+      {
+        "field": "gtp1",
+        "level": 18,
+        "value": "生物学研究: 恐龙饮食 Lv18"
+      },
+      {
+        "field": "gtp1",
+        "level": 19,
+        "value": "生物学研究: 恐龙饮食 Lv19"
+      },
+      {
+        "field": "gtp1",
+        "level": 20,
+        "value": "生物学研究: 恐龙饮食 Lv20"
+      },
+      {
+        "field": "gub1",
+        "level": 1,
+        "value": "总共让恐龙有+2攻击伤害, +0.1 生命恢复速度  +10% 生命, +5% 攻击速度"
+      },
+      {
+        "field": "gub1",
+        "level": 2,
+        "value": "总共让恐龙有+3攻击伤害, +0.18 生命恢复速度  +18% 生命, +7% 攻击速度"
+      },
+      {
+        "field": "gub1",
+        "level": 3,
+        "value": "总共让恐龙有+4攻击伤害, +0.26 生命恢复速度  +26% 生命, +9% 攻击速度"
+      },
+      {
+        "field": "gub1",
+        "level": 4,
+        "value": "总共让恐龙有+5攻击伤害, +0.34 生命恢复速度  +34% 生命, +11% 攻击速度"
+      },
+      {
+        "field": "gub1",
+        "level": 5,
+        "value": "总共让恐龙有+6攻击伤害, +0.32 生命恢复速度  +42% 生命, +13% 攻击速度"
+      },
+      {
+        "field": "gub1",
+        "level": 6,
+        "value": "总共让恐龙有+7攻击伤害, +0.4 生命恢复速度  +50% 生命, +15% 攻击速度"
+      },
+      {
+        "field": "gub1",
+        "level": 7,
+        "value": "总共让恐龙有+8攻击伤害, +0.48 生命恢复速度  +58% 生命, +17% 攻击速度"
+      },
+      {
+        "field": "gub1",
+        "level": 8,
+        "value": "总共让恐龙有+9攻击伤害, +0.56 生命恢复速度  +66% 生命, +19% 攻击速度"
+      },
+      {
+        "field": "gub1",
+        "level": 9,
+        "value": "总共让恐龙有+10攻击伤害, +0.64 生命恢复速度  +74% 生命, +21% 攻击速度"
+      },
+      {
+        "field": "gub1",
+        "level": 10,
+        "value": "总共让恐龙有+11攻击伤害, +0.72 生命恢复速度  +82% 生命, +23% 攻击速度"
+      },
+      {
+        "field": "gub1",
+        "level": 11,
+        "value": "总共让恐龙有+12攻击伤害, +0.9 生命恢复速度  +90% 生命, +25% 攻击速度"
+      },
+      {
+        "field": "gub1",
+        "level": 12,
+        "value": "总共让恐龙有+13攻击伤害, +0.98 生命恢复速度  +98% 生命, +27% 攻击速度"
+      },
+      {
+        "field": "gub1",
+        "level": 13,
+        "value": "总共让恐龙有+14攻击伤害, +1.06 生命恢复速度  +106% 生命, +29% 攻击速度"
+      },
+      {
+        "field": "gub1",
+        "level": 14,
+        "value": "总共让恐龙有+15攻击伤害, +1.14 生命恢复速度  +114% 生命, +31% 攻击速度"
+      },
+      {
+        "field": "gub1",
+        "level": 15,
+        "value": "总共让恐龙有+16攻击伤害, +1.22 生命恢复速度  +122% 生命, +33% 攻击速度"
+      },
+      {
+        "field": "gub1",
+        "level": 16,
+        "value": "总共让恐龙有+17攻击伤害, +1.3 生命恢复速度  +130% 生命, +35% 攻击速度"
+      },
+      {
+        "field": "gub1",
+        "level": 17,
+        "value": "总共让恐龙有+18攻击伤害, +1.38 生命恢复速度  +138% 生命, +37% 攻击速度"
+      },
+      {
+        "field": "gub1",
+        "level": 18,
+        "value": "总共让恐龙有+19攻击伤害, +1.46 生命恢复速度  +146% 生命, +39% 攻击速度"
+      },
+      {
+        "field": "gub1",
+        "level": 19,
+        "value": "总共让恐龙有+20攻击伤害, +1.54 生命恢复速度  +154% 生命, +41% 攻击速度"
+      },
+      {
+        "field": "gub1",
+        "level": 20,
+        "value": "总共让恐龙有+21攻击伤害, +1.62 生命恢复速度  +162% 生命, +43% 攻击速度"
+      }
+    ]
+  },
+  "functions": [
+    {
+      "name": "JPX_BagInit",
+      "line": 2400,
+      "body": "function JPX_BagInit takes nothing returns nothing\n    local integer i=0\n    if(JPX_BagReady)then\n        return\n    endif\n    set JPX_BagBase[0]='o043'\n    set JPX_BagBase[1]='o03N'\n    set JPX_BagBase[2]='o039'\n    set JPX_BagBase[3]='o038'\n    set JPX_BagBase[4]='o02S'\n    set JPX_BagBase[5]='o01L'\n    set JPX_BagBase[6]='o01J'\n    set JPX_BagBase[7]='o01I'\n    set JPX_BagBase[8]='o010'\n    set JPX_BagBase[9]='o00G'\n    set JPX_BagBase[10]='oJX1'\n    set JPX_BagBase[11]='oJX2'\n    set JPX_BagBase[12]='oJX3'\n    set JPX_BagBase[13]='oJX7'\n    set JPX_BagBase[14]='oJXB'\n    set JPX_BagBase[15]='oJXC'\n    set JPX_BagBase[16]='oJXD'\n    set JPX_BagBase[17]='oJXE'\n    set JPX_BagBase[18]='oJXF'\n    set JPX_BagBase[19]='oJXG'\n    set JPX_BagBase[20]='oJXH'\n    set JPX_BagBase[21]='oJXJ'\n    set JPX_BagBase[22]='oJXK'\n    set JPX_BagBase[23]='oJXL'\n    set JPX_BagBase[24]='oJXM'\n    set JPX_BagBase[25]='oJXN'\n    set JPX_BagBase[26]='oJXO'\n    set JPX_BagBase[27]='oJXP'\n    set JPX_BagBase[28]='oJXR'\n    set JPX_BagBase[29]='oJXS'\n    set JPX_BagBase[30]='oJXT'\n    set JPX_BagBase[31]='oJXU'\n    set JPX_BagBase[32]='oJXV'\n    set JPX_BagBase[33]='oJXW'\n    set JPX_BagBase[34]='oJXX'\n    set JPX_BagBase[35]='oJXY'\n    set JPX_BagBase[36]='oJXZ'\n    set JPX_BagBase[37]='oJY0'\n    set JPX_BagBase[38]='oJY1'\n    set JPX_BagBase[39]='oJY2'\n    set JPX_BagBase[40]='oJY3'\n    set JPX_BagBase[41]='oJY4'\n    set JPX_BagBase[42]='oJY5'\n    set JPX_BagBase[43]='oJY6'\n    set JPX_BagBase[44]='oJY7'\n    set JPX_BagBase[45]='o032'\n    set JPX_BagBase[46]='o031'\n    set JPX_BagBase[47]='o030'\n    set JPX_BagBase[48]='o00D'\n    set JPX_BagBase[49]='n00E'\n    set JPX_BagBase[50]='n00D'\n    set JPX_BagBase[51]='hZZY'\n    set JPX_BagBase[52]='hZZX'\n    set JPX_BagBase[53]='hZZW'\n    set JPX_BagBase[54]='h042'\n    set JPX_BagBase[55]='h03U'\n    set JPX_BagBase[56]='h03L'\n    set JPX_BagBase[57]='h03F'\n    set JPX_BagBase[58]='h03E'\n    set JPX_BagBase[59]='h03D'\n    set JPX_BagBase[60]='h03B'\n    set JPX_BagBase[61]='h02D'\n    set JPX_BagBase[62]='h01K'\n    set JPX_BagBase[63]='h01B'\n    set JPX_BagBase[64]='oJXQ'\n    set JPX_BagBase[65]='o03R'\n    set JPX_BagBase[66]='o03S'\n    set JPX_BagBase[67]='o03E'\n    set JPX_BagBase[68]='o00J'\n    set JPX_BagBase[69]='o02L'\n    set JPX_BagBase[70]='o03A'\n    set JPX_BagBase[71]='o03Y'\n    set JPX_BagBase[72]='o03Z'\n    set JPX_BagBase[73]='o040'\n    set JPX_BagBase[74]='o029'\n    set JPX_BagBase[75]='o00C'\n    set JPX_BagBase[76]='o01Y'\n    set JPX_BagBase[77]='o02A'\n    set JPX_BagBase[78]='o001'\n    set JPX_BagBase[79]='o00F'\n    set JPX_BagBase[80]='o00L'\n    set JPX_BagBase[81]='o024'\n    set JPX_BagBase[82]='o02I'\n    set JPX_BagBase[83]='o02R'\n    set JPX_BagBase[84]='o01X'\n    set JPX_BagBase[85]='o021'\n    set JPX_BagBase[86]='o022'\n    set JPX_BagBase[87]='o023'\n    set JPX_BagBase[88]='o02H'\n    set JPX_BagBase[89]='o03T'\n    set JPX_BagBase[90]='o03U'\n    set JPX_BagBase[91]='o03V'\n    set JPX_BagBase[92]='o004'\n    set JPX_BagBase[93]='o00K'\n    set JPX_BagBase[94]='k000'\n    set JPX_BagBase[95]='k001'\n    set JPX_BagBase[96]='o01U'\n    set JPX_BagBase[97]='n00H'\n    set JPX_BagBase[98]='o02K'\n    set JPX_BagBase[99]='o02Y'\n    set JPX_BagBase[100]='o02J'\n    set JPX_BagBase[101]='o02Z'\n    set JPX_BagBase[102]='o03L'\n    set JPX_BagBase[103]='o03M'\n    set JPX_BagBase[104]='o03J'\n    set JPX_BagBase[105]='n00A'\n    set JPX_BagBase[106]='n00C'\n    set JPX_BagBase[107]='n00F'\n    set JPX_BagBase[108]='o002'\n    set JPX_BagBase[109]='o03I'\n    set JPX_BagBase[110]='o02D'\n    set JPX_BagBase[111]='o02E'\n    set JPX_BagBase[112]='o02G'\n    set JPX_BagBase[113]='o045'\n    set JPX_BagBase[114]='o03O'\n    set JPX_BagBase[115]='o03P'\n    set JPX_BagBase[116]='u02G'\n    set JPX_BagBase[117]='u045'\n    set JPX_BagBase[118]='oJX4'\n    set JPX_BagBase[119]='oJX5'\n    set JPX_BagBase[120]='oJX6'\n    set JPX_BagBase[121]='oJX8'\n    set JPX_BagBase[122]='oJX9'\n    set JPX_BagBase[123]='oJXA'\n    set JPX_BagBase[124]='u003'\n    set JPX_BagBase[125]='u004'\n    set JPX_BagBase[126]='o017'\n    set JPX_BagBase[127]='o00W'\n    set JPX_BagBase[128]='o02Q'\n    set JPX_BagBase[129]='o03F'\n    set JPX_BagBase[130]='e007'\n    set JPX_BagBase[131]='e009'\n    set JPX_BagBase[132]='e00B'\n    set JPX_BagBase[133]='e008'\n    set JPX_BagBase[134]='o03W'\n    set JPX_BagBase[135]='o048'\n    set JPX_BagBase[136]='o049'\n    set JPX_BagBase[137]='o047'\n    set JPX_BagBase[138]='e00F'\n    set JPX_BagBase[139]='e00G'\n    set JPX_BagBase[140]='n00T'\n    set JPX_BagBase[141]='n00U'\n    set JPX_BagBase[142]='o04B'\n    set JPX_BagBase[143]='o04C'\n    set JPX_BagBase[144]='o04E'\n    set JPX_BagBase[145]='o00E'\n    set JPX_BagBase[146]='o01W'\n    set JPX_BagBase[147]='oZZA'\n    set JPX_BagBase[148]='oZZB'\n    set JPX_BagBase[149]='oZZC'\n    set JPX_BagBase[150]='o00B'\n    set JPX_BagBase[151]='o01Q'\n    set JPX_BagBase[152]='o026'\n    set JPX_BagBase[153]='o02B'\n    set JPX_BagBase[154]='o036'\n    set JPX_BagBase[155]='o02X'\n    set JPX_BagBase[156]='o006'\n    set JPX_BagBase[157]='o02M'\n    set JPX_BagBase[158]='o03X'\n    set JPX_BagBase[159]='o02N'\n    set JPX_BagBase[160]='o02U'\n    set JPX_BagBase[161]='o02W'\n    set JPX_BagBase[162]='o035'\n    set JPX_BagBase[163]='o018'\n    set JPX_BagBase[164]='o02T'\n    set JPX_BagVar[0]='j000'\n    set JPX_BagVar[1]='j001'\n    set JPX_BagVar[2]='j002'\n    set JPX_BagVar[3]='j003'\n    set JPX_BagVar[4]='j004'\n    set JPX_BagVar[5]='j005'\n    set JPX_BagVar[6]='j006'\n    set JPX_BagVar[7]='j007'\n    set JPX_BagVar[8]='j008'\n    set JPX_BagVar[9]='j009'\n    set JPX_BagVar[10]='j010'\n    set JPX_BagVar[11]='j011'\n    set JPX_BagVar[12]='j012'\n    set JPX_BagVar[13]='j013'\n    set JPX_BagVar[14]='j014'\n    set JPX_BagVar[15]='j015'\n    set JPX_BagVar[16]='j016'\n    set JPX_BagVar[17]='j017'\n    set JPX_BagVar[18]='j018'\n    set JPX_BagVar[19]='j019'\n    set JPX_BagVar[20]='j020'\n    set JPX_BagVar[21]='j021'\n    set JPX_BagVar[22]='j022'\n    set JPX_BagVar[23]='j023'\n    set JPX_BagVar[24]='j024'\n    set JPX_BagVar[25]='j025'\n    set JPX_BagVar[26]='j026'\n    set JPX_BagVar[27]='j027'\n    set JPX_BagVar[28]='j028'\n    set JPX_BagVar[29]='j029'\n    set JPX_BagVar[30]='j030'\n    set JPX_BagVar[31]='j031'\n    set JPX_BagVar[32]='j032'\n    set JPX_BagVar[33]='j033'\n    set JPX_BagVar[34]='j034'\n    set JPX_BagVar[35]='j035'\n    set JPX_BagVar[36]='j036'\n    set JPX_BagVar[37]='j037'\n    set JPX_BagVar[38]='j038'\n    set JPX_BagVar[39]='j039'\n    set JPX_BagVar[40]='j040'\n    set JPX_BagVar[41]='j041'\n    set JPX_BagVar[42]='j042'\n    set JPX_BagVar[43]='j043'\n    set JPX_BagVar[44]='j044'\n    set JPX_BagVar[45]='j045'\n    set JPX_BagVar[46]='j046'\n    set JPX_BagVar[47]='j047'\n    set JPX_BagVar[48]='j048'\n    set JPX_BagVar[49]='j049'\n    set JPX_BagVar[50]='j050'\n    set JPX_BagVar[51]='j051'\n    set JPX_BagVar[52]='j052'\n    set JPX_BagVar[53]='j053'\n    set JPX_BagVar[54]='j054'\n    set JPX_BagVar[55]='j055'\n    set JPX_BagVar[56]='j056'\n    set JPX_BagVar[57]='j057'\n    set JPX_BagVar[58]='j058'\n    set JPX_BagVar[59]='j059'\n    set JPX_BagVar[60]='j060'\n    set JPX_BagVar[61]='j061'\n    set JPX_BagVar[62]='j062'\n    set JPX_BagVar[63]='j063'\n    set JPX_BagVar[64]='j064'\n    set JPX_BagVar[65]='j065'\n    set JPX_BagVar[66]='j066'\n    set JPX_BagVar[67]='j067'\n    set JPX_BagVar[68]='j068'\n    set JPX_BagVar[69]='j069'\n    set JPX_BagVar[70]='j070'\n    set JPX_BagVar[71]='j071'\n    set JPX_BagVar[72]='j072'\n    set JPX_BagVar[73]='j073'\n    set JPX_BagVar[74]='j074'\n    set JPX_BagVar[75]='j075'\n    set JPX_BagVar[76]='j076'\n    set JPX_BagVar[77]='j077'\n    set JPX_BagVar[78]='j078'\n    set JPX_BagVar[79]='j079'\n    set JPX_BagVar[80]='j080'\n    set JPX_BagVar[81]='j081'\n    set JPX_BagVar[82]='j082'\n    set JPX_BagVar[83]='j083'\n    set JPX_BagVar[84]='j084'\n    set JPX_BagVar[85]='j085'\n    set JPX_BagVar[86]='j086'\n    set JPX_BagVar[87]='j087'\n    set JPX_BagVar[88]='j088'\n    set JPX_BagVar[89]='j089'\n    set JPX_BagVar[90]='j090'\n    set JPX_BagVar[91]='j091'\n    set JPX_BagVar[92]='j092'\n    set JPX_BagVar[93]='j093'\n    set JPX_BagVar[94]='j094'\n    set JPX_BagVar[95]='j095'\n    set JPX_BagVar[96]='j096'\n    set JPX_BagVar[97]='j097'\n    set JPX_BagVar[98]='j098'\n    set JPX_BagVar[99]='j099'\n    set JPX_BagVar[100]='j100'\n    set JPX_BagVar[101]='j101'\n    set JPX_BagVar[102]='j102'\n    set JPX_BagVar[103]='j103'\n    set JPX_BagVar[104]='j104'\n    set JPX_BagVar[105]='j105'\n    set JPX_BagVar[106]='j106'\n    set JPX_BagVar[107]='j107'\n    set JPX_BagVar[108]='j108'\n    set JPX_BagVar[109]='j109'\n    set JPX_BagVar[110]='j110'\n    set JPX_BagVar[111]='j111'\n    set JPX_BagVar[112]='j112'\n    set JPX_BagVar[113]='j113'\n    set JPX_BagVar[114]='j114'\n    set JPX_BagVar[115]='j115'\n    set JPX_BagVar[116]='j116'\n    set JPX_BagVar[117]='j117'\n    set JPX_BagVar[118]='j118'\n    set JPX_BagVar[119]='j119'\n    set JPX_BagVar[120]='j120'\n    set JPX_BagVar[121]='j121'\n    set JPX_BagVar[122]='j122'\n    set JPX_BagVar[123]='j123'\n    set JPX_BagVar[124]='j124'\n    set JPX_BagVar[125]='j125'\n    set JPX_BagVar[126]='j126'\n    set JPX_BagVar[127]='j127'\n    set JPX_BagVar[128]='j128'\n    set JPX_BagVar[129]='j129'\n    set JPX_BagVar[130]='j130'\n    set JPX_BagVar[131]='j131'\n    set JPX_BagVar[132]='j132'\n    set JPX_BagVar[133]='j133'\n    set JPX_BagVar[134]='j134'\n    set JPX_BagVar[135]='j135'\n    set JPX_BagVar[136]='j136'\n    set JPX_BagVar[137]='j137'\n    set JPX_BagVar[138]='j138'\n    set JPX_BagVar[139]='j139'\n    set JPX_BagVar[140]='j140'\n    set JPX_BagVar[141]='j141'\n    set JPX_BagVar[142]='j142'\n    set JPX_BagVar[143]='j143'\n    set JPX_BagVar[144]='j144'\n    set JPX_BagVar[145]='j145'\n    set JPX_BagVar[146]='j146'\n    set JPX_BagVar[147]='j147'\n    set JPX_BagVar[148]='j148'\n    set JPX_BagVar[149]='j149'\n    set JPX_BagVar[150]='j150'\n    set JPX_BagVar[151]='j151'\n    set JPX_BagVar[152]='j152'\n    set JPX_BagVar[153]='j153'\n    set JPX_BagVar[154]='j154'\n    set JPX_BagVar[155]='j155'\n    set JPX_BagVar[156]='j156'\n    set JPX_BagVar[157]='j157'\n    set JPX_BagVar[158]='j158'\n    set JPX_BagVar[159]='j159'\n    set JPX_BagVar[160]='j160'\n    set JPX_BagVar[161]='j161'\n    set JPX_BagVar[162]='j162'\n    set JPX_BagVar[163]='j163'\n    set JPX_BagVar[164]='j164'\n    set JPX_BagVar[165]='j165'\n    set JPX_BagVar[166]='j166'\n    set JPX_BagVar[167]='j167'\n    set JPX_BagVar[168]='j168'\n    set JPX_BagVar[169]='j169'\n    set JPX_BagVar[170]='j170'\n    set JPX_BagVar[171]='j171'\n    set JPX_BagVar[172]='j172'\n    set JPX_BagVar[173]='j173'\n    set JPX_BagVar[174]='j174'\n    set JPX_BagVar[175]='j175'\n    set JPX_BagVar[176]='j176'\n    set JPX_BagVar[177]='j177'\n    set JPX_BagVar[178]='j178'\n    set JPX_BagVar[179]='j179'\n    set JPX_BagVar[180]='j180'\n    set JPX_BagVar[181]='j181'\n    set JPX_BagVar[182]='j182'\n    set JPX_BagVar[183]='j183'\n    set JPX_BagVar[184]='j184'\n    set JPX_BagVar[185]='j185'\n    set JPX_BagVar[186]='j186'\n    set JPX_BagVar[187]='j187'\n    set JPX_BagVar[188]='j188'\n    set JPX_BagVar[189]='j189'\n    set JPX_BagVar[190]='j190'\n    set JPX_BagVar[191]='j191'\n    set JPX_BagVar[192]='j192'\n    set JPX_BagVar[193]='j193'\n    set JPX_BagVar[194]='j194'\n    set JPX_BagVar[195]='j195'\n    set JPX_BagVar[196]='j196'\n    set JPX_BagVar[197]='j197'\n    set JPX_BagVar[198]='j198'\n    set JPX_BagVar[199]='j199'\n    set JPX_BagVar[200]='j200'\n    set JPX_BagVar[201]='j201'\n    set JPX_BagVar[202]='j202'\n    set JPX_BagVar[203]='j203'\n    set JPX_BagVar[204]='j204'\n    set JPX_BagVar[205]='j205'\n    set JPX_BagVar[206]='j206'\n    set JPX_BagVar[207]='j207'\n    set JPX_BagVar[208]='j208'\n    set JPX_BagVar[209]='j209'\n    set JPX_BagVar[210]='j210'\n    set JPX_BagVar[211]='j211'\n    set JPX_BagVar[212]='j212'\n    set JPX_BagVar[213]='j213'\n    set JPX_BagVar[214]='j214'\n    set JPX_BagVar[215]='j215'\n    set JPX_BagVar[216]='j216'\n    set JPX_BagVar[217]='j217'\n    set JPX_BagVar[218]='j218'\n    set JPX_BagVar[219]='j219'\n    set JPX_BagVar[220]='j220'\n    set JPX_BagVar[221]='j221'\n    set JPX_BagVar[222]='j222'\n    set JPX_BagVar[223]='j223'\n    set JPX_BagVar[224]='j224'\n    set JPX_BagVar[225]='j225'\n    set JPX_BagVar[226]='j226'\n    set JPX_BagVar[227]='j227'\n    set JPX_BagVar[228]='j228'\n    set JPX_BagVar[229]='j229'\n    set JPX_BagVar[230]='j230'\n    set JPX_BagVar[231]='j231'\n    set JPX_BagVar[232]='j232'\n    set JPX_BagVar[233]='j233'\n    set JPX_BagVar[234]='j234'\n    set JPX_BagVar[235]='j235'\n    set JPX_BagVar[236]='j236'\n    set JPX_BagVar[237]='j237'\n    set JPX_BagVar[238]='j238'\n    set JPX_BagVar[239]='j239'\n    set JPX_BagVar[240]='j240'\n    set JPX_BagVar[241]='j241'\n    set JPX_BagVar[242]='j242'\n    set JPX_BagVar[243]='j243'\n    set JPX_BagVar[244]='j244'\n    set JPX_BagVar[245]='j245'\n    set JPX_BagVar[246]='j246'\n    set JPX_BagVar[247]='j247'\n    set JPX_BagVar[248]='j248'\n    set JPX_BagVar[249]='j249'\n    set JPX_BagVar[250]='j250'\n    set JPX_BagVar[251]='j251'\n    set JPX_BagVar[252]='j252'\n    set JPX_BagVar[253]='j253'\n    set JPX_BagVar[254]='j254'\n    set JPX_BagVar[255]='j255'\n    set JPX_BagVar[256]='j256'\n    set JPX_BagVar[257]='j257'\n    set JPX_BagVar[258]='j258'\n    set JPX_BagVar[259]='j259'\n    set JPX_BagVar[260]='j260'\n    set JPX_BagVar[261]='j261'\n    set JPX_BagVar[262]='j262'\n    set JPX_BagVar[263]='j263'\n    set JPX_BagVar[264]='j264'\n    set JPX_BagVar[265]='j265'\n    set JPX_BagVar[266]='j266'\n    set JPX_BagVar[267]='j267'\n    set JPX_BagVar[268]='j268'\n    set JPX_BagVar[269]='j269'\n    set JPX_BagVar[270]='j270'\n    set JPX_BagVar[271]='j271'\n    set JPX_BagVar[272]='j272'\n    set JPX_BagVar[273]='j273'\n    set JPX_BagVar[274]='j274'\n    set JPX_BagVar[275]='j275'\n    set JPX_BagVar[276]='j276'\n    set JPX_BagVar[277]='j277'\n    set JPX_BagVar[278]='j278'\n    set JPX_BagVar[279]='j279'\n    set JPX_BagVar[280]='j280'\n    set JPX_BagVar[281]='j281'\n    set JPX_BagVar[282]='j282'\n    set JPX_BagVar[283]='j283'\n    set JPX_BagVar[284]='j284'\n    set JPX_BagVar[285]='j285'\n    set JPX_BagVar[286]='j286'\n    set JPX_BagVar[287]='j287'\n    set JPX_BagVar[288]='j288'\n    set JPX_BagVar[289]='j289'\n    set JPX_BagVar[290]='j290'\n    set JPX_BagVar[291]='j291'\n    set JPX_BagVar[292]='j292'\n    set JPX_BagVar[293]='j293'\n    set JPX_BagVar[294]='j294'\n    set JPX_BagVar[295]='j295'\n    set JPX_BagVar[296]='j296'\n    set JPX_BagVar[297]='j297'\n    set JPX_BagVar[298]='j298'\n    set JPX_BagVar[299]='j299'\n    set JPX_BagVar[300]='j300'\n    set JPX_BagVar[301]='j301'\n    set JPX_BagVar[302]='j302'\n    set JPX_BagVar[303]='j303'\n    set JPX_BagVar[304]='j304'\n    set JPX_BagVar[305]='j305'\n    set JPX_BagVar[306]='j306'\n    set JPX_BagVar[307]='j307'\n    set JPX_BagVar[308]='j308'\n    set JPX_BagVar[309]='j309'\n    set JPX_BagVar[310]='j310'\n    set JPX_BagVar[311]='j311'\n    set JPX_BagVar[312]='j312'\n    set JPX_BagVar[313]='j313'\n    set JPX_BagVar[314]='j314'\n    set JPX_BagVar[315]='j315'\n    set JPX_BagVar[316]='j316'\n    set JPX_BagVar[317]='j317'\n    set JPX_BagVar[318]='j318'\n    set JPX_BagVar[319]='j319'\n    set JPX_BagVar[320]='j320'\n    set JPX_BagVar[321]='j321'\n    set JPX_BagVar[322]='j322'\n    set JPX_BagVar[323]='j323'\n    set JPX_BagVar[324]='j324'\n    set JPX_BagVar[325]='j325'\n    set JPX_BagVar[326]='j326'\n    set JPX_BagVar[327]='j327'\n    set JPX_BagVar[328]='j328'\n    set JPX_BagVar[329]='j329'\n    set JPX_BagVar[330]='j330'\n    set JPX_BagVar[331]='j331'\n    set JPX_BagVar[332]='j332'\n    set JPX_BagVar[333]='j333'\n    set JPX_BagVar[334]='j334'\n    set JPX_BagVar[335]='j335'\n    set JPX_BagVar[336]='j336'\n    set JPX_BagVar[337]='j337'\n    set JPX_BagVar[338]='j338'\n    set JPX_BagVar[339]='j339'\n    set JPX_BagVar[340]='j340'\n    set JPX_BagVar[341]='j341'\n    set JPX_BagVar[342]='j342'\n    set JPX_BagVar[343]='j343'\n    set JPX_BagVar[344]='j344'\n    set JPX_BagVar[345]='j345'\n    set JPX_BagVar[346]='j346'\n    set JPX_BagVar[347]='j347'\n    set JPX_BagVar[348]='j348'\n    set JPX_BagVar[349]='j349'\n    set JPX_BagVar[350]='j350'\n    set JPX_BagVar[351]='j351'\n    set JPX_BagVar[352]='j352'\n    set JPX_BagVar[353]='j353'\n    set JPX_BagVar[354]='j354'\n    set JPX_BagVar[355]='j355'\n    set JPX_BagVar[356]='j356'\n    set JPX_BagVar[357]='j357'\n    set JPX_BagVar[358]='j358'\n    set JPX_BagVar[359]='j359'\n    set JPX_BagVar[360]='j360'\n    set JPX_BagVar[361]='j361'\n    set JPX_BagVar[362]='j362'\n    set JPX_BagVar[363]='j363'\n    set JPX_BagVar[364]='j364'\n    set JPX_BagVar[365]='j365'\n    set JPX_BagVar[366]='j366'\n    set JPX_BagVar[367]='j367'\n    set JPX_BagVar[368]='j368'\n    set JPX_BagVar[369]='j369'\n    set JPX_BagVar[370]='j370'\n    set JPX_BagVar[371]='j371'\n    set JPX_BagVar[372]='j372'\n    set JPX_BagVar[373]='j373'\n    set JPX_BagVar[374]='j374'\n    set JPX_BagVar[375]='j375'\n    set JPX_BagVar[376]='j376'\n    set JPX_BagVar[377]='j377'\n    set JPX_BagVar[378]='j378'\n    set JPX_BagVar[379]='j379'\n    set JPX_BagVar[380]='j380'\n    set JPX_BagVar[381]='j381'\n    set JPX_BagVar[382]='j382'\n    set JPX_BagVar[383]='j383'\n    set JPX_BagVar[384]='j384'\n    set JPX_BagVar[385]='j385'\n    set JPX_BagVar[386]='j386'\n    set JPX_BagVar[387]='j387'\n    set JPX_BagVar[388]='j388'\n    set JPX_BagVar[389]='j389'\n    set JPX_BagVar[390]='j390'\n    set JPX_BagVar[391]='j391'\n    set JPX_BagVar[392]='j392'\n    set JPX_BagVar[393]='j393'\n    set JPX_BagVar[394]='j394'\n    set JPX_BagVar[395]='j395'\n    set JPX_BagVar[396]='j396'\n    set JPX_BagVar[397]='j397'\n    set JPX_BagVar[398]='j398'\n    set JPX_BagVar[399]='j399'\n    set JPX_BagVar[400]='j400'\n    set JPX_BagVar[401]='j401'\n    set JPX_BagVar[402]='j402'\n    set JPX_BagVar[403]='j403'\n    set JPX_BagVar[404]='j404'\n    set JPX_BagVar[405]='j405'\n    set JPX_BagVar[406]='j406'\n    set JPX_BagVar[407]='j407'\n    set JPX_BagVar[408]='j408'\n    set JPX_BagVar[409]='j409'\n    set JPX_BagVar[410]='j410'\n    set JPX_BagVar[411]='j411'\n    set JPX_BagVar[412]='j412'\n    set JPX_BagVar[413]='j413'\n    set JPX_BagVar[414]='j414'\n    set JPX_BagVar[415]='j415'\n    set JPX_BagVar[416]='j416'\n    set JPX_BagVar[417]='j417'\n    set JPX_BagVar[418]='j418'\n    set JPX_BagVar[419]='j419'\n    set JPX_BagVar[420]='j420'\n    set JPX_BagVar[421]='j421'\n    set JPX_BagVar[422]='j422'\n    set JPX_BagVar[423]='j423'\n    set JPX_BagVar[424]='j424'\n    set JPX_BagVar[425]='j425'\n    set JPX_BagVar[426]='j426'\n    set JPX_BagVar[427]='j427'\n    set JPX_BagVar[428]='j428'\n    set JPX_BagVar[429]='j429'\n    set JPX_BagVar[430]='j430'\n    set JPX_BagVar[431]='j431'\n    set JPX_BagVar[432]='j432'\n    set JPX_BagVar[433]='j433'\n    set JPX_BagVar[434]='j434'\n    set JPX_BagVar[435]='j435'\n    set JPX_BagVar[436]='j436'\n    set JPX_BagVar[437]='j437'\n    set JPX_BagVar[438]='j438'\n    set JPX_BagVar[439]='j439'\n    set JPX_BagVar[440]='j440'\n    set JPX_BagVar[441]='j441'\n    set JPX_BagVar[442]='j442'\n    set JPX_BagVar[443]='j443'\n    set JPX_BagVar[444]='j444'\n    set JPX_BagVar[445]='j445'\n    set JPX_BagVar[446]='j446'\n    set JPX_BagVar[447]='j447'\n    set JPX_BagVar[448]='j448'\n    set JPX_BagVar[449]='j449'\n    set JPX_BagVar[450]='j450'\n    set JPX_BagVar[451]='j451'\n    set JPX_BagVar[452]='j452'\n    set JPX_BagVar[453]='j453'\n    set JPX_BagVar[454]='j454'\n    set JPX_BagVar[455]='j455'\n    set JPX_BagVar[456]='j456'\n    set JPX_BagVar[457]='j457'\n    set JPX_BagVar[458]='j458'\n    set JPX_BagVar[459]='j459'\n    set JPX_BagVar[460]='j460'\n    set JPX_BagVar[461]='j461'\n    set JPX_BagVar[462]='j462'\n    set JPX_BagVar[463]='j463'\n    set JPX_BagVar[464]='j464'\n    set JPX_BagVar[465]='j465'\n    set JPX_BagVar[466]='j466'\n    set JPX_BagVar[467]='j467'\n    set JPX_BagVar[468]='j468'\n    set JPX_BagVar[469]='j469'\n    set JPX_BagVar[470]='j470'\n    set JPX_BagVar[471]='j471'\n    set JPX_BagVar[472]='j472'\n    set JPX_BagVar[473]='j473'\n    set JPX_BagVar[474]='j474'\n    set JPX_BagVar[475]='j475'\n    set JPX_BagVar[476]='j476'\n    set JPX_BagVar[477]='j477'\n    set JPX_BagVar[478]='j478'\n    set JPX_BagVar[479]='j479'\n    set JPX_BagVar[480]='j480'\n    set JPX_BagVar[481]='j481'\n    set JPX_BagVar[482]='j482'\n    set JPX_BagVar[483]='j483'\n    set JPX_BagVar[484]='j484'\n    set JPX_BagVar[485]='j485'\n    set JPX_BagVar[486]='j486'\n    set JPX_BagVar[487]='j487'\n    set JPX_BagVar[488]='j488'\n    set JPX_BagVar[489]='j489'\n    set JPX_BagVar[490]='j490'\n    set JPX_BagVar[491]='j491'\n    set JPX_BagVar[492]='j492'\n    set JPX_BagVar[493]='j493'\n    set JPX_BagVar[494]='j494'\n    set JPX_BagBase[165]='oG01'\n    set JPX_BagBase[166]='oG02'\n    set JPX_BagBase[167]='oG03'\n    set JPX_BagVar[495]='j495'\n    set JPX_BagVar[496]='j496'\n    set JPX_BagVar[497]='j497'\n    set JPX_BagVar[498]='j498'\n    set JPX_BagVar[499]='j499'\n    set JPX_BagVar[500]='j500'\n    set JPX_BagVar[501]='j501'\n    set JPX_BagVar[502]='j502'\n    set JPX_BagVar[503]='j503'\n    set JPX_BagBase[168]='o01Z'\r\n    set JPX_BagVar[504]='j504'\r\n    set JPX_BagVar[505]='j505'\r\n    set JPX_BagVar[506]='j506'\r\n    set JPX_BagBase[169]='o020'\r\n    set JPX_BagVar[507]='j507'\r\n    set JPX_BagVar[508]='j508'\r\n    set JPX_BagVar[509]='j509'\r\n    set JPX_BagBase[170]='o03B'\r\n    set JPX_BagVar[510]='j510'\r\n    set JPX_BagVar[511]='j511'\r\n    set JPX_BagVar[512]='j512'\r\n    if(JPX_BagTID==null)then\n        set JPX_BagTID=InitHashtable()\n    endif\n    loop\n        exitwhen i>=513\n        call SaveInteger(JPX_BagTID,0,JPX_BagVar[i],JPX_BagBase[i/3])\n        set i=i+1\n    endloop\n    set JPX_BagReady=true\nendfunction"
+    },
+    {
+      "name": "MoZ_DinoInit",
+      "line": 75208,
+      "body": "function MoZ_DinoInit takes nothing returns nothing\nlocal integer MoZ_i\nif(MoZ_dino_ready)then\nreturn\nendif\nif(MoZ_dino_hash==null)then\nset MoZ_dino_hash=InitHashtable()\nendif\nset MoZ_dino_ids[0]='k000'\nset MoZ_dino_ids[1]='k001'\nset MoZ_dino_ids[2]='k02G'\nset MoZ_dino_ids[3]='o000'\nset MoZ_dino_ids[4]='o001'\nset MoZ_dino_ids[5]='o002'\nset MoZ_dino_ids[6]='o004'\nset MoZ_dino_ids[7]='o005'\nset MoZ_dino_ids[8]='o006'\nset MoZ_dino_ids[9]='o007'\nset MoZ_dino_ids[10]='o008'\nset MoZ_dino_ids[11]='o009'\nset MoZ_dino_ids[12]='o00A'\nset MoZ_dino_ids[13]='o00B'\nset MoZ_dino_ids[14]='o00C'\nset MoZ_dino_ids[15]='o00D'\nset MoZ_dino_ids[16]='o00E'\nset MoZ_dino_ids[17]='o00F'\nset MoZ_dino_ids[18]='o00G'\nset MoZ_dino_ids[19]='o00J'\nset MoZ_dino_ids[20]='o00K'\nset MoZ_dino_ids[21]='o00L'\nset MoZ_dino_ids[22]='o00N'\nset MoZ_dino_ids[23]='o00O'\nset MoZ_dino_ids[24]='o00P'\nset MoZ_dino_ids[25]='o00Q'\nset MoZ_dino_ids[26]='o00R'\nset MoZ_dino_ids[27]='o00S'\nset MoZ_dino_ids[28]='o00T'\nset MoZ_dino_ids[29]='o00U'\nset MoZ_dino_ids[30]='o00W'\nset MoZ_dino_ids[31]='o00X'\nset MoZ_dino_ids[32]='o00Y'\nset MoZ_dino_ids[33]='o00Z'\nset MoZ_dino_ids[34]='o010'\nset MoZ_dino_ids[35]='o011'\nset MoZ_dino_ids[36]='o012'\nset MoZ_dino_ids[37]='o013'\nset MoZ_dino_ids[38]='o014'\nset MoZ_dino_ids[39]='o015'\nset MoZ_dino_ids[40]='o016'\nset MoZ_dino_ids[41]='o017'\nset MoZ_dino_ids[42]='o018'\nset MoZ_dino_ids[43]='o01E'\nset MoZ_dino_ids[44]='o01F'\nset MoZ_dino_ids[45]='o01G'\nset MoZ_dino_ids[46]='o01H'\nset MoZ_dino_ids[47]='o01I'\nset MoZ_dino_ids[48]='o01J'\nset MoZ_dino_ids[49]='o01K'\nset MoZ_dino_ids[50]='o01L'\nset MoZ_dino_ids[51]='o01M'\nset MoZ_dino_ids[52]='o01N'\nset MoZ_dino_ids[53]='o01Q'\nset MoZ_dino_ids[54]='o01R'\nset MoZ_dino_ids[55]='o01S'\nset MoZ_dino_ids[56]='o01T'\nset MoZ_dino_ids[57]='o01U'\nset MoZ_dino_ids[58]='o01V'\nset MoZ_dino_ids[59]='o01W'\nset MoZ_dino_ids[60]='o01X'\nset MoZ_dino_ids[61]='o01Y'\nset MoZ_dino_ids[62]='o01Z'\nset MoZ_dino_ids[63]='o020'\nset MoZ_dino_ids[64]='o021'\nset MoZ_dino_ids[65]='o022'\nset MoZ_dino_ids[66]='o023'\nset MoZ_dino_ids[67]='o024'\nset MoZ_dino_ids[68]='o026'\nset MoZ_dino_ids[69]='o027'\nset MoZ_dino_ids[70]='o028'\nset MoZ_dino_ids[71]='o029'\nset MoZ_dino_ids[72]='o02A'\nset MoZ_dino_ids[73]='o02B'\nset MoZ_dino_ids[74]='o02C'\nset MoZ_dino_ids[75]='o02D'\nset MoZ_dino_ids[76]='o02E'\nset MoZ_dino_ids[77]='o02F'\nset MoZ_dino_ids[78]='o02G'\nset MoZ_dino_ids[79]='o02H'\nset MoZ_dino_ids[80]='o02I'\nset MoZ_dino_ids[81]='o02J'\nset MoZ_dino_ids[82]='o02K'\nset MoZ_dino_ids[83]='o02L'\nset MoZ_dino_ids[84]='o02M'\nset MoZ_dino_ids[85]='o02N'\nset MoZ_dino_ids[86]='o02Q'\nset MoZ_dino_ids[87]='o02R'\nset MoZ_dino_ids[88]='o02S'\nset MoZ_dino_ids[89]='o02T'\nset MoZ_dino_ids[90]='o02U'\nset MoZ_dino_ids[91]='o02V'\nset MoZ_dino_ids[92]='o02W'\nset MoZ_dino_ids[93]='o02X'\nset MoZ_dino_ids[94]='o02Y'\nset MoZ_dino_ids[95]='o02Z'\nset MoZ_dino_ids[96]='o030'\nset MoZ_dino_ids[97]='o031'\nset MoZ_dino_ids[98]='o032'\nset MoZ_dino_ids[99]='o034'\nset MoZ_dino_ids[100]='o035'\nset MoZ_dino_ids[101]='o036'\nset MoZ_dino_ids[102]='o037'\nset MoZ_dino_ids[103]='o039'\nset MoZ_dino_ids[104]='o03A'\nset MoZ_dino_ids[105]='o03B'\nset MoZ_dino_ids[106]='o03C'\nset MoZ_dino_ids[107]='o03D'\nset MoZ_dino_ids[108]='o03E'\nset MoZ_dino_ids[109]='o03F'\nset MoZ_dino_ids[110]='o03G'\nset MoZ_dino_ids[111]='o03H'\nset MoZ_dino_ids[112]='o03I'\nset MoZ_dino_ids[113]='o03N'\nset MoZ_dino_ids[114]='o03O'\nset MoZ_dino_ids[115]='o03P'\nset MoZ_dino_ids[116]='o03Q'\nset MoZ_dino_ids[117]='o03R'\nset MoZ_dino_ids[118]='o03S'\nset MoZ_dino_ids[119]='o03T'\nset MoZ_dino_ids[120]='o03U'\nset MoZ_dino_ids[121]='o03V'\nset MoZ_dino_ids[122]='o03W'\nset MoZ_dino_ids[123]='o03X'\nset MoZ_dino_ids[124]='o03Y'\nset MoZ_dino_ids[125]='o03Z'\nset MoZ_dino_ids[126]='o040'\nset MoZ_dino_ids[127]='o041'\nset MoZ_dino_ids[128]='o042'\nset MoZ_dino_ids[129]='o044'\nset MoZ_dino_ids[130]='o045'\nset MoZ_dino_ids[131]='o046'\nset MoZ_dino_ids[132]='o047'\nset MoZ_dino_ids[133]='o048'\nset MoZ_dino_ids[134]='o049'\nset MoZ_dino_ids[135]='o04A'\nset MoZ_dino_ids[136]='o04B'\nset MoZ_dino_ids[137]='o04C'\nset MoZ_dino_ids[138]='o04E'\nset MoZ_dino_ids[139]='o04F'\nset MoZ_dino_ids[140]='o04G'\nset MoZ_dino_ids[141]='o8B1'\nset MoZ_dino_ids[142]='o8C1'\nset MoZ_dino_ids[143]='o8C2'\nset MoZ_dino_ids[144]='o8C3'\nset MoZ_dino_ids[145]='o8C4'\nset MoZ_dino_ids[146]='o8E1'\nset MoZ_dino_ids[147]='o8E2'\nset MoZ_dino_ids[148]='o8E3'\nset MoZ_dino_ids[149]='o8J1'\nset MoZ_dino_ids[150]='o8J2'\nset MoZ_dino_ids[151]='o8J3'\nset MoZ_dino_ids[152]='o8J4'\nset MoZ_dino_ids[153]='o8L1'\nset MoZ_dino_ids[154]='o8L2'\nset MoZ_dino_ids[155]='o8L3'\nset MoZ_dino_ids[156]='o8L4'\nset MoZ_dino_ids[157]='o8Q1'\nset MoZ_dino_ids[158]='o8S1'\nset MoZ_dino_ids[159]='o8Y1'\nset MoZ_dino_ids[160]='oJX4'\nset MoZ_dino_ids[161]='oJX5'\nset MoZ_dino_ids[162]='oJX6'\nset MoZ_dino_ids[163]='oJX8'\nset MoZ_dino_ids[164]='oJX9'\nset MoZ_dino_ids[165]='oJXA'\nset MoZ_dino_ids[166]='oJXP'\nset MoZ_dino_ids[167]='oZZA'\nset MoZ_dino_ids[168]='oZZB'\nset MoZ_dino_ids[169]='oZZC'\nset MoZ_dino_ids[170]='oZZD'\nset MoZ_dino_ids[171]='u02G'\nset MoZ_dino_ids[172]='u045'\nset MoZ_dino_ids[173]='oG01'\nset MoZ_dino_ids[174]='oG02'\nset MoZ_dino_ids[175]='o8J5'\nset MoZ_i=0\nloop\nexitwhen MoZ_i>=MoZ_dino_n\ncall SaveBoolean(MoZ_dino_hash,0,MoZ_dino_ids[MoZ_i],true)\nset MoZ_i=MoZ_i+1\nendloop\nset MoZ_dino_ready=true\nendfunction"
+    }
+  ],
+  "specialBeetles": [
+    {
+      "id": "oJZ7",
+      "object": {
+        "base": "ucs3",
+        "mods": [
+          {
+            "field": "uabi",
+            "level": 0,
+            "value": "A1E4,A1B7"
+          },
+          {
+            "field": "ua1t",
+            "level": 0,
+            "value": "chaos"
+          },
+          {
+            "field": "uclb",
+            "level": 0,
+            "value": 55
+          },
+          {
+            "field": "ua1c",
+            "level": 0,
+            "value": 0.699999988079071
+          },
+          {
+            "field": "udef",
+            "level": 0,
+            "value": 50
+          },
+          {
+            "field": "udty",
+            "level": 0,
+            "value": "fort"
+          },
+          {
+            "field": "ua1b",
+            "level": 0,
+            "value": 960
+          },
+          {
+            "field": "unsf",
+            "level": 0,
+            "value": " （第3级）"
+          },
+          {
+            "field": "umdl",
+            "level": 0,
+            "value": "units\\undead\\HeroCryptLord\\HeroCryptLord.mdl"
+          },
+          {
+            "field": "uclg",
+            "level": 0,
+            "value": 195
+          },
+          {
+            "field": "uhpm",
+            "level": 0,
+            "value": 70000
+          },
+          {
+            "field": "umpi",
+            "level": 0,
+            "value": 200
+          },
+          {
+            "field": "umpm",
+            "level": 0,
+            "value": 200
+          },
+          {
+            "field": "usca",
+            "level": 0,
+            "value": 2
+          },
+          {
+            "field": "unam",
+            "level": 0,
+            "value": "始祖·甲虫"
+          },
+          {
+            "field": "ua1r",
+            "level": 0,
+            "value": 180
+          },
+          {
+            "field": "uclr",
+            "level": 0,
+            "value": 175
+          },
+          {
+            "field": "umpr",
+            "level": 0,
+            "value": 1
+          },
+          {
+            "field": "ureq",
+            "level": 0,
+            "value": ""
+          },
+          {
+            "field": "ua1s",
+            "level": 0,
+            "value": 40
+          },
+          {
+            "field": "usid",
+            "level": 0,
+            "value": 100
+          },
+          {
+            "field": "umvs",
+            "level": 0,
+            "value": 260
+          },
+          {
+            "field": "utip",
+            "level": 0,
+            "value": "|cffffcc00主动：尸群召唤|r|n消耗600范围内的一具可食用尸体，随机召唤一只甲虫：幼腐肉甲虫40%、中型25%、大型20%、腐肉甲虫王10%、帝王腐肉甲虫5%（腐肉甲虫大帝不会出现）。没有可用尸体时无法施放。|n冷却：10秒；魔法消耗：30。|n|cffffcc00被动：耐久光环|r|n900范围内友军移动速度+20%，攻击速度+20%。"
+          }
+        ]
+      }
+    },
+    {
+      "id": "oJZg",
+      "object": {
+        "base": "ucs3",
+        "mods": [
+          {
+            "field": "uabi",
+            "level": 0,
+            "value": "A1E4,A1B7,A03I"
+          },
+          {
+            "field": "ua1t",
+            "level": 0,
+            "value": "chaos"
+          },
+          {
+            "field": "uclb",
+            "level": 0,
+            "value": 55
+          },
+          {
+            "field": "ua1c",
+            "level": 0,
+            "value": 0.699999988079071
+          },
+          {
+            "field": "udef",
+            "level": 0,
+            "value": 80
+          },
+          {
+            "field": "udty",
+            "level": 0,
+            "value": "fort"
+          },
+          {
+            "field": "ua1b",
+            "level": 0,
+            "value": 948
+          },
+          {
+            "field": "unsf",
+            "level": 0,
+            "value": " （第3级）"
+          },
+          {
+            "field": "umdl",
+            "level": 0,
+            "value": "units\\undead\\HeroCryptLord\\HeroCryptLord.mdl"
+          },
+          {
+            "field": "uclg",
+            "level": 0,
+            "value": 195
+          },
+          {
+            "field": "uhpm",
+            "level": 0,
+            "value": 105000
+          },
+          {
+            "field": "umpi",
+            "level": 0,
+            "value": 200
+          },
+          {
+            "field": "umpm",
+            "level": 0,
+            "value": 200
+          },
+          {
+            "field": "usca",
+            "level": 0,
+            "value": 3
+          },
+          {
+            "field": "unam",
+            "level": 0,
+            "value": "琥珀虫母·始祖甲虫"
+          },
+          {
+            "field": "ua1r",
+            "level": 0,
+            "value": 180
+          },
+          {
+            "field": "uclr",
+            "level": 0,
+            "value": 175
+          },
+          {
+            "field": "umpr",
+            "level": 0,
+            "value": 1
+          },
+          {
+            "field": "ureq",
+            "level": 0,
+            "value": ""
+          },
+          {
+            "field": "ua1s",
+            "level": 0,
+            "value": 52
+          },
+          {
+            "field": "usid",
+            "level": 0,
+            "value": 100
+          },
+          {
+            "field": "umvs",
+            "level": 0,
+            "value": 260
+          },
+          {
+            "field": "utip",
+            "level": 0,
+            "value": "终局形态：生命提升50%，攻击提升30%，护甲提升30，受到的伤害降低20%。"
+          }
+        ]
+      }
+    }
+  ],
+  "inGameTest": false,
+  "applied": false
+}

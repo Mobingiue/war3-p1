@@ -1,0 +1,15 @@
+const fs=require('fs'),path=require('path'),assert=require('assert/strict'),obj=require('../gameplay_fixes_20261122/objtool.cjs');
+module.exports=function(){
+ const sets={};for(const [ext,lb]of [['w3u',0],['w3a',8]]){sets[ext]=obj.load(path.join(__dirname,'current.'+ext),lb);assert(sets[ext].exact);}
+ const find=(ext,id)=>{const r=[...sets[ext].model.original,...sets[ext].model.custom].find(o=>(o.newId==='\0\0\0\0'?o.oldId:o.newId)===id);assert(r,id);return r;};
+ const clone=(ext,from,to)=>{assert(![...sets[ext].model.original,...sets[ext].model.custom].some(o=>o.newId===to||o.oldId===to));const src=find(ext,from);const x={oldId:src.oldId,newId:to,mods:src.mods.map(m=>({...m,levelRaw:m.levelRaw?Buffer.from(m.levelRaw):null}))};sets[ext].model.custom.push(x);return x;};
+ function set(ext,x,id,value,level=0,type=typeof value==='string'?3:0){let m=x.mods.find(m=>m.id===id&&m.level===level);if(!m){m={id,type,level,levelRaw:sets[ext].levelBytes?Buffer.alloc(8):null};if(m.levelRaw)m.levelRaw.writeInt32LE(level);x.mods.push(m);}m.type=type;m.value=type===3?Buffer.from(value,'utf8').toString('latin1'):value;}
+ const craft=find('w3u','h045'),oldAbilities=craft.mods.find(m=>m.id==='uabi').value;assert(oldAbilities.split(',').includes('A0BR'));
+ set('w3u',craft,'uabi',oldAbilities.split(',').map(id=>id==='A0BR'?'A1HS':id).join(','));
+ const start=clone('w3a','A0BR','A1HS');set('w3a',start,'anam','启动自造直升机');set('w3a',start,'atp1','启动直升机(|cffffcc00L|r)',1);set('w3a',start,'aub1','先将3桶航空燃料放入飞机，再指定掌握直升机驾驶的友方幸存者。|n启动后可作战及运输乘员，不触发撤离剧情。',1);set('w3a',start,'areq','');
+ const load=clone('w3a','Aloa','A1HL');set('w3a',load,'anam','自造直升机装载');set('w3a',load,'abpx',1);set('w3a',load,'abpy',2);set('w3a',load,'aran',400,1,1);set('w3a',load,'atp1','装载乘员',1);set('w3a',load,'aub1','装载附近的友方地面单位。自造直升机运输不会登记撤离。',1);
+ const unload=clone('w3a','Adro','A1HU');set('w3a',unload,'anam','自造直升机卸载');set('w3a',unload,'abpx',2);set('w3a',unload,'abpy',2);set('w3a',unload,'atp1','卸载乘员',1);set('w3a',unload,'aub1','在可通行的地面卸载乘员。',1);
+ const plane=clone('w3u','h04H','h1PF');set('w3u',plane,'unam','自造直升机');set('w3u',plane,'unsf','战斗运输');set('w3u',plane,'uabi','A0DT,A0DS,A0C2,AH6P,Sch3,Achd,A1HL,A1HU');set('w3u',plane,'umvt','fly');set('w3u',plane,'umvh',500,0,1);set('w3u',plane,'ubdg',0);set('w3u',plane,'ureq','');set('w3u',plane,'utip','自造直升机');set('w3u',plane,'utub','玩家自造的战斗运输直升机。|n具备六格物品栏、原生装载和卸载能力。|n装载乘员不计入获救人数，不启动撤离倒计时。');
+ for(const [ext,r]of Object.entries(sets)){const bytes=obj.serialize(r.model);assert(obj.serialize(obj.parse(bytes,r.levelBytes)).equals(bytes));fs.writeFileSync(path.join(__dirname,'patched.'+ext),bytes);const restored=obj.parse(bytes,r.levelBytes);restored.custom=restored.custom.filter(o=>!['h1PF','A1HS','A1HL','A1HU'].includes(o.newId));if(ext==='w3u')restored.custom.find(o=>o.newId==='h045').mods.find(m=>m.id==='uabi').value=oldAbilities;assert(obj.serialize(restored).equals(r.buf),'unexpected object changes '+ext);}
+ return {newUnit:'h1PF',newAbilities:['A1HS','A1HL','A1HU'],changedExistingFields:['h045.uabi'],rescueAircraftObjectsUnchanged:true,roundTripExact:true};
+};
