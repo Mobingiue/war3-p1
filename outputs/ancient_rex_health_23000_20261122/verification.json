@@ -1,0 +1,31 @@
+{
+  "before": "9da7d3f4e52aa4c9ba02e01ff03ef245",
+  "after": "9b0d1f6e5ea6502fd8dc354e959ced7c",
+  "installed": true,
+  "changes": [
+    {
+      "id": "oJX1",
+      "before": 110000,
+      "after": 133000
+    },
+    {
+      "id": "j030",
+      "before": 110000,
+      "after": 133000
+    },
+    {
+      "id": "j031",
+      "before": 110000,
+      "after": 133000
+    },
+    {
+      "id": "j032",
+      "before": 110000,
+      "after": 133000
+    }
+  ],
+  "onlyBaseHealthChanged": true,
+  "readbackVerified": true,
+  "archiveDiff": "DIFF\t(attributes)\t8548\t8548\r\nDIFF\twar3map.w3u\t937092\t937092\r\nRESULT entries=304 content_diffs=2 added=0 removed=0\r\n",
+  "inGameTested": false
+}
