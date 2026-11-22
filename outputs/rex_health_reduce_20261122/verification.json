@@ -1,0 +1,51 @@
+{
+  "before": "34fe8c602838731b8791243f4e26807b",
+  "after": "a1acf2254a6f2f6314e66a2ec1763d6a",
+  "installed": true,
+  "changes": [
+    {
+      "id": "oJX1",
+      "before": 160000,
+      "after": 110000
+    },
+    {
+      "id": "j030",
+      "before": 160000,
+      "after": 110000
+    },
+    {
+      "id": "j031",
+      "before": 160000,
+      "after": 110000
+    },
+    {
+      "id": "j032",
+      "before": 160000,
+      "after": 110000
+    },
+    {
+      "id": "oJXO",
+      "before": 168000,
+      "after": 118000
+    },
+    {
+      "id": "j078",
+      "before": 200000,
+      "after": 150000
+    },
+    {
+      "id": "j079",
+      "before": 200000,
+      "after": 150000
+    },
+    {
+      "id": "j080",
+      "before": 200000,
+      "after": 150000
+    }
+  ],
+  "onlyBaseHealthChanged": true,
+  "readbackVerified": true,
+  "archiveDiff": "DIFF\t(attributes)\t8548\t8548\r\nDIFF\twar3map.w3u\t937023\t937023\r\nRESULT entries=304 content_diffs=2 added=0 removed=0\r\n",
+  "inGameTested": false
+}
