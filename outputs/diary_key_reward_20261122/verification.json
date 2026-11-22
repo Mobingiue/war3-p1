@@ -1,0 +1,265 @@
+{
+  "before": "a0548ad0aba73df9fcea9087f37f93bd",
+  "after": "32ad313e9d76c1dae90b7d679b5a1610",
+  "installed": true,
+  "behavior": {
+    "passed": true,
+    "scenarios": 41,
+    "details": [
+      {
+        "id": "I04V",
+        "freeSlotsBeforeUse": 0,
+        "failedItem": null,
+        "passed": true
+      },
+      {
+        "id": "I04V",
+        "freeSlotsBeforeUse": 1,
+        "failedItem": null,
+        "passed": true
+      },
+      {
+        "id": "I04V",
+        "freeSlotsBeforeUse": 2,
+        "failedItem": null,
+        "passed": true
+      },
+      {
+        "id": "I04V",
+        "freeSlotsBeforeUse": 0,
+        "failedItem": "I03N",
+        "passed": true
+      },
+      {
+        "id": "I04W",
+        "freeSlotsBeforeUse": 0,
+        "failedItem": null,
+        "passed": true
+      },
+      {
+        "id": "I04W",
+        "freeSlotsBeforeUse": 1,
+        "failedItem": null,
+        "passed": true
+      },
+      {
+        "id": "I04W",
+        "freeSlotsBeforeUse": 2,
+        "failedItem": null,
+        "passed": true
+      },
+      {
+        "id": "I04W",
+        "freeSlotsBeforeUse": 0,
+        "failedItem": "I03N",
+        "passed": true
+      },
+      {
+        "id": "I04X",
+        "freeSlotsBeforeUse": 0,
+        "failedItem": null,
+        "passed": true
+      },
+      {
+        "id": "I04X",
+        "freeSlotsBeforeUse": 1,
+        "failedItem": null,
+        "passed": true
+      },
+      {
+        "id": "I04X",
+        "freeSlotsBeforeUse": 2,
+        "failedItem": null,
+        "passed": true
+      },
+      {
+        "id": "I04X",
+        "freeSlotsBeforeUse": 0,
+        "failedItem": "I03N",
+        "passed": true
+      },
+      {
+        "id": "I04Y",
+        "freeSlotsBeforeUse": 0,
+        "failedItem": null,
+        "passed": true
+      },
+      {
+        "id": "I04Y",
+        "freeSlotsBeforeUse": 1,
+        "failedItem": null,
+        "passed": true
+      },
+      {
+        "id": "I04Y",
+        "freeSlotsBeforeUse": 2,
+        "failedItem": null,
+        "passed": true
+      },
+      {
+        "id": "I04Y",
+        "freeSlotsBeforeUse": 0,
+        "failedItem": "I03N",
+        "passed": true
+      },
+      {
+        "id": "I04Z",
+        "freeSlotsBeforeUse": 0,
+        "failedItem": null,
+        "passed": true
+      },
+      {
+        "id": "I04Z",
+        "freeSlotsBeforeUse": 1,
+        "failedItem": null,
+        "passed": true
+      },
+      {
+        "id": "I04Z",
+        "freeSlotsBeforeUse": 2,
+        "failedItem": null,
+        "passed": true
+      },
+      {
+        "id": "I04Z",
+        "freeSlotsBeforeUse": 0,
+        "failedItem": "I03N",
+        "passed": true
+      },
+      {
+        "id": "I053",
+        "freeSlotsBeforeUse": 0,
+        "failedItem": null,
+        "passed": true
+      },
+      {
+        "id": "I053",
+        "freeSlotsBeforeUse": 1,
+        "failedItem": null,
+        "passed": true
+      },
+      {
+        "id": "I053",
+        "freeSlotsBeforeUse": 2,
+        "failedItem": null,
+        "passed": true
+      },
+      {
+        "id": "I053",
+        "freeSlotsBeforeUse": 0,
+        "failedItem": "I03N",
+        "passed": true
+      },
+      {
+        "id": "I054",
+        "freeSlotsBeforeUse": 0,
+        "failedItem": null,
+        "passed": true
+      },
+      {
+        "id": "I054",
+        "freeSlotsBeforeUse": 1,
+        "failedItem": null,
+        "passed": true
+      },
+      {
+        "id": "I054",
+        "freeSlotsBeforeUse": 2,
+        "failedItem": null,
+        "passed": true
+      },
+      {
+        "id": "I054",
+        "freeSlotsBeforeUse": 0,
+        "failedItem": "I03N",
+        "passed": true
+      },
+      {
+        "id": "I055",
+        "freeSlotsBeforeUse": 0,
+        "failedItem": null,
+        "passed": true
+      },
+      {
+        "id": "I055",
+        "freeSlotsBeforeUse": 1,
+        "failedItem": null,
+        "passed": true
+      },
+      {
+        "id": "I055",
+        "freeSlotsBeforeUse": 2,
+        "failedItem": null,
+        "passed": true
+      },
+      {
+        "id": "I055",
+        "freeSlotsBeforeUse": 0,
+        "failedItem": "I03N",
+        "passed": true
+      },
+      {
+        "id": "I056",
+        "freeSlotsBeforeUse": 0,
+        "failedItem": null,
+        "passed": true
+      },
+      {
+        "id": "I056",
+        "freeSlotsBeforeUse": 1,
+        "failedItem": null,
+        "passed": true
+      },
+      {
+        "id": "I056",
+        "freeSlotsBeforeUse": 2,
+        "failedItem": null,
+        "passed": true
+      },
+      {
+        "id": "I056",
+        "freeSlotsBeforeUse": 0,
+        "failedItem": "I03N",
+        "passed": true
+      },
+      {
+        "id": "I04Z",
+        "freeSlotsBeforeUse": 0,
+        "failedItem": "I06L",
+        "passed": true
+      },
+      {
+        "id": "I04Z",
+        "freeSlotsBeforeUse": 1,
+        "failedItem": "I06L",
+        "passed": true
+      },
+      {
+        "id": "I04Z",
+        "freeSlotsBeforeUse": 2,
+        "failedItem": "I06L",
+        "passed": true
+      },
+      {
+        "id": null,
+        "freeSlotsBeforeUse": 0,
+        "failedItem": null,
+        "passed": true
+      },
+      {
+        "id": "I000",
+        "freeSlotsBeforeUse": 0,
+        "failedItem": null,
+        "passed": true
+      }
+    ],
+    "onlyChangedFunction": "JPX_DOnItemUse",
+    "inGameTested": false
+  },
+  "syntax": "[warning] war3map.j:19375 ERROR_REDEFINE_GLOBAL | local destructable tkz_destructable=GetSpellTargetDestructable()\r\n[warning] war3map.j:19393 ERROR_REDEFINE_GLOBAL | local destructable tkz_destructable=GetSpellTargetDestructable()\r\nRESULT errors=0 warnings=2\r\n",
+  "pjass": "Parse successful:     2418 lines: C:/Users/Mobingiue/Desktop/Games/War3_1.27a/YDWE_1.32.13/YDWE_1.32.13/compiler/jass/24/common.j\r\nParse successful:     6539 lines: C:\\Users\\Mobingiue\\Desktop\\war3_p1\\outputs\\diary_key_reward_20261122\\blizzard.j\r\nParse successful:    77640 lines: C:\\Users\\Mobingiue\\Desktop\\war3_p1\\outputs\\diary_key_reward_20261122\\patched.j\r\nParse successful:    86597 lines: <total>\r\n",
+  "archiveDiff": "DIFF\t(attributes)\t8548\t8548\r\nDIFF\twar3map.j\t3201759\t3202501\r\nRESULT entries=304 content_diffs=2 added=0 removed=0\r\n",
+  "readbackVerified": true,
+  "maxStringLiteralBytes": 891,
+  "inGameTested": false
+}
