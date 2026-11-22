@@ -1,0 +1,178 @@
+{
+  "before": "91e703eb62982e914bddf6655d734f32",
+  "after": "7062a0c7011148cba1fd9d686bbece05",
+  "installed": true,
+  "changes": [
+    {
+      "id": "o8B1",
+      "base": "otau",
+      "before": "",
+      "after": "R00B"
+    },
+    {
+      "id": "o8B2",
+      "base": "otau",
+      "before": "",
+      "after": "R00B"
+    },
+    {
+      "id": "o8C1",
+      "base": "otau",
+      "before": "",
+      "after": "R00B"
+    },
+    {
+      "id": "o8C2",
+      "base": "otau",
+      "before": "",
+      "after": "R00B"
+    },
+    {
+      "id": "o8C3",
+      "base": "ownr",
+      "before": null,
+      "after": "R00B"
+    },
+    {
+      "id": "o8C4",
+      "base": "ownr",
+      "before": null,
+      "after": "R00B"
+    },
+    {
+      "id": "o8C5",
+      "base": "ownr",
+      "before": null,
+      "after": "R00B"
+    },
+    {
+      "id": "o8E1",
+      "base": "otau",
+      "before": "",
+      "after": "R00B"
+    },
+    {
+      "id": "o8E2",
+      "base": "otau",
+      "before": "",
+      "after": "R00B"
+    },
+    {
+      "id": "o8E3",
+      "base": "otau",
+      "before": "",
+      "after": "R00B"
+    },
+    {
+      "id": "o8E4",
+      "base": "otau",
+      "before": "",
+      "after": "R00B"
+    },
+    {
+      "id": "o8J1",
+      "base": "otau",
+      "before": "",
+      "after": "R00B"
+    },
+    {
+      "id": "o8J2",
+      "base": "otau",
+      "before": "",
+      "after": "R00B"
+    },
+    {
+      "id": "o8J3",
+      "base": "otau",
+      "before": "",
+      "after": "R00B"
+    },
+    {
+      "id": "o8J4",
+      "base": "otau",
+      "before": "",
+      "after": "R00B"
+    },
+    {
+      "id": "o8J5",
+      "base": "otau",
+      "before": "",
+      "after": "R00B"
+    },
+    {
+      "id": "o8L1",
+      "base": "otau",
+      "before": "",
+      "after": "R00B"
+    },
+    {
+      "id": "o8L2",
+      "base": "otau",
+      "before": "",
+      "after": "R00B"
+    },
+    {
+      "id": "o8L3",
+      "base": "otau",
+      "before": "",
+      "after": "R00B"
+    },
+    {
+      "id": "o8L4",
+      "base": "otau",
+      "before": "",
+      "after": "R00B"
+    },
+    {
+      "id": "o8L5",
+      "base": "otau",
+      "before": "",
+      "after": "R00B"
+    },
+    {
+      "id": "o8Q1",
+      "base": "ownr",
+      "before": null,
+      "after": "R00B"
+    },
+    {
+      "id": "o8Q2",
+      "base": "ownr",
+      "before": null,
+      "after": "R00B"
+    },
+    {
+      "id": "o8S1",
+      "base": "otau",
+      "before": "",
+      "after": "R00B"
+    },
+    {
+      "id": "o8S2",
+      "base": "otau",
+      "before": "",
+      "after": "R00B"
+    },
+    {
+      "id": "o8Y1",
+      "base": "otau",
+      "before": "",
+      "after": "R00B"
+    },
+    {
+      "id": "o8Y2",
+      "base": "otau",
+      "before": "",
+      "after": "R00B"
+    }
+  ],
+  "roundTripExact": true,
+  "onlyIntendedFieldsChanged": true,
+  "inheritedUpgradesVerified": [
+    "zhCN-1.24.4",
+    "enUS-1.27.1"
+  ],
+  "readbackVerified": true,
+  "archiveDiff": "DIFF\t(attributes)\t8548\t8548\r\nDIFF\twar3map.w3u\t936802\t936975\r\nRESULT entries=304 content_diffs=2 added=0 removed=0\r\n",
+  "inGameTested": false
+}
