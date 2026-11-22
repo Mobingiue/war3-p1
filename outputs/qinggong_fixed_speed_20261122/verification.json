@@ -1,0 +1,20 @@
+{
+  "before": "aa571fc708a9e2c7143f3ec4da6b4a14",
+  "after": "a0548ad0aba73df9fcea9087f37f93bd",
+  "installed": true,
+  "unitUpgrade": "R01Y",
+  "fields": {
+    "gef3": "rmvx",
+    "gba3": 80,
+    "gmo3": 80
+  },
+  "tooltip": {
+    "old": "让你健步如飞，增加幸存者15%移动速度与25%攻击速度。",
+    "new": "增加幸存者80点移动速度与25%攻击速度。"
+  },
+  "otherObjectFieldsUnchanged": true,
+  "scriptByteIdentical": true,
+  "archiveDiff": "DIFF\t(attributes)\t8548\t8548\r\nDIFF\twar3map.w3q\t77956\t77948\r\nDIFF\twar3map.wts\t1185320\t1185301\r\nRESULT entries=304 content_diffs=3 added=0 removed=0\r\n",
+  "readbackVerified": true,
+  "inGameTested": false
+}

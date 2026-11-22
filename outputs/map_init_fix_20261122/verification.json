@@ -1,0 +1,467 @@
+{
+  "before": "9ae1b599fb5c4cb4cf3dcce3664729bf",
+  "after": "aa571fc708a9e2c7143f3ec4da6b4a14",
+  "installed": true,
+  "behavior": {
+    "passed": true,
+    "changedFunctions": [
+      "InitTrig_tkz_wave5min",
+      "Tka_z09Z"
+    ],
+    "allOtherFunctionsByteIdentical": true,
+    "zeroArgumentInitializersKeptInOrder": true,
+    "realBagInitAndCanonicalizationSimulated": true,
+    "cases": [
+      {
+        "prewarmed": false,
+        "poolsAndOrderIdentical": true,
+        "timerRegistrationsIdentical": true,
+        "oldMapLookups": 207,
+        "newMapLookups": 0,
+        "oldMapWrites": 513,
+        "newMapWrites": 0,
+        "laterLazyMappingPreserved": true
+      },
+      {
+        "prewarmed": true,
+        "poolsAndOrderIdentical": true,
+        "timerRegistrationsIdentical": true,
+        "oldMapLookups": 207,
+        "newMapLookups": 0,
+        "oldMapWrites": 0,
+        "newMapWrites": 0,
+        "laterLazyMappingPreserved": true
+      }
+    ],
+    "maxStringLiteralBytes": 891,
+    "inGameTested": false
+  },
+  "pool": {
+    "commonCount": 104,
+    "safeCount": 103,
+    "excluded": [
+      {
+        "index": 103,
+        "id": "oJXP"
+      }
+    ],
+    "entries": [
+      {
+        "index": 0,
+        "id": "o000"
+      },
+      {
+        "index": 1,
+        "id": "o001"
+      },
+      {
+        "index": 2,
+        "id": "o004"
+      },
+      {
+        "index": 3,
+        "id": "o006"
+      },
+      {
+        "index": 4,
+        "id": "o007"
+      },
+      {
+        "index": 5,
+        "id": "o008"
+      },
+      {
+        "index": 6,
+        "id": "o00B"
+      },
+      {
+        "index": 7,
+        "id": "o00C"
+      },
+      {
+        "index": 8,
+        "id": "o00F"
+      },
+      {
+        "index": 9,
+        "id": "o00J"
+      },
+      {
+        "index": 10,
+        "id": "o00L"
+      },
+      {
+        "index": 11,
+        "id": "o00N"
+      },
+      {
+        "index": 12,
+        "id": "o00O"
+      },
+      {
+        "index": 13,
+        "id": "o00P"
+      },
+      {
+        "index": 14,
+        "id": "o00Q"
+      },
+      {
+        "index": 15,
+        "id": "o00X"
+      },
+      {
+        "index": 16,
+        "id": "o00Y"
+      },
+      {
+        "index": 17,
+        "id": "o010"
+      },
+      {
+        "index": 18,
+        "id": "o011"
+      },
+      {
+        "index": 19,
+        "id": "o012"
+      },
+      {
+        "index": 20,
+        "id": "o014"
+      },
+      {
+        "index": 21,
+        "id": "o015"
+      },
+      {
+        "index": 22,
+        "id": "o016"
+      },
+      {
+        "index": 23,
+        "id": "o018"
+      },
+      {
+        "index": 24,
+        "id": "o01E"
+      },
+      {
+        "index": 25,
+        "id": "o01F"
+      },
+      {
+        "index": 26,
+        "id": "o01G"
+      },
+      {
+        "index": 27,
+        "id": "o01H"
+      },
+      {
+        "index": 28,
+        "id": "o01I"
+      },
+      {
+        "index": 29,
+        "id": "o01J"
+      },
+      {
+        "index": 30,
+        "id": "o01L"
+      },
+      {
+        "index": 31,
+        "id": "o01N"
+      },
+      {
+        "index": 32,
+        "id": "o01Q"
+      },
+      {
+        "index": 33,
+        "id": "o01R"
+      },
+      {
+        "index": 34,
+        "id": "o01T"
+      },
+      {
+        "index": 35,
+        "id": "o01U"
+      },
+      {
+        "index": 36,
+        "id": "o01V"
+      },
+      {
+        "index": 37,
+        "id": "o01Y"
+      },
+      {
+        "index": 38,
+        "id": "o01Z"
+      },
+      {
+        "index": 39,
+        "id": "o024"
+      },
+      {
+        "index": 40,
+        "id": "o025"
+      },
+      {
+        "index": 41,
+        "id": "o026"
+      },
+      {
+        "index": 42,
+        "id": "o027"
+      },
+      {
+        "index": 43,
+        "id": "o028"
+      },
+      {
+        "index": 44,
+        "id": "o029"
+      },
+      {
+        "index": 45,
+        "id": "o02A"
+      },
+      {
+        "index": 46,
+        "id": "o02B"
+      },
+      {
+        "index": 47,
+        "id": "o02F"
+      },
+      {
+        "index": 48,
+        "id": "o02I"
+      },
+      {
+        "index": 49,
+        "id": "o02K"
+      },
+      {
+        "index": 50,
+        "id": "o02L"
+      },
+      {
+        "index": 51,
+        "id": "o02M"
+      },
+      {
+        "index": 52,
+        "id": "o02N"
+      },
+      {
+        "index": 53,
+        "id": "o02S"
+      },
+      {
+        "index": 54,
+        "id": "o02U"
+      },
+      {
+        "index": 55,
+        "id": "o02V"
+      },
+      {
+        "index": 56,
+        "id": "o02W"
+      },
+      {
+        "index": 57,
+        "id": "o02X"
+      },
+      {
+        "index": 58,
+        "id": "o02Y"
+      },
+      {
+        "index": 59,
+        "id": "o035"
+      },
+      {
+        "index": 60,
+        "id": "o036"
+      },
+      {
+        "index": 61,
+        "id": "o037"
+      },
+      {
+        "index": 62,
+        "id": "o038"
+      },
+      {
+        "index": 63,
+        "id": "o03A"
+      },
+      {
+        "index": 64,
+        "id": "o03B"
+      },
+      {
+        "index": 65,
+        "id": "o03C"
+      },
+      {
+        "index": 66,
+        "id": "o03D"
+      },
+      {
+        "index": 67,
+        "id": "o03E"
+      },
+      {
+        "index": 68,
+        "id": "o03G"
+      },
+      {
+        "index": 69,
+        "id": "o03H"
+      },
+      {
+        "index": 70,
+        "id": "o03N"
+      },
+      {
+        "index": 71,
+        "id": "o03Q"
+      },
+      {
+        "index": 72,
+        "id": "o03R"
+      },
+      {
+        "index": 73,
+        "id": "o03S"
+      },
+      {
+        "index": 74,
+        "id": "o03T"
+      },
+      {
+        "index": 75,
+        "id": "o03U"
+      },
+      {
+        "index": 76,
+        "id": "o03V"
+      },
+      {
+        "index": 77,
+        "id": "o03W"
+      },
+      {
+        "index": 78,
+        "id": "o03X"
+      },
+      {
+        "index": 79,
+        "id": "o03Y"
+      },
+      {
+        "index": 80,
+        "id": "o03Z"
+      },
+      {
+        "index": 81,
+        "id": "o040"
+      },
+      {
+        "index": 82,
+        "id": "o041"
+      },
+      {
+        "index": 83,
+        "id": "o042"
+      },
+      {
+        "index": 84,
+        "id": "o044"
+      },
+      {
+        "index": 85,
+        "id": "o046"
+      },
+      {
+        "index": 86,
+        "id": "o047"
+      },
+      {
+        "index": 87,
+        "id": "o048"
+      },
+      {
+        "index": 88,
+        "id": "o049"
+      },
+      {
+        "index": 89,
+        "id": "o04A"
+      },
+      {
+        "index": 90,
+        "id": "o04B"
+      },
+      {
+        "index": 91,
+        "id": "o04C"
+      },
+      {
+        "index": 92,
+        "id": "o04E"
+      },
+      {
+        "index": 93,
+        "id": "o04G"
+      },
+      {
+        "index": 94,
+        "id": "o8J1"
+      },
+      {
+        "index": 95,
+        "id": "o8J2"
+      },
+      {
+        "index": 96,
+        "id": "o8J3"
+      },
+      {
+        "index": 97,
+        "id": "o8L1"
+      },
+      {
+        "index": 98,
+        "id": "o8L2"
+      },
+      {
+        "index": 99,
+        "id": "o8L3"
+      },
+      {
+        "index": 100,
+        "id": "o8L4"
+      },
+      {
+        "index": 101,
+        "id": "o8S1"
+      },
+      {
+        "index": 102,
+        "id": "o8Y1"
+      }
+    ]
+  },
+  "syntax": "[warning] war3map.j:19375 ERROR_REDEFINE_GLOBAL | local destructable tkz_destructable=GetSpellTargetDestructable()\r\n[warning] war3map.j:19393 ERROR_REDEFINE_GLOBAL | local destructable tkz_destructable=GetSpellTargetDestructable()\r\nRESULT errors=0 warnings=2\r\n",
+  "pjass": "Parse successful:     2418 lines: C:/Users/Mobingiue/Desktop/Games/War3_1.27a/YDWE_1.32.13/YDWE_1.32.13/compiler/jass/24/common.j\r\nParse successful:     6539 lines: C:\\Users\\Mobingiue\\Desktop\\war3_p1\\outputs\\map_init_fix_20261122\\blizzard.j\r\nParse successful:    77624 lines: C:\\Users\\Mobingiue\\Desktop\\war3_p1\\outputs\\map_init_fix_20261122\\patched.j\r\nParse successful:    86581 lines: <total>\r\n",
+  "archiveDiff": "DIFF\t(attributes)\t8548\t8548\r\nDIFF\twar3map.j\t3196747\t3201759\r\nRESULT entries=304 content_diffs=2 added=0 removed=0\r\n",
+  "inGameTested": false
+}
