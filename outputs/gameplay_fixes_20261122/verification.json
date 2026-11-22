@@ -1,0 +1,472 @@
+{
+  "before": "7817a4027cbc9848a0637d2a09402dc4",
+  "after": "0b4221ad6358791f54f259d5baf7158b",
+  "installed": true,
+  "behavior": {
+    "passed": true,
+    "changedFunctions": [
+      "tkz_Special_Survivors",
+      "tkz_forage_meat_settle_ex",
+      "JPX_DOnCast",
+      "JPX_GiveRandomSupply",
+      "JPX_DOnItemUse",
+      "Trig_S61_Actions",
+      "JPX_Devour",
+      "JPX_Start"
+    ],
+    "addedFunctions": [
+      "tkz_cannibal_meat_attack",
+      "JPX_TryRandomSupply",
+      "tkz_devour_magic_guard"
+    ],
+    "supplyCases": 792,
+    "devourGuardCases": 8,
+    "foodGrowthCases": 16,
+    "prizePoolUnchanged": 33,
+    "foodNativeEffectSimulatedNotEngineTested": true,
+    "allOtherScriptBytesIdentical": true,
+    "inGameTested": false
+  },
+  "objects": {
+    "passed": true,
+    "changes": [
+      {
+        "ext": "w3u",
+        "id": "h041",
+        "field": "ugol",
+        "level": 0,
+        "before": {
+          "id": "ugol",
+          "type": 0,
+          "level": 0,
+          "levelRaw": null,
+          "value": 300
+        },
+        "after": {
+          "id": "ugol",
+          "type": 0,
+          "level": 0,
+          "levelRaw": null,
+          "value": 100
+        }
+      },
+      {
+        "ext": "w3u",
+        "id": "h041",
+        "field": "ulum",
+        "level": 0,
+        "before": {
+          "id": "ulum",
+          "type": 0,
+          "level": 0,
+          "levelRaw": null,
+          "value": 300
+        },
+        "after": {
+          "id": "ulum",
+          "type": 0,
+          "level": 0,
+          "levelRaw": null,
+          "value": 100
+        }
+      },
+      {
+        "ext": "w3u",
+        "id": "h041",
+        "field": "utub",
+        "level": 0,
+        "before": {
+          "id": "utub",
+          "type": 3,
+          "level": 0,
+          "levelRaw": null,
+          "value": "è½ç¶å¾è±èµæºï¼ä½æ¯ççé£èèçéåå§=w=|n|n|cffffcc00æ»å»å°é¢é¨éä¸æ æ¨ã|r"
+        },
+        "after": {
+          "id": "utub",
+          "type": 3,
+          "level": 0,
+          "levelRaw": null,
+          "value": "å¤æ´»ä¸ä½éµäº¡çå¹¸å­èéåï¼éè¦100é»éå100æ¨æã|n|n|cffffcc00æ»å»å°é¢é¨éä¸æ æ¨ã|r"
+        }
+      },
+      {
+        "ext": "w3q",
+        "id": "R00L",
+        "field": "gef1",
+        "level": 0,
+        "before": {
+          "id": "gef1",
+          "type": 3,
+          "level": 0,
+          "levelRaw": {
+            "type": "Buffer",
+            "data": [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ]
+          },
+          "value": "TRIGSTR_8364"
+        },
+        "after": {
+          "id": "gef1",
+          "type": 3,
+          "level": 0,
+          "levelRaw": {
+            "type": "Buffer",
+            "data": [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ]
+          },
+          "value": "rmvx"
+        }
+      },
+      {
+        "ext": "w3q",
+        "id": "R00L",
+        "field": "gba1",
+        "level": 0,
+        "before": {
+          "id": "gba1",
+          "type": 2,
+          "level": 0,
+          "levelRaw": {
+            "type": "Buffer",
+            "data": [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ]
+          },
+          "value": 0.10000000149011612
+        },
+        "after": {
+          "id": "gba1",
+          "type": 2,
+          "level": 0,
+          "levelRaw": {
+            "type": "Buffer",
+            "data": [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ]
+          },
+          "value": 22.5
+        }
+      },
+      {
+        "ext": "w3q",
+        "id": "R00L",
+        "field": "gmo1",
+        "level": 0,
+        "before": {
+          "id": "gmo1",
+          "type": 2,
+          "level": 0,
+          "levelRaw": {
+            "type": "Buffer",
+            "data": [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ]
+          },
+          "value": 0.10000000149011612
+        },
+        "after": {
+          "id": "gmo1",
+          "type": 2,
+          "level": 0,
+          "levelRaw": {
+            "type": "Buffer",
+            "data": [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ]
+          },
+          "value": 22.5
+        }
+      },
+      {
+        "ext": "w3q",
+        "id": "R00L",
+        "field": "gub1",
+        "level": 1,
+        "before": {
+          "id": "gub1",
+          "type": 3,
+          "level": 1,
+          "levelRaw": {
+            "type": "Buffer",
+            "data": [
+              1,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ]
+          },
+          "value": "TRIGSTR_8372"
+        },
+        "after": {
+          "id": "gub1",
+          "type": 3,
+          "level": 1,
+          "levelRaw": {
+            "type": "Buffer",
+            "data": [
+              1,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ]
+          },
+          "value": "å¼ææçæ¯çº§æä¾åºå®ç§»éå æãé·éé¸ç´¯è®¡å¢å 22.5ç¹ç§»å¨éåº¦ï¼ä¸ä¹åè¿å¥æ¶çéåº¦è®¡ç®ä¸è´ã"
+        }
+      },
+      {
+        "ext": "w3q",
+        "id": "R00L",
+        "field": "gub1",
+        "level": 2,
+        "before": {
+          "id": "gub1",
+          "type": 3,
+          "level": 2,
+          "levelRaw": {
+            "type": "Buffer",
+            "data": [
+              2,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ]
+          },
+          "value": "TRIGSTR_8373"
+        },
+        "after": {
+          "id": "gub1",
+          "type": 3,
+          "level": 2,
+          "levelRaw": {
+            "type": "Buffer",
+            "data": [
+              2,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ]
+          },
+          "value": "å¼ææçæ¯çº§æä¾åºå®ç§»éå æãé·éé¸ç´¯è®¡å¢å 45ç¹ç§»å¨éåº¦ï¼ä¸ä¹åè¿å¥æ¶çéåº¦è®¡ç®ä¸è´ã"
+        }
+      },
+      {
+        "ext": "w3q",
+        "id": "R00L",
+        "field": "gub1",
+        "level": 3,
+        "before": {
+          "id": "gub1",
+          "type": 3,
+          "level": 3,
+          "levelRaw": {
+            "type": "Buffer",
+            "data": [
+              3,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ]
+          },
+          "value": "TRIGSTR_8374"
+        },
+        "after": {
+          "id": "gub1",
+          "type": 3,
+          "level": 3,
+          "levelRaw": {
+            "type": "Buffer",
+            "data": [
+              3,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ]
+          },
+          "value": "å¼ææçæ¯çº§æä¾åºå®ç§»éå æãé·éé¸ç´¯è®¡å¢å 67.5ç¹ç§»å¨éåº¦ï¼ä¸ä¹åè¿å¥æ¶çéåº¦è®¡ç®ä¸è´ã"
+        }
+      },
+      {
+        "ext": "w3t",
+        "id": "I0AA",
+        "field": "ipow",
+        "level": 0,
+        "before": null,
+        "after": {
+          "id": "ipow",
+          "type": 0,
+          "level": 0,
+          "levelRaw": null,
+          "value": 1
+        }
+      },
+      {
+        "ext": "w3t",
+        "id": "I0AA",
+        "field": "icla",
+        "level": 0,
+        "before": {
+          "id": "icla",
+          "type": 3,
+          "level": 0,
+          "levelRaw": null,
+          "value": "Artifact"
+        },
+        "after": {
+          "id": "icla",
+          "type": 3,
+          "level": 0,
+          "levelRaw": null,
+          "value": "PowerUp"
+        }
+      },
+      {
+        "ext": "w3t",
+        "id": "I0AA",
+        "field": "utub",
+        "level": 0,
+        "before": {
+          "id": "utub",
+          "type": 3,
+          "level": 0,
+          "levelRaw": null,
+          "value": "åæ¢åéæºè·å¾ä¸ä»¶ç©èµã|n|cffffcc00ä»·æ ¼ï¼100 ç§¯å|r|n|cff00ff00å¯ç´æ¥ç¹å»ä½¿ç¨ï¼æ¶è 100 ç§¯åï¼|r"
+        },
+        "after": {
+          "id": "utub",
+          "type": 3,
+          "level": 0,
+          "levelRaw": null,
+          "value": "åæ¢åéæºè·å¾ä¸ä»¶ç©èµã|n|cffffcc00ä»·æ ¼ï¼100ç§¯å|r|nèåå·²æ»¡ä»å¯åæ¢ï¼è£ä¸ä¸çå¥å±æ¾å¨èè¾¹ã"
+        }
+      },
+      {
+        "ext": "w3a",
+        "id": "A1A8",
+        "field": "aub1",
+        "level": 1,
+        "before": {
+          "id": "aub1",
+          "type": 3,
+          "level": 1,
+          "levelRaw": {
+            "type": "Buffer",
+            "data": [
+              1,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ]
+          },
+          "value": "åå¬ä¸ä¸ªææ¹éè±éææºåä½ï¼å°å¶åå¥è¹ä¸­ï¼æ¯ç§é æ300ç¹æ¶åä¼¤å®³ãå¯åå¬ç­çº§ä¸é«äº100çº§çç®æ ã|næ½æ³ååå¥è·ç¦»600ã"
+        },
+        "after": {
+          "id": "aub1",
+          "type": 3,
+          "level": 1,
+          "levelRaw": {
+            "type": "Buffer",
+            "data": [
+              1,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ]
+          },
+          "value": "åå¬ä¸ä¸ªææ¹éè±éææºåä½ï¼å°å¶åå¥è¹ä¸­ï¼æ¯ç§é æ300ç¹æ¶åä¼¤å®³ãå¯åå¬ç­çº§ä¸é«äº100çº§çç®æ ã|næ½æ³ååå¥è·ç¦»600ã|næ æ³åå¬é­æ³åç«åä½ã"
+        }
+      }
+    ],
+    "addedAbilities": [
+      "A1CM"
+    ],
+    "addedItems": [
+      "I1CM"
+    ],
+    "speedUpgradeRecipients": [
+      "hrtt"
+    ],
+    "allOtherObjectBytesPreserved": true
+  },
+  "syntax": "[warning] war3map.j:19390 ERROR_REDEFINE_GLOBAL | local destructable tkz_destructable=GetSpellTargetDestructable()\r\n[warning] war3map.j:19408 ERROR_REDEFINE_GLOBAL | local destructable tkz_destructable=GetSpellTargetDestructable()\r\nRESULT errors=0 warnings=2\r\n",
+  "pjass": "Parse successful:     2418 lines: C:/Users/Mobingiue/Desktop/Games/War3_1.27a/YDWE_1.32.13/YDWE_1.32.13/compiler/jass/24/common.j\r\nParse successful:     6539 lines: C:\\Users\\Mobingiue\\Desktop\\war3_p1\\outputs\\gameplay_fixes_20261122\\blizzard.j\r\nParse successful:    77682 lines: C:\\Users\\Mobingiue\\Desktop\\war3_p1\\outputs\\gameplay_fixes_20261122\\patched.j\r\nParse successful:    86639 lines: <total>\r\n",
+  "archiveDiff": "DIFF\t(attributes)\t8548\t8548\r\nDIFF\twar3map.j\t3202491\t3202917\r\nDIFF\twar3map.w3a\t524301\t524555\r\nDIFF\twar3map.w3q\t77948\t78292\r\nDIFF\twar3map.w3t\t149101\t149295\r\nDIFF\twar3map.w3u\t935813\t935825\r\nRESULT entries=304 content_diffs=6 added=0 removed=0\r\n",
+  "readbackVerified": true,
+  "inGameTested": false
+}
