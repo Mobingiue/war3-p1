@@ -1,0 +1,13 @@
+{
+  "before": "9ae1b599fb5c4cb4cf3dcce3664729bf",
+  "after": "e93d8fa9c461bdf558e9742cb68f6e05",
+  "installed": true,
+  "changedUnit": "h002",
+  "changedField": "uabi",
+  "oldAbilities": "A004,S001,S000,A0A0,A0P0",
+  "newAbilities": "A004,S001,S000,A0A0,A0P0,Argl",
+  "otherObjectDataByteIdentical": true,
+  "scriptUnchanged": true,
+  "archiveDiff": "DIFF\t(attributes)\t8548\t8548\r\nDIFF\twar3map.w3u\t935813\t935818\r\nRESULT entries=304 content_diffs=2 added=0 removed=0\r\n",
+  "inGameTested": false
+}
