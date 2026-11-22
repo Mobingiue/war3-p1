@@ -1,0 +1,1984 @@
+{
+  "before": "a1acf2254a6f2f6314e66a2ec1763d6a",
+  "after": "9da7d3f4e52aa4c9ba02e01ff03ef245",
+  "installed": true,
+  "mode": "all-stats-except-story-devourer",
+  "checkedBases": 171,
+  "checkedVariants": 513,
+  "changedBases": 35,
+  "changedVariants": 105,
+  "changedFields": 213,
+  "changes": [
+    {
+      "index": 3,
+      "base": "o03N",
+      "variant": "j003",
+      "name": "迅猛龙亡灵",
+      "field": "ua1b",
+      "before": 23,
+      "after": 19
+    },
+    {
+      "index": 3,
+      "base": "o03N",
+      "variant": "j003",
+      "name": "迅猛龙亡灵",
+      "field": "umvs",
+      "before": 270,
+      "after": 200
+    },
+    {
+      "index": 4,
+      "base": "o03N",
+      "variant": "j004",
+      "name": "迅猛龙亡灵",
+      "field": "ua1b",
+      "before": 27,
+      "after": 19
+    },
+    {
+      "index": 4,
+      "base": "o03N",
+      "variant": "j004",
+      "name": "迅猛龙亡灵",
+      "field": "umvs",
+      "before": 330,
+      "after": 200
+    },
+    {
+      "index": 5,
+      "base": "o03N",
+      "variant": "j005",
+      "name": "迅猛龙亡灵",
+      "field": "ua1c",
+      "before": 0.699999988079071,
+      "after": 1
+    },
+    {
+      "index": 5,
+      "base": "o03N",
+      "variant": "j005",
+      "name": "迅猛龙亡灵",
+      "field": "ua1b",
+      "before": 31,
+      "after": 19
+    },
+    {
+      "index": 5,
+      "base": "o03N",
+      "variant": "j005",
+      "name": "迅猛龙亡灵",
+      "field": "umvs",
+      "before": 400,
+      "after": 200
+    },
+    {
+      "index": 12,
+      "base": "o02S",
+      "variant": "j012",
+      "name": "狂暴迅猛龙愚弄者",
+      "field": "ua1b",
+      "before": 359,
+      "after": 299
+    },
+    {
+      "index": 12,
+      "base": "o02S",
+      "variant": "j012",
+      "name": "狂暴迅猛龙愚弄者",
+      "field": "umvs",
+      "before": 360,
+      "after": 340
+    },
+    {
+      "index": 13,
+      "base": "o02S",
+      "variant": "j013",
+      "name": "狂暴迅猛龙愚弄者",
+      "field": "ua1b",
+      "before": 419,
+      "after": 299
+    },
+    {
+      "index": 13,
+      "base": "o02S",
+      "variant": "j013",
+      "name": "狂暴迅猛龙愚弄者",
+      "field": "umvs",
+      "before": 380,
+      "after": 340
+    },
+    {
+      "index": 14,
+      "base": "o02S",
+      "variant": "j014",
+      "name": "狂暴迅猛龙愚弄者",
+      "field": "ua1b",
+      "before": 509,
+      "after": 299
+    },
+    {
+      "index": 14,
+      "base": "o02S",
+      "variant": "j014",
+      "name": "狂暴迅猛龙愚弄者",
+      "field": "umvs",
+      "before": 400,
+      "after": 340
+    },
+    {
+      "index": 15,
+      "base": "o01L",
+      "variant": "j015",
+      "name": "狂暴迅猛龙吞噬者",
+      "field": "ua1b",
+      "before": 143,
+      "after": 119
+    },
+    {
+      "index": 15,
+      "base": "o01L",
+      "variant": "j015",
+      "name": "狂暴迅猛龙吞噬者",
+      "field": "umvs",
+      "before": 270,
+      "after": 200
+    },
+    {
+      "index": 16,
+      "base": "o01L",
+      "variant": "j016",
+      "name": "狂暴迅猛龙吞噬者",
+      "field": "ua1b",
+      "before": 167,
+      "after": 119
+    },
+    {
+      "index": 16,
+      "base": "o01L",
+      "variant": "j016",
+      "name": "狂暴迅猛龙吞噬者",
+      "field": "umvs",
+      "before": 330,
+      "after": 200
+    },
+    {
+      "index": 17,
+      "base": "o01L",
+      "variant": "j017",
+      "name": "狂暴迅猛龙吞噬者",
+      "field": "ua1b",
+      "before": 203,
+      "after": 119
+    },
+    {
+      "index": 17,
+      "base": "o01L",
+      "variant": "j017",
+      "name": "狂暴迅猛龙吞噬者",
+      "field": "umvs",
+      "before": 400,
+      "after": 200
+    },
+    {
+      "index": 63,
+      "base": "oJXJ",
+      "variant": "j063",
+      "name": "远古狂暴棘龙",
+      "field": "ua1d",
+      "before": 6,
+      "after": 18
+    },
+    {
+      "index": 63,
+      "base": "oJXJ",
+      "variant": "j063",
+      "name": "远古狂暴棘龙",
+      "field": "ua1b",
+      "before": 130,
+      "after": 390
+    },
+    {
+      "index": 63,
+      "base": "oJXJ",
+      "variant": "j063",
+      "name": "远古狂暴棘龙",
+      "field": "umdl",
+      "before": "war3mapImported\\Suchomimus.mdl",
+      "after": "war3mapImported\\kl_zhanshenjilong1.mdx"
+    },
+    {
+      "index": 64,
+      "base": "oJXJ",
+      "variant": "j064",
+      "name": "远古狂暴棘龙",
+      "field": "ua1d",
+      "before": 6,
+      "after": 18
+    },
+    {
+      "index": 64,
+      "base": "oJXJ",
+      "variant": "j064",
+      "name": "远古狂暴棘龙",
+      "field": "ua1b",
+      "before": 130,
+      "after": 390
+    },
+    {
+      "index": 64,
+      "base": "oJXJ",
+      "variant": "j064",
+      "name": "远古狂暴棘龙",
+      "field": "umdl",
+      "before": "war3mapImported\\Suchomimus.mdl",
+      "after": "war3mapImported\\kl_zhanshenjilong1.mdx"
+    },
+    {
+      "index": 65,
+      "base": "oJXJ",
+      "variant": "j065",
+      "name": "远古狂暴棘龙",
+      "field": "ua1d",
+      "before": 6,
+      "after": 18
+    },
+    {
+      "index": 65,
+      "base": "oJXJ",
+      "variant": "j065",
+      "name": "远古狂暴棘龙",
+      "field": "ua1b",
+      "before": 130,
+      "after": 390
+    },
+    {
+      "index": 65,
+      "base": "oJXJ",
+      "variant": "j065",
+      "name": "远古狂暴棘龙",
+      "field": "umdl",
+      "before": "war3mapImported\\Suchomimus.mdl",
+      "after": "war3mapImported\\kl_zhanshenjilong1.mdx"
+    },
+    {
+      "index": 69,
+      "base": "oJXL",
+      "variant": "j069",
+      "name": "远古翼手龙王",
+      "field": "ua1c",
+      "before": 0.5,
+      "after": 0.17499999701976776
+    },
+    {
+      "index": 69,
+      "base": "oJXL",
+      "variant": "j069",
+      "name": "远古翼手龙王",
+      "field": "uhpm",
+      "before": 10500,
+      "after": 20500
+    },
+    {
+      "index": 70,
+      "base": "oJXL",
+      "variant": "j070",
+      "name": "远古翼手龙王",
+      "field": "ua1c",
+      "before": 0.5,
+      "after": 0.17499999701976776
+    },
+    {
+      "index": 70,
+      "base": "oJXL",
+      "variant": "j070",
+      "name": "远古翼手龙王",
+      "field": "uhpm",
+      "before": 10500,
+      "after": 20500
+    },
+    {
+      "index": 71,
+      "base": "oJXL",
+      "variant": "j071",
+      "name": "远古翼手龙王",
+      "field": "ua1c",
+      "before": 0.5,
+      "after": 0.17499999701976776
+    },
+    {
+      "index": 71,
+      "base": "oJXL",
+      "variant": "j071",
+      "name": "远古翼手龙王",
+      "field": "uhpm",
+      "before": 10500,
+      "after": 20500
+    },
+    {
+      "index": 72,
+      "base": "oJXM",
+      "variant": "j072",
+      "name": "远古风神翼龙",
+      "field": "ua1c",
+      "before": 0.5,
+      "after": 0.17499999701976776
+    },
+    {
+      "index": 72,
+      "base": "oJXM",
+      "variant": "j072",
+      "name": "远古风神翼龙",
+      "field": "uhpm",
+      "before": 12500,
+      "after": 22500
+    },
+    {
+      "index": 73,
+      "base": "oJXM",
+      "variant": "j073",
+      "name": "远古风神翼龙",
+      "field": "ua1c",
+      "before": 0.5,
+      "after": 0.17499999701976776
+    },
+    {
+      "index": 73,
+      "base": "oJXM",
+      "variant": "j073",
+      "name": "远古风神翼龙",
+      "field": "uhpm",
+      "before": 12500,
+      "after": 22500
+    },
+    {
+      "index": 74,
+      "base": "oJXM",
+      "variant": "j074",
+      "name": "远古风神翼龙",
+      "field": "ua1c",
+      "before": 0.5,
+      "after": 0.17499999701976776
+    },
+    {
+      "index": 74,
+      "base": "oJXM",
+      "variant": "j074",
+      "name": "远古风神翼龙",
+      "field": "uhpm",
+      "before": 12500,
+      "after": 22500
+    },
+    {
+      "index": 75,
+      "base": "oJXN",
+      "variant": "j075",
+      "name": "远古迅猛龙",
+      "field": "ua1b",
+      "before": 119,
+      "after": 99
+    },
+    {
+      "index": 75,
+      "base": "oJXN",
+      "variant": "j075",
+      "name": "远古迅猛龙",
+      "field": "umvs",
+      "before": 270,
+      "after": 200
+    },
+    {
+      "index": 76,
+      "base": "oJXN",
+      "variant": "j076",
+      "name": "远古迅猛龙",
+      "field": "ua1b",
+      "before": 139,
+      "after": 99
+    },
+    {
+      "index": 76,
+      "base": "oJXN",
+      "variant": "j076",
+      "name": "远古迅猛龙",
+      "field": "umvs",
+      "before": 330,
+      "after": 200
+    },
+    {
+      "index": 77,
+      "base": "oJXN",
+      "variant": "j077",
+      "name": "远古迅猛龙",
+      "field": "ua1c",
+      "before": 0.699999988079071,
+      "after": 0.8333330154418945
+    },
+    {
+      "index": 77,
+      "base": "oJXN",
+      "variant": "j077",
+      "name": "远古迅猛龙",
+      "field": "ua1b",
+      "before": 169,
+      "after": 99
+    },
+    {
+      "index": 77,
+      "base": "oJXN",
+      "variant": "j077",
+      "name": "远古迅猛龙",
+      "field": "umvs",
+      "before": 400,
+      "after": 200
+    },
+    {
+      "index": 78,
+      "base": "oJXO",
+      "variant": "j078",
+      "name": "超级霸王雷克斯暴龙保卫者",
+      "field": "udef",
+      "before": 60,
+      "after": 45
+    },
+    {
+      "index": 78,
+      "base": "oJXO",
+      "variant": "j078",
+      "name": "超级霸王雷克斯暴龙保卫者",
+      "field": "uhpm",
+      "before": 150000,
+      "after": 118000
+    },
+    {
+      "index": 79,
+      "base": "oJXO",
+      "variant": "j079",
+      "name": "超级霸王雷克斯暴龙保卫者",
+      "field": "udef",
+      "before": 60,
+      "after": 45
+    },
+    {
+      "index": 79,
+      "base": "oJXO",
+      "variant": "j079",
+      "name": "超级霸王雷克斯暴龙保卫者",
+      "field": "uhpm",
+      "before": 150000,
+      "after": 118000
+    },
+    {
+      "index": 80,
+      "base": "oJXO",
+      "variant": "j080",
+      "name": "超级霸王雷克斯暴龙保卫者",
+      "field": "udef",
+      "before": 60,
+      "after": 45
+    },
+    {
+      "index": 80,
+      "base": "oJXO",
+      "variant": "j080",
+      "name": "超级霸王雷克斯暴龙保卫者",
+      "field": "uhpm",
+      "before": 150000,
+      "after": 118000
+    },
+    {
+      "index": 81,
+      "base": "oJXP",
+      "variant": "j081",
+      "name": "迅猛龙保卫者",
+      "field": "ua1b",
+      "before": 167,
+      "after": 139
+    },
+    {
+      "index": 81,
+      "base": "oJXP",
+      "variant": "j081",
+      "name": "迅猛龙保卫者",
+      "field": "umvs",
+      "before": 270,
+      "after": 200
+    },
+    {
+      "index": 82,
+      "base": "oJXP",
+      "variant": "j082",
+      "name": "迅猛龙保卫者",
+      "field": "ua1b",
+      "before": 195,
+      "after": 139
+    },
+    {
+      "index": 82,
+      "base": "oJXP",
+      "variant": "j082",
+      "name": "迅猛龙保卫者",
+      "field": "umvs",
+      "before": 330,
+      "after": 200
+    },
+    {
+      "index": 83,
+      "base": "oJXP",
+      "variant": "j083",
+      "name": "迅猛龙保卫者",
+      "field": "ua1c",
+      "before": 0.699999988079071,
+      "after": 0.75
+    },
+    {
+      "index": 83,
+      "base": "oJXP",
+      "variant": "j083",
+      "name": "迅猛龙保卫者",
+      "field": "ua1b",
+      "before": 237,
+      "after": 139
+    },
+    {
+      "index": 83,
+      "base": "oJXP",
+      "variant": "j083",
+      "name": "迅猛龙保卫者",
+      "field": "umvs",
+      "before": 400,
+      "after": 200
+    },
+    {
+      "index": 84,
+      "base": "oJXR",
+      "variant": "j084",
+      "name": "远古迅猛龙恢复者",
+      "field": "ua1c",
+      "before": 1,
+      "after": 0.699999988079071
+    },
+    {
+      "index": 84,
+      "base": "oJXR",
+      "variant": "j084",
+      "name": "远古迅猛龙恢复者",
+      "field": "ua1b",
+      "before": 203,
+      "after": 169
+    },
+    {
+      "index": 84,
+      "base": "oJXR",
+      "variant": "j084",
+      "name": "远古迅猛龙恢复者",
+      "field": "umvs",
+      "before": 270,
+      "after": 200
+    },
+    {
+      "index": 85,
+      "base": "oJXR",
+      "variant": "j085",
+      "name": "远古迅猛龙恢复者",
+      "field": "ua1c",
+      "before": 1,
+      "after": 0.699999988079071
+    },
+    {
+      "index": 85,
+      "base": "oJXR",
+      "variant": "j085",
+      "name": "远古迅猛龙恢复者",
+      "field": "ua1b",
+      "before": 237,
+      "after": 169
+    },
+    {
+      "index": 85,
+      "base": "oJXR",
+      "variant": "j085",
+      "name": "远古迅猛龙恢复者",
+      "field": "umvs",
+      "before": 330,
+      "after": 200
+    },
+    {
+      "index": 86,
+      "base": "oJXR",
+      "variant": "j086",
+      "name": "远古迅猛龙恢复者",
+      "field": "ua1b",
+      "before": 288,
+      "after": 169
+    },
+    {
+      "index": 86,
+      "base": "oJXR",
+      "variant": "j086",
+      "name": "远古迅猛龙恢复者",
+      "field": "umvs",
+      "before": 400,
+      "after": 200
+    },
+    {
+      "index": 87,
+      "base": "oJXS",
+      "variant": "j087",
+      "name": "远古大迅猛龙吞噬者",
+      "field": "ua1b",
+      "before": 335,
+      "after": 279
+    },
+    {
+      "index": 88,
+      "base": "oJXS",
+      "variant": "j088",
+      "name": "远古大迅猛龙吞噬者",
+      "field": "ua1b",
+      "before": 391,
+      "after": 279
+    },
+    {
+      "index": 89,
+      "base": "oJXS",
+      "variant": "j089",
+      "name": "远古大迅猛龙吞噬者",
+      "field": "ua1b",
+      "before": 475,
+      "after": 279
+    },
+    {
+      "index": 90,
+      "base": "oJXT",
+      "variant": "j090",
+      "name": "巨噬迅猛龙",
+      "field": "uabi",
+      "before": "A059,A00C,A04V,A0SN,ACev,A0Z5,A100,A107,A0ZB,A0ZC,A0ZD",
+      "after": "A059,A00C,A04V,A0SN,ACev,A0ZB,A0ZC,A0ZD,A102,A106,A0Z5,A100,A107"
+    },
+    {
+      "index": 90,
+      "base": "oJXT",
+      "variant": "j090",
+      "name": "巨噬迅猛龙",
+      "field": "ua1b",
+      "before": 395,
+      "after": 329
+    },
+    {
+      "index": 91,
+      "base": "oJXT",
+      "variant": "j091",
+      "name": "巨噬迅猛龙",
+      "field": "uabi",
+      "before": "A059,A00C,A04V,A0SO,ACev,A0Z5,A100,A107,A0ZB,A0ZC,A0ZD",
+      "after": "A059,A00C,A04V,A0SO,ACev,A0ZB,A0ZC,A0ZD,A102,A106,A0Z5,A100,A107"
+    },
+    {
+      "index": 91,
+      "base": "oJXT",
+      "variant": "j091",
+      "name": "巨噬迅猛龙",
+      "field": "ua1b",
+      "before": 461,
+      "after": 329
+    },
+    {
+      "index": 92,
+      "base": "oJXT",
+      "variant": "j092",
+      "name": "巨噬迅猛龙",
+      "field": "uabi",
+      "before": "A059,A00C,A04V,A0SP,ACev,A0Z5,A100,A107,A0ZB,A0ZC,A0ZD",
+      "after": "A059,A00C,A04V,A0SP,ACev,A0ZB,A0ZC,A0ZD,A102,A106,A0Z5,A100,A107"
+    },
+    {
+      "index": 92,
+      "base": "oJXT",
+      "variant": "j092",
+      "name": "巨噬迅猛龙",
+      "field": "ua1b",
+      "before": 560,
+      "after": 329
+    },
+    {
+      "index": 93,
+      "base": "oJXU",
+      "variant": "j093",
+      "name": "远古超巨型三角龙",
+      "field": "uhpm",
+      "before": 23000,
+      "after": 46000
+    },
+    {
+      "index": 94,
+      "base": "oJXU",
+      "variant": "j094",
+      "name": "远古超巨型三角龙",
+      "field": "uhpm",
+      "before": 23000,
+      "after": 46000
+    },
+    {
+      "index": 95,
+      "base": "oJXU",
+      "variant": "j095",
+      "name": "远古超巨型三角龙",
+      "field": "uhpm",
+      "before": 23000,
+      "after": 46000
+    },
+    {
+      "index": 108,
+      "base": "oJXZ",
+      "variant": "j108",
+      "name": "远古迅猛龙抹杀者",
+      "field": "ua1b",
+      "before": 383,
+      "after": 319
+    },
+    {
+      "index": 109,
+      "base": "oJXZ",
+      "variant": "j109",
+      "name": "远古迅猛龙抹杀者",
+      "field": "ua1b",
+      "before": 447,
+      "after": 319
+    },
+    {
+      "index": 110,
+      "base": "oJXZ",
+      "variant": "j110",
+      "name": "远古迅猛龙抹杀者",
+      "field": "ua1b",
+      "before": 543,
+      "after": 319
+    },
+    {
+      "index": 120,
+      "base": "oJY3",
+      "variant": "j120",
+      "name": "远古大型中国鸟龙",
+      "field": "ua1b",
+      "before": 74,
+      "after": 374
+    },
+    {
+      "index": 121,
+      "base": "oJY3",
+      "variant": "j121",
+      "name": "远古大型中国鸟龙",
+      "field": "ua1b",
+      "before": 74,
+      "after": 374
+    },
+    {
+      "index": 122,
+      "base": "oJY3",
+      "variant": "j122",
+      "name": "远古大型中国鸟龙",
+      "field": "ua1b",
+      "before": 74,
+      "after": 374
+    },
+    {
+      "index": 126,
+      "base": "oJY5",
+      "variant": "j126",
+      "name": "远古恐爪龙",
+      "field": "ua1b",
+      "before": 78,
+      "after": 378
+    },
+    {
+      "index": 127,
+      "base": "oJY5",
+      "variant": "j127",
+      "name": "远古恐爪龙",
+      "field": "ua1b",
+      "before": 78,
+      "after": 378
+    },
+    {
+      "index": 128,
+      "base": "oJY5",
+      "variant": "j128",
+      "name": "远古恐爪龙",
+      "field": "ua1b",
+      "before": 78,
+      "after": 378
+    },
+    {
+      "index": 135,
+      "base": "o032",
+      "variant": "j135",
+      "name": "迅猛龙撕裂者",
+      "field": "ua1b",
+      "before": 179,
+      "after": 149
+    },
+    {
+      "index": 135,
+      "base": "o032",
+      "variant": "j135",
+      "name": "迅猛龙撕裂者",
+      "field": "umvs",
+      "before": 270,
+      "after": 200
+    },
+    {
+      "index": 136,
+      "base": "o032",
+      "variant": "j136",
+      "name": "迅猛龙撕裂者",
+      "field": "ua1b",
+      "before": 209,
+      "after": 149
+    },
+    {
+      "index": 136,
+      "base": "o032",
+      "variant": "j136",
+      "name": "迅猛龙撕裂者",
+      "field": "umvs",
+      "before": 330,
+      "after": 200
+    },
+    {
+      "index": 137,
+      "base": "o032",
+      "variant": "j137",
+      "name": "迅猛龙撕裂者",
+      "field": "ua1c",
+      "before": 0.699999988079071,
+      "after": 1
+    },
+    {
+      "index": 137,
+      "base": "o032",
+      "variant": "j137",
+      "name": "迅猛龙撕裂者",
+      "field": "ua1b",
+      "before": 254,
+      "after": 149
+    },
+    {
+      "index": 137,
+      "base": "o032",
+      "variant": "j137",
+      "name": "迅猛龙撕裂者",
+      "field": "umvs",
+      "before": 400,
+      "after": 200
+    },
+    {
+      "index": 138,
+      "base": "o031",
+      "variant": "j138",
+      "name": "迅猛龙复仇者",
+      "field": "ua1b",
+      "before": 113,
+      "after": 94
+    },
+    {
+      "index": 138,
+      "base": "o031",
+      "variant": "j138",
+      "name": "迅猛龙复仇者",
+      "field": "umvs",
+      "before": 270,
+      "after": 200
+    },
+    {
+      "index": 139,
+      "base": "o031",
+      "variant": "j139",
+      "name": "迅猛龙复仇者",
+      "field": "ua1b",
+      "before": 132,
+      "after": 94
+    },
+    {
+      "index": 139,
+      "base": "o031",
+      "variant": "j139",
+      "name": "迅猛龙复仇者",
+      "field": "umvs",
+      "before": 330,
+      "after": 200
+    },
+    {
+      "index": 140,
+      "base": "o031",
+      "variant": "j140",
+      "name": "迅猛龙复仇者",
+      "field": "ua1c",
+      "before": 0.699999988079071,
+      "after": 1
+    },
+    {
+      "index": 140,
+      "base": "o031",
+      "variant": "j140",
+      "name": "迅猛龙复仇者",
+      "field": "ua1b",
+      "before": 161,
+      "after": 94
+    },
+    {
+      "index": 140,
+      "base": "o031",
+      "variant": "j140",
+      "name": "迅猛龙复仇者",
+      "field": "umvs",
+      "before": 400,
+      "after": 200
+    },
+    {
+      "index": 141,
+      "base": "o030",
+      "variant": "j141",
+      "name": "迅猛龙怒奔者",
+      "field": "ua1b",
+      "before": 65,
+      "after": 54
+    },
+    {
+      "index": 141,
+      "base": "o030",
+      "variant": "j141",
+      "name": "迅猛龙怒奔者",
+      "field": "umvs",
+      "before": 270,
+      "after": 200
+    },
+    {
+      "index": 142,
+      "base": "o030",
+      "variant": "j142",
+      "name": "迅猛龙怒奔者",
+      "field": "ua1b",
+      "before": 76,
+      "after": 54
+    },
+    {
+      "index": 142,
+      "base": "o030",
+      "variant": "j142",
+      "name": "迅猛龙怒奔者",
+      "field": "umvs",
+      "before": 330,
+      "after": 200
+    },
+    {
+      "index": 143,
+      "base": "o030",
+      "variant": "j143",
+      "name": "迅猛龙怒奔者",
+      "field": "ua1c",
+      "before": 0.699999988079071,
+      "after": 1
+    },
+    {
+      "index": 143,
+      "base": "o030",
+      "variant": "j143",
+      "name": "迅猛龙怒奔者",
+      "field": "ua1b",
+      "before": 93,
+      "after": 54
+    },
+    {
+      "index": 143,
+      "base": "o030",
+      "variant": "j143",
+      "name": "迅猛龙怒奔者",
+      "field": "umvs",
+      "before": 400,
+      "after": 200
+    },
+    {
+      "index": 144,
+      "base": "o00D",
+      "variant": "j144",
+      "name": "迅猛龙幸存者",
+      "field": "ua1b",
+      "before": 27,
+      "after": 23
+    },
+    {
+      "index": 144,
+      "base": "o00D",
+      "variant": "j144",
+      "name": "迅猛龙幸存者",
+      "field": "umvs",
+      "before": 270,
+      "after": 200
+    },
+    {
+      "index": 145,
+      "base": "o00D",
+      "variant": "j145",
+      "name": "迅猛龙幸存者",
+      "field": "ua1b",
+      "before": 31,
+      "after": 23
+    },
+    {
+      "index": 145,
+      "base": "o00D",
+      "variant": "j145",
+      "name": "迅猛龙幸存者",
+      "field": "umvs",
+      "before": 330,
+      "after": 200
+    },
+    {
+      "index": 146,
+      "base": "o00D",
+      "variant": "j146",
+      "name": "迅猛龙幸存者",
+      "field": "ua1c",
+      "before": 0.699999988079071,
+      "after": 1
+    },
+    {
+      "index": 146,
+      "base": "o00D",
+      "variant": "j146",
+      "name": "迅猛龙幸存者",
+      "field": "ua1b",
+      "before": 35,
+      "after": 23
+    },
+    {
+      "index": 146,
+      "base": "o00D",
+      "variant": "j146",
+      "name": "迅猛龙幸存者",
+      "field": "umvs",
+      "before": 400,
+      "after": 200
+    },
+    {
+      "index": 183,
+      "base": "h02D",
+      "variant": "j183",
+      "name": "全弹发射塔",
+      "field": "ubld",
+      "before": 270,
+      "after": 90
+    },
+    {
+      "index": 183,
+      "base": "h02D",
+      "variant": "j183",
+      "name": "全弹发射塔",
+      "field": "ua1c",
+      "before": 0.75,
+      "after": 0.375
+    },
+    {
+      "index": 184,
+      "base": "h02D",
+      "variant": "j184",
+      "name": "全弹发射塔",
+      "field": "ubld",
+      "before": 270,
+      "after": 90
+    },
+    {
+      "index": 184,
+      "base": "h02D",
+      "variant": "j184",
+      "name": "全弹发射塔",
+      "field": "ua1c",
+      "before": 0.75,
+      "after": 0.375
+    },
+    {
+      "index": 185,
+      "base": "h02D",
+      "variant": "j185",
+      "name": "全弹发射塔",
+      "field": "ubld",
+      "before": 270,
+      "after": 90
+    },
+    {
+      "index": 185,
+      "base": "h02D",
+      "variant": "j185",
+      "name": "全弹发射塔",
+      "field": "ua1c",
+      "before": 0.75,
+      "after": 0.375
+    },
+    {
+      "index": 192,
+      "base": "oJXQ",
+      "variant": "j192",
+      "name": "绝影掠食者",
+      "field": "uabi",
+      "before": "Asal,A0EQ,A005,A00C,A072,A07P,A0SQ,A0Z5,A100,A107",
+      "after": "A072,A07P,A0SQ,A0Z6,A0Z7,A0Z8,A101,A105,A0Z5,A100,A107"
+    },
+    {
+      "index": 192,
+      "base": "oJXQ",
+      "variant": "j192",
+      "name": "绝影掠食者",
+      "field": "ua1b",
+      "before": 311,
+      "after": 259
+    },
+    {
+      "index": 193,
+      "base": "oJXQ",
+      "variant": "j193",
+      "name": "绝影掠食者",
+      "field": "uabi",
+      "before": "Asal,A0EQ,A005,A00C,A072,A07P,A0SR,A0Z5,A100,A107",
+      "after": "A072,A07P,A0SR,A0Z6,A0Z7,A0Z8,A101,A105,A0Z5,A100,A107"
+    },
+    {
+      "index": 193,
+      "base": "oJXQ",
+      "variant": "j193",
+      "name": "绝影掠食者",
+      "field": "ua1b",
+      "before": 363,
+      "after": 259
+    },
+    {
+      "index": 194,
+      "base": "oJXQ",
+      "variant": "j194",
+      "name": "绝影掠食者",
+      "field": "uabi",
+      "before": "Asal,A0EQ,A005,A00C,A072,A07P,A0SS,A0Z5,A100,A107",
+      "after": "A072,A07P,A0SS,A0Z6,A0Z7,A0Z8,A101,A105,A0Z5,A100,A107"
+    },
+    {
+      "index": 194,
+      "base": "oJXQ",
+      "variant": "j194",
+      "name": "绝影掠食者",
+      "field": "ua1b",
+      "before": 441,
+      "after": 259
+    },
+    {
+      "index": 276,
+      "base": "o004",
+      "variant": "j276",
+      "name": "迅猛龙",
+      "field": "ua1b",
+      "before": 21,
+      "after": 17
+    },
+    {
+      "index": 276,
+      "base": "o004",
+      "variant": "j276",
+      "name": "迅猛龙",
+      "field": "umvs",
+      "before": 270,
+      "after": 200
+    },
+    {
+      "index": 277,
+      "base": "o004",
+      "variant": "j277",
+      "name": "迅猛龙",
+      "field": "ua1b",
+      "before": 25,
+      "after": 17
+    },
+    {
+      "index": 277,
+      "base": "o004",
+      "variant": "j277",
+      "name": "迅猛龙",
+      "field": "umvs",
+      "before": 330,
+      "after": 200
+    },
+    {
+      "index": 278,
+      "base": "o004",
+      "variant": "j278",
+      "name": "迅猛龙",
+      "field": "ua1c",
+      "before": 0.699999988079071,
+      "after": 1
+    },
+    {
+      "index": 278,
+      "base": "o004",
+      "variant": "j278",
+      "name": "迅猛龙",
+      "field": "ua1b",
+      "before": 29,
+      "after": 17
+    },
+    {
+      "index": 278,
+      "base": "o004",
+      "variant": "j278",
+      "name": "迅猛龙",
+      "field": "umvs",
+      "before": 400,
+      "after": 200
+    },
+    {
+      "index": 279,
+      "base": "o00K",
+      "variant": "j279",
+      "name": "训练过的迅猛龙",
+      "field": "ua1b",
+      "before": 27,
+      "after": 23
+    },
+    {
+      "index": 279,
+      "base": "o00K",
+      "variant": "j279",
+      "name": "训练过的迅猛龙",
+      "field": "umvs",
+      "before": 270,
+      "after": 200
+    },
+    {
+      "index": 280,
+      "base": "o00K",
+      "variant": "j280",
+      "name": "训练过的迅猛龙",
+      "field": "ua1b",
+      "before": 31,
+      "after": 23
+    },
+    {
+      "index": 280,
+      "base": "o00K",
+      "variant": "j280",
+      "name": "训练过的迅猛龙",
+      "field": "umvs",
+      "before": 330,
+      "after": 200
+    },
+    {
+      "index": 281,
+      "base": "o00K",
+      "variant": "j281",
+      "name": "训练过的迅猛龙",
+      "field": "ua1c",
+      "before": 0.699999988079071,
+      "after": 0.8999999761581421
+    },
+    {
+      "index": 281,
+      "base": "o00K",
+      "variant": "j281",
+      "name": "训练过的迅猛龙",
+      "field": "ua1b",
+      "before": 35,
+      "after": 23
+    },
+    {
+      "index": 281,
+      "base": "o00K",
+      "variant": "j281",
+      "name": "训练过的迅猛龙",
+      "field": "umvs",
+      "before": 400,
+      "after": 200
+    },
+    {
+      "index": 282,
+      "base": "k000",
+      "variant": "j282",
+      "name": "迅猛龙猎杀者",
+      "field": "ua1b",
+      "before": 155,
+      "after": 129
+    },
+    {
+      "index": 282,
+      "base": "k000",
+      "variant": "j282",
+      "name": "迅猛龙猎杀者",
+      "field": "umvs",
+      "before": 270,
+      "after": 200
+    },
+    {
+      "index": 283,
+      "base": "k000",
+      "variant": "j283",
+      "name": "迅猛龙猎杀者",
+      "field": "ua1b",
+      "before": 181,
+      "after": 129
+    },
+    {
+      "index": 283,
+      "base": "k000",
+      "variant": "j283",
+      "name": "迅猛龙猎杀者",
+      "field": "umvs",
+      "before": 330,
+      "after": 200
+    },
+    {
+      "index": 284,
+      "base": "k000",
+      "variant": "j284",
+      "name": "迅猛龙猎杀者",
+      "field": "ua1c",
+      "before": 0.699999988079071,
+      "after": 0.800000011920929
+    },
+    {
+      "index": 284,
+      "base": "k000",
+      "variant": "j284",
+      "name": "迅猛龙猎杀者",
+      "field": "ua1b",
+      "before": 220,
+      "after": 129
+    },
+    {
+      "index": 284,
+      "base": "k000",
+      "variant": "j284",
+      "name": "迅猛龙猎杀者",
+      "field": "umvs",
+      "before": 400,
+      "after": 200
+    },
+    {
+      "index": 285,
+      "base": "k001",
+      "variant": "j285",
+      "name": "迅猛龙抹杀者",
+      "field": "ua1b",
+      "before": 227,
+      "after": 189
+    },
+    {
+      "index": 285,
+      "base": "k001",
+      "variant": "j285",
+      "name": "迅猛龙抹杀者",
+      "field": "umvs",
+      "before": 270,
+      "after": 200
+    },
+    {
+      "index": 286,
+      "base": "k001",
+      "variant": "j286",
+      "name": "迅猛龙抹杀者",
+      "field": "ua1b",
+      "before": 265,
+      "after": 189
+    },
+    {
+      "index": 286,
+      "base": "k001",
+      "variant": "j286",
+      "name": "迅猛龙抹杀者",
+      "field": "umvs",
+      "before": 330,
+      "after": 200
+    },
+    {
+      "index": 287,
+      "base": "k001",
+      "variant": "j287",
+      "name": "迅猛龙抹杀者",
+      "field": "ua1c",
+      "before": 0.699999988079071,
+      "after": 0.800000011920929
+    },
+    {
+      "index": 287,
+      "base": "k001",
+      "variant": "j287",
+      "name": "迅猛龙抹杀者",
+      "field": "ua1b",
+      "before": 322,
+      "after": 189
+    },
+    {
+      "index": 287,
+      "base": "k001",
+      "variant": "j287",
+      "name": "迅猛龙抹杀者",
+      "field": "umvs",
+      "before": 400,
+      "after": 200
+    },
+    {
+      "index": 288,
+      "base": "o01U",
+      "variant": "j288",
+      "name": "迅猛龙恢复者",
+      "field": "ua1b",
+      "before": 65,
+      "after": 54
+    },
+    {
+      "index": 288,
+      "base": "o01U",
+      "variant": "j288",
+      "name": "迅猛龙恢复者",
+      "field": "umvs",
+      "before": 270,
+      "after": 200
+    },
+    {
+      "index": 289,
+      "base": "o01U",
+      "variant": "j289",
+      "name": "迅猛龙恢复者",
+      "field": "ua1b",
+      "before": 76,
+      "after": 54
+    },
+    {
+      "index": 289,
+      "base": "o01U",
+      "variant": "j289",
+      "name": "迅猛龙恢复者",
+      "field": "umvs",
+      "before": 330,
+      "after": 200
+    },
+    {
+      "index": 290,
+      "base": "o01U",
+      "variant": "j290",
+      "name": "迅猛龙恢复者",
+      "field": "ua1c",
+      "before": 0.699999988079071,
+      "after": 1.2000000476837158
+    },
+    {
+      "index": 290,
+      "base": "o01U",
+      "variant": "j290",
+      "name": "迅猛龙恢复者",
+      "field": "ua1b",
+      "before": 93,
+      "after": 54
+    },
+    {
+      "index": 290,
+      "base": "o01U",
+      "variant": "j290",
+      "name": "迅猛龙恢复者",
+      "field": "umvs",
+      "before": 400,
+      "after": 200
+    },
+    {
+      "index": 294,
+      "base": "o02K",
+      "variant": "j294",
+      "name": "中迅猛龙吞噬者",
+      "field": "ua1b",
+      "before": 131,
+      "after": 109
+    },
+    {
+      "index": 294,
+      "base": "o02K",
+      "variant": "j294",
+      "name": "中迅猛龙吞噬者",
+      "field": "umvs",
+      "before": 270,
+      "after": 200
+    },
+    {
+      "index": 295,
+      "base": "o02K",
+      "variant": "j295",
+      "name": "中迅猛龙吞噬者",
+      "field": "ua1b",
+      "before": 153,
+      "after": 109
+    },
+    {
+      "index": 295,
+      "base": "o02K",
+      "variant": "j295",
+      "name": "中迅猛龙吞噬者",
+      "field": "umvs",
+      "before": 330,
+      "after": 200
+    },
+    {
+      "index": 296,
+      "base": "o02K",
+      "variant": "j296",
+      "name": "中迅猛龙吞噬者",
+      "field": "ua1c",
+      "before": 0.699999988079071,
+      "after": 0.800000011920929
+    },
+    {
+      "index": 296,
+      "base": "o02K",
+      "variant": "j296",
+      "name": "中迅猛龙吞噬者",
+      "field": "ua1b",
+      "before": 186,
+      "after": 109
+    },
+    {
+      "index": 296,
+      "base": "o02K",
+      "variant": "j296",
+      "name": "中迅猛龙吞噬者",
+      "field": "umvs",
+      "before": 400,
+      "after": 200
+    },
+    {
+      "index": 297,
+      "base": "o02Y",
+      "variant": "j297",
+      "name": "大迅猛龙吞噬者",
+      "field": "ua1b",
+      "before": 203,
+      "after": 169
+    },
+    {
+      "index": 297,
+      "base": "o02Y",
+      "variant": "j297",
+      "name": "大迅猛龙吞噬者",
+      "field": "umvs",
+      "before": 270,
+      "after": 200
+    },
+    {
+      "index": 298,
+      "base": "o02Y",
+      "variant": "j298",
+      "name": "大迅猛龙吞噬者",
+      "field": "ua1b",
+      "before": 237,
+      "after": 169
+    },
+    {
+      "index": 298,
+      "base": "o02Y",
+      "variant": "j298",
+      "name": "大迅猛龙吞噬者",
+      "field": "umvs",
+      "before": 330,
+      "after": 200
+    },
+    {
+      "index": 299,
+      "base": "o02Y",
+      "variant": "j299",
+      "name": "大迅猛龙吞噬者",
+      "field": "ua1c",
+      "before": 0.699999988079071,
+      "after": 0.800000011920929
+    },
+    {
+      "index": 299,
+      "base": "o02Y",
+      "variant": "j299",
+      "name": "大迅猛龙吞噬者",
+      "field": "ua1b",
+      "before": 288,
+      "after": 169
+    },
+    {
+      "index": 299,
+      "base": "o02Y",
+      "variant": "j299",
+      "name": "大迅猛龙吞噬者",
+      "field": "umvs",
+      "before": 400,
+      "after": 200
+    },
+    {
+      "index": 300,
+      "base": "o02J",
+      "variant": "j300",
+      "name": "训练过的中迅猛龙吞噬者",
+      "field": "ua1b",
+      "before": 155,
+      "after": 129
+    },
+    {
+      "index": 300,
+      "base": "o02J",
+      "variant": "j300",
+      "name": "训练过的中迅猛龙吞噬者",
+      "field": "umvs",
+      "before": 270,
+      "after": 200
+    },
+    {
+      "index": 301,
+      "base": "o02J",
+      "variant": "j301",
+      "name": "训练过的中迅猛龙吞噬者",
+      "field": "ua1b",
+      "before": 181,
+      "after": 129
+    },
+    {
+      "index": 301,
+      "base": "o02J",
+      "variant": "j301",
+      "name": "训练过的中迅猛龙吞噬者",
+      "field": "umvs",
+      "before": 330,
+      "after": 200
+    },
+    {
+      "index": 302,
+      "base": "o02J",
+      "variant": "j302",
+      "name": "训练过的中迅猛龙吞噬者",
+      "field": "ua1c",
+      "before": 0.699999988079071,
+      "after": 0.800000011920929
+    },
+    {
+      "index": 302,
+      "base": "o02J",
+      "variant": "j302",
+      "name": "训练过的中迅猛龙吞噬者",
+      "field": "ua1b",
+      "before": 220,
+      "after": 129
+    },
+    {
+      "index": 302,
+      "base": "o02J",
+      "variant": "j302",
+      "name": "训练过的中迅猛龙吞噬者",
+      "field": "umvs",
+      "before": 400,
+      "after": 200
+    },
+    {
+      "index": 303,
+      "base": "o02Z",
+      "variant": "j303",
+      "name": "训练过的大迅猛龙吞噬者",
+      "field": "ua1b",
+      "before": 239,
+      "after": 199
+    },
+    {
+      "index": 303,
+      "base": "o02Z",
+      "variant": "j303",
+      "name": "训练过的大迅猛龙吞噬者",
+      "field": "umvs",
+      "before": 270,
+      "after": 200
+    },
+    {
+      "index": 304,
+      "base": "o02Z",
+      "variant": "j304",
+      "name": "训练过的大迅猛龙吞噬者",
+      "field": "ua1b",
+      "before": 279,
+      "after": 199
+    },
+    {
+      "index": 304,
+      "base": "o02Z",
+      "variant": "j304",
+      "name": "训练过的大迅猛龙吞噬者",
+      "field": "umvs",
+      "before": 330,
+      "after": 200
+    },
+    {
+      "index": 305,
+      "base": "o02Z",
+      "variant": "j305",
+      "name": "训练过的大迅猛龙吞噬者",
+      "field": "ua1c",
+      "before": 0.699999988079071,
+      "after": 0.800000011920929
+    },
+    {
+      "index": 305,
+      "base": "o02Z",
+      "variant": "j305",
+      "name": "训练过的大迅猛龙吞噬者",
+      "field": "ua1b",
+      "before": 339,
+      "after": 199
+    },
+    {
+      "index": 305,
+      "base": "o02Z",
+      "variant": "j305",
+      "name": "训练过的大迅猛龙吞噬者",
+      "field": "umvs",
+      "before": 400,
+      "after": 200
+    },
+    {
+      "index": 486,
+      "base": "o035",
+      "variant": "j486",
+      "name": "迅猛龙愚弄者",
+      "field": "ua1b",
+      "before": 27,
+      "after": 22
+    },
+    {
+      "index": 487,
+      "base": "o035",
+      "variant": "j487",
+      "name": "迅猛龙愚弄者",
+      "field": "ua1b",
+      "before": 31,
+      "after": 22
+    },
+    {
+      "index": 488,
+      "base": "o035",
+      "variant": "j488",
+      "name": "迅猛龙愚弄者",
+      "field": "ua1b",
+      "before": 38,
+      "after": 22
+    },
+    {
+      "index": 504,
+      "base": "o01Z",
+      "variant": "j504",
+      "name": "迅猛龙吞噬者",
+      "field": "ua1b",
+      "before": 41,
+      "after": 37
+    },
+    {
+      "index": 504,
+      "base": "o01Z",
+      "variant": "j504",
+      "name": "迅猛龙吞噬者",
+      "field": "umvs",
+      "before": 270,
+      "after": 250
+    },
+    {
+      "index": 505,
+      "base": "o01Z",
+      "variant": "j505",
+      "name": "迅猛龙吞噬者",
+      "field": "ua1b",
+      "before": 45,
+      "after": 37
+    },
+    {
+      "index": 505,
+      "base": "o01Z",
+      "variant": "j505",
+      "name": "迅猛龙吞噬者",
+      "field": "umvs",
+      "before": 330,
+      "after": 250
+    },
+    {
+      "index": 506,
+      "base": "o01Z",
+      "variant": "j506",
+      "name": "迅猛龙吞噬者",
+      "field": "ua1b",
+      "before": 49,
+      "after": 37
+    },
+    {
+      "index": 506,
+      "base": "o01Z",
+      "variant": "j506",
+      "name": "迅猛龙吞噬者",
+      "field": "umvs",
+      "before": 400,
+      "after": 250
+    },
+    {
+      "index": 507,
+      "base": "o020",
+      "variant": "j507",
+      "name": "训练过的迅猛龙吞噬者",
+      "field": "ua1b",
+      "before": 91,
+      "after": 87
+    },
+    {
+      "index": 507,
+      "base": "o020",
+      "variant": "j507",
+      "name": "训练过的迅猛龙吞噬者",
+      "field": "umvs",
+      "before": 270,
+      "after": 200
+    },
+    {
+      "index": 508,
+      "base": "o020",
+      "variant": "j508",
+      "name": "训练过的迅猛龙吞噬者",
+      "field": "ua1b",
+      "before": 95,
+      "after": 87
+    },
+    {
+      "index": 508,
+      "base": "o020",
+      "variant": "j508",
+      "name": "训练过的迅猛龙吞噬者",
+      "field": "umvs",
+      "before": 330,
+      "after": 200
+    },
+    {
+      "index": 509,
+      "base": "o020",
+      "variant": "j509",
+      "name": "训练过的迅猛龙吞噬者",
+      "field": "ua1b",
+      "before": 99,
+      "after": 87
+    },
+    {
+      "index": 509,
+      "base": "o020",
+      "variant": "j509",
+      "name": "训练过的迅猛龙吞噬者",
+      "field": "umvs",
+      "before": 400,
+      "after": 200
+    },
+    {
+      "index": 510,
+      "base": "o03B",
+      "variant": "j510",
+      "name": "迅猛龙捕杀者",
+      "field": "ua1b",
+      "before": 101,
+      "after": 84
+    },
+    {
+      "index": 510,
+      "base": "o03B",
+      "variant": "j510",
+      "name": "迅猛龙捕杀者",
+      "field": "umvs",
+      "before": 270,
+      "after": 200
+    },
+    {
+      "index": 511,
+      "base": "o03B",
+      "variant": "j511",
+      "name": "迅猛龙捕杀者",
+      "field": "ua1b",
+      "before": 118,
+      "after": 84
+    },
+    {
+      "index": 511,
+      "base": "o03B",
+      "variant": "j511",
+      "name": "迅猛龙捕杀者",
+      "field": "umvs",
+      "before": 330,
+      "after": 200
+    },
+    {
+      "index": 512,
+      "base": "o03B",
+      "variant": "j512",
+      "name": "迅猛龙捕杀者",
+      "field": "ua1b",
+      "before": 144,
+      "after": 84
+    },
+    {
+      "index": 512,
+      "base": "o03B",
+      "variant": "j512",
+      "name": "迅猛龙捕杀者",
+      "field": "umvs",
+      "before": 400,
+      "after": 200
+    }
+  ],
+  "preserved": [
+    {
+      "index": 24,
+      "base": "o010",
+      "variant": "j024",
+      "name": "迅猛龙吞噬者",
+      "field": "ua1b",
+      "variantValue": 41,
+      "baseValue": 37
+    },
+    {
+      "index": 25,
+      "base": "o010",
+      "variant": "j025",
+      "name": "迅猛龙吞噬者",
+      "field": "ua1b",
+      "variantValue": 45,
+      "baseValue": 37
+    },
+    {
+      "index": 26,
+      "base": "o010",
+      "variant": "j026",
+      "name": "迅猛龙吞噬者",
+      "field": "ua1c",
+      "variantValue": 0.699999988079071,
+      "baseValue": 0.800000011920929
+    },
+    {
+      "index": 26,
+      "base": "o010",
+      "variant": "j026",
+      "name": "迅猛龙吞噬者",
+      "field": "ua1b",
+      "variantValue": 49,
+      "baseValue": 37
+    },
+    {
+      "index": 26,
+      "base": "o010",
+      "variant": "j026",
+      "name": "迅猛龙吞噬者",
+      "field": "umvs",
+      "variantValue": 400,
+      "baseValue": 360
+    }
+  ],
+  "storyDevourerUnchanged": true,
+  "backpackAbilitiesUnchanged": true,
+  "nonInventoryAbilitiesMatch": true,
+  "allOtherFieldsMatchExceptStory": true,
+  "readbackVerified": true,
+  "archiveDiff": "DIFF\t(attributes)\t8548\t8548\r\nDIFF\twar3map.w3u\t937023\t937092\r\nRESULT entries=304 content_diffs=2 added=0 removed=0\r\n",
+  "inGameTested": false
+}
