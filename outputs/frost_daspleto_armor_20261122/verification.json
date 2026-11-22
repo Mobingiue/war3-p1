@@ -1,0 +1,51 @@
+{
+  "before": "287e71a6de534041871340f9fd8d9d0a",
+  "after": "34fe8c602838731b8791243f4e26807b",
+  "installed": true,
+  "changes": [
+    {
+      "id": "oJXK",
+      "before": 16,
+      "after": 81
+    },
+    {
+      "id": "j066",
+      "before": 16,
+      "after": 81
+    },
+    {
+      "id": "j067",
+      "before": 16,
+      "after": 81
+    },
+    {
+      "id": "j068",
+      "before": 16,
+      "after": 81
+    },
+    {
+      "id": "oJY0",
+      "before": 20,
+      "after": 85
+    },
+    {
+      "id": "j111",
+      "before": 20,
+      "after": 85
+    },
+    {
+      "id": "j112",
+      "before": 20,
+      "after": 85
+    },
+    {
+      "id": "j113",
+      "before": 20,
+      "after": 85
+    }
+  ],
+  "onlyArmorChanged": true,
+  "readbackVerified": true,
+  "archiveDiff": "DIFF\t(attributes)\t8548\t8548\r\nDIFF\twar3map.w3u\t937023\t937023\r\nRESULT entries=304 content_diffs=2 added=0 removed=0\r\n",
+  "inGameTested": false
+}
