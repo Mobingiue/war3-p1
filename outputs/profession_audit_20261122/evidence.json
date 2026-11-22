@@ -1,0 +1,1120 @@
+{
+  "kind": "Static source/object audit, not an in-game test",
+  "maps": [
+    {
+      "path": "侏罗纪公园-始祖复苏.w3x",
+      "md5": "0b4221ad6358791f54f259d5baf7158b"
+    },
+    {
+      "path": "D98T6_侏罗纪公园T6/01_工作图/JPT6.w3x",
+      "md5": "0b4221ad6358791f54f259d5baf7158b"
+    }
+  ],
+  "checks": [
+    {
+      "name": "144 profession branches, 124 reachable by current random conditions",
+      "passed": true
+    },
+    {
+      "name": "Mage and moon mana abilities use AIbr, not a mana aura",
+      "passed": true
+    },
+    {
+      "name": "AIbr is a tiny lumber mill ability",
+      "passed": true
+    },
+    {
+      "name": "Tree profession grants A1E2 but armor cast handler excludes it",
+      "passed": true
+    },
+    {
+      "name": "Tree successful settlement also lacks profession armor grant",
+      "passed": true
+    },
+    {
+      "name": "Soul drainer does not receive the attack marker checked by death handler",
+      "passed": true
+    },
+    {
+      "name": "Tentacle damage uses caster summon ability as source marker",
+      "passed": true
+    },
+    {
+      "name": "Elemental level 2 set without level-count override",
+      "passed": true
+    },
+    {
+      "name": "Telekinesis inner skills retain older cooldowns and costs",
+      "passed": true
+    },
+    {
+      "name": "Bible only scans the primary survivor and its owner units",
+      "passed": true
+    },
+    {
+      "name": "Armed member grants R018 but no proxy firearm technologies",
+      "passed": true
+    },
+    {
+      "name": "First aid relies on an unsynchronized counter on pickup",
+      "passed": true
+    },
+    {
+      "name": "Gene sync omits advanced clone h01R",
+      "passed": true
+    },
+    {
+      "name": "Harvest research writes a zero-based index unlike recovery",
+      "passed": true
+    },
+    {
+      "name": "Builder health bonus is a fixed 300",
+      "passed": true
+    },
+    {
+      "name": "Builder refund lookup omits tents and ordinary power plants",
+      "passed": true
+    },
+    {
+      "name": "Zombie stacks capped at 100",
+      "passed": true
+    },
+    {
+      "name": "Advanced doctor grants gene level 2 instead of 4",
+      "passed": true
+    },
+    {
+      "name": "Lumber merchant supplies three 60-lumber bundles",
+      "passed": true
+    },
+    {
+      "name": "Bartender has neither renamed text nor cooked-meat grant",
+      "passed": true
+    },
+    {
+      "name": "Before this fix pilot had three night-vision items",
+      "passed": true
+    },
+    {
+      "name": "Before this fix nuclear expert lacked power research",
+      "passed": true
+    }
+  ],
+  "functions": [
+    {
+      "name": "JPX_SyncGeneAbilities",
+      "line": 3531,
+      "body": "function JPX_SyncGeneAbilities takes player p,integer tier returns nothing\nlocal group g=CreateGroup()\nlocal unit u\ncall GroupEnumUnitsOfPlayer(g,p,null)\nloop\nset u=FirstOfGroup(g)\nexitwhen u==null\ncall GroupRemoveUnit(g,u)\nif(JPX_TID(GetUnitTypeId(u))=='n00D')or(JPX_TID(GetUnitTypeId(u))=='n00E')or(JPX_TID(GetUnitTypeId(u))=='h00P')then\ncall UnitRemoveAbility(u,'Ahar')\ncall UnitRemoveAbility(u,'A01W')\ncall UnitRemoveAbility(u,'A01X')\ncall UnitRemoveAbility(u,'A01Y')\nif(tier>=3)then\ncall UnitAddAbility(u,'A01Y')\ncall UnitMakeAbilityPermanent(u,true,'A01Y')\nelseif(tier==2)then\ncall UnitAddAbility(u,'A01X')\ncall UnitMakeAbilityPermanent(u,true,'A01X')\nelseif(tier==1)then\ncall UnitAddAbility(u,'A01W')\ncall UnitMakeAbilityPermanent(u,true,'A01W')\nelse\ncall UnitAddAbility(u,'Ahar')\nendif\nendif\nendloop\ncall DestroyGroup(g)\nset g=null\nendfunction"
+    },
+    {
+      "name": "JPX_DOnAttack",
+      "line": 60347,
+      "body": "function JPX_DOnAttack takes nothing returns nothing\nlocal unit a=GetAttacker()\nlocal unit t=GetTriggerUnit()\nlocal integer pid\nif(a==null)or(t==null)then\nset a=null\nset t=null\nreturn\nendif\nset pid=GetPlayerId(GetOwningPlayer(a))\nif(GetUnitAbilityLevel(a,'ACtn')>0)or(GetUnitAbilityLevel(a,'ACvs')>0)or(tkz_acc_zombie[pid])then\ncall JPX_DRegisterTarget(t)\nendif\nset a=null\nset t=null\nendfunction"
+    },
+    {
+      "name": "JPX_DOnDamaged",
+      "line": 60364,
+      "body": "function JPX_DOnDamaged takes nothing returns nothing\nlocal unit t=GetTriggerUnit()\nlocal unit a=GetEventDamageSource()\nlocal integer tid\nlocal integer aid\nlocal integer pid\nlocal integer pid2\nlocal integer st\nlocal real now\nlocal real dmg\nlocal real heal\nif(t==null)or(a==null)then\nset t=null\nset a=null\nreturn\nendif\nset dmg=GetEventDamage()\nif(dmg<=0.0)then\nset t=null\nset a=null\nreturn\nendif\nset tid=GetHandleId(t)\nif LoadInteger(tkz_jpx_hash,10,tid)==1 then\nset t=null\nset a=null\nreturn\nendif\nset aid=GetHandleId(a)\nset pid=GetPlayerId(GetOwningPlayer(a))\nset now=TimerGetElapsed(krm_gametimer)\n//触手魔人：吸血10%并减速目标\nif GetUnitAbilityLevel(a,'ACtn')>0 then\nif(GetUnitState(a,UNIT_STATE_LIFE)>0.0)then\nset heal=dmg*0.1\ncall SetUnitState(a,UNIT_STATE_LIFE,RMinBJ(GetUnitState(a,UNIT_STATE_MAX_LIFE),GetUnitState(a,UNIT_STATE_LIFE)+heal))\nendif\nif(GetUnitAbilityLevel(t,'A0J3')==0)then\ncall UnitAddAbility(t,'A0J3')\nendif\ncall SaveReal(tkz_jpx_hash,30,tid,now+2.0)\nif tkz_jpx_group!=null then\ncall GroupAddUnit(tkz_jpx_group,t)\nendif\nendif\n//涂毒猎人：叠毒3层爆炸\nif GetUnitAbilityLevel(a,'ACvs')>0 then\nif(LoadReal(tkz_jpx_hash,6,tid)<now)then\ncall SaveInteger(tkz_jpx_hash,5,tid,0)\nendif\nset st=LoadInteger(tkz_jpx_hash,5,tid)+1\ncall SaveInteger(tkz_jpx_hash,5,tid,st)\ncall SaveReal(tkz_jpx_hash,6,tid,now+8.0)\nif(st>=3)then\ncall SaveInteger(tkz_jpx_hash,5,tid,0)\ncall SaveInteger(tkz_jpx_hash,10,tid,1)\ncall UnitDamageTarget(a,t,dmg*2.0,true,false,ATTACK_TYPE_NORMAL,DAMAGE_TYPE_UNKNOWN,WEAPON_TYPE_WHOKNOWS)\ncall SaveInteger(tkz_jpx_hash,10,tid,0)\ncall DestroyEffect(AddSpecialEffectTarget(\"Abilities\\\\Weapons\\\\PoisonSting\\\\PoisonStingTarget.mdl\",t,\"chest\"))\nendif\nendif\n//白昼虚弱：造成伤害-25%（回补目标）\nif GetUnitAbilityLevel(a,'A0J4')>0 then\nif(GetUnitState(t,UNIT_STATE_LIFE)>0.0)then\ncall SetUnitState(t,UNIT_STATE_LIFE,RMinBJ(GetUnitState(t,UNIT_STATE_MAX_LIFE),GetUnitState(t,UNIT_STATE_LIFE)+dmg*0.25))\nendif\nendif\n//丧尸：破甲叠加\nif(tkz_acc_zombie[pid])and(pid<7)then\nset st=LoadInteger(tkz_jpx_hash,1,tid)\nif(st<100)then\nset st=st+1\ncall SaveInteger(tkz_jpx_hash,1,tid,st)\ncall SaveReal(tkz_jpx_hash,2,tid,now+40.0)\nif(GetUnitAbilityLevel(t,'A0J2')==0)then\ncall UnitAddAbility(t,'A0J2')\nendif\ncall SetUnitAbilityLevel(t,'A0J2',st)\nif tkz_jpx_group!=null then\ncall GroupAddUnit(tkz_jpx_group,t)\nendif\nendif\ncall SaveReal(tkz_jpx_hash,31,pid,now)\nendif\n//丧尸自身受击也重置脱战计时\nset pid2=GetPlayerId(GetOwningPlayer(t))\nif(tkz_acc_zombie[pid2])and(pid2<7)then\ncall SaveReal(tkz_jpx_hash,31,pid2,now)\nendif\nset t=null\nset a=null\nendfunction"
+    },
+    {
+      "name": "JPX_DOnCast",
+      "line": 60528,
+      "body": "function JPX_DOnCast takes nothing returns nothing\nlocal integer sid=GetSpellAbilityId()\nlocal unit u=GetTriggerUnit()\nlocal unit tg=GetSpellTargetUnit()\nlocal integer lv\nif(u==null)then\nset u=null\nset tg=null\nreturn\nendif\n//饥荒吃树：护甲叠加\nif((sid=='Aeat')or(sid=='A0DK')or(sid=='A0DM')or(sid=='A0DL')or(sid=='A0DP'))then\nif(GetUnitAbilityLevel(u,'A0J1')>0)then\nset lv=GetUnitAbilityLevel(u,'A0J1')\nif(lv<100)then\ncall SetUnitAbilityLevel(u,'A0J1',lv+1)\nendif\nendif\nendif\n//吸魂：登记15秒死亡窗口\nif(sid=='A0DN')and(tg!=null)then\ncall SaveReal(tkz_jpx_hash,4,GetHandleId(tg),TimerGetElapsed(krm_gametimer)+15.0)\nendif\n//虚无修行者：放逐即秒杀（非英雄非建筑）\nif(sid=='A07E')and(tg!=null)then\nif(IsUnitEnemy(tg,GetOwningPlayer(u)))and(IsUnitType(tg,UNIT_TYPE_HERO)==false)and(IsUnitType(tg,UNIT_TYPE_STRUCTURE)==false)and(GetUnitState(tg,UNIT_STATE_LIFE)>0.0)then\ncall KillUnit(tg)\nendif\nendif\nset u=null\nset tg=null\nendfunction"
+    },
+    {
+      "name": "JPX_DOnDeath",
+      "line": 60561,
+      "body": "function JPX_DOnDeath takes nothing returns nothing\nlocal unit d=GetTriggerUnit()\nlocal unit k=GetKillingUnit()\nlocal integer id\nlocal real now\nlocal integer pid\nif(d==null)then\nset d=null\nset k=null\nreturn\nendif\nset id=GetHandleId(d)\nset now=TimerGetElapsed(krm_gametimer)\n//吸魂窗口\nif(LoadReal(tkz_jpx_hash,4,id)>now)then\nif(k!=null)and(GetUnitAbilityLevel(k,'A0J0')>0)then\nif(GetUnitAbilityLevel(k,'A0J0')<100)then\ncall SetUnitAbilityLevel(k,'A0J0',GetUnitAbilityLevel(k,'A0J0')+1)\nendif\nendif\ncall SaveReal(tkz_jpx_hash,4,id,0.0)\nendif\n//黑暗怪物夜间击杀回血5%\nif(k!=null)then\nset pid=GetPlayerId(GetOwningPlayer(k))\nif(pid<7)and(IsPlayerInForce(GetOwningPlayer(k),tkz_Nocturnal_creatures_force))then\nif(GetTimeOfDay()>=18)or(GetTimeOfDay()<6)then\ncall SetUnitState(k,UNIT_STATE_LIFE,RMinBJ(GetUnitState(k,UNIT_STATE_MAX_LIFE),GetUnitState(k,UNIT_STATE_LIFE)+GetUnitState(k,UNIT_STATE_MAX_LIFE)*0.05))\nendif\nendif\nendif\nset d=null\nset k=null\nendfunction"
+    },
+    {
+      "name": "JPX_DOnBuild",
+      "line": 60706,
+      "body": "function JPX_DOnBuild takes nothing returns nothing\nlocal unit u=GetTriggerUnit()\nlocal integer pid\nlocal integer id\nlocal real g\nlocal real w\nif(u==null)then\nreturn\nendif\nset pid=GetPlayerId(GetOwningPlayer(u))\nif(tkz_jpx_builder[pid])then\nset id=JPX_TID(GetUnitTypeId(u))\nset g=JPX_BuildGold(id)*0.1\nset w=JPX_BuildWood(id)*0.1\nif(g>=1.0)then\ncall AdjustPlayerStateBJ(R2I(g),GetOwningPlayer(u),PLAYER_STATE_RESOURCE_GOLD)\nendif\nif(w>=1.0)then\ncall AdjustPlayerStateBJ(R2I(w),GetOwningPlayer(u),PLAYER_STATE_RESOURCE_LUMBER)\nendif\ncall UnitAddAbility(u,'A0JG')\ncall UnitMakeAbilityPermanent(u,true,'A0JG')\nendif\nset u=null\nendfunction"
+    },
+    {
+      "name": "JPX_DMoon",
+      "line": 60978,
+      "body": "function JPX_DMoon takes integer pid returns nothing\nlocal unit u\nlocal boolean night\nlocal integer st\nset u=tkz_000[pid]\nif(u==null)then\nreturn\nendif\nif(GetUnitState(u,UNIT_STATE_LIFE)<=0.0)then\nset u=null\nreturn\nendif\nif(GetTimeOfDay()>=18)or(GetTimeOfDay()<6)then\nset night=true\nelse\nset night=false\nendif\nset st=LoadInteger(tkz_jpx_hash,20,pid)\nif night then\nif(st!=1)then\ncall SaveInteger(tkz_jpx_hash,20,pid,1)\ncall UnitAddAbility(u,'A0J9')\ncall UnitAddAbility(u,'A0JA')\ncall UnitAddAbility(u,'A0JB')\nendif\nelse\nif(st!=0)then\ncall SaveInteger(tkz_jpx_hash,20,pid,0)\ncall UnitRemoveAbility(u,'A0J9')\ncall UnitRemoveAbility(u,'A0JA')\ncall UnitRemoveAbility(u,'A0JB')\nendif\nendif\nset u=null\nendfunction"
+    },
+    {
+      "name": "JPX_DBible",
+      "line": 61014,
+      "body": "function JPX_DBible takes integer pid returns nothing\nlocal unit u\nlocal integer i\nlocal boolean hb\nlocal group g\nlocal unit t\nlocal real dx\nlocal real dy\nlocal real mx\nset u=tkz_000[pid]\nif(u==null)then\nreturn\nendif\nset i=0\nset hb=false\nloop\nexitwhen(i>5)\nif(GetItemTypeId(UnitItemInSlot(u,i))=='I03C')then\nset hb=true\nendif\nset i=i+1\nendloop\nif(hb==false)then\nset u=null\nreturn\nendif\nset g=CreateGroup()\ncall GroupEnumUnitsOfPlayer(g,Player(pid),null)\nloop\nset t=FirstOfGroup(g)\nexitwhen(t==null)\ncall GroupRemoveUnit(g,t)\nif(GetUnitState(t,UNIT_STATE_LIFE)>0.0)then\nset dx=GetUnitX(t)-GetUnitX(u)\nset dy=GetUnitY(t)-GetUnitY(u)\nif(dx*dx+dy*dy<=1440000.0)then\nset mx=GetUnitState(t,UNIT_STATE_MAX_LIFE)\ncall SetUnitState(t,UNIT_STATE_LIFE,RMinBJ(mx,GetUnitState(t,UNIT_STATE_LIFE)+mx*0.01))\nendif\nendif\nset t=null\nendloop\ncall DestroyGroup(g)\nset g=null\nset u=null\nendfunction"
+    },
+    {
+      "name": "JPX_DRepair",
+      "line": 61084,
+      "body": "function JPX_DRepair takes integer pid returns nothing\nlocal group g\nlocal unit t\nlocal integer n\nset g=CreateGroup()\nset n=0\ncall GroupEnumUnitsOfPlayer(g,Player(pid),null)\nloop\nset t=FirstOfGroup(g)\nexitwhen(t==null)\ncall GroupRemoveUnit(g,t)\nif((GetUnitCurrentOrder(t)==852665)or(GetUnitCurrentOrder(t)==852025)or(GetUnitCurrentOrder(t)==852666)or(GetUnitCurrentOrder(t)==852667))then\nset n=n+1\nendif\nset t=null\nendloop\ncall DestroyGroup(g)\nset g=null\nif(n>5)then\nset n=5\nendif\nif(n>0)then\ncall AdjustPlayerStateBJ(n*3,Player(pid),PLAYER_STATE_RESOURCE_GOLD)\ncall AdjustPlayerStateBJ(n*3,Player(pid),PLAYER_STATE_RESOURCE_LUMBER)\nendif\nendfunction"
+    },
+    {
+      "name": "Trig_SurvivorGeneResearch_Actions",
+      "line": 54018,
+      "body": "function Trig_SurvivorGeneResearch_Actions takes nothing returns nothing\nlocal integer tkz_z15=GetPlayerId(GetTriggerPlayer())\nlocal integer tkz_Z75=GetPlayerTechCountSimple('R00T',GetTriggerPlayer())\nif(tkz_Z75==2)then\nset udg_HarvestAmount[tkz_z15]=1\ncall UnitRemoveAbilityBJ('Ahar',tkz_000[tkz_z15])\ncall UnitAddAbilityBJ('A01W',tkz_000[tkz_z15])\ncall UnitMakeAbilityPermanent(tkz_000[tkz_z15],true,'A01W')\nendif\nif(tkz_Z75==3)then\nset udg_HarvestAmount[tkz_z15]=2\ncall UnitRemoveAbilityBJ('A01W',tkz_000[tkz_z15])\ncall UnitAddAbilityBJ('A01X',tkz_000[tkz_z15])\ncall UnitMakeAbilityPermanent(tkz_000[tkz_z15],true,'A01X')\nendif\nif(tkz_Z75==4)then\nset udg_HarvestAmount[tkz_z15]=3\ncall UnitRemoveAbilityBJ('A01X',tkz_000[tkz_z15])\ncall UnitAddAbilityBJ('A01Y',tkz_000[tkz_z15])\ncall UnitMakeAbilityPermanent(tkz_000[tkz_z15],true,'A01Y')\nendif\ncall JPX_SyncGeneAbilities(GetTriggerPlayer(),tkz_Z75-1)\nendfunction"
+    },
+    {
+      "name": "tkz_forage_tree_settle_ex",
+      "line": 18351,
+      "body": "function tkz_forage_tree_settle_ex takes unit tkz_u returns nothing\nlocal integer tkz_z15=JPX_TID(GetUnitTypeId(tkz_u))\nif tkz_video_is(tkz_u) then\nreturn\nendif\nif(GetPlayerId(GetOwningPlayer(tkz_u))<0)or(GetPlayerId(GetOwningPlayer(tkz_u))>6)then\nreturn\nendif\nif(UnitItemInSlotBJ(tkz_u,1)!=null)then\ncall UnitRemoveItemFromSlotSwapped(1,tkz_u)\nendif\ncall CreateTextTagUnitBJ(\"Yummy!\",tkz_u,0,10,100,100,100,0)\ncall SetTextTagPermanentBJ(GetLastCreatedTextTag(),false)\ncall SetTextTagLifespanBJ(GetLastCreatedTextTag(),4.00)\nif(GetUnitState(tkz_u,UNIT_STATE_LIFE)<GetUnitState(tkz_u,UNIT_STATE_MAX_LIFE))then\nif(tkz_z15=='h000')then\ncall UnitAddItemByIdSwapped('I06D',tkz_u)\ncall UnitUseItem(tkz_u,GetItemOfTypeFromUnitBJ(tkz_u,'I06D'))\nelse\ncall UnitAddItemByIdSwapped('I02J',tkz_u)\ncall UnitUseItem(tkz_u,GetItemOfTypeFromUnitBJ(tkz_u,'I02J'))\nendif\nendif\ncall TriggerSleepAction(0.00)\ncall IssueTargetItemOrder(tkz_u,\"smart\",GetLastRemovedItem())\nset tkz_grow_last=null\ncall tkz_mlife_add(tkz_u,25)\ncall tkz_EatTreeGrow(tkz_u)\nendfunction"
+    }
+  ],
+  "objects": {
+    "w3a": {
+      "A0J5": {
+        "base": "AIbr",
+        "mods": [
+          {
+            "field": "alev",
+            "level": 0,
+            "value": 3
+          },
+          {
+            "field": "areq",
+            "level": 0,
+            "value": ""
+          },
+          {
+            "field": "anam",
+            "level": 0,
+            "value": "回蓝光环"
+          }
+        ]
+      },
+      "A0JA": {
+        "base": "AIbr",
+        "mods": [
+          {
+            "field": "alev",
+            "level": 0,
+            "value": 1
+          },
+          {
+            "field": "areq",
+            "level": 0,
+            "value": ""
+          },
+          {
+            "field": "anam",
+            "level": 0,
+            "value": "月光祝福(回蓝)"
+          }
+        ]
+      },
+      "A0JB": {
+        "base": "AIsi",
+        "mods": [
+          {
+            "field": "alev",
+            "level": 0,
+            "value": 1
+          },
+          {
+            "field": "Isib",
+            "level": 1,
+            "value": 68
+          },
+          {
+            "field": "areq",
+            "level": 0,
+            "value": ""
+          },
+          {
+            "field": "aart",
+            "level": 0,
+            "value": ""
+          },
+          {
+            "field": "anam",
+            "level": 0,
+            "value": "月光祝福(视野)"
+          }
+        ]
+      },
+      "ACwe": {
+        "base": "ACwe",
+        "mods": [
+          {
+            "field": "amcs",
+            "level": 1,
+            "value": 45
+          },
+          {
+            "field": "ahky",
+            "level": 0,
+            "value": "W"
+          },
+          {
+            "field": "anam",
+            "level": 0,
+            "value": "sea召唤海元素"
+          },
+          {
+            "field": "arac",
+            "level": 0,
+            "value": ""
+          },
+          {
+            "field": "atp1",
+            "level": 1,
+            "value": "召唤海元素"
+          },
+          {
+            "field": "aub1",
+            "level": 1,
+            "value": "召唤威力强大的海元素，最多可存在65秒。|n|n|c0040E0D0冷却时间: 30秒"
+          }
+        ]
+      },
+      "ACtn": {
+        "base": "ACtn",
+        "mods": [
+          {
+            "field": "amcs",
+            "level": 1,
+            "value": 11
+          },
+          {
+            "field": "anam",
+            "level": 0,
+            "value": "T生长触手"
+          },
+          {
+            "field": "arac",
+            "level": 0,
+            "value": ""
+          },
+          {
+            "field": "aran",
+            "level": 1,
+            "value": 99999
+          },
+          {
+            "field": "atp1",
+            "level": 1,
+            "value": "生长触手(|cffffcc00T|r)"
+          },
+          {
+            "field": "aub1",
+            "level": 1,
+            "value": "触手魔人的天性能力，释放出一堆强大的触手。|n|n|c0040E0D0冷却时间: 1秒"
+          }
+        ]
+      },
+      "A05M": {
+        "base": "Aspb",
+        "mods": [
+          {
+            "field": "aart",
+            "level": 0,
+            "value": "ReplaceableTextures\\CommandButtons\\BTNSleep.blp"
+          },
+          {
+            "field": "spb1",
+            "level": 1,
+            "value": "A05L,S00I"
+          },
+          {
+            "field": "spb3",
+            "level": 1,
+            "value": 2
+          },
+          {
+            "field": "spb4",
+            "level": 1,
+            "value": 2
+          },
+          {
+            "field": "aite",
+            "level": 0,
+            "value": 0
+          },
+          {
+            "field": "anam",
+            "level": 0,
+            "value": "Magic念力"
+          },
+          {
+            "field": "arac",
+            "level": 0,
+            "value": ""
+          },
+          {
+            "field": "atp1",
+            "level": 1,
+            "value": "使用念力"
+          },
+          {
+            "field": "acdn",
+            "level": 1,
+            "value": 15
+          },
+          {
+            "field": "amcs",
+            "level": 1,
+            "value": 10
+          }
+        ]
+      },
+      "A05L": {
+        "base": "Awrg",
+        "mods": [
+          {
+            "field": "aare",
+            "level": 1,
+            "value": 850
+          },
+          {
+            "field": "aart",
+            "level": 0,
+            "value": "ReplaceableTextures\\CommandButtons\\BTNCryptFiendBurrow.blp"
+          },
+          {
+            "field": "acdn",
+            "level": 1,
+            "value": 21
+          },
+          {
+            "field": "amcs",
+            "level": 1,
+            "value": 40
+          },
+          {
+            "field": "Wrs2",
+            "level": 1,
+            "value": -99
+          },
+          {
+            "field": "Wrs3",
+            "level": 1,
+            "value": 1800
+          },
+          {
+            "field": "adur",
+            "level": 1,
+            "value": 7
+          },
+          {
+            "field": "ansf",
+            "level": 0,
+            "value": "（中立敌对）"
+          },
+          {
+            "field": "ahdu",
+            "level": 1,
+            "value": 3.5
+          },
+          {
+            "field": "anam",
+            "level": 0,
+            "value": "念力．动地"
+          },
+          {
+            "field": "arac",
+            "level": 0,
+            "value": ""
+          },
+          {
+            "field": "atp1",
+            "level": 1,
+            "value": "念力．动地"
+          },
+          {
+            "field": "aub1",
+            "level": 1,
+            "value": "用念力重击地面，使附近的地面目标昏迷7秒。|n|n|c0040E0D0冷却时间: 21秒"
+          }
+        ]
+      },
+      "S00I": {
+        "base": "SCc1",
+        "mods": [
+          {
+            "field": "aart",
+            "level": 0,
+            "value": "ReplaceableTextures\\CommandButtons\\BTNDizzy.blp"
+          },
+          {
+            "field": "abuf",
+            "level": 1,
+            "value": "B004,B005"
+          },
+          {
+            "field": "acdn",
+            "level": 1,
+            "value": 25
+          },
+          {
+            "field": "amcs",
+            "level": 1,
+            "value": 25
+          },
+          {
+            "field": "ansf",
+            "level": 0,
+            "value": "(善那瑞亚斯)"
+          },
+          {
+            "field": "anam",
+            "level": 0,
+            "value": "念力．虚无"
+          },
+          {
+            "field": "arac",
+            "level": 0,
+            "value": ""
+          },
+          {
+            "field": "atp1",
+            "level": 1,
+            "value": "念力．虚无"
+          },
+          {
+            "field": "aub1",
+            "level": 1,
+            "value": "用念力把指定的目标锁进虚无之中，可持续30秒。|n|n|c0040E0D0冷却时间: 25秒"
+          }
+        ]
+      },
+      "A0JG": {
+        "base": "AIl1",
+        "mods": [
+          {
+            "field": "alev",
+            "level": 0,
+            "value": 1
+          },
+          {
+            "field": "Ilif",
+            "level": 1,
+            "value": 300
+          },
+          {
+            "field": "areq",
+            "level": 0,
+            "value": ""
+          },
+          {
+            "field": "aart",
+            "level": 0,
+            "value": ""
+          },
+          {
+            "field": "anam",
+            "level": 0,
+            "value": "建筑强化生命"
+          }
+        ]
+      },
+      "A0DN": {
+        "base": "ACdr",
+        "mods": [
+          {
+            "field": "aani",
+            "level": 0,
+            "value": "spell,channel"
+          },
+          {
+            "field": "aare",
+            "level": 1,
+            "value": 800
+          },
+          {
+            "field": "acdn",
+            "level": 1,
+            "value": 15
+          },
+          {
+            "field": "amcs",
+            "level": 1,
+            "value": 20
+          },
+          {
+            "field": "Ndr1",
+            "level": 1,
+            "value": 100
+          },
+          {
+            "field": "Ndr3",
+            "level": 1,
+            "value": 0.5
+          },
+          {
+            "field": "adur",
+            "level": 1,
+            "value": 15
+          },
+          {
+            "field": "ansf",
+            "level": 0,
+            "value": ""
+          },
+          {
+            "field": "ahdu",
+            "level": 1,
+            "value": 15
+          },
+          {
+            "field": "ahky",
+            "level": 0,
+            "value": "D"
+          },
+          {
+            "field": "anam",
+            "level": 0,
+            "value": "A汲取灵魂"
+          },
+          {
+            "field": "arac",
+            "level": 0,
+            "value": ""
+          },
+          {
+            "field": "arlv",
+            "level": 0,
+            "value": 1
+          },
+          {
+            "field": "arar",
+            "level": 0,
+            "value": "ReplaceableTextures\\CommandButtons\\BTNLifeDrain.blp"
+          },
+          {
+            "field": "arpx",
+            "level": 0,
+            "value": 2
+          },
+          {
+            "field": "arhk",
+            "level": 0,
+            "value": "D"
+          },
+          {
+            "field": "aret",
+            "level": 0,
+            "value": "学习汲取生命(|CFFffcc00D|R)－[|CFFffcc00等级%d|R]"
+          },
+          {
+            "field": "arut",
+            "level": 0,
+            "value": "可以吸收指定目标的生命本质，每秒夺取对方的生命点数并转稼到闇黑游骑兵身上。|n持续<ANdr,Dur1>秒。|n|n(|cffffcc00第1级|r)－每秒吸取<ANdr,DataA1>点生命点数。|n(|cffffcc00第2级|r)－每秒吸取<ANdr,DataA2>点生命点数。|n(|cffffcc00第3级|r)－每秒吸取<ANdr,DataA3>点生命点数。"
+          },
+          {
+            "field": "atp1",
+            "level": 1,
+            "value": "汲取灵魂(|CFFffcc00D|R)"
+          },
+          {
+            "field": "aub1",
+            "level": 1,
+            "value": "可以吸收指定目标的生命本质，每秒夺取对方25点生命并转到幸存者身上。最多可维持15秒。|n|n|c0040E0D0冷却时间: 15秒"
+          }
+        ]
+      },
+      "A0AH": {
+        "base": "Abtl",
+        "mods": [
+          {
+            "field": "aare",
+            "level": 1,
+            "value": 500
+          },
+          {
+            "field": "aart",
+            "level": 0,
+            "value": "ReplaceableTextures\\CommandButtons\\BTNHire.blp"
+          },
+          {
+            "field": "anam",
+            "level": 0,
+            "value": "b战斗位置"
+          },
+          {
+            "field": "arac",
+            "level": 0,
+            "value": ""
+          },
+          {
+            "field": "atar",
+            "level": 1,
+            "value": "friend,ground,vulnerable,invulnerable,player"
+          },
+          {
+            "field": "aub1",
+            "level": 1,
+            "value": "让附近的幸存者进入避难所来进行攻击。"
+          },
+          {
+            "field": "Btl1",
+            "level": 1,
+            "value": "h000"
+          }
+        ]
+      }
+    },
+    "w3q": {
+      "R00N": {
+        "base": "Roch",
+        "mods": [
+          {
+            "field": "gar1",
+            "level": 1,
+            "value": "ReplaceableTextures\\CommandButtons\\BTNStasisTrap.blp"
+          },
+          {
+            "field": "gbpx",
+            "level": 0,
+            "value": 2
+          },
+          {
+            "field": "glob",
+            "level": 0,
+            "value": 0
+          },
+          {
+            "field": "gglb",
+            "level": 0,
+            "value": 30
+          },
+          {
+            "field": "ghk1",
+            "level": 1,
+            "value": "G"
+          },
+          {
+            "field": "glmb",
+            "level": 0,
+            "value": 30
+          },
+          {
+            "field": "gnam",
+            "level": 1,
+            "value": "物理研究: 强力发电"
+          },
+          {
+            "field": "grac",
+            "level": 0,
+            "value": "human"
+          },
+          {
+            "field": "greq",
+            "level": 1,
+            "value": "R00Y"
+          },
+          {
+            "field": "gtib",
+            "level": 0,
+            "value": 45
+          },
+          {
+            "field": "gtp1",
+            "level": 1,
+            "value": "物理研究: 强力发电"
+          },
+          {
+            "field": "gub1",
+            "level": 1,
+            "value": "允许你升级 热电流发电厂丶电磁共振塔"
+          }
+        ]
+      }
+    },
+    "w3t": {
+      "I008": {
+        "base": "tels",
+        "mods": [
+          {
+            "field": "ides",
+            "level": 0,
+            "value": "使晚上的视野增加 700"
+          },
+          {
+            "field": "idrp",
+            "level": 0,
+            "value": 1
+          },
+          {
+            "field": "igol",
+            "level": 0,
+            "value": 15
+          },
+          {
+            "field": "uhot",
+            "level": 0,
+            "value": ""
+          },
+          {
+            "field": "ilum",
+            "level": 0,
+            "value": 15
+          },
+          {
+            "field": "unam",
+            "level": 0,
+            "value": "夜视镜"
+          },
+          {
+            "field": "ipaw",
+            "level": 0,
+            "value": 0
+          },
+          {
+            "field": "isto",
+            "level": 0,
+            "value": 1
+          },
+          {
+            "field": "istr",
+            "level": 0,
+            "value": 1
+          },
+          {
+            "field": "utip",
+            "level": 0,
+            "value": "购买 夜视镜"
+          },
+          {
+            "field": "utub",
+            "level": 0,
+            "value": "使晚上的视野增加 700"
+          }
+        ]
+      },
+      "I03P": {
+        "base": "pgma",
+        "mods": [
+          {
+            "field": "iabi",
+            "level": 0,
+            "value": ""
+          },
+          {
+            "field": "iico",
+            "level": 0,
+            "value": "ReplaceableTextures\\CommandButtons\\BTNPotionOfRestoration.blp"
+          },
+          {
+            "field": "ubpy",
+            "level": 0,
+            "value": 1
+          },
+          {
+            "field": "icla",
+            "level": 0,
+            "value": "Miscellaneous"
+          },
+          {
+            "field": "iclb",
+            "level": 0,
+            "value": 50
+          },
+          {
+            "field": "icid",
+            "level": 0,
+            "value": "A00B"
+          },
+          {
+            "field": "ides",
+            "level": 0,
+            "value": "航空燃料"
+          },
+          {
+            "field": "idrp",
+            "level": 0,
+            "value": 1
+          },
+          {
+            "field": "igol",
+            "level": 0,
+            "value": 15
+          },
+          {
+            "field": "uhot",
+            "level": 0,
+            "value": "G"
+          },
+          {
+            "field": "iicd",
+            "level": 0,
+            "value": 1
+          },
+          {
+            "field": "ilum",
+            "level": 0,
+            "value": 15
+          },
+          {
+            "field": "unam",
+            "level": 0,
+            "value": "航空燃料"
+          },
+          {
+            "field": "ipaw",
+            "level": 0,
+            "value": 0
+          },
+          {
+            "field": "isca",
+            "level": 0,
+            "value": 1.100000023841858
+          },
+          {
+            "field": "istr",
+            "level": 0,
+            "value": 0
+          },
+          {
+            "field": "utip",
+            "level": 0,
+            "value": ""
+          },
+          {
+            "field": "utub",
+            "level": 0,
+            "value": "一桶航空燃料，平均一部直升机需要数桶航空燃料即可飞行一段长时间。"
+          },
+          {
+            "field": "iusa",
+            "level": 0,
+            "value": 0
+          }
+        ]
+      }
+    },
+    "w3u": {
+      "nfgt": {
+        "base": "nfgt",
+        "mods": [
+          {
+            "field": "unam",
+            "level": 0,
+            "value": "触手"
+          },
+          {
+            "field": "usin",
+            "level": 0,
+            "value": 100
+          },
+          {
+            "field": "usid",
+            "level": 0,
+            "value": 100
+          },
+          {
+            "field": "utyp",
+            "level": 0,
+            "value": ""
+          },
+          {
+            "field": "utub",
+            "level": 0,
+            "value": "从地底冒出的多节触手。|n|n（|cffffcc00攻击地面部队。|r）"
+          }
+        ]
+      },
+      "h01R": {
+        "base": "hpea",
+        "mods": [
+          {
+            "field": "uabi",
+            "level": 0,
+            "value": "Addf,Afws,Aspi,Ahar,Ahrp,A00M"
+          },
+          {
+            "field": "ua1t",
+            "level": 0,
+            "value": "pierce"
+          },
+          {
+            "field": "ubdi",
+            "level": 0,
+            "value": 0
+          },
+          {
+            "field": "ubsi",
+            "level": 0,
+            "value": 0
+          },
+          {
+            "field": "ubui",
+            "level": 0,
+            "value": "h002,h001,n000,h004,h04G,h01V,h00N,h01H,h00D,h04B,h00Y"
+          },
+          {
+            "field": "ucol",
+            "level": 0,
+            "value": 20
+          },
+          {
+            "field": "ua1c",
+            "level": 0,
+            "value": 3.4000000953674316
+          },
+          {
+            "field": "ua2c",
+            "level": 0,
+            "value": 1.899999976158142
+          },
+          {
+            "field": "udef",
+            "level": 0,
+            "value": 2
+          },
+          {
+            "field": "udty",
+            "level": 0,
+            "value": "small"
+          },
+          {
+            "field": "udup",
+            "level": 0,
+            "value": 5
+          },
+          {
+            "field": "ua1b",
+            "level": 0,
+            "value": 0
+          },
+          {
+            "field": "ua2b",
+            "level": 0,
+            "value": 20
+          },
+          {
+            "field": "ufoo",
+            "level": 0,
+            "value": 0
+          },
+          {
+            "field": "ugol",
+            "level": 0,
+            "value": 125
+          },
+          {
+            "field": "uhpm",
+            "level": 0,
+            "value": 200
+          },
+          {
+            "field": "ulum",
+            "level": 0,
+            "value": 125
+          },
+          {
+            "field": "umpi",
+            "level": 0,
+            "value": 100
+          },
+          {
+            "field": "umpm",
+            "level": 0,
+            "value": 100
+          },
+          {
+            "field": "ua1m",
+            "level": 0,
+            "value": "Abilities\\Spells\\Orc\\LightningShield\\LightningShieldBuff.mdl"
+          },
+          {
+            "field": "usca",
+            "level": 0,
+            "value": 0.800000011920929
+          },
+          {
+            "field": "unam",
+            "level": 0,
+            "value": "幸存者的进阶复制人"
+          },
+          {
+            "field": "usin",
+            "level": 0,
+            "value": 200
+          },
+          {
+            "field": "uhpr",
+            "level": 0,
+            "value": 0.10000000149011612
+          },
+          {
+            "field": "umpr",
+            "level": 0,
+            "value": 0.30000001192092896
+          },
+          {
+            "field": "ureq",
+            "level": 0,
+            "value": "R00H"
+          },
+          {
+            "field": "urun",
+            "level": 0,
+            "value": 200
+          },
+          {
+            "field": "ussc",
+            "level": 0,
+            "value": 0.800000011920929
+          },
+          {
+            "field": "ua1s",
+            "level": 0,
+            "value": 1
+          },
+          {
+            "field": "usid",
+            "level": 0,
+            "value": 700
+          },
+          {
+            "field": "umvs",
+            "level": 0,
+            "value": 205
+          },
+          {
+            "field": "ua1g",
+            "level": 0,
+            "value": "ground,structure,ward,item,debris"
+          },
+          {
+            "field": "utar",
+            "level": 0,
+            "value": "ground,organic"
+          },
+          {
+            "field": "utip",
+            "level": 0,
+            "value": "生产 幸存者的进阶复制人 (|cffffcc00P|r)"
+          },
+          {
+            "field": "utyp",
+            "level": 0,
+            "value": ""
+          },
+          {
+            "field": "utub",
+            "level": 0,
+            "value": "你幸存者的复制人，可以采集资源及建筑，拥有战斗能力(必须你幸存者本人已从武馆中学习)，但是不能用他赢得游戏|n|cffffcc00攻击树木。|r"
+          },
+          {
+            "field": "upgr",
+            "level": 0,
+            "value": "R01Y,R01X,R01W,Rhar,R01D,R01E,R01F,R01G,R01H,R01C,R00T,R01L,R01K,R01M,Reuv,R01U,R02N,R1LF"
+          },
+          {
+            "field": "uwal",
+            "level": 0,
+            "value": 200
+          },
+          {
+            "field": "uupt",
+            "level": 0,
+            "value": "Rhlh,Rguv,R01D,R01C,R02N,R01L,R01U"
+          }
+        ]
+      }
+    }
+  },
+  "baseAbilities": {
+    "AIbr": "[AIbr]\r\n_code=\"AIbl\"\r\n_id=\"AIbr\"\r\n_max_level=1\r\n_type=\"ability\"\r\narea={0.0,0.0,0.0,0.0}\r\nart=\"ReplaceableTextures\\\\CommandButtons\\\\BTNHumanLumberMill.blp\"\r\nbuffid={\"\",\"\",\"\",\"\"}\r\nbuttonpos_1=0\r\nbuttonpos_2=0\r\ncast={0.0,0.0,0.0,0.0}\r\ncasterattachcount=0\r\ncheckdep=0\r\ncool={0.0,0.0,0.0,0.0}\r\ncost={0,0,0,0}\r\ndur={10.0,0.0,0.0,0.0}\r\nefctid={\"\",\"\",\"\",\"\"}\r\nhero=0\r\nherodur={0.0,0.0,0.0,0.0}\r\nitem=1\r\nlevels=1\r\nlevelskip=0\r\nmissilearc=0.0\r\nmissilehoming=0\r\nmissilespeed=0\r\nname=\"建造微型伐木场\"\r\npriority=0\r\nrace=\"other\"\r\nreqlevel=0\r\nresearchbuttonpos_1=0\r\nresearchbuttonpos_2=0\r\nrng={100.0,0.0,0.0,0.0}\r\ntargetattachcount=0\r\ntargs={\"\",\"\",\"\",\"\"}\r\ntip={}\r\nubertip={}\r\nunbuttonpos_1=0\r\nunbuttonpos_2=0\r\nunitid={\"hlum,hlum,hlum,hlum\",\"\",\"\",\"\"}\r\nuntip={}\r\nunubertip={}\r\n\r\n",
+    "ACwe": "[ACwe]\r\n_code=\"AHwe\"\r\n_id=\"ACwe\"\r\n_max_level=1\r\n_type=\"ability\"\r\narea={200.0,0.0,0.0,0.0}\r\nart=\"ReplaceableTextures\\\\CommandButtons\\\\BTNSeaElemental.blp\"\r\nbuffid={\"BHwe\",\"\",\"\",\"\"}\r\nbuttonpos_1=1\r\nbuttonpos_2=2\r\ncast={0.0,0.0,0.0,0.0}\r\ncasterattachcount=0\r\ncheckdep=1\r\ncool={30.0,0.0,0.0,0.0}\r\ncost={125,0,0,0}\r\ndataa={1,0,0,0}\r\ndur={65.0,0.0,0.0,0.0}\r\nefctid={\"\",\"\",\"\",\"\"}\r\nhero=0\r\nherodur={65.0,0.0,0.0,0.0}\r\nhotkey=\"E\"\r\nitem=0\r\nlevels=1\r\nlevelskip=0\r\nmissilearc=0.0\r\nmissilehoming=0\r\nmissilespeed=0\r\nname=\"召唤海元素\"\r\norder=\"waterelemental\"\r\npriority=0\r\nrace=\"creeps\"\r\nreqlevel=0\r\nresearchart=\"ReplaceableTextures\\\\CommandButtons\\\\BTNSeaElemental.blp\"\r\nresearchbuttonpos_1=1\r\nresearchbuttonpos_2=0\r\nrng={0.0,0.0,0.0,0.0}\r\ntargetattachcount=0\r\ntargs={\"\",\"\",\"\",\"\"}\r\ntip={\"召唤海元素(|cffffcc00E|r)\"}\r\nubertip={\"召唤一个强大的有<nsel,realHP>点生命值的海元素，具有<nsel,mindmg1> - <nsel,maxdmg1>的伤害值。|n持续<ACwe,Dur1>秒。\"}\r\nunbuttonpos_1=0\r\nunbuttonpos_2=0\r\nunitid={\"nsel\",\"\",\"\",\"\"}\r\nuntip={}\r\nunubertip={}\r\n\r\n",
+    "ACtn": "[ACtn]\r\n_code=\"AOwd\"\r\n_id=\"ACtn\"\r\n_max_level=1\r\n_type=\"ability\"\r\narea={0.0,0.0,0.0,0.0}\r\nart=\"ReplaceableTextures\\\\CommandButtons\\\\BTNTentacle.blp\"\r\nbuffid={\"BOwd\",\"\",\"\",\"\"}\r\nbuttonpos_1=0\r\nbuttonpos_2=2\r\ncast={0.0,0.0,0.0,0.0}\r\ncasterattachcount=0\r\ncheckdep=1\r\ncool={1.0,0.0,0.0,0.0}\r\ncost={5,0,0,0}\r\ndataa={1,0,0,0}\r\ndur={180.0,0.0,0.0,0.0}\r\nefctid={\"\",\"\",\"\",\"\"}\r\nhero=0\r\nherodur={180.0,0.0,0.0,0.0}\r\nhotkey=\"T\"\r\nitem=0\r\nlevels=1\r\nlevelskip=0\r\nmissilearc=0.0\r\nmissilehoming=0\r\nmissilespeed=0\r\nname=\"产卵触角\"\r\norder=\"Serpentward\"\r\npriority=0\r\nrace=\"creeps\"\r\nreqlevel=0\r\nresearchbuttonpos_1=0\r\nresearchbuttonpos_2=0\r\nrng={900.0,0.0,0.0,0.0}\r\ntargetattachcount=0\r\ntargs={\"\",\"\",\"\",\"\"}\r\ntip={\"产卵触角(|cffffcc00T|r)\"}\r\nubertip={\"在敌人头上召唤出一巨大的触角。\"}\r\nunbuttonpos_1=0\r\nunbuttonpos_2=0\r\nunitid={\"nfgt\",\"\",\"\",\"\"}\r\nuntip={}\r\nunubertip={}\r\n\r\n"
+  }
+}
