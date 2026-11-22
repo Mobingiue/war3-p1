@@ -1,0 +1,500 @@
+{
+  "before": "9b0d1f6e5ea6502fd8dc354e959ced7c",
+  "after": "ccc4ffcdc931e428aaaa908c1ad57456",
+  "installed": true,
+  "checkedUnitObjects": 1282,
+  "changedUnits": 25,
+  "changes": [
+    {
+      "id": "oJX1",
+      "name": "远古超级狂暴霸王雷克斯暴龙",
+      "field": "ubba",
+      "before": 1600,
+      "after": 1000
+    },
+    {
+      "id": "o8C5",
+      "name": "远古沧龙",
+      "field": "ubba",
+      "before": 1600,
+      "after": 1000
+    },
+    {
+      "id": "o8B2",
+      "name": "远古暴虐龙",
+      "field": "ubba",
+      "before": 10000,
+      "after": 1000
+    },
+    {
+      "id": "o8B1",
+      "name": "暴虐龙",
+      "field": "ubba",
+      "before": 10000,
+      "after": 1000
+    },
+    {
+      "id": "o02T",
+      "name": "三角龙坚守者",
+      "field": "ubba",
+      "before": 1500,
+      "after": 1000
+    },
+    {
+      "id": "o02S",
+      "name": "狂暴迅猛龙愚弄者",
+      "field": "ubba",
+      "before": 1400,
+      "after": 1000
+    },
+    {
+      "id": "o02R",
+      "name": "超级狂暴霸王雷克斯暴龙",
+      "field": "ubba",
+      "before": 1600,
+      "after": 1000
+    },
+    {
+      "id": "o025",
+      "name": "超级霸王雷克斯暴龙",
+      "field": "ubba",
+      "before": 1200,
+      "after": 1000
+    },
+    {
+      "id": "n00V",
+      "name": "核心母体",
+      "field": "ubdi",
+      "before": null,
+      "after": 0
+    },
+    {
+      "id": "j251",
+      "name": "超级狂暴霸王雷克斯暴龙",
+      "field": "ubba",
+      "before": 1600,
+      "after": 1000
+    },
+    {
+      "id": "j250",
+      "name": "超级狂暴霸王雷克斯暴龙",
+      "field": "ubba",
+      "before": 1600,
+      "after": 1000
+    },
+    {
+      "id": "j249",
+      "name": "超级狂暴霸王雷克斯暴龙",
+      "field": "ubba",
+      "before": 1600,
+      "after": 1000
+    },
+    {
+      "id": "j032",
+      "name": "远古超级狂暴霸王雷克斯暴龙",
+      "field": "ubba",
+      "before": 1600,
+      "after": 1000
+    },
+    {
+      "id": "j031",
+      "name": "远古超级狂暴霸王雷克斯暴龙",
+      "field": "ubba",
+      "before": 1600,
+      "after": 1000
+    },
+    {
+      "id": "j030",
+      "name": "远古超级狂暴霸王雷克斯暴龙",
+      "field": "ubba",
+      "before": 1600,
+      "after": 1000
+    },
+    {
+      "id": "j014",
+      "name": "狂暴迅猛龙愚弄者",
+      "field": "ubba",
+      "before": 1400,
+      "after": 1000
+    },
+    {
+      "id": "j013",
+      "name": "狂暴迅猛龙愚弄者",
+      "field": "ubba",
+      "before": 1400,
+      "after": 1000
+    },
+    {
+      "id": "j012",
+      "name": "狂暴迅猛龙愚弄者",
+      "field": "ubba",
+      "before": 1400,
+      "after": 1000
+    },
+    {
+      "id": "jcs6",
+      "name": "巨齿海洋统治者",
+      "field": "ubba",
+      "before": 1600,
+      "after": 1000
+    },
+    {
+      "id": "jcs7",
+      "name": "白垩戟齿鲨",
+      "field": "ubba",
+      "before": 1600,
+      "after": 1000
+    },
+    {
+      "id": "w02R",
+      "name": "巨齿海洋统治者",
+      "field": "ubba",
+      "before": 1600,
+      "after": 1000
+    },
+    {
+      "id": "o05A",
+      "name": "远古狂暴迅猛龙愚弄者",
+      "field": "ubba",
+      "before": 1400,
+      "after": 1000
+    },
+    {
+      "id": "j492",
+      "name": "三角龙坚守者",
+      "field": "ubba",
+      "before": 1500,
+      "after": 1000
+    },
+    {
+      "id": "j493",
+      "name": "三角龙坚守者",
+      "field": "ubba",
+      "before": 1500,
+      "after": 1000
+    },
+    {
+      "id": "j494",
+      "name": "三角龙坚守者",
+      "field": "ubba",
+      "before": 1500,
+      "after": 1000
+    }
+  ],
+  "overCapBefore": [
+    {
+      "id": "oJX1",
+      "name": "远古超级狂暴霸王雷克斯暴龙",
+      "ubba": 1600,
+      "ubdi": 0,
+      "ubsi": 0,
+      "maxima": [
+        1600,
+        1600
+      ],
+      "max": 1600
+    },
+    {
+      "id": "o8C5",
+      "name": "远古沧龙",
+      "ubba": 1600,
+      "ubdi": 0,
+      "ubsi": 0,
+      "maxima": [
+        1600,
+        1600
+      ],
+      "max": 1600
+    },
+    {
+      "id": "o8B2",
+      "name": "远古暴虐龙",
+      "ubba": 10000,
+      "ubdi": 0,
+      "ubsi": 0,
+      "maxima": [
+        10000,
+        10000
+      ],
+      "max": 10000
+    },
+    {
+      "id": "o8B1",
+      "name": "暴虐龙",
+      "ubba": 10000,
+      "ubdi": 0,
+      "ubsi": 0,
+      "maxima": [
+        10000,
+        10000
+      ],
+      "max": 10000
+    },
+    {
+      "id": "o02T",
+      "name": "三角龙坚守者",
+      "ubba": 1500,
+      "ubdi": 0,
+      "ubsi": 0,
+      "maxima": [
+        1500,
+        1500
+      ],
+      "max": 1500
+    },
+    {
+      "id": "o02S",
+      "name": "狂暴迅猛龙愚弄者",
+      "ubba": 1400,
+      "ubdi": 0,
+      "ubsi": 0,
+      "maxima": [
+        1400,
+        1400
+      ],
+      "max": 1400
+    },
+    {
+      "id": "o02R",
+      "name": "超级狂暴霸王雷克斯暴龙",
+      "ubba": 1600,
+      "ubdi": 0,
+      "ubsi": 0,
+      "maxima": [
+        1600,
+        1600
+      ],
+      "max": 1600
+    },
+    {
+      "id": "o025",
+      "name": "超级霸王雷克斯暴龙",
+      "ubba": 1200,
+      "ubdi": 0,
+      "ubsi": 0,
+      "maxima": [
+        1200,
+        1200
+      ],
+      "max": 1200
+    },
+    {
+      "id": "n00V",
+      "name": "核心母体",
+      "ubba": 1000,
+      "ubdi": 15,
+      "ubsi": 5,
+      "maxima": [
+        1075,
+        1075
+      ],
+      "max": 1075
+    },
+    {
+      "id": "j251",
+      "name": "超级狂暴霸王雷克斯暴龙",
+      "ubba": 1600,
+      "ubdi": 0,
+      "ubsi": 0,
+      "maxima": [
+        1600,
+        1600
+      ],
+      "max": 1600
+    },
+    {
+      "id": "j250",
+      "name": "超级狂暴霸王雷克斯暴龙",
+      "ubba": 1600,
+      "ubdi": 0,
+      "ubsi": 0,
+      "maxima": [
+        1600,
+        1600
+      ],
+      "max": 1600
+    },
+    {
+      "id": "j249",
+      "name": "超级狂暴霸王雷克斯暴龙",
+      "ubba": 1600,
+      "ubdi": 0,
+      "ubsi": 0,
+      "maxima": [
+        1600,
+        1600
+      ],
+      "max": 1600
+    },
+    {
+      "id": "j032",
+      "name": "远古超级狂暴霸王雷克斯暴龙",
+      "ubba": 1600,
+      "ubdi": 0,
+      "ubsi": 0,
+      "maxima": [
+        1600,
+        1600
+      ],
+      "max": 1600
+    },
+    {
+      "id": "j031",
+      "name": "远古超级狂暴霸王雷克斯暴龙",
+      "ubba": 1600,
+      "ubdi": 0,
+      "ubsi": 0,
+      "maxima": [
+        1600,
+        1600
+      ],
+      "max": 1600
+    },
+    {
+      "id": "j030",
+      "name": "远古超级狂暴霸王雷克斯暴龙",
+      "ubba": 1600,
+      "ubdi": 0,
+      "ubsi": 0,
+      "maxima": [
+        1600,
+        1600
+      ],
+      "max": 1600
+    },
+    {
+      "id": "j014",
+      "name": "狂暴迅猛龙愚弄者",
+      "ubba": 1400,
+      "ubdi": 0,
+      "ubsi": 0,
+      "maxima": [
+        1400,
+        1400
+      ],
+      "max": 1400
+    },
+    {
+      "id": "j013",
+      "name": "狂暴迅猛龙愚弄者",
+      "ubba": 1400,
+      "ubdi": 0,
+      "ubsi": 0,
+      "maxima": [
+        1400,
+        1400
+      ],
+      "max": 1400
+    },
+    {
+      "id": "j012",
+      "name": "狂暴迅猛龙愚弄者",
+      "ubba": 1400,
+      "ubdi": 0,
+      "ubsi": 0,
+      "maxima": [
+        1400,
+        1400
+      ],
+      "max": 1400
+    },
+    {
+      "id": "jcs6",
+      "name": "巨齿海洋统治者",
+      "ubba": 1600,
+      "ubdi": 0,
+      "ubsi": 0,
+      "maxima": [
+        1600,
+        1600
+      ],
+      "max": 1600
+    },
+    {
+      "id": "jcs7",
+      "name": "白垩戟齿鲨",
+      "ubba": 1600,
+      "ubdi": 0,
+      "ubsi": 0,
+      "maxima": [
+        1600,
+        1600
+      ],
+      "max": 1600
+    },
+    {
+      "id": "w02R",
+      "name": "巨齿海洋统治者",
+      "ubba": 1600,
+      "ubdi": 0,
+      "ubsi": 0,
+      "maxima": [
+        1600,
+        1600
+      ],
+      "max": 1600
+    },
+    {
+      "id": "o05A",
+      "name": "远古狂暴迅猛龙愚弄者",
+      "ubba": 1400,
+      "ubdi": 0,
+      "ubsi": 0,
+      "maxima": [
+        1400,
+        1400
+      ],
+      "max": 1400
+    },
+    {
+      "id": "j492",
+      "name": "三角龙坚守者",
+      "ubba": 1500,
+      "ubdi": 0,
+      "ubsi": 0,
+      "maxima": [
+        1500,
+        1500
+      ],
+      "max": 1500
+    },
+    {
+      "id": "j493",
+      "name": "三角龙坚守者",
+      "ubba": 1500,
+      "ubdi": 0,
+      "ubsi": 0,
+      "maxima": [
+        1500,
+        1500
+      ],
+      "max": 1500
+    },
+    {
+      "id": "j494",
+      "name": "三角龙坚守者",
+      "ubba": 1500,
+      "ubdi": 0,
+      "ubsi": 0,
+      "maxima": [
+        1500,
+        1500
+      ],
+      "max": 1500
+    }
+  ],
+  "unitBountyMaxAfter": 1000,
+  "behavior": {
+    "cases": 115,
+    "currentTaskDefinitions": 49,
+    "currentTaskMaxGold": 400,
+    "permanentAndItemAndLegacyRewardsCapped": true,
+    "pointsAndTaskConsumptionPreserved": true,
+    "displayMatchesPayout": true
+  },
+  "syntax": "[warning] war3map.j:19392 ERROR_REDEFINE_GLOBAL | local destructable tkz_destructable=GetSpellTargetDestructable()\r\n[warning] war3map.j:19410 ERROR_REDEFINE_GLOBAL | local destructable tkz_destructable=GetSpellTargetDestructable()\r\nRESULT errors=0 warnings=2\r\n",
+  "pjass": "Parse successful:     2418 lines: C:/Users/Mobingiue/Desktop/Games/War3_1.27a/YDWE_1.32.13/YDWE_1.32.13/compiler/jass/24/common.j\r\nParse successful:     6539 lines: C:\\Users\\Mobingiue\\Desktop\\war3_p1\\outputs\\bounty_cap_1000_20261122\\blizzard.j\r\nParse successful:    77823 lines: C:\\Users\\Mobingiue\\Desktop\\war3_p1\\outputs\\bounty_cap_1000_20261122\\patched.j\r\nParse successful:    86780 lines: <total>\r\n",
+  "archiveDiff": "DIFF\t(attributes)\t8548\t8548\r\nDIFF\twar3map.j\t3207142\t3207393\r\nDIFF\twar3map.w3u\t937092\t937108\r\nRESULT entries=304 content_diffs=3 added=0 removed=0\r\n",
+  "readbackVerified": true,
+  "inGameTested": false
+}
