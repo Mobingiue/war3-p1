@@ -1,0 +1,14 @@
+{
+  "before": "915afdf7fbde99b1bc7f12d0a422751c",
+  "after": "afab4171c0d82b339edb448f9b798891",
+  "installed": true,
+  "changes": [
+    "global building-owned frost mark",
+    "one pause per building",
+    "live caster/range/cycle sweep",
+    "new A3K0/B3K0 debuff"
+  ],
+  "readback": true,
+  "diff": "DIFF\t(attributes)\t8548\t8548\r\nDIFF\twar3map.j\t3207393\t3208526\r\nDIFF\twar3map.w3a\t527876\t528193\r\nDIFF\twar3map.w3h\t36383\t36550\r\nRESULT entries=304 content_diffs=4 added=0 removed=0\r\n",
+  "inGameTested": false
+}
