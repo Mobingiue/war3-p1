@@ -1,0 +1,26 @@
+{
+  "before": "c695213b8cbd83d3efdf74a59629a0b7",
+  "after": "2996249fa76a11e1b0b305ecc8b403d0",
+  "installed": true,
+  "units": [
+    "oJZ1",
+    "oJZa"
+  ],
+  "ability": "A3RC",
+  "cooldown": 30,
+  "warningSeconds": 3,
+  "damage": 10000,
+  "assets": [
+    "war3mapImported\\RexChargeWarning.mdx",
+    "_resource\\model_blp\\UI_yujingquan01.blp",
+    "_resource\\model_blp\\UI_yujingquan02.blp",
+    "_resource\\model_blp\\UI_yujingquan03.blp",
+    "_resource\\model_blp\\UI_yujingquan04.blp",
+    "_resource\\model_blp\\UI_yujingquan05.blp",
+    "_resource\\model_blp\\UI_yujingquan06.blp",
+    "_resource\\model_blp\\UI_yujingquan07.blp"
+  ],
+  "syntax": "[warning] war3map.j:19395 ERROR_REDEFINE_GLOBAL | local destructable tkz_destructable=GetSpellTargetDestructable()\r\n[warning] war3map.j:19413 ERROR_REDEFINE_GLOBAL | local destructable tkz_destructable=GetSpellTargetDestructable()\r\nRESULT errors=0 warnings=2\r\n",
+  "pjass": "Parse successful:     2418 lines: C:/Users/Mobingiue/Desktop/Games/War3_1.27a/YDWE_1.32.13/YDWE_1.32.13/compiler/jass/24/common.j\r\nParse successful:     6539 lines: C:\\Users\\Mobingiue\\Desktop\\war3_p1\\outputs\\rex_charge_20261123\\blizzard.j\r\nParse successful:    78010 lines: C:\\Users\\Mobingiue\\Desktop\\war3_p1\\outputs\\rex_charge_20261123\\patched.j\r\nParse successful:    86967 lines: <total>\r\n",
+  "inGameTested": false
+}
