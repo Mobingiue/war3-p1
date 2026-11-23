@@ -229,113 +229,24 @@ function JPX_SkillsCast takes nothing returns nothing
     set u=null
 endfunction
 
-function JPX_LeapSpreadTick takes nothing returns nothing
-    local timer tm=GetExpiredTimer()
-    local integer id=GetHandleId(tm)
-    local unit b=LoadUnitHandle(JPX_NewHash,id,1)
-    local real x=LoadReal(JPX_NewHash,id,2)
-    local real y=LoadReal(JPX_NewHash,id,3)
-    local integer tick=LoadInteger(JPX_NewHash,id,4)+1
-    local real d=30.0*I2R(tick)
-    local integer i=0
-    local real a
-    local real px
-    local real py
-    local real dx
-    local real dy
-    local unit missile
-    local unit u
-    local effect fx
-    local group hits
-    local group scan=CreateGroup()
-    call SaveInteger(JPX_NewHash,id,4,tick)
-    if tick>10 then
-        loop
-            exitwhen i>=6
-            set fx=LoadEffectHandle(JPX_NewHash,id,30+i)
-            if fx!=null then
-                call DestroyEffect(fx)
-            endif
-            set missile=LoadUnitHandle(JPX_NewHash,id,10+i)
-            call RemoveUnit(missile)
-            set hits=LoadGroupHandle(JPX_NewHash,id,20+i)
-            call DestroyGroup(hits)
-            set i=i+1
-        endloop
-        call DestroyGroup(scan)
-        call FlushChildHashtable(JPX_NewHash,id)
-        call PauseTimer(tm)
-        call DestroyTimer(tm)
-        set tm=null
-        set b=null
-        set missile=null
-        set hits=null
-        set scan=null
-        set fx=null
-        return
-    endif
-    loop
-        exitwhen i>=6
-        set a=6.283185307*I2R(i)/6.0
-        set px=x+d*Cos(a)
-        set py=y+d*Sin(a)
-        set missile=LoadUnitHandle(JPX_NewHash,id,10+i)
-        set hits=LoadGroupHandle(JPX_NewHash,id,20+i)
-        call SetUnitX(missile,px)
-        call SetUnitY(missile,py)
-        set fx=LoadEffectHandle(JPX_NewHash,id,30+i)
-        if fx!=null then
-            call DestroyEffect(fx)
-        endif
-        set fx=AddSpecialEffect("Abilities\\Spells\\Orc\\Shockwave\\ShockwaveMissile.mdl",px,py)
-        call SaveEffectHandle(JPX_NewHash,id,30+i,fx)
-        call GroupEnumUnitsInRange(scan,px,py,110.0,null)
-        loop
-            set u=FirstOfGroup(scan)
-            exitwhen u==null
-            call GroupRemoveUnit(scan,u)
-            set dx=GetUnitX(u)-x
-            set dy=GetUnitY(u)-y
-            if IsUnitEnemy(u,GetOwningPlayer(b)) and IsUnitAliveBJ(u) and dx*dx+dy*dy<=90000.0 and not IsUnitInGroup(u,hits) then
-                call GroupAddUnit(hits,u)
-                call UnitDamageTarget(b,u,3000.0,true,false,ATTACK_TYPE_CHAOS,DAMAGE_TYPE_UNIVERSAL,WEAPON_TYPE_WHOKNOWS)
-            endif
-        endloop
-        set i=i+1
-    endloop
-    call DestroyGroup(scan)
-    set tm=null
-    set b=null
-    set missile=null
-    set u=null
-    set hits=null
-    set scan=null
-    set fx=null
-endfunction
-
 function JPX_LeapWave takes unit b, real x, real y returns nothing
-    local unit missile
-    local timer tm
-    local integer id
+    local unit caster
     local integer i=0
     local real a
-    set tm=CreateTimer()
-    set id=GetHandleId(tm)
-    call SaveUnitHandle(JPX_NewHash,id,1,b)
-    call SaveReal(JPX_NewHash,id,2,x)
-    call SaveReal(JPX_NewHash,id,3,y)
-    call SaveInteger(JPX_NewHash,id,4,0)
     loop
         exitwhen i>=6
         set a=6.283185307*I2R(i)/6.0
-        set missile=CreateUnit(Player(PLAYER_NEUTRAL_PASSIVE),'o3SW',x,y,a*57.29577951)
-        call SaveUnitHandle(JPX_NewHash,id,10+i,missile)
-        call SaveGroupHandle(JPX_NewHash,id,20+i,CreateGroup())
+        set caster=CreateUnit(GetOwningPlayer(b),'o3SW',x,y,a*57.29577951)
+        call SetUnitPathing(caster,false)
+        call SetUnitX(caster,x)
+        call SetUnitY(caster,y)
+        call SetUnitFacing(caster,a*57.29577951)
+        call SetUnitVertexColor(caster,255,255,255,0)
+        call UnitApplyTimedLife(caster,'BTLF',2.5)
+        call IssuePointOrder(caster,"shockwave",x+300.0*Cos(a),y+300.0*Sin(a))
         set i=i+1
     endloop
-    call TimerStart(tm,0.1,true,function JPX_LeapSpreadTick)
-    set missile=null
-    set tm=null
+    set caster=null
 endfunction
 
 function JPX_LeapTick takes nothing returns nothing

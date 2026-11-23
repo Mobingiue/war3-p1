@@ -18,7 +18,7 @@ for(const v of [a,u,q])assert(v.exact);
 const get=(model,id)=>{const x=[...model.original,...model.custom].find(o=>o.newId===id);assert(x,id);return x};
 const mod=(x,id,value,level=0,type=typeof value==='string'?3:typeof value==='number'&&Number.isInteger(value)?0:2,data=0)=>{
  let m=x.mods.find(v=>v.id===id&&v.level===level);
- if(!m){m={id,type,level,levelRaw:x.mods[0]?.levelRaw?Buffer.alloc(8):null,value};if(m.levelRaw){m.levelRaw.writeInt32LE(level,0);m.levelRaw.writeInt32LE(data,4)}x.mods.push(m)}
+ if(!m){m={id,type,level,levelRaw:(x.newId==='A3TC'||x.newId==='A3LW'||x.mods[0]?.levelRaw)?Buffer.alloc(8):null,value};if(m.levelRaw){m.levelRaw.writeInt32LE(level,0);m.levelRaw.writeInt32LE(data,4)}x.mods.push(m)}
  m.type=type;m.value=type===3?utf(value):value;
 };
 function newChannel(id,name,order,cooldown,art){
@@ -39,6 +39,16 @@ const skin={oldId:'Assk',newId:'A3TC',mods:[]};
 mod(skin,'anam','太极卸劲',0);mod(skin,'alev',1,0,0);mod(skin,'Ssk1',100,1,2,1);mod(skin,'Ssk2',50,1,2,2);mod(skin,'Ssk3',99999,1,2,3);
 mod(skin,'areq','',1);mod(skin,'aite',1,0,0);mod(skin,'aart','',0);mod(skin,'atp1','',1);mod(skin,'aub1','',1);
 a.model.custom.push(skin);
+const nativeWave={oldId:'AOsh',newId:'A3LW',mods:[]};
+mod(nativeWave,'anam','腾跃冲击波',0);mod(nativeWave,'alev',1,0,0);mod(nativeWave,'aher',0,0,0);
+mod(nativeWave,'aare',110,1,2);mod(nativeWave,'aran',300,1,2);
+mod(nativeWave,'Osh1',3000,1,2,1);mod(nativeWave,'Osh2',99999,1,2,2);
+mod(nativeWave,'Osh3',300,1,2,3);mod(nativeWave,'Osh4',110,1,2,4);
+mod(nativeWave,'amsp',300,0,0);mod(nativeWave,'amcs',0,1,0);mod(nativeWave,'acdn',0,1,2);
+mod(nativeWave,'atar','air,ground,structure,enemies',1);
+mod(nativeWave,'amat','Abilities\\Spells\\Orc\\Shockwave\\ShockwaveMissile.mdl',0);
+mod(nativeWave,'atp1','',1);mod(nativeWave,'aub1','',1);mod(nativeWave,'arac','',0);
+a.model.custom.push(nativeWave);
 mod(get(a.model,'A1C0'),'aare',200,1,2);
 mod(get(a.model,'A0GF'),'aare',300,1,2);
 for(const [id,skill] of [['oJZ3','A3BQ'],['oJZc','A3BQ'],['oJZ0','A3WS'],['oJZ9','A3WS'],['oJZ5','A3LP'],['oJZe','A3LP']]){
@@ -60,7 +70,9 @@ mod(quakeMarker,'unam','大地震颤',0);mod(quakeMarker,'umdl','war3mapImported
 mod(quakeMarker,'usca',0.375,0,1);u.model.custom.push(quakeMarker);
 const waveMarker=clone(marker);waveMarker.newId='o3SW';
 mod(waveMarker,'unam','腾跃冲击波',0);mod(waveMarker,'umdl','Abilities\\Spells\\Orc\\Shockwave\\ShockwaveMissile.mdl',0);
-mod(waveMarker,'usca',1.0,0,1);u.model.custom.push(waveMarker);
+mod(waveMarker,'usca',1.0,0,1);mod(waveMarker,'uabi','Aloc,Avul,A3LW',0);
+mod(waveMarker,'uaen',0,0,0);mod(waveMarker,'ucpt',0,0,1);mod(waveMarker,'ucbs',0,0,1);
+u.model.custom.push(waveMarker);
 mod(get(u.model,'h02C'),'ures','R01Y,R01X,R01L,R01U,R01M,R02N,R1LF,R3TC',0);
 const tech=clone(get(q.model,'R1LF'));tech.newId='R3TC';
 mod(tech,'gnam','太极卸劲',1);mod(tech,'gtp1','太极卸劲',1);
@@ -89,6 +101,11 @@ const rexHelper="function JPX_RexChargeDamage takes unit b returns real\n    if 
 once('function JPX_RexChargeStop takes timer tm returns nothing',rexHelper+'function JPX_RexChargeStop takes timer tm returns nothing');
 const newJ=fs.readFileSync(here('new_skills.j'),'utf8');
 once('function JPX_SkillCasterFilter takes nothing returns boolean',newJ+'\nfunction JPX_SkillCasterFilter takes nothing returns boolean');
+const beetle=fs.readFileSync(here('beetle_summon.j'),'utf8');
+const beetleStart=j.indexOf('function JPX_BeetleSummon takes unit b returns boolean');
+const beetleEnd=j.indexOf('endfunction',beetleStart)+11;
+assert(beetleStart>=0&&beetleEnd>beetleStart);
+j=j.slice(0,beetleStart)+beetle.trimEnd()+j.slice(beetleEnd);
 j=j.replace('globals\n','globals\nhashtable JPX_NewHash=InitHashtable()\ngroup JPX_UnpathG=CreateGroup()\ngroup JPX_DomainG=CreateGroup()\ngroup JPX_LeapRegistered=CreateGroup()\ntrigger JPX_NewSkillsTrig=null\ntrigger JPX_LeapDamageTrig=null\ntrigger JPX_TaijiDamageTrig=null\ngroup JPX_TaijiRegistered=CreateGroup()\n');
 once('    call JPX_BossLoop(now)\nendfunction','    call JPX_BossLoop(now)\n    call JPX_NewSkillTick(now)\n    if JPX_Wusheng and not JPX_WushengStoryStarted and JPX_WushengFinalsClear() then\n        call JPX_WushengTryStory()\n    endif\nendfunction');
 once('    set JPX_RexChargeTrig=CreateTrigger()','    set JPX_NewSkillsTrig=CreateTrigger()\n    call TriggerRegisterAnyUnitEventBJ(JPX_NewSkillsTrig,EVENT_PLAYER_UNIT_SPELL_EFFECT)\n    call TriggerAddAction(JPX_NewSkillsTrig,function JPX_SkillsCast)\n    set JPX_LeapDamageTrig=CreateTrigger()\n    call TriggerAddAction(JPX_LeapDamageTrig,function JPX_LeapDamaged)\n    set JPX_TaijiDamageTrig=CreateTrigger()\n    call TriggerAddAction(JPX_TaijiDamageTrig,function JPX_TaijiDamaged)\n    call TimerStart(CreateTimer(),0.1,true,function JPX_BoundsTick)\n    set JPX_RexChargeTrig=CreateTrigger()');
