@@ -1,0 +1,18 @@
+{
+  "before": "916777823263e407aabc9c75af203109",
+  "after": "2ecb79259a72a023e2a606fc9ba84618",
+  "installed": true,
+  "casters": [
+    "oJZ6",
+    "oJZf"
+  ],
+  "applicationIntervalSeconds": 1,
+  "buff": "B3K0",
+  "buffDurationSeconds": 5,
+  "effectFromNativeDebuff": true,
+  "deathCleanup": false,
+  "periodicCycleRemoved": true,
+  "readback": true,
+  "diff": "DIFF\t(attributes)\t8548\t8548\r\nDIFF\twar3map.j\t3209800\t3206594\r\nDIFF\twar3map.w3a\t528468\t528468\r\nDIFF\twar3map.w3h\t36550\t36637\r\nRESULT entries=304 content_diffs=4 added=0 removed=0\r\n",
+  "inGameTested": false
+}
