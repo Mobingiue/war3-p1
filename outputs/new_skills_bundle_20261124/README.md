@@ -15,7 +15,8 @@
 - 无生难度击败所有终局 BOSS 后加入每秒兜底检查，移除新增的固定剧情提示，由选中剧情的原触发器给出提示。
 - 三角龙坚守者及三个背包形态移除吃树技能，索敌范围调整为 300。
 - 始祖与终局甲虫的召唤改为消耗一具尸体召出两只；每只分别在六个阶段中等概率抽取，包含腐肉甲虫大帝。
+- 绝影掠食者本体及三个背包形态统一使用专属 4 格背包，并同步更新背包档位及物品效果的能力识别。
 
 ## 验证
 
-`verification.json`、`followup_verification.json`、`followup2_verification.json` 与 `followup3_verification.json` 记录了 JASS 1.27 编译、物编往返、导入素材回读及 MPQ 差异。游戏内施法与剧情尚未实测。
+`verification.json`、`followup_verification.json`、`followup2_verification.json`、`followup3_verification.json` 与 `followup4_verification.json` 记录了 JASS 1.27 编译、物编往返、导入素材回读及 MPQ 差异。游戏内施法与剧情尚未实测。
