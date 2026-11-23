@@ -1,0 +1,16 @@
+{
+  "before": "5b685003e5cb938bfd41b8ada8507a65",
+  "after": "d9fed67332b26da53906db19c872cf02",
+  "installed": true,
+  "sourceDinosaur": "o03I",
+  "nativeAbilityBase": "Afrz",
+  "nativeBuff": "Bfrz",
+  "dummy": "o3K0",
+  "attackOncePerBuildingPerSecond": true,
+  "freezingBreathDurationSeconds": 5,
+  "scriptPauseRemoved": true,
+  "unusedCustomBuffRemoved": true,
+  "readback": true,
+  "diff": "DIFF\t(attributes)\t8548\t8548\r\nDIFF\twar3map.j\t3208004\t3206607\r\nDIFF\twar3map.w3a\t528331\t528210\r\nDIFF\twar3map.w3h\t36637\t36383\r\nDIFF\twar3map.w3u\t937108\t937967\r\nRESULT entries=304 content_diffs=5 added=0 removed=0\r\n",
+  "inGameTested": false
+}
