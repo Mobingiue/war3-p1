@@ -57,7 +57,7 @@ mod(marker,'uabi','Aloc,Avul',0);mod(marker,'usca',1.4,0,1);mod(marker,'umvs',0,
 mod(marker,'uico','',0);u.model.custom.push(marker);
 const quakeMarker=clone(marker);quakeMarker.newId='o3QW';
 mod(quakeMarker,'unam','大地震颤',0);mod(quakeMarker,'umdl','war3mapImported\\JPXShockWave.mdx',0);
-mod(quakeMarker,'usca',0.75,0,1);u.model.custom.push(quakeMarker);
+mod(quakeMarker,'usca',0.375,0,1);u.model.custom.push(quakeMarker);
 const waveMarker=clone(marker);waveMarker.newId='o3SW';
 mod(waveMarker,'unam','腾跃冲击波',0);mod(waveMarker,'umdl','Abilities\\Spells\\Orc\\Shockwave\\ShockwaveMissile.mdl',0);
 mod(waveMarker,'usca',1.0,0,1);u.model.custom.push(waveMarker);
