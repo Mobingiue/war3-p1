@@ -1,0 +1,31 @@
+{
+  "before": "d9fed67332b26da53906db19c872cf02",
+  "after": "8acfb0448da3ffdd5b785716e4043f90",
+  "installed": true,
+  "beetles": [
+    "oJZ7",
+    "oJZg"
+  ],
+  "beetleAbility": "A1E4",
+  "manaCost": 10,
+  "cooldownSeconds": 2,
+  "aiCastIntervalSeconds": 2,
+  "failedCastRefund": 10,
+  "windUnits": [
+    {
+      "id": "oJZ0",
+      "before": "A1B0,A1C0",
+      "after": "A1B0,A1C0,A06Z"
+    },
+    {
+      "id": "oJZ9",
+      "before": "A1B0,A1C0,A03I",
+      "after": "A1B0,A1C0,A03I,A06Z"
+    }
+  ],
+  "windAbility": "A06Z",
+  "windEvasion": 0.800000011920929,
+  "readback": true,
+  "diff": "DIFF\t(attributes)\t8548\t8548\r\nDIFF\twar3map.j\t3206607\t3206606\r\nDIFF\twar3map.w3a\t528210\t528097\r\nDIFF\twar3map.w3u\t937967\t937977\r\nRESULT entries=304 content_diffs=4 added=0 removed=0\r\n",
+  "inGameTested": false
+}
