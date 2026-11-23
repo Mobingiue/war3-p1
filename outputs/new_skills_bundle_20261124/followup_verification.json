@@ -1,0 +1,8 @@
+{
+  "before": "b310341a0de2c6ca54220dc80b127226",
+  "after": "2eb549f9f7868dca7d3c3cde3dcfc04f",
+  "syntax": "[warning] war3map.j:19403 ERROR_REDEFINE_GLOBAL | local destructable tkz_destructable=GetSpellTargetDestructable()\r\n[warning] war3map.j:19421 ERROR_REDEFINE_GLOBAL | local destructable tkz_destructable=GetSpellTargetDestructable()\r\nRESULT errors=0 warnings=2",
+  "pjass": "Parse successful:     2418 lines: C:/Users/Mobingiue/Desktop/Games/War3_1.27a/YDWE_1.32.13/YDWE_1.32.13/compiler/jass/24/common.j\r\nParse successful:     6539 lines: C:\\Users\\Mobingiue\\Desktop\\war3_p1\\outputs\\rex_charge_edge_20261123\\blizzard.j\r\nParse successful:    78508 lines: C:\\Users\\Mobingiue\\Desktop\\war3_p1\\outputs\\new_skills_bundle_20261124\\followup_patched.j\r\nParse successful:    87465 lines: <total>",
+  "diff": "DIFF\t(attributes)\t9220\t9220\r\nDIFF\twar3map.j\t3227804\t3229284\r\nDIFF\twar3map.w3a\t531074\t531182\r\nDIFF\twar3map.w3u\t938101\t938485\r\nRESULT entries=328 content_diffs=4 added=0 removed=0",
+  "installed": true
+}

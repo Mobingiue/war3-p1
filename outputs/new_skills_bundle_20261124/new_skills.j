@@ -73,8 +73,10 @@ function JPX_DomainArea takes unit b, real x, real y, real radius, real dmg, rea
         set u=FirstOfGroup(g)
         exitwhen u==null
         call GroupRemoveUnit(g,u)
-        if IsUnitEnemy(u,GetOwningPlayer(b)) and IsUnitAliveBJ(u) and not IsUnitType(u,UNIT_TYPE_STRUCTURE) then
-            call JPX_DomainApply(u,now)
+        if IsUnitEnemy(u,GetOwningPlayer(b)) and IsUnitAliveBJ(u) then
+            if not IsUnitType(u,UNIT_TYPE_STRUCTURE) then
+                call JPX_DomainApply(u,now)
+            endif
             if dmg>0.0 then
                 call UnitDamageTarget(b,u,dmg,true,false,ATTACK_TYPE_CHAOS,DAMAGE_TYPE_UNIVERSAL,WEAPON_TYPE_WHOKNOWS)
             endif
@@ -115,6 +117,12 @@ function JPX_DomainTick takes real now returns nothing
     set old=null
     set g=null
     set u=null
+endfunction
+
+function JPX_QuakeVisual takes real x, real y returns nothing
+    local unit v=CreateUnit(Player(PLAYER_NEUTRAL_PASSIVE),'o3QW',x,y,0.0)
+    call UnitApplyTimedLife(v,'BTLF',2.0)
+    set v=null
 endfunction
 
 function JPX_QuakeTick takes nothing returns nothing
@@ -160,9 +168,9 @@ function JPX_QuakeTick takes nothing returns nothing
                 set y=GetUnitY(b)-d
             endif
             if ModuloInteger(tick-2,3)==0 then
-                call DestroyEffect(AddSpecialEffect("war3mapImported\\JPXShockWave.mdx",x,y))
+                call JPX_QuakeVisual(x,y)
             endif
-            call JPX_DomainArea(b,x,y,200.0,dmg,now)
+            call JPX_DomainArea(b,x,y,150.0,dmg,now)
             set i=i+1
         endloop
     endif
@@ -187,7 +195,7 @@ function JPX_SkillsCast takes nothing returns nothing
     local real y
     local unit u
     if aid=='A3BQ' and JPX_NewActive(b) then
-        call DestroyEffect(AddSpecialEffectTarget("war3mapImported\\JPXShockWave.mdx",b,"origin"))
+        call JPX_QuakeVisual(GetUnitX(b),GetUnitY(b))
         set tm=CreateTimer()
         set id=GetHandleId(tm)
         call SaveUnitHandle(JPX_NewHash,id,1,b)
@@ -209,6 +217,7 @@ function JPX_SkillsCast takes nothing returns nothing
             set i=i+1
         endloop
     elseif aid=='A3LP' and JPX_NewActive(b) then
+        call PlaySoundOnUnitBJ(gg_snd_DragonPissed1,100,b)
         set id=GetHandleId(b)
         call SaveReal(JPX_NewHash,2,id,TimerGetElapsed(krm_gametimer)+1.0)
         call SaveReal(JPX_NewHash,3,id,TimerGetElapsed(krm_gametimer)+3.0)
@@ -219,62 +228,85 @@ function JPX_SkillsCast takes nothing returns nothing
     set u=null
 endfunction
 
-function JPX_LeapWave takes unit b, real x, real y returns nothing
-    local group g=CreateGroup()
-    local unit u
-    local real dx
-    local real dy
-    local real r
+function JPX_LeapSpreadTick takes nothing returns nothing
+    local timer tm=GetExpiredTimer()
+    local integer id=GetHandleId(tm)
+    local unit b=LoadUnitHandle(JPX_NewHash,id,1)
+    local real x=LoadReal(JPX_NewHash,id,2)
+    local real y=LoadReal(JPX_NewHash,id,3)
+    local integer tick=LoadInteger(JPX_NewHash,id,4)+1
+    local real d=100.0*I2R(tick)
+    local integer i=0
     local real a
-    local real projection
-    local real cross
-    local integer i
-    local integer k
     local real px
     local real py
-    call GroupEnumUnitsInRange(g,x,y,850.0,null)
-    loop
-        set u=FirstOfGroup(g)
-        exitwhen u==null
-        call GroupRemoveUnit(g,u)
-        if IsUnitEnemy(u,GetOwningPlayer(b)) and IsUnitAliveBJ(u) and not IsUnitType(u,UNIT_TYPE_STRUCTURE) then
-            set dx=GetUnitX(u)-x
-            set dy=GetUnitY(u)-y
-            set r=dx*dx+dy*dy
-            if r<=40000.0 then
-                call UnitDamageTarget(b,u,18000.0,true,false,ATTACK_TYPE_CHAOS,DAMAGE_TYPE_UNIVERSAL,WEAPON_TYPE_WHOKNOWS)
-            else
-                set i=0
-                loop
-                    exitwhen i>=6
-                    set a=6.283185307*I2R(i)/6.0
-                    set projection=dx*Cos(a)+dy*Sin(a)
-                    set cross=dy*Cos(a)-dx*Sin(a)
-                    if projection>200.0 and projection<=800.0 and cross*cross<=10000.0 then
-                        call UnitDamageTarget(b,u,3000.0,true,false,ATTACK_TYPE_CHAOS,DAMAGE_TYPE_UNIVERSAL,WEAPON_TYPE_WHOKNOWS)
-                    endif
-                    set i=i+1
-                endloop
-            endif
-        endif
-    endloop
-    call DestroyGroup(g)
-    set i=0
+    local unit missile
+    local unit u
+    local group hits
+    local group scan=CreateGroup()
+    call SaveInteger(JPX_NewHash,id,4,tick)
     loop
         exitwhen i>=6
         set a=6.283185307*I2R(i)/6.0
-        set k=1
+        set px=x+d*Cos(a)
+        set py=y+d*Sin(a)
+        set missile=LoadUnitHandle(JPX_NewHash,id,10+i)
+        set hits=LoadGroupHandle(JPX_NewHash,id,20+i)
+        call SetUnitX(missile,px)
+        call SetUnitY(missile,py)
+        call GroupEnumUnitsInRange(scan,px,py,110.0,null)
         loop
-            exitwhen k>3
-            set px=x+250.0*I2R(k)*Cos(a)
-            set py=y+250.0*I2R(k)*Sin(a)
-            call DestroyEffect(AddSpecialEffect("Abilities\\Spells\\Orc\\Shockwave\\ShockwaveMissile.mdl",px,py))
-            set k=k+1
+            set u=FirstOfGroup(scan)
+            exitwhen u==null
+            call GroupRemoveUnit(scan,u)
+            if IsUnitEnemy(u,GetOwningPlayer(b)) and IsUnitAliveBJ(u) and not IsUnitInGroup(u,hits) then
+                call GroupAddUnit(hits,u)
+                call UnitDamageTarget(b,u,3000.0,true,false,ATTACK_TYPE_CHAOS,DAMAGE_TYPE_UNIVERSAL,WEAPON_TYPE_WHOKNOWS)
+            endif
         endloop
+        if tick>=10 then
+            call RemoveUnit(missile)
+            call DestroyGroup(hits)
+        endif
         set i=i+1
     endloop
-    set g=null
+    call DestroyGroup(scan)
+    if tick>=10 then
+        call FlushChildHashtable(JPX_NewHash,id)
+        call PauseTimer(tm)
+        call DestroyTimer(tm)
+    endif
+    set tm=null
+    set b=null
+    set missile=null
     set u=null
+    set hits=null
+    set scan=null
+endfunction
+
+function JPX_LeapWave takes unit b, real x, real y returns nothing
+    local unit missile
+    local timer tm
+    local integer id
+    local integer i=0
+    local real a
+    set tm=CreateTimer()
+    set id=GetHandleId(tm)
+    call SaveUnitHandle(JPX_NewHash,id,1,b)
+    call SaveReal(JPX_NewHash,id,2,x)
+    call SaveReal(JPX_NewHash,id,3,y)
+    call SaveInteger(JPX_NewHash,id,4,0)
+    loop
+        exitwhen i>=6
+        set a=6.283185307*I2R(i)/6.0
+        set missile=CreateUnit(Player(PLAYER_NEUTRAL_PASSIVE),'o3SW',x,y,a*57.29577951)
+        call SaveUnitHandle(JPX_NewHash,id,10+i,missile)
+        call SaveGroupHandle(JPX_NewHash,id,20+i,CreateGroup())
+        set i=i+1
+    endloop
+    call TimerStart(tm,0.1,true,function JPX_LeapSpreadTick)
+    set missile=null
+    set tm=null
 endfunction
 
 function JPX_LeapTick takes nothing returns nothing
@@ -286,6 +318,7 @@ function JPX_LeapTick takes nothing returns nothing
     local integer tick=LoadInteger(JPX_NewHash,id,4)+1
     local real x
     local real y
+    local real q
     local rect r=GetPlayableMapRect()
     if not JPX_NewActive(b) then
         call RemoveUnit(marker)
@@ -318,12 +351,25 @@ function JPX_LeapTick takes nothing returns nothing
     elseif y>GetRectMaxY(r)-256.0 then
         set y=GetRectMaxY(r)-256.0
     endif
-    call SetUnitX(marker,x)
-    call SetUnitY(marker,y)
-    if tick>=10 then
+    if tick<=10 then
+        call SetUnitX(marker,x)
+        call SetUnitY(marker,y)
+    endif
+    if tick==10 then
         call RemoveUnit(marker)
-        call SetUnitX(b,x)
-        call SetUnitY(b,y)
+        call SaveReal(JPX_NewHash,id,7,GetUnitX(b))
+        call SaveReal(JPX_NewHash,id,8,GetUnitY(b))
+        call UnitAddAbility(b,'Amrf')
+        call UnitRemoveAbility(b,'Amrf')
+        call SetUnitAnimation(b,"attack")
+    elseif tick>10 then
+        set q=I2R(tick-10)/5.0
+        call SetUnitX(b,LoadReal(JPX_NewHash,id,7)+(x-LoadReal(JPX_NewHash,id,7))*q)
+        call SetUnitY(b,LoadReal(JPX_NewHash,id,8)+(y-LoadReal(JPX_NewHash,id,8))*q)
+        call SetUnitFlyHeight(b,1200.0*q*(1.0-q),0.0)
+    endif
+    if tick>=15 then
+        call SetUnitFlyHeight(b,0.0,0.0)
         call JPX_LeapWave(b,x,y)
         call FlushChildHashtable(JPX_NewHash,id)
         call PauseTimer(tm)
