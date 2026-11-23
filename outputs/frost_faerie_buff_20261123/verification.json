@@ -1,0 +1,16 @@
+{
+  "before": "2ecb79259a72a023e2a606fc9ba84618",
+  "after": "5b685003e5cb938bfd41b8ada8507a65",
+  "installed": true,
+  "spellBase": "Afae",
+  "buffBase": "Bfae",
+  "buffId": "B3K0",
+  "targetStructures": true,
+  "oneSecondRefresh": true,
+  "fiveSecondBuff": true,
+  "pauseOnlyWithBuff": true,
+  "unpauseAfterBuffExpires": true,
+  "readback": true,
+  "diff": "DIFF\t(attributes)\t8548\t8548\r\nDIFF\twar3map.j\t3206594\t3208004\r\nDIFF\twar3map.w3a\t528468\t528331\r\nDIFF\twar3map.w3h\t36637\t36637\r\nRESULT entries=304 content_diffs=4 added=0 removed=0\r\n",
+  "inGameTested": false
+}
