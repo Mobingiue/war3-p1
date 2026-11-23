@@ -1,0 +1,12 @@
+{
+  "before": "afab4171c0d82b339edb448f9b798891",
+  "after": "0e47124346f7afb369c5ddf76f6bba87",
+  "installed": true,
+  "visibleBuff": "B3K0",
+  "freezeRequiresVisibleBuff": true,
+  "ability": "A3K0",
+  "target": "self,structure,vulnerable,invulnerable",
+  "readback": true,
+  "diff": "DIFF\t(attributes)\t8548\t8548\r\nDIFF\twar3map.j\t3208526\t3209121\r\nDIFF\twar3map.w3a\t528193\t528203\r\nRESULT entries=304 content_diffs=3 added=0 removed=0\r\n",
+  "inGameTested": false
+}
