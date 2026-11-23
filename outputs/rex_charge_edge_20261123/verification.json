@@ -1,0 +1,22 @@
+{
+  "before": "d629775938ffa0fd4f8300f372681b72",
+  "after": "e3ff3a4c4860822581e5f47a7f55d801",
+  "installed": true,
+  "units": [
+    "oJZ1",
+    "oJZa"
+  ],
+  "ability": "A3RC",
+  "cooldown": 10,
+  "damage": 5000,
+  "seekRange": 700,
+  "chargeDistance": 1400,
+  "warningWidth": 460,
+  "playableBoundsMargin": 256,
+  "targetDeathContinues": true,
+  "rotationNative": "SetUnitFacingTimed",
+  "syntax": "[warning] war3map.j:19395 ERROR_REDEFINE_GLOBAL | local destructable tkz_destructable=GetSpellTargetDestructable()\r\n[warning] war3map.j:19413 ERROR_REDEFINE_GLOBAL | local destructable tkz_destructable=GetSpellTargetDestructable()\r\nRESULT errors=0 warnings=2\r\n",
+  "pjass": "Parse successful:     2418 lines: C:/Users/Mobingiue/Desktop/Games/War3_1.27a/YDWE_1.32.13/YDWE_1.32.13/compiler/jass/24/common.j\r\nParse successful:     6539 lines: C:\\Users\\Mobingiue\\Desktop\\war3_p1\\outputs\\rex_charge_edge_20261123\\blizzard.j\r\nParse successful:    78002 lines: C:\\Users\\Mobingiue\\Desktop\\war3_p1\\outputs\\rex_charge_edge_20261123\\patched.j\r\nParse successful:    86959 lines: <total>\r\n",
+  "diff": "DIFF\t(attributes)\t8772\t8772\r\nDIFF\twar3map.j\t3213677\t3213593\r\nDIFF\twar3map.w3a\t528805\t528805\r\nRESULT entries=312 content_diffs=3 added=0 removed=0\r\n",
+  "inGameTested": false
+}
