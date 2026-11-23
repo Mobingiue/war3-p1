@@ -1,0 +1,19 @@
+{
+  "before": "8acfb0448da3ffdd5b785716e4043f90",
+  "after": "c695213b8cbd83d3efdf74a59629a0b7",
+  "sourceMd5": "e0dbefdfee5065212bde6e332fb2f27f",
+  "installed": true,
+  "terrainVerticesChanged": 39,
+  "terrainBytesChanged": 58,
+  "newRampVertices": 30,
+  "localPathCellsCopied": 232,
+  "unwalkableCellsMadeWalkable": 112,
+  "unrelatedPathDifferencesPreserved": 717,
+  "doodadsBefore": 4835,
+  "doodadsAfter": 4795,
+  "minimapCopied": true,
+  "specialDoodadsUnchanged": true,
+  "readback": true,
+  "diff": "DIFF\t(attributes)\t8548\t8548\r\nDIFF\twar3map.doo\t252918\t250918\r\nDIFF\twar3map.w3e\t145460\t145460\r\nDIFF\twar3map.wpm\t327696\t327696\r\nDIFF\twar3mapMap.blp\t28542\t28454\r\nRESULT entries=304 content_diffs=5 added=0 removed=0\r\n",
+  "inGameTested": false
+}
