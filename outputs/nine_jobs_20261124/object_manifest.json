@@ -1,0 +1,88 @@
+{
+  "active": [
+    "A4J0",
+    "A4J1",
+    "A4J2",
+    "A4J3",
+    "A4J4"
+  ],
+  "stun": "A4J5",
+  "saitama": [
+    "A4J6",
+    "A4J7",
+    "A4J8",
+    "A4J9"
+  ],
+  "brand": [
+    "A4K0",
+    "A4K1",
+    "A4K2",
+    "A4K3",
+    "A4K4",
+    "A4K5",
+    "A4K6",
+    "A4K7",
+    "A4K8",
+    "A4K9",
+    "A4KA",
+    "A4KB"
+  ],
+  "basic": {
+    "attack": [
+      "A4L0",
+      "A4L1",
+      "A4L2",
+      "A4L3",
+      "A4L4",
+      "A4L5",
+      "A4L6",
+      "A4L7",
+      "A4L8",
+      "A4L9",
+      "A4LA",
+      "A4LB",
+      "A4LC",
+      "A4LD",
+      "A4LE",
+      "A4LF"
+    ],
+    "life": [
+      "A4M0",
+      "A4M1",
+      "A4M2",
+      "A4M3",
+      "A4M4",
+      "A4M5",
+      "A4M6",
+      "A4M7",
+      "A4M8",
+      "A4M9",
+      "A4MA",
+      "A4MB",
+      "A4MC",
+      "A4MD",
+      "A4ME",
+      "A4MF"
+    ],
+    "armor": [
+      "A4N0",
+      "A4N1",
+      "A4N2",
+      "A4N3",
+      "A4N4",
+      "A4N5",
+      "A4N6",
+      "A4N7",
+      "A4N8",
+      "A4N9",
+      "A4NA",
+      "A4NB",
+      "A4NC",
+      "A4ND",
+      "A4NE",
+      "A4NF"
+    ]
+  },
+  "giantItem": "I4J0",
+  "giantAttack": "A4JA"
+}
