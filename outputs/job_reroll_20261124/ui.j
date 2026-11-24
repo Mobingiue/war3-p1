@@ -10,7 +10,7 @@ local player p=Player(id)
 if(GetPlayerSlotState(p)==PLAYER_SLOT_STATE_PLAYING and GetPlayerController(p)==MAP_CONTROL_USER and JPX_job_choice[id]==0)then
 set JPX_job_choice[id]=JPX_roll_job()
 call DisplayTimedTextToPlayer(p,0,0,Tka_Z1,"|cffffcc00当前职业：|r"+JPX_job_preview(JPX_job_choice[id]))
-call DisplayTimedTextToPlayer(p,0,0,Tka_Z1,"|cff00ff40难度选择后有 5 秒按 Tab 重随职业，默认 1 次。|r")
+call DisplayTimedTextToPlayer(p,0,0,Tka_Z1,"|cff00ff40时间和模式选完后有 5 秒按 Tab 重随职业，默认 1 次。|r")
 endif
 set p=null
 endfunction
