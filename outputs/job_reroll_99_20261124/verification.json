@@ -1,0 +1,14 @@
+{
+  "before": "846b190efdb965d2805b48f1bf2e366712fb65a3b9f79f6392d39e66aafc8db1",
+  "after": "6edfa7c7b525bd68f643ba3a8789254b03c304468eb0c3cef11c5cbb096ba27f",
+  "applied": true,
+  "slot": 0,
+  "playerName": "Mobingiue",
+  "namedPlayerLimit": 99,
+  "otherPlayerLimit": 1,
+  "windowSeconds": 5,
+  "syntax": "[warning] war3map.j:21156 ERROR_REDEFINE_GLOBAL | local destructable tkz_destructable=GetSpellTargetDestructable()\r\n[warning] war3map.j:21174 ERROR_REDEFINE_GLOBAL | local destructable tkz_destructable=GetSpellTargetDestructable()\r\nRESULT errors=0 warnings=2",
+  "pjass": "Parse successful:     2418 lines: C:\\Users\\Mobingiue\\Desktop\\Games\\War3_1.27a\\YDWE_1.32.13\\YDWE_1.32.13\\compiler\\jass\\24\\common.j\r\nParse successful:     6539 lines: C:\\Users\\Mobingiue\\Desktop\\war3_p1\\outputs\\job_reroll_99_20261124\\blizzard.j\r\nParse successful:    80237 lines: C:\\Users\\Mobingiue\\Desktop\\war3_p1\\outputs\\job_reroll_99_20261124\\patched.j\r\nParse successful:    89194 lines: <total>",
+  "archiveDiff": "DIFF\t(attributes)\t9388\t9388\r\nDIFF\twar3map.j\t3370235\t3290547\r\nRESULT entries=334 content_diffs=2 added=0 removed=0",
+  "inGameTested": false
+}
