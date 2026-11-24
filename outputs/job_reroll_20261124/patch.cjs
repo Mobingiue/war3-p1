@@ -47,10 +47,10 @@ for (let n = 0; n < branches.length; n++) {
 
 const globals = `integer array JPX_job_choice
 boolean array JPX_job_done
-dialog array JPX_job_dialog
-button array JPX_job_keep
-trigger JPX_job_trigger=null
+boolean array JPX_job_used
+boolean array JPX_job_started
 trigger JPX_job_tab_trigger=null
+trigger JPX_job_order_trigger=null
 `;
 source = source.replace('globals\r\n', 'globals\r\n' + globals.replace(/\n/g, '\r\n'));
 assert(source.includes('endglobals\r\n'));
@@ -70,68 +70,14 @@ source = source.slice(0, currentStart) + changedCareer + source.slice(currentEnd
 
 const draw = `function JPX_roll_job takes nothing returns integer\r\nloop\r\n${branches.map((b, n) => `${b.condition}\r\nreturn ${n + 1}\r\nendif`).join('\r\n')}\r\nendloop\r\nreturn 0\r\nendfunction\r\n`;
 const preview = `function JPX_job_preview takes integer choice returns string\r\n${branches.map((b, n) => `if(choice==${n + 1})then\r\nreturn ${b.preview}\r\nendif`).join('\r\n')}\r\nreturn "未知职业"\r\nendfunction\r\n`;
-const ui = `function JPX_job_finish takes integer id returns nothing
-local player p=Player(id)
-if(JPX_job_done[id])then
-set p=null
-return
-endif
-set JPX_job_done[id]=true
-call DialogDisplay(p,JPX_job_dialog[id],false)
-call PauseUnit(tkz_000[id],false)
-call tkz_Special_Survivors(id)
-set p=null
-endfunction
-function JPX_job_click takes nothing returns nothing
-local player p=GetTriggerPlayer()
-local integer id=GetPlayerId(p)
-if(id>=0 and id<7 and not JPX_job_done[id] and GetClickedButton()==JPX_job_keep[id])then
-call DisplayTimedTextToPlayer(p,0,0,10.,"已保留当前职业。")
-call JPX_job_finish(id)
-endif
-set p=null
-endfunction
-function JPX_job_tab takes nothing returns nothing
-local player p=DzGetTriggerKeyPlayer()
-local integer id=GetPlayerId(p)
-local integer old
-if(id>=0 and id<7 and JPX_job_choice[id]>0 and not JPX_job_done[id])then
-set old=JPX_job_choice[id]
-loop
-set JPX_job_choice[id]=JPX_roll_job()
-exitwhen JPX_job_choice[id]!=old
-endloop
-call DisplayTimedTextToPlayer(p,0,0,30.,"|cffffcc00职业重随结果：|r"+JPX_job_preview(JPX_job_choice[id]))
-call JPX_job_finish(id)
-endif
-set p=null
-endfunction
-function JPX_job_open takes integer id returns nothing
-local player p=Player(id)
-if(GetPlayerSlotState(p)!=PLAYER_SLOT_STATE_PLAYING or GetPlayerController(p)!=MAP_CONTROL_USER or udg_IsAlive[id+1]==1)then
-set p=null
-return
-endif
-set JPX_job_choice[id]=JPX_roll_job()
-set JPX_job_done[id]=false
-call PauseUnit(tkz_000[id],true)
-set JPX_job_dialog[id]=DialogCreate()
-call DialogSetMessage(JPX_job_dialog[id],"保留职业，或按 Tab 重随一次")
-set JPX_job_keep[id]=DialogAddButton(JPX_job_dialog[id],"保留当前职业",0)
-call TriggerRegisterDialogEvent(JPX_job_trigger,JPX_job_dialog[id])
-call DisplayTimedTextToPlayer(p,0,0,30.,"|cffffcc00当前职业：|r"+JPX_job_preview(JPX_job_choice[id]))
-call DialogDisplay(p,JPX_job_dialog[id],true)
-set p=null
-endfunction
-function JPX_InitJobReroll takes nothing returns nothing
-set JPX_job_trigger=CreateTrigger()
-call TriggerAddAction(JPX_job_trigger,function JPX_job_click)
-set JPX_job_tab_trigger=CreateTrigger()
-call DzTriggerRegisterKeyEvent(JPX_job_tab_trigger,9,1,true,null)
-call TriggerAddAction(JPX_job_tab_trigger,function JPX_job_tab)
-endfunction
-`.replace(/\n/g, '\r\n');
+const ui = fs.readFileSync(local('ui.j'), 'utf8').replace(/\r?\n/g, '\r\n');
 source = source.replace(changedCareer, draw + preview + changedCareer + '\r\n' + ui);
+const difficultyOffer = 'set udg_HasPlayerselected=1\r\ncall DialogDisplayBJ(false,udg_DiffChoose,GetTriggerPlayer())';
+assert(source.includes(difficultyOffer));
+source = source.replace(difficultyOffer, 'set udg_HasPlayerselected=1\r\ncall JPX_job_offer_all()\r\ncall DialogDisplayBJ(false,udg_DiffChoose,GetTriggerPlayer())');
+const autoOffer = "set udg_DifLevel=2\r\nset udg_VelcoType='o00N'";
+assert(source.includes(autoOffer));
+source = source.replace(autoOffer, autoOffer + '\r\ncall JPX_job_offer_all()');
 
 const openingStart = source.indexOf('function Trig_Create_Survivors_Actions takes');
 const openingEnd = source.indexOf('endfunction', openingStart) + 'endfunction'.length;
