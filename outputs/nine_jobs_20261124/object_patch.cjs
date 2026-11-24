@@ -9,7 +9,18 @@ assert(abilities.exact && items.exact);
 const used=new Set([...abilities.model.original,...abilities.model.custom].map(x=>x.newId));
 const itemUsed=new Set([...items.model.original,...items.model.custom].map(x=>x.newId));
 const utf=s=>Buffer.from(s,'utf8').toString('latin1');
-const mod=(id,type,value,level=0)=>({id,type,value:type===3?utf(value):value,level});
+const mod=(id,type,value,level=0)=>{
+  const out={id,type,value:type===3?utf(value):value,level};
+  let data=0;
+  if(/^Ncl[1-6]$/.test(id))data=Number(id[3]);
+  else if(['Iatt','Ilif','Idef','Isx1','Htb1','Eev1'].includes(id))data=1;
+  if(level>0&&data>0){
+    out.levelRaw=Buffer.alloc(8);
+    out.levelRaw.writeInt32LE(level,0);
+    out.levelRaw.writeInt32LE(data,4);
+  }
+  return out;
+};
 const add=(id,parent,mods)=>{assert.equal(id.length,4);assert(!used.has(id),id);used.add(id);abilities.model.custom.push({oldId:parent,newId:id,mods});};
 const addItem=(id,parent,mods)=>{assert.equal(id.length,4);assert(!itemUsed.has(id),id);itemUsed.add(id);items.model.custom.push({oldId:parent,newId:id,mods});};
 const data=(id,parent,field,type,values,name)=>{
@@ -29,10 +40,13 @@ active('A4J2','钩爪','能射出钩爪拉近敌人，或是让自己快速移�
 active('A4J3','袭击桩柱','能伴随爆炸打出铁柱，使出强力一击。|n在目标点200范围内造成500点伤害并眩晕2秒。|n施法距离200，魔法消耗30，冷却80秒。',cmd+'BTNImpale.blp','volcano',80,30,200,2,3,2);
 active('A4J4','利刃华尔兹','开启后无敌20秒，移动速度提升至上限。|n冷却40秒。',cmd+'BTNWhirlwind.blp','avatar',40,0,0,0,1,2);
 add('A4J5','ACfb',[mod('alev',0,1),mod('anam',3,'袭击桩柱眩晕'),mod('Htb1',2,0,1),mod('adur',2,2,1),mod('ahdu',2,2,1),mod('aran',2,800,1),mod('amcs',0,0,1),mod('acdn',2,0,1),mod('areq',3,'')]);
-data('A4J6','AIat','Iatt',0,Array.from({length:100},(_,i)=>3*(i+1)),'琦玉俯卧撑攻击');
-data('A4J7','AIl1','Ilif',0,Array.from({length:100},(_,i)=>25*(i+1)),'琦玉仰卧起坐生命');
-data('A4J8','AId1','Idef',0,Array.from({length:100},(_,i)=>i+1),'琦玉深蹲护甲');
-data('A4J9','AIsx','Isx1',2,Array.from({length:100},(_,i)=>0.05*(i+1)),'琦玉跑步攻速');
+const training={push:[],sit:[],squat:[],run:[]};
+for(let i=0;i<7;i++){
+  for(const [key,prefix,parent,field,type,factor] of [['push','A4P','AIat','Iatt',0,3],['sit','A4Q','AIl1','Ilif',0,25],['squat','A4R','AId1','Idef',0,1],['run','A4S','AIsx','Isx1',2,0.05]]){
+    const id=prefix+i;training[key].push(id);
+    data(id,parent,field,type,[factor*(2**i)],'琦玉训练'+key+'位'+i);
+  }
+}
 const brand=[];
 for(let i=0;i<12;i++){const id='A4K'+i.toString(16).toUpperCase();brand.push(id);data(id,'AIat','Iatt',0,[2**i],'烙印攻击位'+i);}
 const basic={attack:[],life:[],armor:[]};
@@ -47,6 +61,6 @@ fs.writeFileSync(path.join(dir,'patched.w3a'),obj.serialize(abilities.model));
 fs.writeFileSync(path.join(dir,'patched.w3t'),obj.serialize(items.model));
 assert(obj.load(path.join(dir,'patched.w3a'),8).exact);
 assert(obj.load(path.join(dir,'patched.w3t'),0).exact);
-const manifest={active:['A4J0','A4J1','A4J2','A4J3','A4J4'],stun:'A4J5',saitama:['A4J6','A4J7','A4J8','A4J9'],brand,basic,giantItem:'I4J0',giantAttack:'A4JA'};
+const manifest={active:['A4J0','A4J1','A4J2','A4J3','A4J4'],stun:'A4J5',training,brand,basic,giantItem:'I4J0',giantAttack:'A4JA'};
 fs.writeFileSync(path.join(dir,'object_manifest.json'),JSON.stringify(manifest,null,2));
 console.log(JSON.stringify({abilitiesAdded:abilities.model.custom.length-913,itemsAdded:items.model.custom.length-369,manifest}));

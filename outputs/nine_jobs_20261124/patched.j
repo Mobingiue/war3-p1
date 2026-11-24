@@ -15540,6 +15540,36 @@ set bit=bit+1
 endloop
 endfunction
 
+function JPX_NineTrainingBits takes unit u,integer value,integer kind returns nothing
+local integer bit=0
+local integer aid=0
+if(u==null)then
+return
+endif
+loop
+exitwhen bit>=7
+if(kind==0)then
+set aid='A4P0'+bit
+elseif(kind==1)then
+set aid='A4Q0'+bit
+elseif(kind==2)then
+set aid='A4R0'+bit
+else
+set aid='A4S0'+bit
+endif
+if(ModuloInteger(value,2)==1)then
+if(GetUnitAbilityLevel(u,aid)==0)then
+call UnitAddAbility(u,aid)
+call UnitMakeAbilityPermanent(u,true,aid)
+endif
+else
+call UnitRemoveAbility(u,aid)
+endif
+set value=value/2
+set bit=bit+1
+endloop
+endfunction
+
 function JPX_NineApply takes integer id returns nothing
 local unit u=tkz_000[id]
 if(u==null)then
@@ -15547,10 +15577,10 @@ return
 endif
 if(JPX_job_choice[id]==147)then
 call JPX_NineSetAbility(u,'A4J0',1)
-call JPX_NineSetAbility(u,'A4J6',JPX_nine_push[id])
-call JPX_NineSetAbility(u,'A4J7',JPX_nine_sit[id])
-call JPX_NineSetAbility(u,'A4J8',JPX_nine_squat[id])
-call JPX_NineSetAbility(u,'A4J9',JPX_nine_run[id])
+call JPX_NineTrainingBits(u,JPX_nine_push[id],0)
+call JPX_NineTrainingBits(u,JPX_nine_sit[id],1)
+call JPX_NineTrainingBits(u,JPX_nine_squat[id],2)
+call JPX_NineTrainingBits(u,JPX_nine_run[id],3)
 elseif(JPX_job_choice[id]==148)then
 call JPX_NineSetAbility(u,'A4J1',1)
 call JPX_NineBits(u,JPX_nine_brand[id],0)
@@ -15581,7 +15611,15 @@ elseif(kind==3 and JPX_nine_run[id]<100)then
 set JPX_nine_run[id]=JPX_nine_run[id]+1
 call JPX_NineMessage(id,"跑步十公里",100-JPX_nine_run[id])
 endif
-call JPX_NineApply(id)
+if(kind==0)then
+call JPX_NineTrainingBits(tkz_000[id],JPX_nine_push[id],0)
+elseif(kind==1)then
+call JPX_NineTrainingBits(tkz_000[id],JPX_nine_sit[id],1)
+elseif(kind==2)then
+call JPX_NineTrainingBits(tkz_000[id],JPX_nine_squat[id],2)
+else
+call JPX_NineTrainingBits(tkz_000[id],JPX_nine_run[id],3)
+endif
 endfunction
 
 function JPX_NineAttack takes nothing returns nothing
@@ -15893,11 +15931,7 @@ call TriggerAddAction(JPX_nine_damageTrigger,function JPX_NineDamage)
 set JPX_nine_hurtTrigger=CreateTrigger()
 call TriggerAddAction(JPX_nine_hurtTrigger,function JPX_NineHurt)
 set t=CreateTrigger()
-loop
-exitwhen id>=7
-call TriggerRegisterPlayerUnitEvent(t,Player(id),EVENT_PLAYER_UNIT_ATTACKED,null)
-set id=id+1
-endloop
+call TriggerRegisterAnyUnitEventBJ(t,EVENT_PLAYER_UNIT_ATTACKED)
 call TriggerAddAction(t,function JPX_NineAttack)
 set t=CreateTrigger()
 set id=0
