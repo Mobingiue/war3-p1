@@ -1,0 +1,15 @@
+{
+  "before": "a559bc44e97d96a44112f69620f1deb45e58ac61afc61e06c22a748b63a91406",
+  "after": "164c66163b7e74bc83d4724ef8f8555b1b5b703d60e664b785576265dbcb272a",
+  "applied": true,
+  "units": [
+    "oJZ5",
+    "oJZe"
+  ],
+  "targeting": "snapshot at leap marker creation",
+  "markerAndLandingUseSavedPoint": true,
+  "syntax": "[warning] war3map.j:21156 ERROR_REDEFINE_GLOBAL | local destructable tkz_destructable=GetSpellTargetDestructable()\r\n[warning] war3map.j:21174 ERROR_REDEFINE_GLOBAL | local destructable tkz_destructable=GetSpellTargetDestructable()\r\nRESULT errors=0 warnings=2",
+  "pjass": "Parse successful:     2418 lines: C:\\Users\\Mobingiue\\Desktop\\Games\\War3_1.27a\\YDWE_1.32.13\\YDWE_1.32.13\\compiler\\jass\\24\\common.j\r\nParse successful:     6539 lines: C:\\Users\\Mobingiue\\Desktop\\war3_p1\\outputs\\leap_lock_point_20261124\\blizzard.j\r\nParse successful:    80227 lines: C:\\Users\\Mobingiue\\Desktop\\war3_p1\\outputs\\leap_lock_point_20261124\\patched.j\r\nParse successful:    89184 lines: <total>",
+  "archiveDiff": "DIFF\t(attributes)\t9388\t9388\r\nDIFF\twar3map.j\t3290547\t3290119\r\nRESULT entries=334 content_diffs=2 added=0 removed=0",
+  "inGameTested": false
+}
