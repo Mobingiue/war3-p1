@@ -1,0 +1,34 @@
+{
+  "before": "27761ea6ced040818c09084d0b4acc4907062ba1d58c15d16cb134e2fae48c78",
+  "after": "23c83b6cff1c24e415350503cef8b455865194c26d533c51723b2b8f18d97c28",
+  "applied": true,
+  "skills": {
+    "grapple": "A4J2",
+    "pillar": "A4J3"
+  },
+  "cooldowns": {
+    "grapple": 10,
+    "pillar": 80
+  },
+  "dashSeconds": 0.4,
+  "runeModel": "war3mapImported\\TrackerFlameRune.mdx",
+  "readbackEntries": [
+    "war3map.j",
+    "war3map.w3a",
+    "ReplaceableTextures\\CommandButtons\\BTNGrapple.tga",
+    "ReplaceableTextures\\CommandButtonsDisabled\\DISBTNGrapple.tga",
+    "ReplaceableTextures\\CommandButtons\\BTNPillar.tga",
+    "ReplaceableTextures\\CommandButtonsDisabled\\DISBTNPillar.tga",
+    "war3mapImported\\TrackerFlameRune.mdx",
+    "m48442_texture_001.blp",
+    "m48442_texture_002.blp",
+    "m48442_texture_003.blp",
+    "m48442_texture_004.blp",
+    "m48442_texture_005.blp",
+    "m48442_texture_006.blp"
+  ],
+  "syntax": "[warning] war3map.j:21274 ERROR_REDEFINE_GLOBAL | local destructable tkz_destructable=GetSpellTargetDestructable()\r\n[warning] war3map.j:21292 ERROR_REDEFINE_GLOBAL | local destructable tkz_destructable=GetSpellTargetDestructable()\r\nRESULT errors=0 warnings=2",
+  "pjass": "Parse successful:     2418 lines: C:\\Users\\Mobingiue\\Desktop\\Games\\War3_1.27a\\YDWE_1.32.13\\YDWE_1.32.13\\compiler\\jass\\24\\common.j\r\nParse successful:     6539 lines: C:\\Users\\Mobingiue\\Desktop\\war3_p1\\outputs\\tracker_skills_20261125\\blizzard.j\r\nParse successful:    80351 lines: C:\\Users\\Mobingiue\\Desktop\\war3_p1\\outputs\\tracker_skills_20261125\\patched.j\r\nParse successful:    89308 lines: <total>",
+  "archiveDiff": "DIFF\t(attributes)\t9388\t9696\r\nDIFF\t(listfile)\t12580\t12986\r\nADDED\tReplaceableTextures\\CommandButtonsDisabled\\DISBTNGrapple.tga\r\nADDED\tReplaceableTextures\\CommandButtonsDisabled\\DISBTNPillar.tga\r\nADDED\tReplaceableTextures\\CommandButtons\\BTNGrapple.tga\r\nADDED\tReplaceableTextures\\CommandButtons\\BTNPillar.tga\r\nADDED\tm48442_texture_001.blp\r\nADDED\tm48442_texture_002.blp\r\nADDED\tm48442_texture_003.blp\r\nADDED\tm48442_texture_004.blp\r\nADDED\tm48442_texture_005.blp\r\nADDED\tm48442_texture_006.blp\r\nDIFF\twar3map.j\t3291699\t3294797\r\nDIFF\twar3map.w3a\t547959\t547961\r\nADDED\twar3mapImported\\TrackerFlameRune.mdx\r\nRESULT entries=345 content_diffs=4 added=11 removed=0",
+  "inGameTested": false
+}
