@@ -48,9 +48,8 @@ for (let n = 0; n < branches.length; n++) {
 const globals = `integer array JPX_job_choice
 boolean array JPX_job_done
 boolean array JPX_job_used
-boolean array JPX_job_started
+boolean JPX_job_roll_open=false
 trigger JPX_job_tab_trigger=null
-trigger JPX_job_order_trigger=null
 `;
 source = source.replace('globals\r\n', 'globals\r\n' + globals.replace(/\n/g, '\r\n'));
 assert(source.includes('endglobals\r\n'));
@@ -74,10 +73,17 @@ const ui = fs.readFileSync(local('ui.j'), 'utf8').replace(/\r?\n/g, '\r\n');
 source = source.replace(changedCareer, draw + preview + changedCareer + '\r\n' + ui);
 const difficultyOffer = 'set udg_HasPlayerselected=1\r\ncall DialogDisplayBJ(false,udg_DiffChoose,GetTriggerPlayer())';
 assert(source.includes(difficultyOffer));
-source = source.replace(difficultyOffer, 'set udg_HasPlayerselected=1\r\ncall JPX_job_offer_all()\r\ncall DialogDisplayBJ(false,udg_DiffChoose,GetTriggerPlayer())');
+source = source.replace(difficultyOffer, 'set udg_HasPlayerselected=1\r\ncall DialogDisplayBJ(false,udg_DiffChoose,GetTriggerPlayer())\r\ncall JPX_job_offer_all()\r\ncall TriggerSleepAction(5.)\r\ncall JPX_job_lock_all()');
 const autoOffer = "set udg_DifLevel=2\r\nset udg_VelcoType='o00N'";
 assert(source.includes(autoOffer));
-source = source.replace(autoOffer, autoOffer + '\r\ncall JPX_job_offer_all()');
+source = source.replace(autoOffer, autoOffer + '\r\ncall JPX_job_offer_all()\r\ncall TriggerSleepAction(5.)\r\ncall JPX_job_lock_all()');
+const closerStart = source.indexOf('function Trig_DialogCloser_Actions takes');
+const closerEnd = source.indexOf('endfunction', closerStart) + 'endfunction'.length;
+let closer = source.slice(closerStart, closerEnd);
+const closerFirstAction = 'if(udg_HasPlayerselected==0)then';
+assert(closer.includes(closerFirstAction));
+closer = closer.replace(closerFirstAction, 'if(JPX_job_roll_open)then\r\nreturn\r\nendif\r\n' + closerFirstAction);
+source = source.slice(0, closerStart) + closer + source.slice(closerEnd);
 
 const openingStart = source.indexOf('function Trig_Create_Survivors_Actions takes');
 const openingEnd = source.indexOf('endfunction', openingStart) + 'endfunction'.length;
@@ -88,6 +94,9 @@ opening = opening.replace(oldLoop, `if(udg_IsAlive[tkz_z15+1]!=1)then\r\ncall JP
 source = source.slice(0, openingStart) + opening + source.slice(openingEnd);
 assert(source.includes('\r\nfunction main takes nothing returns nothing\r\n'));
 source = source.replace('function main takes nothing returns nothing\r\n//local trigger tkz_trigger_set=CreateTrigger()\r\nlocal integer tkz_z15\r\n', 'function main takes nothing returns nothing\r\n//local trigger tkz_trigger_set=CreateTrigger()\r\nlocal integer tkz_z15\r\ncall JPX_InitJobReroll()\r\n');
+assert.equal((source.match(/call TriggerSleepAction\(5\.\)\r\ncall JPX_job_lock_all\(\)/g) || []).length, 2);
+assert(ui.includes('JPX_job_roll_open and JPX_job_choice[id]>0'));
+assert(!ui.includes('DialogCreate') && !ui.includes('DialogDisplay'));
 fs.writeFileSync(local('patched.j'), source.replace(/\r\n/g, '\n'));
 console.log(JSON.stringify({branches: branches.length, sourceBytes: fs.statSync(local('current.j')).size, patchedBytes: fs.statSync(local('patched.j')).size}));
 const check = run(path.join(root, '工具/w3x2lni/bin/w3x2lni-lua.exe'), [path.join(root, '地图解码/scripts/check_jass_jpx.lua'), local('patched.j'), local('blizzard.j')]);
