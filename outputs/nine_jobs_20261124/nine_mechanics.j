@@ -118,11 +118,9 @@ endif
 set u=null
 endfunction
 
-function JPX_NineOrder takes nothing returns nothing
-local unit u=GetTriggerUnit()
+function JPX_NineToggle takes unit u returns nothing
 local integer id=GetPlayerId(GetOwningPlayer(u))
-local integer order=GetIssuedOrderId()
-if(id>=0 and id<7 and JPX_job_choice[id]==147 and u==tkz_000[id] and JPX_nine_squat[id]<100 and (order==OrderId("immolation") or order==OrderId("unimmolation")))then
+if(id>=0 and id<7 and JPX_job_choice[id]==147 and u==tkz_000[id] and JPX_nine_squat[id]<100)then
 set JPX_nine_switchCount[id]=JPX_nine_switchCount[id]+1
 if(JPX_nine_switchCount[id]>=5)then
 set JPX_nine_switchCount[id]=0
@@ -409,14 +407,6 @@ call TriggerRegisterPlayerUnitEvent(t,Player(id),EVENT_PLAYER_UNIT_ATTACKED,null
 set id=id+1
 endloop
 call TriggerAddAction(t,function JPX_NineAttack)
-set t=CreateTrigger()
-set id=0
-loop
-exitwhen id>=7
-call TriggerRegisterPlayerUnitEvent(t,Player(id),EVENT_PLAYER_UNIT_ISSUED_ORDER,null)
-set id=id+1
-endloop
-call TriggerAddAction(t,function JPX_NineOrder)
 set t=CreateTrigger()
 set id=0
 loop

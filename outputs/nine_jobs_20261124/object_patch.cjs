@@ -23,16 +23,16 @@ const active=(id,name,desc,icon,order,cool,mana,range,target,x,y)=>{
   if(range>0)m.push(mod('aran',2,range,1));
   add(id,'ANcl',m);
 };
-add('A4J0','AEev',[mod('alev',0,1),mod('anam',3,'埼玉训练法'),mod('aart',3,cmd+'BTNSaitamaTraining.tga'),mod('abpx',0,0),mod('abpy',0,2),mod('aher',0,0),mod('Eev1',2,0,1),mod('atp1',3,'埼玉训练法',1),mod('aub1',3,'每天 100 个俯卧撑、100 个仰卧起坐、100 个深蹲和 10 公里跑步，并坚持三年，这就是我变强的秘密。|n攻击、受伤、开关跑步技能、跑步会累计对应训练。',1),mod('areq',3,'')]);
+add('A4J0','AEev',[mod('alev',0,1),mod('anam',3,'琦玉训练法'),mod('aart',3,cmd+'BTNSaitamaTraining.tga'),mod('abpx',0,0),mod('abpy',0,2),mod('aher',0,0),mod('Eev1',2,0,1),mod('atp1',3,'琦玉训练法',1),mod('aub1',3,'每天 100 个俯卧撑、100 个仰卧起坐、100 个深蹲和 10 公里跑步，并坚持三年，这就是我变强的秘密。|n攻击、受伤、开关跑步技能、跑步会累计对应训练。',1),mod('areq',3,'')]);
 active('A4J1','烙印','失去一点生命，消耗一张牌，获得一点力量。|n使用后扣除50点生命，消耗物品栏第一格物品，并将该物品增加的攻击力永久加到自身（累计上限3000）。',cmd+'BTNBrand.tga','charm',120,0,0,0,1,2);
 active('A4J2','钩爪','能射出钩爪拉近敌人，或是让自己快速移动。|n目标点30范围内若有生命低于300的敌人，将其拉到身边；否则移动到目标点。|n施法距离800，魔法消耗3，冷却10秒。',cmd+'BTNWebOn.blp','clusterrockets',10,3,800,2,2,2);
 active('A4J3','袭击桩柱','能伴随爆炸打出铁柱，使出强力一击。|n在目标点200范围内造成500点伤害并眩晕2秒。|n施法距离200，魔法消耗30，冷却80秒。',cmd+'BTNImpale.blp','volcano',80,30,200,2,3,2);
 active('A4J4','利刃华尔兹','开启后无敌20秒，移动速度提升至上限。|n冷却40秒。',cmd+'BTNWhirlwind.blp','avatar',40,0,0,0,1,2);
 add('A4J5','ACfb',[mod('alev',0,1),mod('anam',3,'袭击桩柱眩晕'),mod('Htb1',2,0,1),mod('adur',2,2,1),mod('ahdu',2,2,1),mod('aran',2,800,1),mod('amcs',0,0,1),mod('acdn',2,0,1),mod('areq',3,'')]);
-data('A4J6','AIat','Iatt',0,Array.from({length:100},(_,i)=>3*(i+1)),'埼玉俯卧撑攻击');
-data('A4J7','AIl1','Ilif',0,Array.from({length:100},(_,i)=>25*(i+1)),'埼玉仰卧起坐生命');
-data('A4J8','AId1','Idef',0,Array.from({length:100},(_,i)=>i+1),'埼玉深蹲护甲');
-data('A4J9','AIsx','Isx1',2,Array.from({length:100},(_,i)=>0.05*(i+1)),'埼玉跑步攻速');
+data('A4J6','AIat','Iatt',0,Array.from({length:100},(_,i)=>3*(i+1)),'琦玉俯卧撑攻击');
+data('A4J7','AIl1','Ilif',0,Array.from({length:100},(_,i)=>25*(i+1)),'琦玉仰卧起坐生命');
+data('A4J8','AId1','Idef',0,Array.from({length:100},(_,i)=>i+1),'琦玉深蹲护甲');
+data('A4J9','AIsx','Isx1',2,Array.from({length:100},(_,i)=>0.05*(i+1)),'琦玉跑步攻速');
 const brand=[];
 for(let i=0;i<12;i++){const id='A4K'+i.toString(16).toUpperCase();brand.push(id);data(id,'AIat','Iatt',0,[2**i],'烙印攻击位'+i);}
 const basic={attack:[],life:[],armor:[]};

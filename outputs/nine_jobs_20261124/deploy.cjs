@@ -21,6 +21,8 @@ const check=run(lua,[checker,local('patched.j'),local('blizzard.j')],root);
 assert(check.includes('RESULT errors=0'),check);
 const pjass=run(path.join(compiler,'pjass','pjass-classic.exe'),[path.join(compiler,'jass','24','common.j'),local('blizzard.j'),local('patched.j')],root);
 assert(pjass.includes('Parse successful:'),pjass);
+const training=run(process.execPath,[local('verify_training.cjs')],root);
+assert(training.includes('TRAINING_OK'),training);
 fs.copyFileSync(map,candidate);
 const entries=[
  ['war3map.j','patched.j'],['war3map.w3a','patched.w3a'],['war3map.w3t','patched.w3t'],
@@ -54,6 +56,6 @@ if(installed){
   assert.equal(after,sha(map));
   assert.equal(after,sha(release));
 }
-const report={inputSha256:before,outputSha256:after,installed,jobCount:9,syntax:check.trim(),pjass:pjass.trim(),archiveDiff:diff.trim(),readbackEntries:entries.map(x=>x[0]),inGameTested:false};
+const report={inputSha256:before,outputSha256:after,installed,jobCount:9,syntax:check.trim(),pjass:pjass.trim(),training:training.trim(),archiveDiff:diff.trim(),readbackEntries:entries.map(x=>x[0]),inGameTested:false};
 fs.writeFileSync(local('verification.json'),JSON.stringify(report,null,2));
 console.log(JSON.stringify(report,null,2));
