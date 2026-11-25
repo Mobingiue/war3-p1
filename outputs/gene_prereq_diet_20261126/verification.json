@@ -1,0 +1,11 @@
+{
+  "before": "541ff6a7ed604490b59e595efe60397c1ca0cfa8128bcfe2b5a20c019afbf4b1",
+  "after": "d00d83ec5b295d0fd1b1e59afffdc7b1bdc1cc1e3b35f778c1599505f5d421aa",
+  "applied": true,
+  "tech": "RGEN",
+  "prerequisite": "R00B level 4",
+  "researchCostUnchanged": true,
+  "archiveDiff": "DIFF\t(attributes)\t9808\t9808\r\nDIFF\twar3map.w3q\t80047\t80040\r\nRESULT entries=349 content_diffs=2 added=0 removed=0",
+  "readbackVerified": true,
+  "inGameTested": false
+}

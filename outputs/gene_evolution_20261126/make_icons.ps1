@@ -35,6 +35,19 @@ foreach ($icon in $icons) {
                         $bytes[$at + 1] = [byte]([Math]::Floor($pixel.G * $factor))
                         $bytes[$at + 2] = [byte]([Math]::Floor($pixel.R * $factor))
                         $bytes[$at + 3] = [byte]255
+                        if ($icon.Name -eq 'GenePotion') {
+                            if ($x -eq 0 -or $x -eq 63 -or $y -eq 0 -or $y -eq 63) {
+                                $edge = if ($disabled) { 90 } else { 245 }
+                                $bytes[$at] = [byte]$edge
+                                $bytes[$at + 1] = [byte]$edge
+                                $bytes[$at + 2] = [byte]$edge
+                            } elseif ($x -eq 1 -or $x -eq 62 -or $y -eq 1 -or $y -eq 62) {
+                                $edge = if ($disabled) { 65 } else { 190 }
+                                $bytes[$at] = [byte]$edge
+                                $bytes[$at + 1] = [byte]$edge
+                                $bytes[$at + 2] = [byte]$edge
+                            }
+                        }
                     }
                 }
                 $prefix = if ($disabled) { 'DISBTN' } else { 'BTN' }

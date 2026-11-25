@@ -1,0 +1,17 @@
+{
+  "before": "d00d83ec5b295d0fd1b1e59afffdc7b1bdc1cc1e3b35f778c1599505f5d421aa",
+  "after": "1b18b1b3f70a90635c5c48c77e6b4646fcd52733e5681c0a3868df98a114c66f",
+  "applied": true,
+  "wholeItemConsumedOnTargetOrder": true,
+  "pendingBuff": "BGEN",
+  "buffAbility": "AGEB",
+  "planeDropCount": 3,
+  "planeDropOnWalkableTerrain": true,
+  "itemName": "基因药剂",
+  "itemDescription": "注入进入恐龙体内，会引起恐龙基因正向突变。",
+  "whiteBorderIcon": true,
+  "check": "[warning] war3map.j:21640 ERROR_REDEFINE_GLOBAL | local destructable tkz_destructable=GetSpellTargetDestructable()\r\n[warning] war3map.j:21658 ERROR_REDEFINE_GLOBAL | local destructable tkz_destructable=GetSpellTargetDestructable()\r\nRESULT errors=0 warnings=2",
+  "pjass": "Parse successful:     2418 lines: C:\\Users\\Mobingiue\\Desktop\\Games\\War3_1.27a\\YDWE_1.32.13\\YDWE_1.32.13\\compiler\\jass\\24\\common.j\r\nParse successful:     6539 lines: C:\\Users\\Mobingiue\\Desktop\\war3_p1\\outputs\\gene_item_fix_20261126\\blizzard.j\r\nParse successful:    80858 lines: C:\\Users\\Mobingiue\\Desktop\\war3_p1\\outputs\\gene_item_fix_20261126\\patched.j\r\nParse successful:    89815 lines: <total>",
+  "archiveDiff": "DIFF\t(attributes)\t9808\t9808\r\nDIFF\tReplaceableTextures\\CommandButtonsDisabled\\DISBTNGenePotion.tga\t16402\t16402\r\nDIFF\tReplaceableTextures\\CommandButtons\\BTNGenePotion.tga\t16402\t16402\r\nDIFF\twar3map.j\t3309339\t3310877\r\nDIFF\twar3map.w3a\t556611\t557166\r\nDIFF\twar3map.w3h\t36383\t36739\r\nDIFF\twar3map.w3q\t80040\t80034\r\nDIFF\twar3map.w3t\t150409\t150293\r\nRESULT entries=349 content_diffs=8 added=0 removed=0",
+  "inGameTested": false
+}

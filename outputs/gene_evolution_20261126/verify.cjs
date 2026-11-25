@@ -8,7 +8,7 @@ const get=(ext,id)=>{const x=models[ext].custom.find(x=>x.newId===id);assert(x,i
 const value=(x,k,level=0)=>x.mods.find(m=>m.id===k&&m.level===level)?.value;
 const item=get('w3t','IGEN'),tech=get('w3q','RGEN');
 assert.equal(value(item,'igol'),500);assert.equal(value(item,'iabi'),'AGE0');assert.equal(value(item,'ureq'),'RGEN');
-assert.equal(value(tech,'gglb'),30);assert.equal(value(tech,'greq',1),'R00C');assert.equal(value(tech,'grqc',1),'4');
+assert.equal(value(tech,'gglb'),30);assert.equal(value(tech,'greq',1),'R00B');assert.equal(value(tech,'grqc',1),'4');
 for(const id of ['h006','h012'])assert(value(get('w3u',id),'ures').includes('RGEN'));
 for(const id of ['h00G','h048'])assert(value(get('w3u',id),'usei').includes('IGEN'));
 assert(!value(get('w3u','h02C'),'ures').includes('R3TC'));
@@ -23,5 +23,5 @@ assert(script.includes('exitwhen tkz_i>3\n        call tkz_CreateItemLoc(\'IGEN\
 assert.equal((script.match(/call JPX_GeneTransfer\(tkz_u,tkz_grow_last\)/g)||[]).length,5);
 assert(script.includes("if(sid=='AGE0')then\ncall JPX_GeneUse(u,tg)"));
 assert(script.includes('call JPX_GeneCopy(evolved,extra)'));
-const result={mapSha256:hash(map),itemPrice:500,researchGold:30,researchPrerequisite:'R00C level 4',planePotionCount:3,evolutionTransfers:5,taijiHidden:true,objectChecks:'passed'};
+const result={mapSha256:hash(map),itemPrice:500,researchGold:30,researchPrerequisite:'R00B level 4',planePotionCount:3,evolutionTransfers:5,taijiHidden:true,objectChecks:'passed'};
 console.log(JSON.stringify(result,null,2));

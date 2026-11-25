@@ -1,0 +1,34 @@
+const fs=require('fs'),path=require('path'),cp=require('child_process'),crypto=require('crypto'),assert=require('assert/strict');
+const obj=require('../gameplay_fixes_20261122/objtool.cjs');
+const root=path.resolve(__dirname,'../..'),local=n=>path.join(__dirname,n);
+const work=path.join(root,'D98T6_侏罗纪公园T6','01_工作图','JPT6.w3x');
+const release=path.join(root,'侏罗纪公园-始祖复苏.w3x');
+const w2l=path.join(root,'工具','w3x2lni','w2l.exe');
+const lua=path.join(root,'工具','w3x2lni','bin','w3x2lni-lua.exe');
+const gameLua='C:/Users/Mobingiue/Desktop/Games/War3_1.27a/YDWE_1.32.13/YDWE_1.32.13/bin/lua.exe';
+const hash=p=>crypto.createHash('sha256').update(fs.readFileSync(p)).digest('hex');
+const run=(exe,args,cwd=root)=>cp.execFileSync(exe,args,{cwd,encoding:'utf8',maxBuffer:16*1024*1024});
+const before=hash(work);assert.equal(before,'541ff6a7ed604490b59e595efe60397c1ca0cfa8128bcfe2b5a20c019afbf4b1');assert.equal(hash(release),before);
+run(w2l,['mpqget',work,'war3map.w3q',local('current.w3q')],path.dirname(w2l));
+const loaded=obj.load(local('current.w3q'));assert(loaded.exact);
+const gene=loaded.model.custom.find(x=>x.newId==='RGEN');assert(gene);
+const field=(name,level)=>gene.mods.find(x=>x.id===name&&x.level===level);
+assert.equal(field('greq',1)?.value,'R00C');assert.equal(field('grqc',1)?.value,'4');
+const oldDescription=Buffer.from(field('gub1',1).value,'latin1').toString('utf8');
+assert(oldDescription.includes('恐龙习性研究 4 级'));
+field('greq',1).value='R00B';
+field('gub1',1).value=Buffer.from('完成恐龙饮食 Lv4 后，可在进阶恐龙训练中心购买生物进化药剂。','utf8').toString('latin1');
+fs.writeFileSync(local('patched.w3q'),obj.serialize(loaded.model));assert(obj.load(local('patched.w3q')).exact);
+fs.copyFileSync(work,local('candidate.w3x'));
+run(w2l,['putfile',local('candidate.w3x'),'war3map.w3q',local('patched.w3q'),local('put.log')],path.dirname(w2l));
+run(w2l,['mpqget',local('candidate.w3x'),'war3map.w3q',local('readback.w3q')],path.dirname(w2l));assert.equal(hash(local('patched.w3q')),hash(local('readback.w3q')));
+const reloaded=obj.load(local('readback.w3q'));const updated=reloaded.model.custom.find(x=>x.newId==='RGEN');
+assert.equal(updated.mods.find(x=>x.id==='greq'&&x.level===1)?.value,'R00B');
+assert.equal(updated.mods.find(x=>x.id==='grqc'&&x.level===1)?.value,'4');
+const diff=run(gameLua,[path.join(root,'outputs','computer_breeding_20261120','compare_maps.lua'),work,local('candidate.w3x')]);
+assert(/RESULT .* added=0 removed=0/.test(diff),diff);
+for(const line of diff.split(/\r?\n/)){const entry=line.match(/^DIFF\s+(\S+)/)?.[1];if(entry)assert(['war3map.w3q','(attributes)'].includes(entry),line)}
+const after=hash(local('candidate.w3x'));
+if(process.argv.includes('--apply')){assert.equal(hash(work),before);assert.equal(hash(release),before);fs.copyFileSync(local('candidate.w3x'),work);fs.copyFileSync(local('candidate.w3x'),release);assert.equal(hash(work),after);assert.equal(hash(release),after)}
+const report={before,after,applied:process.argv.includes('--apply'),tech:'RGEN',prerequisite:'R00B level 4',researchCostUnchanged:true,archiveDiff:diff.trim(),readbackVerified:true,inGameTested:false};
+fs.writeFileSync(local('verification.json'),JSON.stringify(report,null,2));console.log(JSON.stringify(report,null,2));
