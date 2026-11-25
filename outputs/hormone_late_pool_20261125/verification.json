@@ -1,0 +1,14 @@
+{
+  "before": "fa4a233139fe45b6bc75a2bc5aae4990a9912183b7008770a68a923267ff00c3",
+  "after": "7e8fd7df195188b639876a8833fd78515c13c8df3aa2dd0e9ba8624b36f2c576",
+  "applied": true,
+  "thresholdSeconds": 1800,
+  "advancedPoolAfterThirdUse": true,
+  "advancedPoolFromFirstWaveWhenUsedAtOrAfter30Minutes": true,
+  "spawnCountUnchanged": true,
+  "allWavesUseSamePool": true,
+  "check": "[warning] war3map.j:21332 ERROR_REDEFINE_GLOBAL | local destructable tkz_destructable=GetSpellTargetDestructable()\r\n[warning] war3map.j:21350 ERROR_REDEFINE_GLOBAL | local destructable tkz_destructable=GetSpellTargetDestructable()\r\nRESULT errors=0 warnings=2",
+  "pjass": "Parse successful:     2418 lines: C:\\Users\\Mobingiue\\Desktop\\Games\\War3_1.27a\\YDWE_1.32.13\\YDWE_1.32.13\\compiler\\jass\\24\\common.j\r\nParse successful:     6539 lines: C:\\Users\\Mobingiue\\Desktop\\war3_p1\\outputs\\hormone_late_pool_20261125\\blizzard.j\r\nParse successful:    80535 lines: C:\\Users\\Mobingiue\\Desktop\\war3_p1\\outputs\\hormone_late_pool_20261125\\patched.j\r\nParse successful:    89492 lines: <total>",
+  "archiveDiff": "DIFF\t(attributes)\t9696\t9696\r\nDIFF\twar3map.j\t3299775\t3299835\r\nRESULT entries=345 content_diffs=2 added=0 removed=0",
+  "inGameTested": false
+}
