@@ -1,0 +1,1052 @@
+{
+  "giftCount": 103,
+  "lootCount": 72,
+  "giftMissingFromLoot": [
+    "I02O",
+    "pman",
+    "I03J",
+    "I00E",
+    "rde1",
+    "I03W",
+    "I05C",
+    "I05F",
+    "I03H",
+    "I05W",
+    "I060",
+    "I05Y",
+    "I017",
+    "I026",
+    "I00H",
+    "I022",
+    "I01Q",
+    "I023",
+    "I051",
+    "I020",
+    "I04D",
+    "I04H",
+    "I003",
+    "I04S",
+    "I009",
+    "I04F",
+    "I04G",
+    "I01R",
+    "I041",
+    "I03G",
+    "I06O",
+    "I06N",
+    "I06R",
+    "I069",
+    "I06A",
+    "I03X",
+    "stpg",
+    "ches",
+    "I02N",
+    "I062",
+    "lmbr",
+    "I036",
+    "I03B",
+    "I01T",
+    "I05E",
+    "I03V",
+    "I04J",
+    "I05B",
+    "I05R",
+    "I06F",
+    "I06H",
+    "I06I"
+  ],
+  "rows": [
+    {
+      "id": "I038",
+      "gift": true,
+      "loot": true,
+      "name": "平安符",
+      "tooltip": "保佑持有者，让持有者有15%的机率躲避攻击。",
+      "abilities": ""
+    },
+    {
+      "id": "I02O",
+      "gift": true,
+      "loot": false,
+      "name": "跑鞋",
+      "tooltip": "名牌跑鞋，穿戴时可以增加15%移动速度。",
+      "abilities": "S00X"
+    },
+    {
+      "id": "I03A",
+      "gift": true,
+      "loot": true,
+      "name": "防弹衣",
+      "tooltip": "增加防御力 5 点并减少67%因枪械攻击所受到的伤害。",
+      "abilities": "AIsr,AId5,AIdd"
+    },
+    {
+      "id": "I02I",
+      "gift": true,
+      "loot": true,
+      "name": "手榴弹 X 4",
+      "tooltip": "对范围内目标造成 500 伤害",
+      "abilities": "A04K"
+    },
+    {
+      "id": "pman",
+      "gift": true,
+      "loot": false,
+      "name": "",
+      "tooltip": "",
+      "abilities": ""
+    },
+    {
+      "id": "I01E",
+      "gift": true,
+      "loot": true,
+      "name": "重槌 (|cffffcc00Y|r)",
+      "tooltip": "对单一建筑造成 150 伤害",
+      "abilities": ""
+    },
+    {
+      "id": "I002",
+      "gift": true,
+      "loot": true,
+      "name": "散弹枪 (|cffffcc00G|r)",
+      "tooltip": "对指定方向一直线上的敌人造成 100 伤害|n|cffffcc00需要散弹枪子弹|r",
+      "abilities": ""
+    },
+    {
+      "id": "I00M",
+      "gift": true,
+      "loot": true,
+      "name": "手枪 (|cffffcc00L|r)",
+      "tooltip": "对单一目标造成 100 伤害 |n|cffffcc00需要手枪子弹|r",
+      "abilities": ""
+    },
+    {
+      "id": "I00F",
+      "gift": true,
+      "loot": true,
+      "name": "无敌药水",
+      "tooltip": "使你无敌 5 秒，但是会吸引大恐龙",
+      "abilities": "A04W"
+    },
+    {
+      "id": "I02F",
+      "gift": true,
+      "loot": true,
+      "name": "攀登装备",
+      "tooltip": "爬山必需的万用装备，装备时提升5点防御力并额外增加35%攻击速度与20%回避率。",
+      "abilities": "AIev,AId5,AIs2"
+    },
+    {
+      "id": "I03J",
+      "gift": true,
+      "loot": false,
+      "name": "钢材",
+      "tooltip": "一块破烂的钢材，拿起可以增加防御力 1 点",
+      "abilities": "AId1"
+    },
+    {
+      "id": "I012",
+      "gift": true,
+      "loot": true,
+      "name": "电墙建造工具组 (3 组)",
+      "tooltip": "在指定位置自动建造一个电墙",
+      "abilities": "A00F"
+    },
+    {
+      "id": "I00E",
+      "gift": true,
+      "loot": false,
+      "name": "发电厂建造工具组",
+      "tooltip": "在指定位置自动建造一个发电厂",
+      "abilities": "A00G"
+    },
+    {
+      "id": "rde1",
+      "gift": true,
+      "loot": false,
+      "name": "",
+      "tooltip": "",
+      "abilities": ""
+    },
+    {
+      "id": "I03W",
+      "gift": true,
+      "loot": false,
+      "name": "不明金属",
+      "tooltip": "一块不明的金属片，看来无比坚固，不会是人类能制造的，拿起可以增加防御力 8 点。",
+      "abilities": "AId8"
+    },
+    {
+      "id": "I00L",
+      "gift": true,
+      "loot": true,
+      "name": "手枪子弹 (7 发)",
+      "tooltip": "手枪子弹 (7 发)",
+      "abilities": ""
+    },
+    {
+      "id": "I00A",
+      "gift": true,
+      "loot": true,
+      "name": "散弹枪子弹 (2 发)",
+      "tooltip": "散弹枪子弹 (2 发)",
+      "abilities": ""
+    },
+    {
+      "id": "I04N",
+      "gift": true,
+      "loot": true,
+      "name": "匕首",
+      "tooltip": "一个便於携带的防身武器，穿戴时增加攻击伤害12点。",
+      "abilities": "AItc"
+    },
+    {
+      "id": "I05M",
+      "gift": true,
+      "loot": true,
+      "name": "新型防弹衣",
+      "tooltip": "结合高科技制成的新型防弹衣，增加防御力 10 点丶回避率15%，并减少67%因枪械攻击所受到的伤害。",
+      "abilities": "AIsr,AId0,ACev,AIdd"
+    },
+    {
+      "id": "I008",
+      "gift": true,
+      "loot": true,
+      "name": "夜视镜",
+      "tooltip": "使晚上的视野增加 700",
+      "abilities": ""
+    },
+    {
+      "id": "I05C",
+      "gift": true,
+      "loot": false,
+      "name": "三角龙角",
+      "tooltip": "三角龙留下的角，可增加攻击伤害5点与装甲1点，自身受到近身攻击时可减免5%伤害并对攻击者造成30%反弹伤害。",
+      "abilities": "A0CP,AItj"
+    },
+    {
+      "id": "I05F",
+      "gift": true,
+      "loot": false,
+      "name": "翼手龙爪子",
+      "tooltip": "翼手龙留下的爪子，可增加攻击伤害36点，并且提升30%攻击速率。",
+      "abilities": "A0F8,AIsx"
+    },
+    {
+      "id": "I03H",
+      "gift": true,
+      "loot": false,
+      "name": "迅猛龙爪子",
+      "tooltip": "迅猛龙留下的爪子，可增加攻击伤害36点，并且有25%机率造成2倍伤害。",
+      "abilities": "A0F8,AIcs"
+    },
+    {
+      "id": "I05N",
+      "gift": true,
+      "loot": true,
+      "name": "小石头",
+      "tooltip": "能把小石头弹到很远的地方。",
+      "abilities": "A07Z"
+    },
+    {
+      "id": "I01D",
+      "gift": true,
+      "loot": true,
+      "name": "维修工具包",
+      "tooltip": "能够在6秒内自动维修车辆 200 生命，必须下车维修，车辆受到攻击後会被终止",
+      "abilities": "A0EO"
+    },
+    {
+      "id": "I05W",
+      "gift": true,
+      "loot": false,
+      "name": "步哨枪II建造工具组",
+      "tooltip": "在指定位置自动建造一个步哨枪II",
+      "abilities": "A08J"
+    },
+    {
+      "id": "I060",
+      "gift": true,
+      "loot": false,
+      "name": "铁板",
+      "tooltip": "一块破烂的铁板，拿起可以增加防御力 1 点",
+      "abilities": "AId1"
+    },
+    {
+      "id": "I05Y",
+      "gift": true,
+      "loot": false,
+      "name": "不明药品",
+      "tooltip": "这颜色看起来很奇怪，会是一瓶药物吗，喝下去会有什麽效果是未知之数。",
+      "abilities": "AIsp"
+    },
+    {
+      "id": "I000",
+      "gift": true,
+      "loot": true,
+      "name": "瓦斯",
+      "tooltip": "帮你的吉普车添加燃料，增加 100 法力，使用时车辆必须静止而且没人在车上，需要花费 5 秒",
+      "abilities": "A00B"
+    },
+    {
+      "id": "I05D",
+      "gift": true,
+      "loot": true,
+      "name": "帆背龙皮层",
+      "tooltip": "帆背龙留下的皮质层，可增加防御力 4 点。",
+      "abilities": "AId4"
+    },
+    {
+      "id": "I004",
+      "gift": true,
+      "loot": true,
+      "name": "原木",
+      "tooltip": "在使用之後可以交给玩者<AIlu,DataA1>原木。",
+      "abilities": ""
+    },
+    {
+      "id": "I027",
+      "gift": true,
+      "loot": true,
+      "name": "金蛋",
+      "tooltip": "用 50 木换取 45 金",
+      "abilities": "A08L"
+    },
+    {
+      "id": "I017",
+      "gift": true,
+      "loot": false,
+      "name": "物质电池",
+      "tooltip": "帮你的陆战车 / 坦克添加燃料，增加 250 法力，使用时车辆必须静止而且没人在车上，需要花费 5 秒",
+      "abilities": "A01K"
+    },
+    {
+      "id": "I026",
+      "gift": true,
+      "loot": false,
+      "name": "小恐龙蛋",
+      "tooltip": "用 20 木换取 15 金",
+      "abilities": "A032"
+    },
+    {
+      "id": "I00Z",
+      "gift": true,
+      "loot": true,
+      "name": "普通的隐身衣",
+      "tooltip": "|cff87ceeb非战斗消耗品|r|n让使用者隐形 20 秒 (隐形渡过需要 3.5 秒)",
+      "abilities": ""
+    },
+    {
+      "id": "I00H",
+      "gift": true,
+      "loot": false,
+      "name": "进阶的隐身衣",
+      "tooltip": "|cff87ceeb非战斗消耗品|r|n让使用者隐形 30 秒 (隐形渡过需要 3.5 秒)",
+      "abilities": "A01J"
+    },
+    {
+      "id": "I022",
+      "gift": true,
+      "loot": false,
+      "name": "进阶遥控吉普车",
+      "tooltip": "探索用的遥控车",
+      "abilities": "A02U"
+    },
+    {
+      "id": "I018",
+      "gift": true,
+      "loot": true,
+      "name": "遥控吉普车",
+      "tooltip": "探索用的遥控车",
+      "abilities": "A01M"
+    },
+    {
+      "id": "I024",
+      "gift": true,
+      "loot": true,
+      "name": "遥控陆军吉普车",
+      "tooltip": "探索用的遥控车",
+      "abilities": "A02W"
+    },
+    {
+      "id": "I021",
+      "gift": true,
+      "loot": true,
+      "name": "进阶遥控陆战车",
+      "tooltip": "探索用的遥控车",
+      "abilities": "A02V"
+    },
+    {
+      "id": "I01Q",
+      "gift": true,
+      "loot": false,
+      "name": "遥控陆战车",
+      "tooltip": "探索用的遥控车",
+      "abilities": "A01T"
+    },
+    {
+      "id": "I023",
+      "gift": true,
+      "loot": false,
+      "name": "遥控陆军陆战车",
+      "tooltip": "探索用的遥控车",
+      "abilities": "A02X"
+    },
+    {
+      "id": "I04U",
+      "gift": true,
+      "loot": true,
+      "name": "治疗药膏",
+      "tooltip": "可缓慢地治疗目标，使用之後在5秒的时间中会回复60生命点数，亦可用於拯救濒死者。|cff87ceeb本物品不能对自身使用|r|n",
+      "abilities": "A076"
+    },
+    {
+      "id": "I051",
+      "gift": true,
+      "loot": false,
+      "name": "急救喷雾",
+      "tooltip": "可用於大范围急救多名伤者，亦可用於拯救濒死者。|cff87ceeb使用时若移动，效果将会中止，对自身无法使用。",
+      "abilities": "A07O"
+    },
+    {
+      "id": "I05V",
+      "gift": true,
+      "loot": true,
+      "name": "小型急救喷雾",
+      "tooltip": "可用於大范围急救多名伤者，亦可用於拯救濒死者。|cff87ceeb使用时若移动，效果将会中止，对自身无法使用。",
+      "abilities": "A07O"
+    },
+    {
+      "id": "I005",
+      "gift": true,
+      "loot": true,
+      "name": "开心乐园餐 (有玩具)",
+      "tooltip": "点击或输入-open可以拿出玩具及附带的医疗用品。",
+      "abilities": "A0EL"
+    },
+    {
+      "id": "I00U",
+      "gift": true,
+      "loot": true,
+      "name": "开心乐园餐 (无玩具)",
+      "tooltip": "食用後可以恢复 50 生命和 25 法力，里面的玩具被拿走了....",
+      "abilities": "AIra"
+    },
+    {
+      "id": "I00X",
+      "gift": true,
+      "loot": true,
+      "name": "水炸弹精简包",
+      "tooltip": "将恐龙打昏 2 秒",
+      "abilities": "A01H"
+    },
+    {
+      "id": "I01Z",
+      "gift": true,
+      "loot": true,
+      "name": "水炸弹家庭号",
+      "tooltip": "将恐龙打昏 2 秒",
+      "abilities": "A01H"
+    },
+    {
+      "id": "I00I",
+      "gift": true,
+      "loot": true,
+      "name": "放大镜",
+      "tooltip": "在白天能够生火 (7:00-18:00)",
+      "abilities": "A002"
+    },
+    {
+      "id": "I00K",
+      "gift": true,
+      "loot": true,
+      "name": "小包彩球",
+      "tooltip": "彩球可以分散恐龙注意力",
+      "abilities": "A00Q"
+    },
+    {
+      "id": "I020",
+      "gift": true,
+      "loot": false,
+      "name": "大包彩球",
+      "tooltip": "彩球可以分散恐龙注意力",
+      "abilities": "A00Q"
+    },
+    {
+      "id": "I01X",
+      "gift": true,
+      "loot": true,
+      "name": "GPS",
+      "tooltip": "透过 GPS 你可以发现地图上的恐龙巢穴位置，由於仪器不精确，可能会发现同样的巢穴。",
+      "abilities": "A027"
+    },
+    {
+      "id": "I00J",
+      "gift": true,
+      "loot": true,
+      "name": "望远镜 ",
+      "tooltip": "增加 400 视野",
+      "abilities": "A00P"
+    },
+    {
+      "id": "I02D",
+      "gift": true,
+      "loot": true,
+      "name": "进阶望远镜",
+      "tooltip": "增加 800 视野",
+      "abilities": "A041"
+    },
+    {
+      "id": "I00N",
+      "gift": true,
+      "loot": true,
+      "name": "生物治疗药剂",
+      "tooltip": "治疗目标 150 生命，对人类使用可能会产生副作用.....",
+      "abilities": "Arej"
+    },
+    {
+      "id": "I04D",
+      "gift": true,
+      "loot": false,
+      "name": "进阶生物治疗药剂",
+      "tooltip": "治疗目标 500 生命，一般用於治疗大型恐龙，对人类使用可能会产生副作用.....",
+      "abilities": "A06I"
+    },
+    {
+      "id": "I025",
+      "gift": true,
+      "loot": true,
+      "name": "急救包 (|cffffcc00E|r)",
+      "tooltip": "快速对目标进行治疗亦可用於拯救濒死者，对自身使用需要消耗更多的量。|cff87ceeb对队友使用能有更好的效率|r|n",
+      "abilities": ""
+    },
+    {
+      "id": "I04H",
+      "gift": true,
+      "loot": false,
+      "name": "驱虫装置建造工具组",
+      "tooltip": "在指定位置自动建造一个驱虫装置",
+      "abilities": "A06H"
+    },
+    {
+      "id": "I003",
+      "gift": true,
+      "loot": false,
+      "name": "麻醉枪 (|cffffcc00O|r)",
+      "tooltip": "使恐龙陷入睡眠 30 秒|n|cffffcc00需要麻醉针子弹|r",
+      "abilities": ""
+    },
+    {
+      "id": "I00B",
+      "gift": true,
+      "loot": true,
+      "name": "麻醉针子弹 (4 发)",
+      "tooltip": "麻醉针子弹 (4 发)",
+      "abilities": ""
+    },
+    {
+      "id": "I001",
+      "gift": true,
+      "loot": true,
+      "name": "网子 (2 个) (|cffffcc00N|r)",
+      "tooltip": "ç½ä½æé¾ä½¿å¶æ æ³ç§»å¨15ç§ï¼ææºçææå®ãæ¯æ¬¡ä½¿ç¨æ¶è1ä¸ªç½å­ï¼å±äº«å·å´30ç§ãåæ¢èåä¸ä¼éç½®å·å´ã",
+      "abilities": "A0SI"
+    },
+    {
+      "id": "I01S",
+      "gift": true,
+      "loot": true,
+      "name": "网子 (6 个)",
+      "tooltip": "ç½ä½æé¾ä½¿å¶æ æ³ç§»å¨15ç§ï¼ææºçææå®ãæ¯æ¬¡ä½¿ç¨æ¶è1ä¸ªç½å­ï¼å±äº«å·å´30ç§ãåæ¢èåä¸ä¼éç½®å·å´ã",
+      "abilities": "A0SI"
+    },
+    {
+      "id": "I006",
+      "gift": true,
+      "loot": true,
+      "name": "篝火建造工具组",
+      "tooltip": "在指定位置自动建造一个篝火",
+      "abilities": "A00K"
+    },
+    {
+      "id": "I04S",
+      "gift": true,
+      "loot": false,
+      "name": "保险箱建造工具组",
+      "tooltip": "在指定位置自动建造一个保险箱",
+      "abilities": "A06X"
+    },
+    {
+      "id": "I009",
+      "gift": true,
+      "loot": false,
+      "name": "帐棚建造工具组",
+      "tooltip": "在指定位置自动建造一个帐棚",
+      "abilities": "A00O"
+    },
+    {
+      "id": "I04F",
+      "gift": true,
+      "loot": false,
+      "name": "激光哨塔建造工具组",
+      "tooltip": "在指定位置自动建造一个激光哨塔",
+      "abilities": "A06G"
+    },
+    {
+      "id": "I04G",
+      "gift": true,
+      "loot": false,
+      "name": "火箭哨塔建造工具组",
+      "tooltip": "在指定位置自动建造一个火箭哨塔",
+      "abilities": "A06F"
+    },
+    {
+      "id": "I00C",
+      "gift": true,
+      "loot": true,
+      "name": "披萨",
+      "tooltip": "恢复 60 生命",
+      "abilities": "A1E5"
+    },
+    {
+      "id": "I01R",
+      "gift": true,
+      "loot": false,
+      "name": "百事可乐",
+      "tooltip": "恢复 100 点法力",
+      "abilities": "A01S"
+    },
+    {
+      "id": "I00Y",
+      "gift": true,
+      "loot": true,
+      "name": "恐龙蛋",
+      "tooltip": "获得 25 金",
+      "abilities": "A01I"
+    },
+    {
+      "id": "I03U",
+      "gift": true,
+      "loot": true,
+      "name": "不明药品",
+      "tooltip": "这颜色看起来很奇怪，会是一瓶药物吗，喝下去会有什麽效果是未知之数。",
+      "abilities": "AImh"
+    },
+    {
+      "id": "I041",
+      "gift": true,
+      "loot": false,
+      "name": "双脊龙的毒囊",
+      "tooltip": "双脊龙的毒囊，可对目标投掷使毒性渗透其全身，持续造成伤害和扣减防御力。",
+      "abilities": "A060"
+    },
+    {
+      "id": "I029",
+      "gift": true,
+      "loot": true,
+      "name": "果实",
+      "tooltip": "提升永久 5 生命",
+      "abilities": "A03T"
+    },
+    {
+      "id": "I03G",
+      "gift": true,
+      "loot": false,
+      "name": "雷克斯暴龙牙齿",
+      "tooltip": "雷克斯暴龙的牙齿，可增加攻击伤害60点。",
+      "abilities": "A0F6"
+    },
+    {
+      "id": "I06O",
+      "gift": true,
+      "loot": false,
+      "name": "警用盾牌",
+      "tooltip": "增加防御力 5 点并减少15%因近身攻击所受到的伤害。",
+      "abilities": "A07U"
+    },
+    {
+      "id": "I02L",
+      "gift": true,
+      "loot": true,
+      "name": "月亮碎片",
+      "tooltip": "神秘物品之一  能让日蚀吞掉太阳，并以人工的方式创造出夜晚。|n持续<AIct,Dur1>秒。",
+      "abilities": "A04D"
+    },
+    {
+      "id": "I06N",
+      "gift": true,
+      "loot": false,
+      "name": "火焰枪 (|cffffcc00F|r)",
+      "tooltip": "对指定方向射出一道火焰对一直线上的敌人造成 150 伤害并燃烧他们造成每秒20伤害，持续5秒|n|cffffcc00需要燃油|r",
+      "abilities": ""
+    },
+    {
+      "id": "I06R",
+      "gift": true,
+      "loot": false,
+      "name": "燃油",
+      "tooltip": "火焰枪的燃料",
+      "abilities": ""
+    },
+    {
+      "id": "I069",
+      "gift": true,
+      "loot": false,
+      "name": "狙击枪 (|cffffcc00I|r)",
+      "tooltip": "对极远处目标造成 175 伤害并击晕1秒 |n|cffffcc00需要狙击枪子弹|r",
+      "abilities": ""
+    },
+    {
+      "id": "I06A",
+      "gift": true,
+      "loot": false,
+      "name": "狙击枪子弹 (5 发)",
+      "tooltip": "狙击枪子弹 (5 发)",
+      "abilities": ""
+    },
+    {
+      "id": "I03X",
+      "gift": true,
+      "loot": false,
+      "name": "装有核废料的箱子",
+      "tooltip": "装有核废料的箱子，会有人无耻到把它倒出来吗?",
+      "abilities": "A09Q"
+    },
+    {
+      "id": "stpg",
+      "gift": true,
+      "loot": false,
+      "name": "",
+      "tooltip": "",
+      "abilities": ""
+    },
+    {
+      "id": "ches",
+      "gift": true,
+      "loot": false,
+      "name": "",
+      "tooltip": "",
+      "abilities": ""
+    },
+    {
+      "id": "I02N",
+      "gift": true,
+      "loot": false,
+      "name": "微型摄影机",
+      "tooltip": "",
+      "abilities": "A04T"
+    },
+    {
+      "id": "I02M",
+      "gift": true,
+      "loot": true,
+      "name": "摄影机",
+      "tooltip": "放下一个摄影机以录影这个区域<AIsw,Dur1>秒。",
+      "abilities": "A04S"
+    },
+    {
+      "id": "I062",
+      "gift": true,
+      "loot": false,
+      "name": "犀角龙角",
+      "tooltip": "犀角龙留下的角，有20%的机率抵挡所受到的伤害",
+      "abilities": "A09F"
+    },
+    {
+      "id": "lmbr",
+      "gift": true,
+      "loot": false,
+      "name": "",
+      "tooltip": "",
+      "abilities": ""
+    },
+    {
+      "id": "I036",
+      "gift": true,
+      "loot": false,
+      "name": "泡泡枪 + 装满泡沫水的瓶子",
+      "tooltip": "泡泡枪可以射出一连串的泡泡，看起来对昆虫似乎有用",
+      "abilities": "A01U"
+    },
+    {
+      "id": "I03B",
+      "gift": true,
+      "loot": false,
+      "name": "破损的防弹衣",
+      "tooltip": "已损坏的防弹衣，无法提供任何保护",
+      "abilities": ""
+    },
+    {
+      "id": "I03D",
+      "gift": true,
+      "loot": true,
+      "name": "奇异种子",
+      "tooltip": "指定一个地点上种植一棵树木",
+      "abilities": "A055"
+    },
+    {
+      "id": "I01T",
+      "gift": true,
+      "loot": false,
+      "name": "泡泡枪 + 装满泡沫水的瓶子 (稀有)",
+      "tooltip": "泡泡枪可以射出一连串的泡泡，看起来对昆虫似乎有用",
+      "abilities": "A01U"
+    },
+    {
+      "id": "I05E",
+      "gift": true,
+      "loot": false,
+      "name": "完整无缺的帆背龙皮层",
+      "tooltip": "由帆背龙留下十分完整的皮质层，可增加防御力 10 点并提高1点生命恢复率。",
+      "abilities": "AId0,Arll"
+    },
+    {
+      "id": "I03V",
+      "gift": true,
+      "loot": false,
+      "name": "充满电流的石头",
+      "tooltip": "一枚不断放出电流的石头，不知道从何处而来的，由於其电流十分强大，使用时必须慎防触电",
+      "abilities": ""
+    },
+    {
+      "id": "I04J",
+      "gift": true,
+      "loot": false,
+      "name": "计算机设备建造工具组",
+      "tooltip": "在指定位置自动建造一个计算机设备",
+      "abilities": "A06Q"
+    },
+    {
+      "id": "I05B",
+      "gift": true,
+      "loot": false,
+      "name": "完美的三角龙角",
+      "tooltip": "完好无缺的三角龙留下的角，可增加攻击伤害10点与装甲3点，自身受到近身攻击时可减免10%伤害并对攻击者造成40%反弹伤害。",
+      "abilities": "A0CQ,AItn"
+    },
+    {
+      "id": "I01F",
+      "gift": true,
+      "loot": true,
+      "name": "杀虫剂",
+      "tooltip": "使用杀虫剂来消灭你身边的 2 群昆虫",
+      "abilities": "A00U"
+    },
+    {
+      "id": "I05R",
+      "gift": true,
+      "loot": false,
+      "name": "遥控飞机",
+      "tooltip": "遥控飞机",
+      "abilities": "A08E"
+    },
+    {
+      "id": "I06F",
+      "gift": true,
+      "loot": false,
+      "name": "光学望远镜",
+      "tooltip": "增加 1000 视野",
+      "abilities": "A0AR"
+    },
+    {
+      "id": "I06H",
+      "gift": true,
+      "loot": false,
+      "name": "火箭筒 (|cffffcc00F|r)",
+      "tooltip": "对指定地点大范围内的敌人造成 350 伤害并击晕他们2秒|n|cffffcc00需要火箭炮弹|r|n|cff87ceeb注意: 爆炸的爆风会摧毁树木。",
+      "abilities": ""
+    },
+    {
+      "id": "I06I",
+      "gift": true,
+      "loot": false,
+      "name": "火箭炮弹 (1 发)",
+      "tooltip": "火箭炮弹 (1 发)",
+      "abilities": ""
+    },
+    {
+      "id": "I00G",
+      "gift": false,
+      "loot": true,
+      "name": "电墙建造工具组",
+      "tooltip": "在指定位置自动建造一个电墙",
+      "abilities": "A00F"
+    },
+    {
+      "id": "I00R",
+      "gift": false,
+      "loot": true,
+      "name": "机枪子弹 (30 发)",
+      "tooltip": "机枪子弹 (30 发)",
+      "abilities": ""
+    },
+    {
+      "id": "I01H",
+      "gift": false,
+      "loot": true,
+      "name": "手枪子弹 (7 发) X 4",
+      "tooltip": "手枪子弹 (7 发)",
+      "abilities": ""
+    },
+    {
+      "id": "I01I",
+      "gift": false,
+      "loot": true,
+      "name": "机枪子弹 (30 发) X 4",
+      "tooltip": "机枪子弹 (30 发)",
+      "abilities": ""
+    },
+    {
+      "id": "I01J",
+      "gift": false,
+      "loot": true,
+      "name": "散弹枪子弹 (2 发) X 4",
+      "tooltip": "散弹枪子弹 (2 发)",
+      "abilities": ""
+    },
+    {
+      "id": "I01V",
+      "gift": false,
+      "loot": true,
+      "name": "突击机枪 (|cffffcc00K|r)",
+      "tooltip": "对单一目标造成 170 伤害 |n|cffffcc00需要突击机枪子弹|r  你需要从火力中心来学习如何使用此物品",
+      "abilities": ""
+    },
+    {
+      "id": "I02X",
+      "gift": false,
+      "loot": true,
+      "name": "录影片段",
+      "tooltip": "影片中拍摄到龙卷风的威力",
+      "abilities": ""
+    },
+    {
+      "id": "I034",
+      "gift": false,
+      "loot": true,
+      "name": "录影片段",
+      "tooltip": "影片中清晰地拍摄到一部大型船只",
+      "abilities": ""
+    },
+    {
+      "id": "I03N",
+      "gift": false,
+      "loot": true,
+      "name": "藏宝图",
+      "tooltip": "一张藏宝图，上面标示了宝藏的位置",
+      "abilities": "A05J"
+    },
+    {
+      "id": "I03Z",
+      "gift": false,
+      "loot": true,
+      "name": "完美的雷克斯暴龙牙齿",
+      "tooltip": "完好无缺的雷克斯暴龙的牙齿，可增加攻击伤害120点并有25%机率造成75额外伤害与击晕目标2秒。",
+      "abilities": "A0F7,AIbx"
+    },
+    {
+      "id": "I040",
+      "gift": false,
+      "loot": true,
+      "name": "完美的迅猛龙爪子",
+      "tooltip": "完好无缺的迅猛龙留下的爪子，可增加攻击伤害72点，并且有25%机率造成2倍伤害，再加上有20%机率回避敌人攻击。",
+      "abilities": "A0FB,AIcs,A0FR"
+    },
+    {
+      "id": "I048",
+      "gift": false,
+      "loot": true,
+      "name": "迅猛龙蛋",
+      "tooltip": "迅猛龙的蛋",
+      "abilities": "A05V"
+    },
+    {
+      "id": "I049",
+      "gift": false,
+      "loot": true,
+      "name": "三角龙蛋",
+      "tooltip": "三角龙蛋",
+      "abilities": "A069"
+    },
+    {
+      "id": "I04A",
+      "gift": false,
+      "loot": true,
+      "name": "尸骸",
+      "tooltip": "一位幸存者的尸骸。",
+      "abilities": ""
+    },
+    {
+      "id": "I04B",
+      "gift": false,
+      "loot": true,
+      "name": "双脊龙蛋",
+      "tooltip": "双脊龙蛋",
+      "abilities": "A06C"
+    },
+    {
+      "id": "I04C",
+      "gift": false,
+      "loot": true,
+      "name": "剑龙蛋",
+      "tooltip": "剑龙蛋",
+      "abilities": "A06D"
+    },
+    {
+      "id": "I04I",
+      "gift": false,
+      "loot": true,
+      "name": "帆背龙蛋",
+      "tooltip": "帆背龙蛋",
+      "abilities": "A06E"
+    },
+    {
+      "id": "I052",
+      "gift": false,
+      "loot": true,
+      "name": "侏罗纪公园地图",
+      "tooltip": "点击以观看侏罗纪公园的地图",
+      "abilities": ""
+    },
+    {
+      "id": "I058",
+      "gift": false,
+      "loot": true,
+      "name": "尸骸",
+      "tooltip": "支离破碎的尸骸。",
+      "abilities": ""
+    },
+    {
+      "id": "I05S",
+      "gift": false,
+      "loot": true,
+      "name": "RC空袭改装部件",
+      "tooltip": "一个可给遥控飞机安装的军事加装部件。让遥控飞机拥有发射强大火箭的能力。",
+      "abilities": ""
+    },
+    {
+      "id": "I05T",
+      "gift": false,
+      "loot": true,
+      "name": "车辆防御改装部件",
+      "tooltip": "一个可给车辆改装部件。让它耐久值大大提升。",
+      "abilities": ""
+    },
+    {
+      "id": "I08B",
+      "gift": false,
+      "loot": true,
+      "name": "腕龙蛋",
+      "tooltip": "腕龙蛋",
+      "abilities": "A0DR"
+    },
+    {
+      "id": "fgun",
+      "gift": false,
+      "loot": true,
+      "name": "",
+      "tooltip": "",
+      "abilities": ""
+    }
+  ]
+}

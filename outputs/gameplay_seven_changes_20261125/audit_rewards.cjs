@@ -1,0 +1,15 @@
+const fs=require('fs'),path=require('path');
+const root=path.resolve(__dirname,'../..');
+const obj=require(path.join(root,'D98T6_侏罗纪公园T6/02_临时/patch/objtool.js'));
+const script=fs.readFileSync(path.join(__dirname,'current.j'),'utf8');
+const wts=fs.readFileSync(path.join(__dirname,'current.wts'),'utf8');
+const strings=new Map([...wts.matchAll(/STRING\s+(\d+)\s*\r?\n[^\r\n]*\r?\n\{\r?\n([\s\S]*?)\r?\n\}/g)].map(m=>[m[1],m[2]]));
+const items=obj.load(path.join(root,'outputs/stego_exclusion_20261125/current.w3t'),0).model.custom;
+const get=(id,key)=>items.find(a=>a.newId===id)?.mods.find(m=>m.id===key)?.value||'';
+const val=v=>String(v).startsWith('TRIGSTR_')?strings.get(String(v).slice(8))||'':String(v);
+const gift=[...script.matchAll(/set udg_RandomItem\[(\d+)\]='([^']+)'/g)].filter(m=>+m[1]>=51&&+m[1]<=153).map(m=>m[2]);
+const loot=[...script.matchAll(/set tkz_loot_items\[(\d+)\]='([^']+)'/g)].map(m=>m[2]);
+const unique=[...new Set([...gift,...loot])];
+const rows=unique.map(id=>({id,gift:gift.includes(id),loot:loot.includes(id),name:val(get(id,'unam')),tooltip:val(get(id,'utub')),abilities:get(id,'iabi')}));
+fs.writeFileSync(path.join(__dirname,'reward_audit.json'),JSON.stringify({giftCount:gift.length,lootCount:loot.length,giftMissingFromLoot:[...new Set(gift)].filter(id=>!loot.includes(id)),rows},null,2));
+for(const r of rows)if(/攻击|伤害|attack|damage/i.test(r.name+' '+r.tooltip))console.log(r.id,JSON.stringify({g:r.gift,l:r.loot,name:r.name,tooltip:r.tooltip.slice(0,180),abi:r.abilities}));

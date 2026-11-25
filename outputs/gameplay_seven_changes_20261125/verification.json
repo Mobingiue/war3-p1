@@ -1,0 +1,28 @@
+{
+  "before": "1d663cefe1848ae17b9d66198b33a0f3abff43dd92585515ce704d8e03ddf688",
+  "after": "fa4a233139fe45b6bc75a2bc5aae4990a9912183b7008770a68a923267ff00c3",
+  "applied": true,
+  "changes": [
+    "research plane drops 15 daggers globally; no opening dagger grant",
+    "all terminal bosses receive ACmi for stun immunity",
+    "A1A8 primordial devour excludes all 18 egg boss types in AI selection and spell guard",
+    "ground/flying aircraft accept cores and retain stacks on conversion",
+    "hormone spawns outside all teammate vision with 25% fewer units over 12 waves",
+    "nightmare/wusheng mini wave every five minutes from minute 15",
+    "nightmare starts with 3 extra devourers; wusheng with 5",
+    "gift rewards merged into loot remains; attack bonuses over 40 have half draw weight in both pools"
+  ],
+  "giftRewards": 103,
+  "oldLootRewards": 72,
+  "newLootRewards": 124,
+  "giftOnlyAdded": 52,
+  "halfWeightItems": [
+    "I03G",
+    "I03Z",
+    "I040"
+  ],
+  "check": "[warning] war3map.j:21332 ERROR_REDEFINE_GLOBAL | local destructable tkz_destructable=GetSpellTargetDestructable()\r\n[warning] war3map.j:21350 ERROR_REDEFINE_GLOBAL | local destructable tkz_destructable=GetSpellTargetDestructable()\r\nRESULT errors=0 warnings=2",
+  "pjass": "Parse successful:     2418 lines: C:\\Users\\Mobingiue\\Desktop\\Games\\War3_1.27a\\YDWE_1.32.13\\YDWE_1.32.13\\compiler\\jass\\24\\common.j\r\nParse successful:     6539 lines: C:\\Users\\Mobingiue\\Desktop\\war3_p1\\outputs\\gameplay_seven_changes_20261125\\blizzard.j\r\nParse successful:    80535 lines: C:\\Users\\Mobingiue\\Desktop\\war3_p1\\outputs\\gameplay_seven_changes_20261125\\patched.j\r\nParse successful:    89492 lines: <total>",
+  "archiveDiff": "DIFF\t(attributes)\t9696\t9696\r\nDIFF\twar3map.j\t3294188\t3299775\r\nDIFF\twar3map.w3t\t149751\t149781\r\nRESULT entries=345 content_diffs=3 added=0 removed=0",
+  "inGameTested": false
+}
