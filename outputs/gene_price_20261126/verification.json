@@ -1,0 +1,10 @@
+{
+  "before": "9d8e9b804809f69f3b156c6830dbea159642070214f6a733ec4236c4e7a175b7",
+  "after": "19494001557ff278b4139a9b3dcdc5052cde39d52693d130db5ece40d4c19b46",
+  "applied": true,
+  "itemId": "IGEN",
+  "oldPrice": 500,
+  "newPrice": 800,
+  "archiveDiff": "DIFF\t(attributes)\t9808\t9808\r\nDIFF\twar3map.w3t\t150293\t150293\r\nRESULT entries=349 content_diffs=2 added=0 removed=0",
+  "inGameTested": false
+}
