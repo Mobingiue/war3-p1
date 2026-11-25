@@ -1,0 +1,16 @@
+{
+  "before": "6fa4718855a2f20ed4a27500ce48ee01caafa66e656876c03a0a625d8544b765",
+  "after": "541ff6a7ed604490b59e595efe60397c1ca0cfa8128bcfe2b5a20c019afbf4b1",
+  "applied": true,
+  "item": "IGEN",
+  "tech": "RGEN",
+  "planeDropCount": 3,
+  "genes": 11,
+  "bagGeneNoIcon": true,
+  "skillGenesNamedAsSkills": true,
+  "taijiTechHiddenFromGym": true,
+  "check": "[warning] war3map.j:21605 ERROR_REDEFINE_GLOBAL | local destructable tkz_destructable=GetSpellTargetDestructable()\r\n[warning] war3map.j:21623 ERROR_REDEFINE_GLOBAL | local destructable tkz_destructable=GetSpellTargetDestructable()\r\nRESULT errors=0 warnings=2",
+  "pjass": "Parse successful:     2418 lines: C:\\Users\\Mobingiue\\Desktop\\Games\\War3_1.27a\\YDWE_1.32.13\\YDWE_1.32.13\\compiler\\jass\\24\\common.j\r\nParse successful:     6539 lines: C:\\Users\\Mobingiue\\Desktop\\war3_p1\\outputs\\gene_evolution_20261126\\blizzard.j\r\nParse successful:    80818 lines: C:\\Users\\Mobingiue\\Desktop\\war3_p1\\outputs\\gene_evolution_20261126\\patched.j\r\nParse successful:    89775 lines: <total>",
+  "archiveDiff": "DIFF\t(attributes)\t9696\t9808\r\nDIFF\t(listfile)\t12986\t13228\r\nADDED\tReplaceableTextures\\CommandButtonsDisabled\\DISBTNGenePotion.tga\r\nADDED\tReplaceableTextures\\CommandButtonsDisabled\\DISBTNGeneResearch.tga\r\nADDED\tReplaceableTextures\\CommandButtons\\BTNGenePotion.tga\r\nADDED\tReplaceableTextures\\CommandButtons\\BTNGeneResearch.tga\r\nDIFF\twar3map.j\t3300540\t3309339\r\nDIFF\twar3map.w3a\t547961\t556611\r\nDIFF\twar3map.w3q\t79136\t80047\r\nDIFF\twar3map.w3t\t149781\t150409\r\nDIFF\twar3map.w3u\t938538\t938552\r\nRESULT entries=349 content_diffs=7 added=4 removed=0",
+  "inGameTested": false
+}
