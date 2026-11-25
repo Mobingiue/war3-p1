@@ -1,0 +1,16 @@
+{
+  "before": "c8f15b7476d003d5c0f286e0000fc15b53ff8fdca13a20b07938409703b3b903",
+  "after": "e888f386321d28952187db6c0812d3a8dc72d7b8fe4c5df07111c9e0601cbda9",
+  "applied": true,
+  "giantAbility": "AGH0",
+  "giantLifeBonus": 10000,
+  "itemAbilityFlag": [
+    1,
+    0
+  ],
+  "corpseConsumedOnReplacement": true,
+  "check": "[warning] war3map.j:21709 ERROR_REDEFINE_GLOBAL | local destructable tkz_destructable=GetSpellTargetDestructable()\r\n[warning] war3map.j:21727 ERROR_REDEFINE_GLOBAL | local destructable tkz_destructable=GetSpellTargetDestructable()\r\nRESULT errors=0 warnings=2",
+  "pjass": "Parse successful:     2418 lines: C:\\Users\\Mobingiue\\Desktop\\Games\\War3_1.27a\\YDWE_1.32.13\\YDWE_1.32.13\\compiler\\jass\\24\\common.j\r\nParse successful:     6539 lines: C:\\Users\\Mobingiue\\Desktop\\war3_p1\\outputs\\meat_gene_fix_20261126\\blizzard.j\r\nParse successful:    80927 lines: C:\\Users\\Mobingiue\\Desktop\\war3_p1\\outputs\\meat_gene_fix_20261126\\patched.j\r\nParse successful:    89884 lines: <total>",
+  "archiveDiff": "DIFF\t(attributes)\t9808\t9808\r\nDIFF\twar3map.j\t3311993\t3313432\r\nDIFF\twar3map.w3a\t557166\t557166\r\nRESULT entries=349 content_diffs=3 added=0 removed=0",
+  "inGameTested": false
+}

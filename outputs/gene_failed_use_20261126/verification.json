@@ -1,0 +1,11 @@
+{
+  "before": "e888f386321d28952187db6c0812d3a8dc72d7b8fe4c5df07111c9e0601cbda9",
+  "after": "9a908b56df8972cb38eddcb74d162958c84ad3266ba8101866a17634e782edca",
+  "applied": true,
+  "exactItemTracked": true,
+  "failedUseRestoresCharges": true,
+  "check": "[warning] war3map.j:21734 ERROR_REDEFINE_GLOBAL | local destructable tkz_destructable=GetSpellTargetDestructable()\r\n[warning] war3map.j:21752 ERROR_REDEFINE_GLOBAL | local destructable tkz_destructable=GetSpellTargetDestructable()\r\nRESULT errors=0 warnings=2",
+  "pjass": "Parse successful:     2418 lines: C:\\Users\\Mobingiue\\Desktop\\Games\\War3_1.27a\\YDWE_1.32.13\\YDWE_1.32.13\\compiler\\jass\\24\\common.j\r\nParse successful:     6539 lines: C:\\Users\\Mobingiue\\Desktop\\war3_p1\\outputs\\gene_failed_use_20261126\\blizzard.j\r\nParse successful:    80949 lines: C:\\Users\\Mobingiue\\Desktop\\war3_p1\\outputs\\gene_failed_use_20261126\\patched.j\r\nParse successful:    89906 lines: <total>",
+  "archiveDiff": "DIFF\t(attributes)\t9808\t9808\r\nDIFF\twar3map.j\t3313432\t3314504\r\nRESULT entries=349 content_diffs=2 added=0 removed=0",
+  "inGameTested": false
+}
