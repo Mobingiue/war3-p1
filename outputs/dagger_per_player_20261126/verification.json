@@ -1,0 +1,13 @@
+{
+  "before": "80ecba6a191a5ce68e50c061645a78804beada0cf19632bb2199935dbc3685d8",
+  "after": "de9f6ea14b5754d011d21b64f5f77385f3b92edac58c2cbd6c0dbee8af23a696",
+  "applied": true,
+  "item": "I04N",
+  "planeDaggerDropsRemoved": 15,
+  "grantPerPlayingHuman": 1,
+  "grantAt": "JPX_job_finish",
+  "check": "[warning] war3map.j:21737 ERROR_REDEFINE_GLOBAL | local destructable tkz_destructable=GetSpellTargetDestructable()\r\n[warning] war3map.j:21755 ERROR_REDEFINE_GLOBAL | local destructable tkz_destructable=GetSpellTargetDestructable()\r\nRESULT errors=0 warnings=2",
+  "pjass": "Parse successful:     2418 lines: C:\\Users\\Mobingiue\\Desktop\\Games\\War3_1.27a\\YDWE_1.32.13\\YDWE_1.32.13\\compiler\\jass\\24\\common.j\r\nParse successful:     6539 lines: C:\\Users\\Mobingiue\\Desktop\\war3_p1\\outputs\\dagger_per_player_20261126\\blizzard.j\r\nParse successful:    81002 lines: C:\\Users\\Mobingiue\\Desktop\\war3_p1\\outputs\\dagger_per_player_20261126\\patched.j\r\nParse successful:    89959 lines: <total>",
+  "archiveDiff": "DIFF\t(attributes)\t9808\t9808\r\nDIFF\twar3map.j\t3315739\t3315766\r\nRESULT entries=349 content_diffs=2 added=0 removed=0",
+  "inGameTested": false
+}
