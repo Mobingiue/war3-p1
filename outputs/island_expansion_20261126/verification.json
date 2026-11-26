@@ -1,0 +1,65 @@
+{
+  "dimensions": {
+    "before": [
+      128,
+      160
+    ],
+    "after": [
+      256,
+      256
+    ],
+    "oldOffset": [
+      128,
+      48
+    ]
+  },
+  "origin": {
+    "before": [
+      -8192,
+      -10752
+    ],
+    "after": [
+      -24576,
+      -16896
+    ]
+  },
+  "playable": {
+    "before": [
+      115,
+      146
+    ],
+    "after": [
+      243,
+      242
+    ]
+  },
+  "originalTerrainVerticesPreserved": 20769,
+  "originalPathPixelsPreserved": 325832,
+  "crossings": [
+    22,
+    110
+  ],
+  "pathEdits": 1848,
+  "files": {
+    "war3map.w3e": {
+      "bytes": 462420,
+      "sha256": "173a7571fb1baefd0dab38761b8516272d9658c4518abb4881a179f9929267b6"
+    },
+    "war3map.wpm": {
+      "bytes": 1048592,
+      "sha256": "a358cc05927c409224b60ac76773b8e1a1f821058f182061236da381563ffe99"
+    },
+    "war3map.shd": {
+      "bytes": 1048576,
+      "sha256": "30e14955ebf1352266dc2ff8067e68104607e750abb9d3b36582b8af909fcb58"
+    },
+    "war3map.w3i": {
+      "bytes": 879,
+      "sha256": "7c43ab8ae89c4d9ca13bbfc8f63dd15f2b92512e4076355ec7074b75db782abb"
+    },
+    "war3map.mmp": {
+      "bytes": 200,
+      "sha256": "ae44f7f67e66235ff5c59ce84b7e945b6e93ab32af393424e699fbd48937dc8b"
+    }
+  }
+}

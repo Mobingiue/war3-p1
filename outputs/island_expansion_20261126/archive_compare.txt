@@ -1,0 +1,11 @@
+﻿DIFF	(attributes)	9808	9808
+DIFF	(listfile)	13228	13228
+DIFF	war3map.mmp	200	200
+DIFF	war3map.shd	327680	1048576
+DIFF	war3map.w3e	145460	462420
+DIFF	war3map.w3i	879	879
+DIFF	war3map.wpm	327696	1048592
+DIFF	war3mapMap.blp	28454	66716
+DIFF	war3mapPreview.tga	196626	196626
+DIFF	war3mappreview.tga	196626	196626
+RESULT entries=350 content_diffs=10 added=0 removed=0
