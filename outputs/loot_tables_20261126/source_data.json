@@ -1,0 +1,1680 @@
+{
+  "map": "C:\\Users\\Mobingiue\\Desktop\\war3_p1\\D98T6_侏罗纪公园T6\\01_工作图\\JPT6.w3x",
+  "lootCount": 124,
+  "lootWeight": 245,
+  "giftCount": 103,
+  "giftWeight": 205,
+  "loot": [
+    {
+      "slot": 0,
+      "id": "I000",
+      "name": "瓦斯",
+      "weight": 2,
+      "half": false
+    },
+    {
+      "slot": 1,
+      "id": "I001",
+      "name": "网子 (2 个) (N)",
+      "weight": 2,
+      "half": false
+    },
+    {
+      "slot": 2,
+      "id": "I002",
+      "name": "散弹枪 (G)",
+      "weight": 2,
+      "half": false
+    },
+    {
+      "slot": 3,
+      "id": "I004",
+      "name": "原木",
+      "weight": 2,
+      "half": false
+    },
+    {
+      "slot": 4,
+      "id": "I005",
+      "name": "开心乐园餐 (有玩具)",
+      "weight": 2,
+      "half": false
+    },
+    {
+      "slot": 5,
+      "id": "I006",
+      "name": "篝火建造工具组",
+      "weight": 2,
+      "half": false
+    },
+    {
+      "slot": 6,
+      "id": "I008",
+      "name": "夜视镜",
+      "weight": 2,
+      "half": false
+    },
+    {
+      "slot": 7,
+      "id": "I00A",
+      "name": "散弹枪子弹 (2 发)",
+      "weight": 2,
+      "half": false
+    },
+    {
+      "slot": 8,
+      "id": "I00B",
+      "name": "麻醉针子弹 (4 发)",
+      "weight": 2,
+      "half": false
+    },
+    {
+      "slot": 9,
+      "id": "I00C",
+      "name": "披萨",
+      "weight": 2,
+      "half": false
+    },
+    {
+      "slot": 10,
+      "id": "I00F",
+      "name": "无敌药水",
+      "weight": 2,
+      "half": false
+    },
+    {
+      "slot": 11,
+      "id": "I00G",
+      "name": "电墙建造工具组",
+      "weight": 2,
+      "half": false
+    },
+    {
+      "slot": 12,
+      "id": "I00I",
+      "name": "放大镜",
+      "weight": 2,
+      "half": false
+    },
+    {
+      "slot": 13,
+      "id": "I00J",
+      "name": "望远镜",
+      "weight": 2,
+      "half": false
+    },
+    {
+      "slot": 14,
+      "id": "I00K",
+      "name": "小包彩球",
+      "weight": 2,
+      "half": false
+    },
+    {
+      "slot": 15,
+      "id": "I00L",
+      "name": "手枪子弹 (7 发)",
+      "weight": 2,
+      "half": false
+    },
+    {
+      "slot": 16,
+      "id": "I00M",
+      "name": "手枪 (L)",
+      "weight": 2,
+      "half": false
+    },
+    {
+      "slot": 17,
+      "id": "I00N",
+      "name": "生物治疗药剂",
+      "weight": 2,
+      "half": false
+    },
+    {
+      "slot": 18,
+      "id": "I00R",
+      "name": "机枪子弹 (30 发)",
+      "weight": 2,
+      "half": false
+    },
+    {
+      "slot": 19,
+      "id": "I00U",
+      "name": "开心乐园餐 (无玩具)",
+      "weight": 2,
+      "half": false
+    },
+    {
+      "slot": 20,
+      "id": "I00X",
+      "name": "水炸弹精简包",
+      "weight": 2,
+      "half": false
+    },
+    {
+      "slot": 21,
+      "id": "I00Y",
+      "name": "恐龙蛋",
+      "weight": 2,
+      "half": false
+    },
+    {
+      "slot": 22,
+      "id": "I00Z",
+      "name": "普通的隐身衣",
+      "weight": 2,
+      "half": false
+    },
+    {
+      "slot": 23,
+      "id": "I012",
+      "name": "电墙建造工具组 (3 组)",
+      "weight": 2,
+      "half": false
+    },
+    {
+      "slot": 24,
+      "id": "I018",
+      "name": "遥控吉普车",
+      "weight": 2,
+      "half": false
+    },
+    {
+      "slot": 25,
+      "id": "I01D",
+      "name": "维修工具包",
+      "weight": 2,
+      "half": false
+    },
+    {
+      "slot": 26,
+      "id": "I01E",
+      "name": "重槌 (Y)",
+      "weight": 2,
+      "half": false
+    },
+    {
+      "slot": 27,
+      "id": "I01F",
+      "name": "杀虫剂",
+      "weight": 2,
+      "half": false
+    },
+    {
+      "slot": 28,
+      "id": "I01H",
+      "name": "手枪子弹 (7 发) X 4",
+      "weight": 2,
+      "half": false
+    },
+    {
+      "slot": 29,
+      "id": "I01I",
+      "name": "机枪子弹 (30 发) X 4",
+      "weight": 2,
+      "half": false
+    },
+    {
+      "slot": 30,
+      "id": "I01J",
+      "name": "散弹枪子弹 (2 发) X 4",
+      "weight": 2,
+      "half": false
+    },
+    {
+      "slot": 31,
+      "id": "I01S",
+      "name": "网子 (6 个)",
+      "weight": 2,
+      "half": false
+    },
+    {
+      "slot": 32,
+      "id": "I01V",
+      "name": "突击机枪 (K)",
+      "weight": 2,
+      "half": false
+    },
+    {
+      "slot": 33,
+      "id": "I01X",
+      "name": "GPS",
+      "weight": 2,
+      "half": false
+    },
+    {
+      "slot": 34,
+      "id": "I01Z",
+      "name": "水炸弹家庭号",
+      "weight": 2,
+      "half": false
+    },
+    {
+      "slot": 35,
+      "id": "I021",
+      "name": "进阶遥控陆战车",
+      "weight": 2,
+      "half": false
+    },
+    {
+      "slot": 36,
+      "id": "I024",
+      "name": "遥控陆军吉普车",
+      "weight": 2,
+      "half": false
+    },
+    {
+      "slot": 37,
+      "id": "I025",
+      "name": "急救包 (E)",
+      "weight": 2,
+      "half": false
+    },
+    {
+      "slot": 38,
+      "id": "I027",
+      "name": "金蛋",
+      "weight": 2,
+      "half": false
+    },
+    {
+      "slot": 39,
+      "id": "I029",
+      "name": "果实",
+      "weight": 2,
+      "half": false
+    },
+    {
+      "slot": 40,
+      "id": "I02D",
+      "name": "进阶望远镜",
+      "weight": 2,
+      "half": false
+    },
+    {
+      "slot": 41,
+      "id": "I02F",
+      "name": "攀登装备",
+      "weight": 2,
+      "half": false
+    },
+    {
+      "slot": 42,
+      "id": "I02I",
+      "name": "手榴弹 X 4",
+      "weight": 2,
+      "half": false
+    },
+    {
+      "slot": 43,
+      "id": "I02L",
+      "name": "月亮碎片",
+      "weight": 2,
+      "half": false
+    },
+    {
+      "slot": 44,
+      "id": "I02M",
+      "name": "摄影机",
+      "weight": 2,
+      "half": false
+    },
+    {
+      "slot": 45,
+      "id": "I02X",
+      "name": "录影片段",
+      "weight": 2,
+      "half": false
+    },
+    {
+      "slot": 46,
+      "id": "I034",
+      "name": "录影片段",
+      "weight": 2,
+      "half": false
+    },
+    {
+      "slot": 47,
+      "id": "I038",
+      "name": "平安符",
+      "weight": 2,
+      "half": false
+    },
+    {
+      "slot": 48,
+      "id": "I03A",
+      "name": "防弹衣",
+      "weight": 2,
+      "half": false
+    },
+    {
+      "slot": 49,
+      "id": "I03D",
+      "name": "奇异种子",
+      "weight": 2,
+      "half": false
+    },
+    {
+      "slot": 50,
+      "id": "I03N",
+      "name": "藏宝图",
+      "weight": 2,
+      "half": false
+    },
+    {
+      "slot": 51,
+      "id": "I03U",
+      "name": "不明药品",
+      "weight": 2,
+      "half": false
+    },
+    {
+      "slot": 52,
+      "id": "I03Z",
+      "name": "完美的雷克斯暴龙牙齿",
+      "weight": 1,
+      "half": true
+    },
+    {
+      "slot": 53,
+      "id": "I040",
+      "name": "完美的迅猛龙爪子",
+      "weight": 1,
+      "half": true
+    },
+    {
+      "slot": 54,
+      "id": "I048",
+      "name": "迅猛龙蛋",
+      "weight": 2,
+      "half": false
+    },
+    {
+      "slot": 55,
+      "id": "I049",
+      "name": "三角龙蛋",
+      "weight": 2,
+      "half": false
+    },
+    {
+      "slot": 56,
+      "id": "I04A",
+      "name": "尸骸",
+      "weight": 2,
+      "half": false
+    },
+    {
+      "slot": 57,
+      "id": "I04B",
+      "name": "双脊龙蛋",
+      "weight": 2,
+      "half": false
+    },
+    {
+      "slot": 58,
+      "id": "I04C",
+      "name": "剑龙蛋",
+      "weight": 2,
+      "half": false
+    },
+    {
+      "slot": 59,
+      "id": "I04I",
+      "name": "帆背龙蛋",
+      "weight": 2,
+      "half": false
+    },
+    {
+      "slot": 60,
+      "id": "I04N",
+      "name": "匕首",
+      "weight": 2,
+      "half": false
+    },
+    {
+      "slot": 61,
+      "id": "I04U",
+      "name": "治疗药膏",
+      "weight": 2,
+      "half": false
+    },
+    {
+      "slot": 62,
+      "id": "I052",
+      "name": "侏罗纪公园地图",
+      "weight": 2,
+      "half": false
+    },
+    {
+      "slot": 63,
+      "id": "I058",
+      "name": "尸骸",
+      "weight": 2,
+      "half": false
+    },
+    {
+      "slot": 64,
+      "id": "I05D",
+      "name": "帆背龙皮层",
+      "weight": 2,
+      "half": false
+    },
+    {
+      "slot": 65,
+      "id": "I05M",
+      "name": "新型防弹衣",
+      "weight": 2,
+      "half": false
+    },
+    {
+      "slot": 66,
+      "id": "I05N",
+      "name": "小石头",
+      "weight": 2,
+      "half": false
+    },
+    {
+      "slot": 67,
+      "id": "I05S",
+      "name": "RC空袭改装部件",
+      "weight": 2,
+      "half": false
+    },
+    {
+      "slot": 68,
+      "id": "I05T",
+      "name": "车辆防御改装部件",
+      "weight": 2,
+      "half": false
+    },
+    {
+      "slot": 69,
+      "id": "I05V",
+      "name": "小型急救喷雾",
+      "weight": 2,
+      "half": false
+    },
+    {
+      "slot": 70,
+      "id": "I08B",
+      "name": "腕龙蛋",
+      "weight": 2,
+      "half": false
+    },
+    {
+      "slot": 71,
+      "id": "fgun",
+      "name": "进阶生物治疗药剂",
+      "weight": 2,
+      "half": false
+    },
+    {
+      "slot": 72,
+      "id": "I02O",
+      "name": "跑鞋",
+      "weight": 2,
+      "half": false
+    },
+    {
+      "slot": 73,
+      "id": "pman",
+      "name": "瓶装水",
+      "weight": 2,
+      "half": false
+    },
+    {
+      "slot": 74,
+      "id": "I03J",
+      "name": "钢材",
+      "weight": 2,
+      "half": false
+    },
+    {
+      "slot": 75,
+      "id": "I00E",
+      "name": "发电厂建造工具组",
+      "weight": 2,
+      "half": false
+    },
+    {
+      "slot": 76,
+      "id": "rde1",
+      "name": "高贵的戒指",
+      "weight": 2,
+      "half": false
+    },
+    {
+      "slot": 77,
+      "id": "I03W",
+      "name": "不明金属",
+      "weight": 2,
+      "half": false
+    },
+    {
+      "slot": 78,
+      "id": "I05C",
+      "name": "三角龙角",
+      "weight": 2,
+      "half": false
+    },
+    {
+      "slot": 79,
+      "id": "I05F",
+      "name": "翼手龙爪子",
+      "weight": 2,
+      "half": false
+    },
+    {
+      "slot": 80,
+      "id": "I03H",
+      "name": "迅猛龙爪子",
+      "weight": 2,
+      "half": false
+    },
+    {
+      "slot": 81,
+      "id": "I05W",
+      "name": "步哨枪II建造工具组",
+      "weight": 2,
+      "half": false
+    },
+    {
+      "slot": 82,
+      "id": "I060",
+      "name": "铁板",
+      "weight": 2,
+      "half": false
+    },
+    {
+      "slot": 83,
+      "id": "I05Y",
+      "name": "不明药品",
+      "weight": 2,
+      "half": false
+    },
+    {
+      "slot": 84,
+      "id": "I017",
+      "name": "物质电池",
+      "weight": 2,
+      "half": false
+    },
+    {
+      "slot": 85,
+      "id": "I026",
+      "name": "小恐龙蛋",
+      "weight": 2,
+      "half": false
+    },
+    {
+      "slot": 86,
+      "id": "I00H",
+      "name": "进阶的隐身衣",
+      "weight": 2,
+      "half": false
+    },
+    {
+      "slot": 87,
+      "id": "I022",
+      "name": "进阶遥控吉普车",
+      "weight": 2,
+      "half": false
+    },
+    {
+      "slot": 88,
+      "id": "I01Q",
+      "name": "遥控陆战车",
+      "weight": 2,
+      "half": false
+    },
+    {
+      "slot": 89,
+      "id": "I023",
+      "name": "遥控陆军陆战车",
+      "weight": 2,
+      "half": false
+    },
+    {
+      "slot": 90,
+      "id": "I051",
+      "name": "急救喷雾",
+      "weight": 2,
+      "half": false
+    },
+    {
+      "slot": 91,
+      "id": "I020",
+      "name": "大包彩球",
+      "weight": 2,
+      "half": false
+    },
+    {
+      "slot": 92,
+      "id": "I04D",
+      "name": "进阶生物治疗药剂",
+      "weight": 2,
+      "half": false
+    },
+    {
+      "slot": 93,
+      "id": "I04H",
+      "name": "驱虫装置建造工具组",
+      "weight": 2,
+      "half": false
+    },
+    {
+      "slot": 94,
+      "id": "I003",
+      "name": "麻醉枪 (O)",
+      "weight": 2,
+      "half": false
+    },
+    {
+      "slot": 95,
+      "id": "I04S",
+      "name": "保险箱建造工具组",
+      "weight": 2,
+      "half": false
+    },
+    {
+      "slot": 96,
+      "id": "I009",
+      "name": "帐棚建造工具组",
+      "weight": 2,
+      "half": false
+    },
+    {
+      "slot": 97,
+      "id": "I04F",
+      "name": "激光哨塔建造工具组",
+      "weight": 2,
+      "half": false
+    },
+    {
+      "slot": 98,
+      "id": "I04G",
+      "name": "火箭哨塔建造工具组",
+      "weight": 2,
+      "half": false
+    },
+    {
+      "slot": 99,
+      "id": "I01R",
+      "name": "百事可乐",
+      "weight": 2,
+      "half": false
+    },
+    {
+      "slot": 100,
+      "id": "I041",
+      "name": "双脊龙的毒囊",
+      "weight": 2,
+      "half": false
+    },
+    {
+      "slot": 101,
+      "id": "I03G",
+      "name": "雷克斯暴龙牙齿",
+      "weight": 1,
+      "half": true
+    },
+    {
+      "slot": 102,
+      "id": "I06O",
+      "name": "警用盾牌",
+      "weight": 2,
+      "half": false
+    },
+    {
+      "slot": 103,
+      "id": "I06N",
+      "name": "火焰枪 (F)",
+      "weight": 2,
+      "half": false
+    },
+    {
+      "slot": 104,
+      "id": "I06R",
+      "name": "燃油",
+      "weight": 2,
+      "half": false
+    },
+    {
+      "slot": 105,
+      "id": "I069",
+      "name": "狙击枪 (I)",
+      "weight": 2,
+      "half": false
+    },
+    {
+      "slot": 106,
+      "id": "I06A",
+      "name": "狙击枪子弹 (5 发)",
+      "weight": 2,
+      "half": false
+    },
+    {
+      "slot": 107,
+      "id": "I03X",
+      "name": "装有核废料的箱子",
+      "weight": 2,
+      "half": false
+    },
+    {
+      "slot": 108,
+      "id": "stpg",
+      "name": "企鹅玩具",
+      "weight": 2,
+      "half": false
+    },
+    {
+      "slot": 109,
+      "id": "ches",
+      "name": "车辆能源改装部件",
+      "weight": 2,
+      "half": false
+    },
+    {
+      "slot": 110,
+      "id": "I02N",
+      "name": "微型摄影机",
+      "weight": 2,
+      "half": false
+    },
+    {
+      "slot": 111,
+      "id": "I062",
+      "name": "犀角龙角",
+      "weight": 2,
+      "half": false
+    },
+    {
+      "slot": 112,
+      "id": "lmbr",
+      "name": "木板",
+      "weight": 2,
+      "half": false
+    },
+    {
+      "slot": 113,
+      "id": "I036",
+      "name": "泡泡枪 + 装满泡沫水的瓶子",
+      "weight": 2,
+      "half": false
+    },
+    {
+      "slot": 114,
+      "id": "I03B",
+      "name": "破损的防弹衣",
+      "weight": 2,
+      "half": false
+    },
+    {
+      "slot": 115,
+      "id": "I01T",
+      "name": "泡泡枪 + 装满泡沫水的瓶子 (稀有)",
+      "weight": 2,
+      "half": false
+    },
+    {
+      "slot": 116,
+      "id": "I05E",
+      "name": "完整无缺的帆背龙皮层",
+      "weight": 2,
+      "half": false
+    },
+    {
+      "slot": 117,
+      "id": "I03V",
+      "name": "充满电流的石头",
+      "weight": 2,
+      "half": false
+    },
+    {
+      "slot": 118,
+      "id": "I04J",
+      "name": "计算机设备建造工具组",
+      "weight": 2,
+      "half": false
+    },
+    {
+      "slot": 119,
+      "id": "I05B",
+      "name": "完美的三角龙角",
+      "weight": 2,
+      "half": false
+    },
+    {
+      "slot": 120,
+      "id": "I05R",
+      "name": "遥控飞机",
+      "weight": 2,
+      "half": false
+    },
+    {
+      "slot": 121,
+      "id": "I06F",
+      "name": "光学望远镜",
+      "weight": 2,
+      "half": false
+    },
+    {
+      "slot": 122,
+      "id": "I06H",
+      "name": "火箭筒 (F)",
+      "weight": 2,
+      "half": false
+    },
+    {
+      "slot": 123,
+      "id": "I06I",
+      "name": "火箭炮弹 (1 发)",
+      "weight": 2,
+      "half": false
+    }
+  ],
+  "gift": [
+    {
+      "slot": 51,
+      "id": "I038",
+      "name": "平安符",
+      "weight": 2,
+      "half": false
+    },
+    {
+      "slot": 52,
+      "id": "I02O",
+      "name": "跑鞋",
+      "weight": 2,
+      "half": false
+    },
+    {
+      "slot": 53,
+      "id": "I03A",
+      "name": "防弹衣",
+      "weight": 2,
+      "half": false
+    },
+    {
+      "slot": 54,
+      "id": "I02I",
+      "name": "手榴弹 X 4",
+      "weight": 2,
+      "half": false
+    },
+    {
+      "slot": 55,
+      "id": "pman",
+      "name": "瓶装水",
+      "weight": 2,
+      "half": false
+    },
+    {
+      "slot": 56,
+      "id": "I01E",
+      "name": "重槌 (Y)",
+      "weight": 2,
+      "half": false
+    },
+    {
+      "slot": 57,
+      "id": "I002",
+      "name": "散弹枪 (G)",
+      "weight": 2,
+      "half": false
+    },
+    {
+      "slot": 58,
+      "id": "I00M",
+      "name": "手枪 (L)",
+      "weight": 2,
+      "half": false
+    },
+    {
+      "slot": 59,
+      "id": "I00F",
+      "name": "无敌药水",
+      "weight": 2,
+      "half": false
+    },
+    {
+      "slot": 60,
+      "id": "I02F",
+      "name": "攀登装备",
+      "weight": 2,
+      "half": false
+    },
+    {
+      "slot": 61,
+      "id": "I03J",
+      "name": "钢材",
+      "weight": 2,
+      "half": false
+    },
+    {
+      "slot": 62,
+      "id": "I012",
+      "name": "电墙建造工具组 (3 组)",
+      "weight": 2,
+      "half": false
+    },
+    {
+      "slot": 63,
+      "id": "I00E",
+      "name": "发电厂建造工具组",
+      "weight": 2,
+      "half": false
+    },
+    {
+      "slot": 64,
+      "id": "rde1",
+      "name": "高贵的戒指",
+      "weight": 2,
+      "half": false
+    },
+    {
+      "slot": 65,
+      "id": "I03W",
+      "name": "不明金属",
+      "weight": 2,
+      "half": false
+    },
+    {
+      "slot": 66,
+      "id": "I00L",
+      "name": "手枪子弹 (7 发)",
+      "weight": 2,
+      "half": false
+    },
+    {
+      "slot": 67,
+      "id": "I00A",
+      "name": "散弹枪子弹 (2 发)",
+      "weight": 2,
+      "half": false
+    },
+    {
+      "slot": 68,
+      "id": "I04N",
+      "name": "匕首",
+      "weight": 2,
+      "half": false
+    },
+    {
+      "slot": 69,
+      "id": "I05M",
+      "name": "新型防弹衣",
+      "weight": 2,
+      "half": false
+    },
+    {
+      "slot": 70,
+      "id": "I008",
+      "name": "夜视镜",
+      "weight": 2,
+      "half": false
+    },
+    {
+      "slot": 71,
+      "id": "I05C",
+      "name": "三角龙角",
+      "weight": 2,
+      "half": false
+    },
+    {
+      "slot": 72,
+      "id": "I05F",
+      "name": "翼手龙爪子",
+      "weight": 2,
+      "half": false
+    },
+    {
+      "slot": 73,
+      "id": "I03H",
+      "name": "迅猛龙爪子",
+      "weight": 2,
+      "half": false
+    },
+    {
+      "slot": 74,
+      "id": "I05N",
+      "name": "小石头",
+      "weight": 2,
+      "half": false
+    },
+    {
+      "slot": 75,
+      "id": "I01D",
+      "name": "维修工具包",
+      "weight": 2,
+      "half": false
+    },
+    {
+      "slot": 76,
+      "id": "I05W",
+      "name": "步哨枪II建造工具组",
+      "weight": 2,
+      "half": false
+    },
+    {
+      "slot": 77,
+      "id": "I060",
+      "name": "铁板",
+      "weight": 2,
+      "half": false
+    },
+    {
+      "slot": 78,
+      "id": "I05Y",
+      "name": "不明药品",
+      "weight": 2,
+      "half": false
+    },
+    {
+      "slot": 79,
+      "id": "I000",
+      "name": "瓦斯",
+      "weight": 2,
+      "half": false
+    },
+    {
+      "slot": 80,
+      "id": "I05D",
+      "name": "帆背龙皮层",
+      "weight": 2,
+      "half": false
+    },
+    {
+      "slot": 81,
+      "id": "I004",
+      "name": "原木",
+      "weight": 2,
+      "half": false
+    },
+    {
+      "slot": 82,
+      "id": "I027",
+      "name": "金蛋",
+      "weight": 2,
+      "half": false
+    },
+    {
+      "slot": 83,
+      "id": "I017",
+      "name": "物质电池",
+      "weight": 2,
+      "half": false
+    },
+    {
+      "slot": 84,
+      "id": "I026",
+      "name": "小恐龙蛋",
+      "weight": 2,
+      "half": false
+    },
+    {
+      "slot": 85,
+      "id": "I00Z",
+      "name": "普通的隐身衣",
+      "weight": 2,
+      "half": false
+    },
+    {
+      "slot": 86,
+      "id": "I00H",
+      "name": "进阶的隐身衣",
+      "weight": 2,
+      "half": false
+    },
+    {
+      "slot": 87,
+      "id": "I022",
+      "name": "进阶遥控吉普车",
+      "weight": 2,
+      "half": false
+    },
+    {
+      "slot": 88,
+      "id": "I018",
+      "name": "遥控吉普车",
+      "weight": 2,
+      "half": false
+    },
+    {
+      "slot": 89,
+      "id": "I024",
+      "name": "遥控陆军吉普车",
+      "weight": 2,
+      "half": false
+    },
+    {
+      "slot": 90,
+      "id": "I021",
+      "name": "进阶遥控陆战车",
+      "weight": 2,
+      "half": false
+    },
+    {
+      "slot": 91,
+      "id": "I01Q",
+      "name": "遥控陆战车",
+      "weight": 2,
+      "half": false
+    },
+    {
+      "slot": 92,
+      "id": "I023",
+      "name": "遥控陆军陆战车",
+      "weight": 2,
+      "half": false
+    },
+    {
+      "slot": 93,
+      "id": "I04U",
+      "name": "治疗药膏",
+      "weight": 2,
+      "half": false
+    },
+    {
+      "slot": 94,
+      "id": "I051",
+      "name": "急救喷雾",
+      "weight": 2,
+      "half": false
+    },
+    {
+      "slot": 95,
+      "id": "I05V",
+      "name": "小型急救喷雾",
+      "weight": 2,
+      "half": false
+    },
+    {
+      "slot": 96,
+      "id": "I005",
+      "name": "开心乐园餐 (有玩具)",
+      "weight": 2,
+      "half": false
+    },
+    {
+      "slot": 97,
+      "id": "I00U",
+      "name": "开心乐园餐 (无玩具)",
+      "weight": 2,
+      "half": false
+    },
+    {
+      "slot": 98,
+      "id": "I00X",
+      "name": "水炸弹精简包",
+      "weight": 2,
+      "half": false
+    },
+    {
+      "slot": 99,
+      "id": "I01Z",
+      "name": "水炸弹家庭号",
+      "weight": 2,
+      "half": false
+    },
+    {
+      "slot": 100,
+      "id": "I00I",
+      "name": "放大镜",
+      "weight": 2,
+      "half": false
+    },
+    {
+      "slot": 101,
+      "id": "I00K",
+      "name": "小包彩球",
+      "weight": 2,
+      "half": false
+    },
+    {
+      "slot": 102,
+      "id": "I020",
+      "name": "大包彩球",
+      "weight": 2,
+      "half": false
+    },
+    {
+      "slot": 103,
+      "id": "I01X",
+      "name": "GPS",
+      "weight": 2,
+      "half": false
+    },
+    {
+      "slot": 104,
+      "id": "I00J",
+      "name": "望远镜",
+      "weight": 2,
+      "half": false
+    },
+    {
+      "slot": 105,
+      "id": "I02D",
+      "name": "进阶望远镜",
+      "weight": 2,
+      "half": false
+    },
+    {
+      "slot": 106,
+      "id": "I00N",
+      "name": "生物治疗药剂",
+      "weight": 2,
+      "half": false
+    },
+    {
+      "slot": 107,
+      "id": "I04D",
+      "name": "进阶生物治疗药剂",
+      "weight": 2,
+      "half": false
+    },
+    {
+      "slot": 108,
+      "id": "I025",
+      "name": "急救包 (E)",
+      "weight": 2,
+      "half": false
+    },
+    {
+      "slot": 109,
+      "id": "I04H",
+      "name": "驱虫装置建造工具组",
+      "weight": 2,
+      "half": false
+    },
+    {
+      "slot": 110,
+      "id": "I003",
+      "name": "麻醉枪 (O)",
+      "weight": 2,
+      "half": false
+    },
+    {
+      "slot": 111,
+      "id": "I00B",
+      "name": "麻醉针子弹 (4 发)",
+      "weight": 2,
+      "half": false
+    },
+    {
+      "slot": 112,
+      "id": "I001",
+      "name": "网子 (2 个) (N)",
+      "weight": 2,
+      "half": false
+    },
+    {
+      "slot": 113,
+      "id": "I01S",
+      "name": "网子 (6 个)",
+      "weight": 2,
+      "half": false
+    },
+    {
+      "slot": 114,
+      "id": "I006",
+      "name": "篝火建造工具组",
+      "weight": 2,
+      "half": false
+    },
+    {
+      "slot": 115,
+      "id": "I04S",
+      "name": "保险箱建造工具组",
+      "weight": 2,
+      "half": false
+    },
+    {
+      "slot": 116,
+      "id": "I009",
+      "name": "帐棚建造工具组",
+      "weight": 2,
+      "half": false
+    },
+    {
+      "slot": 117,
+      "id": "I04F",
+      "name": "激光哨塔建造工具组",
+      "weight": 2,
+      "half": false
+    },
+    {
+      "slot": 118,
+      "id": "I04G",
+      "name": "火箭哨塔建造工具组",
+      "weight": 2,
+      "half": false
+    },
+    {
+      "slot": 119,
+      "id": "I00C",
+      "name": "披萨",
+      "weight": 2,
+      "half": false
+    },
+    {
+      "slot": 120,
+      "id": "I01R",
+      "name": "百事可乐",
+      "weight": 2,
+      "half": false
+    },
+    {
+      "slot": 121,
+      "id": "I00Y",
+      "name": "恐龙蛋",
+      "weight": 2,
+      "half": false
+    },
+    {
+      "slot": 122,
+      "id": "I03U",
+      "name": "不明药品",
+      "weight": 2,
+      "half": false
+    },
+    {
+      "slot": 123,
+      "id": "I041",
+      "name": "双脊龙的毒囊",
+      "weight": 2,
+      "half": false
+    },
+    {
+      "slot": 124,
+      "id": "I029",
+      "name": "果实",
+      "weight": 2,
+      "half": false
+    },
+    {
+      "slot": 125,
+      "id": "I03G",
+      "name": "雷克斯暴龙牙齿",
+      "weight": 1,
+      "half": true
+    },
+    {
+      "slot": 126,
+      "id": "I06O",
+      "name": "警用盾牌",
+      "weight": 2,
+      "half": false
+    },
+    {
+      "slot": 127,
+      "id": "I05N",
+      "name": "小石头",
+      "weight": 2,
+      "half": false
+    },
+    {
+      "slot": 128,
+      "id": "I02L",
+      "name": "月亮碎片",
+      "weight": 2,
+      "half": false
+    },
+    {
+      "slot": 129,
+      "id": "I06N",
+      "name": "火焰枪 (F)",
+      "weight": 2,
+      "half": false
+    },
+    {
+      "slot": 130,
+      "id": "I06R",
+      "name": "燃油",
+      "weight": 2,
+      "half": false
+    },
+    {
+      "slot": 131,
+      "id": "I069",
+      "name": "狙击枪 (I)",
+      "weight": 2,
+      "half": false
+    },
+    {
+      "slot": 132,
+      "id": "I06A",
+      "name": "狙击枪子弹 (5 发)",
+      "weight": 2,
+      "half": false
+    },
+    {
+      "slot": 133,
+      "id": "I03X",
+      "name": "装有核废料的箱子",
+      "weight": 2,
+      "half": false
+    },
+    {
+      "slot": 134,
+      "id": "stpg",
+      "name": "企鹅玩具",
+      "weight": 2,
+      "half": false
+    },
+    {
+      "slot": 135,
+      "id": "ches",
+      "name": "车辆能源改装部件",
+      "weight": 2,
+      "half": false
+    },
+    {
+      "slot": 136,
+      "id": "I02N",
+      "name": "微型摄影机",
+      "weight": 2,
+      "half": false
+    },
+    {
+      "slot": 137,
+      "id": "I02M",
+      "name": "摄影机",
+      "weight": 2,
+      "half": false
+    },
+    {
+      "slot": 138,
+      "id": "I062",
+      "name": "犀角龙角",
+      "weight": 2,
+      "half": false
+    },
+    {
+      "slot": 139,
+      "id": "lmbr",
+      "name": "木板",
+      "weight": 2,
+      "half": false
+    },
+    {
+      "slot": 140,
+      "id": "I036",
+      "name": "泡泡枪 + 装满泡沫水的瓶子",
+      "weight": 2,
+      "half": false
+    },
+    {
+      "slot": 141,
+      "id": "I041",
+      "name": "双脊龙的毒囊",
+      "weight": 2,
+      "half": false
+    },
+    {
+      "slot": 142,
+      "id": "I03B",
+      "name": "破损的防弹衣",
+      "weight": 2,
+      "half": false
+    },
+    {
+      "slot": 143,
+      "id": "I03D",
+      "name": "奇异种子",
+      "weight": 2,
+      "half": false
+    },
+    {
+      "slot": 144,
+      "id": "I01T",
+      "name": "泡泡枪 + 装满泡沫水的瓶子 (稀有)",
+      "weight": 2,
+      "half": false
+    },
+    {
+      "slot": 145,
+      "id": "I05E",
+      "name": "完整无缺的帆背龙皮层",
+      "weight": 2,
+      "half": false
+    },
+    {
+      "slot": 146,
+      "id": "I03V",
+      "name": "充满电流的石头",
+      "weight": 2,
+      "half": false
+    },
+    {
+      "slot": 147,
+      "id": "I04J",
+      "name": "计算机设备建造工具组",
+      "weight": 2,
+      "half": false
+    },
+    {
+      "slot": 148,
+      "id": "I05B",
+      "name": "完美的三角龙角",
+      "weight": 2,
+      "half": false
+    },
+    {
+      "slot": 149,
+      "id": "I01F",
+      "name": "杀虫剂",
+      "weight": 2,
+      "half": false
+    },
+    {
+      "slot": 150,
+      "id": "I05R",
+      "name": "遥控飞机",
+      "weight": 2,
+      "half": false
+    },
+    {
+      "slot": 151,
+      "id": "I06F",
+      "name": "光学望远镜",
+      "weight": 2,
+      "half": false
+    },
+    {
+      "slot": 152,
+      "id": "I06H",
+      "name": "火箭筒 (F)",
+      "weight": 2,
+      "half": false
+    },
+    {
+      "slot": 153,
+      "id": "I06I",
+      "name": "火箭炮弹 (1 发)",
+      "weight": 2,
+      "half": false
+    }
+  ],
+  "bonus": [
+    {
+      "id": "I05W",
+      "name": "步哨枪II建造工具组",
+      "per10000": 100,
+      "group": "独立判定"
+    },
+    {
+      "id": "I061",
+      "name": "格林机关炮台建造工具组",
+      "per10000": 100,
+      "group": "独立判定"
+    },
+    {
+      "id": "I04G",
+      "name": "火箭哨塔建造工具组",
+      "per10000": 100,
+      "group": "独立判定"
+    },
+    {
+      "id": "I04F",
+      "name": "激光哨塔建造工具组",
+      "per10000": 100,
+      "group": "独立判定"
+    },
+    {
+      "id": "I04E",
+      "name": "电墙建造工具组 (15 组)",
+      "per10000": 100,
+      "group": "独立判定"
+    },
+    {
+      "id": "ratc",
+      "name": "光剑",
+      "per10000": 30,
+      "group": "共用一次判定"
+    },
+    {
+      "id": "I04L",
+      "name": "刺客毒刃",
+      "per10000": 22,
+      "group": "共用一次判定"
+    },
+    {
+      "id": "I04P",
+      "name": "暴风之锤",
+      "per10000": 15,
+      "group": "共用一次判定"
+    },
+    {
+      "id": "I04O",
+      "name": "冰霜巨剑",
+      "per10000": 12,
+      "group": "共用一次判定"
+    },
+    {
+      "id": "I063",
+      "name": "光剑",
+      "per10000": 8,
+      "group": "共用一次判定"
+    },
+    {
+      "id": "I05Z",
+      "name": "不明放射物",
+      "per10000": 6,
+      "group": "共用一次判定"
+    },
+    {
+      "id": "I05O",
+      "name": "纳米合金防弹衣",
+      "per10000": 4,
+      "group": "共用一次判定"
+    },
+    {
+      "id": "I045",
+      "name": "恐龙背包",
+      "per10000": 3,
+      "group": "共用一次判定"
+    }
+  ]
+}
