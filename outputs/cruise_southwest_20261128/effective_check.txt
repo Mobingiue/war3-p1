@@ -1,0 +1,1 @@
+PASS: eight quest dispatch routes, hatchling counting, cleanup/key protection, nest completion, ship terrain and repaired bridge route verified.

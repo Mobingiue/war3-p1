@@ -1,0 +1,13 @@
+const fs=require('fs'),path=require('path'),cp=require('child_process'),assert=require('assert/strict');
+const root=path.resolve(__dirname,'../..'),f=n=>path.join(__dirname,n),coastal=path.join(root,'outputs/coastal_cliff_guard_20261127');
+let source=fs.readFileSync(path.join(root,'outputs/movement_atlas_20261127/obstacles.cjs'),'utf8');
+source=source.replace("read=n=>fs.readFileSync(path.join(__dirname,'../coastal_cliff_guard_20261127',n))","read=n=>fs.readFileSync(n.startsWith('current_')?path.join(__dirname,'../coastal_cliff_guard_20261127',n):path.join(__dirname,'before_'+n))");
+source=source.replace("for(const d of doo(read('war3map.doo')).a){const def=defs[d.id];","for(const d of doo(read('war3map.doo')).a){if([3873,3874,3866,3875,3879,3876].includes(d.eid))continue;const def=defs[d.id];");
+source=source.replace("d.raw[37]===0?def.pathtexdeath:def.pathtex","d.eid===3880?def.pathtex:(d.raw[37]===0?def.pathtexdeath:def.pathtex)");
+fs.writeFileSync(f('scene_obstacles.cjs'),source);cp.execFileSync(process.execPath,[f('scene_obstacles.cjs')],{cwd:root,stdio:'pipe'});
+const mask=fs.readFileSync(f('walk_mask.bin')),W=1024,idx=(x,y)=>Math.floor((y+18944)/32)*W+Math.floor((x+22528)/32),seen=new Uint8Array(mask.length),q=new Int32Array(mask.length),distance=new Int32Array(mask.length);let start=-1;
+const clear=k=>mask[k]&&mask[k-1]&&mask[k+1]&&mask[k-W]&&mask[k+W]&&mask[k-W-1]&&mask[k-W+1]&&mask[k+W-1]&&mask[k+W+1];
+for(let r=32;r<=256&&start<0;r+=32)for(let a=0;a<32;a++){const k=idx(-5278.8+r*Math.cos(a*Math.PI/16),-8484.1+r*Math.sin(a*Math.PI/16));if(clear(k)){start=k;break;}}assert(start>=0,'no usable bank approach');let h=0,t=1;q[0]=start;seen[start]=1;
+while(h<t){const k=q[h++],x=k%W,y=Math.floor(k/W);for(const n of [x?k-1:-1,x<W-1?k+1:-1,y?k-W:-1,y<W-1?k+W:-1])if(n>=0&&clear(n)&&!seen[n]){seen[n]=1;distance[n]=distance[k]+32;q[t++]=n;}}
+let targets=0,reachable=0,shortest=Infinity;for(let y=-9431+16;y<-8498;y+=32)for(let x=-6851+16;x<-6148;x+=32){targets++;if(seen[idx(x,y)]){reachable++;shortest=Math.min(shortest,distance[idx(x,y)]);}}
+assert(reachable>0,'repaired bridge has no reachable victory cells');const report={bridgeMaxLifeCorrected:true,crossingSeconds:30,scene:'bridge restored and six scripted obstacles cleared; 32-unit footprint clearance',targetCells:targets,reachableTargetCells:reachable,bankConnected:true,shortestRoute:shortest,travelSecondsAt205:shortest/205,note:'The island becomes reachable after the existing repair/clearance steps; no terrain rewrite required.'};fs.writeFileSync(f('bridge_verification.json'),JSON.stringify(report,null,2));console.log(report);

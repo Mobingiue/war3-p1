@@ -1,0 +1,386 @@
+{
+  "rects": {
+    "gg_rct_Rain": {
+      "bounds": [
+        -6912,
+        -7584,
+        7392,
+        7168
+      ],
+      "total": 206067,
+      "reachable": 134323,
+      "wet": 34400
+    },
+    "gg_rct_Exit_WaterWay": {
+      "bounds": [
+        3392,
+        -9728,
+        4000,
+        -9536
+      ],
+      "total": 114,
+      "reachable": 94,
+      "wet": 0
+    },
+    "gg_rct_Exit_WaterWay2": {
+      "bounds": [
+        7104,
+        -10752,
+        7264,
+        -10592
+      ],
+      "total": 25,
+      "reachable": 25,
+      "wet": 0
+    },
+    "gg_rct_Exit_Of_Tank": {
+      "bounds": [
+        1280,
+        9440,
+        1568,
+        9664
+      ],
+      "total": 63,
+      "reachable": 23,
+      "wet": 0
+    },
+    "gg_rct_TankItemArea": {
+      "bounds": [
+        352,
+        5312,
+        3936,
+        8128
+      ],
+      "total": 9856,
+      "reachable": 4766,
+      "wet": 740
+    },
+    "gg_rct_Fly_Area": {
+      "bounds": [
+        6240,
+        2912,
+        7104,
+        3840
+      ],
+      "total": 783,
+      "reachable": 625,
+      "wet": 2
+    },
+    "gg_rct_TheUnknownIsland": {
+      "bounds": [
+        -6688,
+        -8864,
+        -6336,
+        -8672
+      ],
+      "total": 66,
+      "reachable": 0,
+      "wet": 10
+    },
+    "gg_rct_Hill_Top": {
+      "bounds": [
+        -7200,
+        8896,
+        -7040,
+        9024
+      ],
+      "total": 20,
+      "reachable": 0,
+      "wet": 0
+    },
+    "gg_rct_Hill_West": {
+      "bounds": [
+        -8192,
+        7872,
+        -7968,
+        9184
+      ],
+      "total": 287,
+      "reachable": 0,
+      "wet": 287
+    },
+    "gg_rct_Hill_Top_Exit": {
+      "bounds": [
+        -7264,
+        9216,
+        -7072,
+        9440
+      ],
+      "total": 42,
+      "reachable": 0,
+      "wet": 0
+    },
+    "gg_rct_Climb_Area": {
+      "bounds": [
+        -6944,
+        7680,
+        -6368,
+        7904
+      ],
+      "total": 126,
+      "reachable": 95,
+      "wet": 4
+    },
+    "gg_rct_Exit_WaterWay1": {
+      "bounds": [
+        6336,
+        -8832,
+        6944,
+        -8608
+      ],
+      "total": 133,
+      "reachable": 129,
+      "wet": 133
+    },
+    "gg_rct_CaveM3": {
+      "bounds": [
+        -576,
+        8192,
+        -256,
+        8448
+      ],
+      "total": 80,
+      "reachable": 80,
+      "wet": 0
+    },
+    "gg_rct_Ship_Area": {
+      "bounds": [
+        2912,
+        -9536,
+        3808,
+        -8576
+      ],
+      "total": 840,
+      "reachable": 610,
+      "wet": 84
+    },
+    "gg_rct_DownHill2": {
+      "bounds": [
+        -6944,
+        7200,
+        -5216,
+        7392
+      ],
+      "total": 324,
+      "reachable": 221,
+      "wet": 72
+    },
+    "gg_rct_EnderArea": {
+      "bounds": [
+        -128,
+        -2400,
+        2080,
+        -320
+      ],
+      "total": 4485,
+      "reachable": 3015,
+      "wet": 1185
+    }
+  },
+  "units": {
+    "gg_unit_h021_0027": {
+      "id": "h021",
+      "x": 1927.4,
+      "y": 7904.6,
+      "angle": 317.98,
+      "walk": true,
+      "water": false,
+      "main": true
+    },
+    "gg_unit_o019_0038": {
+      "id": "o019",
+      "x": -5278.8,
+      "y": -8484.1,
+      "angle": 172.93,
+      "walk": true,
+      "water": true,
+      "main": true
+    },
+    "gg_unit_o019_0039": {
+      "id": "o019",
+      "x": -5279.5,
+      "y": -8920.8,
+      "angle": 172.93,
+      "walk": false,
+      "water": false,
+      "main": false
+    },
+    "gg_unit_nzep_0040": {
+      "id": "nzep",
+      "x": 6856,
+      "y": 3097.8,
+      "angle": 183.834,
+      "walk": true,
+      "water": false,
+      "main": true
+    },
+    "gg_unit_n00Q_0103": {
+      "id": "n00Q",
+      "x": -416,
+      "y": 8352,
+      "angle": 270,
+      "walk": true,
+      "water": false,
+      "main": true
+    },
+    "gg_unit_ojgn_0096": {
+      "id": "ojgn",
+      "x": 3309.7,
+      "y": -9223.6,
+      "angle": 25,
+      "walk": true,
+      "water": false,
+      "main": true
+    }
+  },
+  "destructables": [
+    {
+      "name": "gg_dest_XTbd_5109",
+      "missing": true
+    },
+    {
+      "name": "gg_dest_LTrc_4771",
+      "id": "LTrc",
+      "x": -1472,
+      "y": -3904,
+      "missing": false
+    },
+    {
+      "name": "gg_dest_LTrc_4734",
+      "id": "LTrc",
+      "x": -1280,
+      "y": -3904,
+      "missing": false
+    },
+    {
+      "name": "gg_dest_LTrc_4708",
+      "id": "LTrc",
+      "x": 6464,
+      "y": 5632,
+      "missing": false
+    },
+    {
+      "name": "gg_dest_LTrc_4911",
+      "id": "LTrc",
+      "x": -1344,
+      "y": -4032,
+      "missing": false
+    },
+    {
+      "name": "gg_dest_LTrc_4609",
+      "id": "LTrc",
+      "x": 6464,
+      "y": 5504,
+      "missing": false
+    },
+    {
+      "name": "gg_dest_LTrc_4696",
+      "id": "LTrc",
+      "x": 6592,
+      "y": 5504,
+      "missing": false
+    },
+    {
+      "name": "gg_dest_LTrc_4703",
+      "id": "LTrc",
+      "x": -6656,
+      "y": 8384,
+      "missing": false
+    },
+    {
+      "name": "gg_dest_LTrc_4962",
+      "id": "LTrc",
+      "x": -6592,
+      "y": 8256,
+      "missing": false
+    },
+    {
+      "name": "gg_dest_LTrc_4965",
+      "id": "LTrc",
+      "x": -6272,
+      "y": 8064,
+      "missing": false
+    },
+    {
+      "name": "gg_dest_LTbr_4914",
+      "id": "LTbr",
+      "x": -1504,
+      "y": -4064,
+      "missing": false
+    },
+    {
+      "name": "gg_dest_LTbx_4888",
+      "id": "LTbx",
+      "x": -1504,
+      "y": -4000,
+      "missing": false
+    },
+    {
+      "name": "gg_dest_LTcr_4961",
+      "id": "LTcr",
+      "x": -6976,
+      "y": 8256,
+      "missing": false
+    },
+    {
+      "name": "gg_dest_LTex_4971",
+      "missing": true
+    },
+    {
+      "name": "gg_dest_ZTd6_3873",
+      "id": "ZTd6",
+      "x": -6400,
+      "y": -8960,
+      "missing": false
+    },
+    {
+      "name": "gg_dest_LTrc_3874",
+      "id": "LTrc",
+      "x": -6528,
+      "y": -8832,
+      "missing": false
+    },
+    {
+      "name": "gg_dest_LTrc_3866",
+      "id": "LTrc",
+      "x": -6528,
+      "y": -8704,
+      "missing": false
+    },
+    {
+      "name": "gg_dest_LTrc_3875",
+      "id": "LTrc",
+      "x": -6656,
+      "y": -8704,
+      "missing": false
+    },
+    {
+      "name": "gg_dest_LTrc_3879",
+      "id": "LTrc",
+      "x": -6464,
+      "y": -8576,
+      "missing": false
+    },
+    {
+      "name": "gg_dest_LTrc_3876",
+      "id": "LTrc",
+      "x": -6336,
+      "y": -8576,
+      "missing": false
+    },
+    {
+      "name": "gg_dest_YT18_3880",
+      "id": "YT18",
+      "x": -5760,
+      "y": -8672,
+      "missing": false
+    },
+    {
+      "name": "gg_dest_DTg5_0635",
+      "id": "DTg5",
+      "x": 2112,
+      "y": 7744,
+      "missing": false
+    }
+  ]
+}

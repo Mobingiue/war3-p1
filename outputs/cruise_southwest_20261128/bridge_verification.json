@@ -1,0 +1,11 @@
+{
+  "bridgeMaxLifeCorrected": true,
+  "crossingSeconds": 30,
+  "scene": "bridge restored and six scripted obstacles cleared; 32-unit footprint clearance",
+  "targetCells": 638,
+  "reachableTargetCells": 192,
+  "bankConnected": true,
+  "shortestRoute": 1024,
+  "travelSecondsAt205": 4.995121951219512,
+  "note": "The island becomes reachable after the existing repair/clearance steps; no terrain rewrite required."
+}

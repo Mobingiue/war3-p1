@@ -1,0 +1,36 @@
+{
+  "passed": true,
+  "simulationScenarios": 394,
+  "remainingStories": [
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9
+  ],
+  "mountainRemoved": true,
+  "shipShallowAndMainConnected": true,
+  "shipExitWaterOnly": true,
+  "allAvailableQuestCombinationsChecked": true,
+  "completionFunctionsPreserved": true,
+  "hatchlingOwnershipAndThresholdChecked": true,
+  "questCleanupProtection": true,
+  "keyRecreation": true,
+  "coreCreationIndependentOfWildSpawnCap": true,
+  "bridge": {
+    "bridgeMaxLifeCorrected": true,
+    "crossingSeconds": 30,
+    "scene": "bridge restored and six scripted obstacles cleared; 32-unit footprint clearance",
+    "targetCells": 638,
+    "reachableTargetCells": 192,
+    "bankConnected": true,
+    "shortestRoute": 1024,
+    "travelSecondsAt205": 4.995121951219512,
+    "note": "The island becomes reachable after the existing repair/clearance steps; no terrain rewrite required."
+  },
+  "archiveReadback": true,
+  "inGameTested": false
+}
