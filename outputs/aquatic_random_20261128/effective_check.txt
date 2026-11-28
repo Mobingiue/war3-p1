@@ -1,0 +1,1 @@
+PASS: 100 randomized all-map layouts, bounded retries, shallow-only spawning and land/shallow/deep movement rules verified.

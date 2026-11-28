@@ -1,0 +1,11 @@
+{
+  "passed": true,
+  "scenarios": 108,
+  "poolPoints": 201,
+  "uniqueNestLayouts": 100,
+  "uniqueNestLocations": 120,
+  "lifeSpawnsLeft": 669,
+  "lifeSpawnsRight": 531,
+  "longForms": 20,
+  "inGameTested": false
+}
