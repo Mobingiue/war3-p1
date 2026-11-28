@@ -1,0 +1,11 @@
+{
+  "passed": true,
+  "mediumForms": 3,
+  "adultForms": 4,
+  "allSevenUseExactAdultArt": true,
+  "nestRealScaleTypeCorrected": true,
+  "statsExactlyMatchExistingSharks": true,
+  "combatExactlyMatchesBerserkShark": true,
+  "collisionMetadataUpdated": true,
+  "inGameTested": false
+}
