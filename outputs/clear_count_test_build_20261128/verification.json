@@ -1,0 +1,12 @@
+{
+  "passed": true,
+  "before": "8fce5e2e09522f5831f847c2cce581e7de819068c614fb86d950085e44555505",
+  "after": "7c8dc2458d237ecd28f65692d0915cf67f393105b157ef666c54239f66c4b25a",
+  "output": "C:\\Users\\Mobingiue\\Desktop\\war3_p1\\侏罗纪公园-始祖复苏-存档测试版.w3x",
+  "officialMapsUnchanged": true,
+  "jass": "[warning] war3map.j:40280 ERROR_REDEFINE_GLOBAL | local destructable tkz_destructable=GetSpellTargetDestructable()\r\n[warning] war3map.j:40298 ERROR_REDEFINE_GLOBAL | local destructable tkz_destructable=GetSpellTargetDestructable()\r\nRESULT errors=0 warnings=2\r\n",
+  "archiveDiff": "DIFF\t(attributes)\t9864\t9864\r\nDIFF\twar3map.j\t4011131\t4012490\r\nRESULT entries=351 content_diffs=2 added=0 removed=0\r\n",
+  "behavior": "PASS: 139 archive, ending, eligibility and duplicate-settlement checks.\n",
+  "inGameTested": false,
+  "platformTested": false
+}
