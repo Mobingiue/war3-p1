@@ -1,0 +1,6 @@
+{
+  "before": "bb43e0f5e8052d834d690eb2c118ddf95109e840d666adbae44ca8ddec17ee2a",
+  "after": "715a6dac958058641dad508f67a207a580a6a28980e985a4fa808e4dc2b3fc23",
+  "archiveDiff": "DIFF\t(attributes)\t10032\t10032\r\nDIFF\twar3map.w3u\t981086\t981470\r\nRESULT entries=357 content_diffs=2 added=0 removed=0\r\n",
+  "inGameTested": false
+}

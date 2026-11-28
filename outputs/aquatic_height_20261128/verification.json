@@ -1,0 +1,10 @@
+{
+  "passed": true,
+  "forms": 31,
+  "allEightMegalodonStages": true,
+  "allSevenNestSharks": true,
+  "onlyHeightChanged": true,
+  "mosaUnchanged": true,
+  "minimumRestMeshClearance": 8,
+  "inGameTested": false
+}

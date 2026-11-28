@@ -1,0 +1,312 @@
+[
+  {
+    "id": "jcs0",
+    "name": "小巨齿鲨",
+    "model": "models\\S67kk.mdx",
+    "scale": 1.2000000476837158,
+    "minZ": -45.527099609375,
+    "beforeHeight": 0,
+    "height": 63,
+    "meshFloorAfter": 8.36747829784872
+  },
+  {
+    "id": "jcs1",
+    "name": "幼巨齿鲨",
+    "model": "models\\S67kk.mdx",
+    "scale": 2,
+    "minZ": -45.527099609375,
+    "beforeHeight": 0,
+    "height": 100,
+    "meshFloorAfter": 8.94580078125
+  },
+  {
+    "id": "jcs2",
+    "name": "中型巨齿鲨",
+    "model": "models\\S67kk.mdx",
+    "scale": 2.4000000953674316,
+    "minZ": -45.527099609375,
+    "beforeHeight": 0,
+    "height": 118,
+    "meshFloorAfter": 8.73495659569744
+  },
+  {
+    "id": "jcs3",
+    "name": "成年巨齿鲨",
+    "model": "models\\S67kk.mdx",
+    "scale": 3.200000047683716,
+    "minZ": -45.527099609375,
+    "beforeHeight": 0,
+    "height": 154,
+    "meshFloorAfter": 8.31327907909872
+  },
+  {
+    "id": "jcs4",
+    "name": "巨齿海洋霸主",
+    "model": "models\\S67kk.mdx",
+    "scale": 4,
+    "minZ": -45.527099609375,
+    "beforeHeight": 0,
+    "height": 191,
+    "meshFloorAfter": 8.8916015625
+  },
+  {
+    "id": "jcs5",
+    "name": "巨齿海洋超级霸主",
+    "model": "models\\S67kk.mdx",
+    "scale": 4.5,
+    "minZ": -45.527099609375,
+    "beforeHeight": 0,
+    "height": 213,
+    "meshFloorAfter": 8.1280517578125
+  },
+  {
+    "id": "jcs6",
+    "name": "巨齿海洋统治者",
+    "model": "models\\S67kk.mdx",
+    "scale": 5,
+    "minZ": -45.527099609375,
+    "beforeHeight": 0,
+    "height": 236,
+    "meshFloorAfter": 8.364501953125
+  },
+  {
+    "id": "jcs7",
+    "name": "白垩戟齿鲨",
+    "model": "models\\boss_Shark.mdl",
+    "scale": 5,
+    "minZ": -25.527099609375,
+    "beforeHeight": 0,
+    "height": 136,
+    "meshFloorAfter": 8.364501953125
+  },
+  {
+    "id": "ks01",
+    "name": "守护狂鲨",
+    "model": "models\\yellow_shark.mdl",
+    "scale": 3.200000047683716,
+    "minZ": -9.754799842834473,
+    "beforeHeight": 0,
+    "height": 40,
+    "meshFloorAfter": 8.784640037784584
+  },
+  {
+    "id": "ks02",
+    "name": "狂鲨统领",
+    "model": "models\\yellow_shark.mdl",
+    "scale": 4.5,
+    "minZ": -9.754799842834473,
+    "beforeHeight": 0,
+    "height": 52,
+    "meshFloorAfter": 8.103400707244873
+  },
+  {
+    "id": "ks03",
+    "name": "狂鲨统御者",
+    "model": "models\\yellow_shark.mdl",
+    "scale": 5,
+    "minZ": -9.754799842834473,
+    "beforeHeight": 0,
+    "height": 57,
+    "meshFloorAfter": 8.226000785827637
+  },
+  {
+    "id": "oWYY",
+    "name": "巨齿鲨掠食者",
+    "model": "models\\S67kk.mdx",
+    "scale": 3.200000047683716,
+    "minZ": -45.527099609375,
+    "beforeHeight": 0,
+    "height": 154,
+    "meshFloorAfter": 8.31327907909872
+  },
+  {
+    "id": "w009",
+    "name": "训练过的小巨齿鲨",
+    "model": "models\\S67kk.mdx",
+    "scale": 1.2000000476837158,
+    "minZ": -45.527099609375,
+    "beforeHeight": 0,
+    "height": 63,
+    "meshFloorAfter": 8.36747829784872
+  },
+  {
+    "id": "w00X",
+    "name": "巨型狂暴巨齿鲨",
+    "model": "models\\S67kk.mdx",
+    "scale": 3.799999952316284,
+    "minZ": -45.527099609375,
+    "beforeHeight": 0,
+    "height": 182,
+    "meshFloorAfter": 8.99702365527628
+  },
+  {
+    "id": "w01G",
+    "name": "巨齿海洋霸主",
+    "model": "models\\S67kk.mdx",
+    "scale": 4,
+    "minZ": -45.527099609375,
+    "beforeHeight": 0,
+    "height": 191,
+    "meshFloorAfter": 8.8916015625
+  },
+  {
+    "id": "w01X",
+    "name": "训练过的幼巨齿鲨",
+    "model": "models\\S67kk.mdx",
+    "scale": 2,
+    "minZ": -45.527099609375,
+    "beforeHeight": 0,
+    "height": 100,
+    "meshFloorAfter": 8.94580078125
+  },
+  {
+    "id": "w021",
+    "name": "训练过的中型巨齿鲨",
+    "model": "models\\S67kk.mdx",
+    "scale": 2.4000000953674316,
+    "minZ": -45.527099609375,
+    "beforeHeight": 0,
+    "height": 118,
+    "meshFloorAfter": 8.73495659569744
+  },
+  {
+    "id": "w022",
+    "name": "训练过的成年巨齿鲨",
+    "model": "models\\S67kk.mdx",
+    "scale": 3.200000047683716,
+    "minZ": -45.527099609375,
+    "beforeHeight": 0,
+    "height": 154,
+    "meshFloorAfter": 8.31327907909872
+  },
+  {
+    "id": "w023",
+    "name": "训练过的巨齿海洋霸主",
+    "model": "models\\S67kk.mdx",
+    "scale": 4,
+    "minZ": -45.527099609375,
+    "beforeHeight": 0,
+    "height": 191,
+    "meshFloorAfter": 8.8916015625
+  },
+  {
+    "id": "w02H",
+    "name": "训练过的巨齿海洋超级霸主",
+    "model": "models\\S67kk.mdx",
+    "scale": 4.5,
+    "minZ": -45.527099609375,
+    "beforeHeight": 0,
+    "height": 213,
+    "meshFloorAfter": 8.1280517578125
+  },
+  {
+    "id": "w02I",
+    "name": "巨齿海洋超级霸主",
+    "model": "models\\S67kk.mdx",
+    "scale": 4.5,
+    "minZ": -45.527099609375,
+    "beforeHeight": 0,
+    "height": 213,
+    "meshFloorAfter": 8.1280517578125
+  },
+  {
+    "id": "w02R",
+    "name": "巨齿海洋统治者",
+    "model": "models\\S67kk.mdx",
+    "scale": 5,
+    "minZ": -45.527099609375,
+    "beforeHeight": 0,
+    "height": 236,
+    "meshFloorAfter": 8.364501953125
+  },
+  {
+    "id": "wF0X",
+    "name": "巨型狂暴巨齿鲨",
+    "model": "models\\S67kk.mdx",
+    "scale": 3.799999952316284,
+    "minZ": -45.527099609375,
+    "beforeHeight": 0,
+    "height": 182,
+    "meshFloorAfter": 8.99702365527628
+  },
+  {
+    "id": "aqS0",
+    "name": "巢穴鲨鱼",
+    "model": "models\\S67kk.mdx",
+    "scale": 0.6000000238418579,
+    "minZ": -45.527099609375,
+    "beforeHeight": 0,
+    "height": 36,
+    "meshFloorAfter": 8.68373914892436
+  },
+  {
+    "id": "aqS1",
+    "name": "巢穴鲨鱼猎手",
+    "model": "models\\S67kk.mdx",
+    "scale": 0.7200000286102295,
+    "minZ": -45.527099609375,
+    "beforeHeight": 0,
+    "height": 41,
+    "meshFloorAfter": 8.220486978709232
+  },
+  {
+    "id": "aqS2",
+    "name": "巢穴鲨鱼战士",
+    "model": "models\\S67kk.mdx",
+    "scale": 0.8399999737739563,
+    "minZ": -45.527099609375,
+    "beforeHeight": 0,
+    "height": 47,
+    "meshFloorAfter": 8.757237522120704
+  },
+  {
+    "id": "aqS3",
+    "name": "巢穴鲨鱼精锐",
+    "model": "models\\S67kk.mdx",
+    "scale": 0.9599999785423279,
+    "minZ": -45.527099609375,
+    "beforeHeight": 0,
+    "height": 52,
+    "meshFloorAfter": 8.293985351905576
+  },
+  {
+    "id": "aqS4",
+    "name": "巢穴鲨鱼杀手",
+    "model": "models\\S67kk.mdx",
+    "scale": 1.0800000429153442,
+    "minZ": -45.527099609375,
+    "beforeHeight": 0,
+    "height": 58,
+    "meshFloorAfter": 8.830730468063848
+  },
+  {
+    "id": "aqS5",
+    "name": "巢穴鲨鱼领主",
+    "model": "models\\S67kk.mdx",
+    "scale": 1.2000000476837158,
+    "minZ": -45.527099609375,
+    "beforeHeight": 0,
+    "height": 63,
+    "meshFloorAfter": 8.36747829784872
+  },
+  {
+    "id": "aqS6",
+    "name": "巢穴鲨鱼统领",
+    "model": "models\\S67kk.mdx",
+    "scale": 1.3200000524520874,
+    "minZ": -45.527099609375,
+    "beforeHeight": 0,
+    "height": 69,
+    "meshFloorAfter": 8.904226127633592
+  },
+  {
+    "id": "aqN0",
+    "name": "鲨鱼巢穴",
+    "model": "Aquatic\\SharkNest.mdl",
+    "scale": 1.425480604171753,
+    "minZ": -109.54499816894531,
+    "beforeHeight": 0,
+    "height": 165,
+    "meshFloorAfter": 8.845729826138268
+  }
+]
