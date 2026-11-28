@@ -1,0 +1,1 @@
+PASS: opening placement/fallback and both nest reward branches verified with blocked-position and cleanup cases.

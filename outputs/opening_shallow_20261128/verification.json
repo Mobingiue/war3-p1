@@ -1,0 +1,10 @@
+{
+  "passed": true,
+  "scenarios": 40,
+  "openingChance": "1/3",
+  "openingPool": 201,
+  "raptorLootPreserved": true,
+  "sharkGift": "w009",
+  "safeRetryAndCleanup": true,
+  "inGameTested": false
+}

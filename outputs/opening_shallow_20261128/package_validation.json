@@ -1,0 +1,7 @@
+{
+  "before": "066d2632e48f8156abdb242b91ef92d5e19d4e0e7b96daa3180d1892e51c5e61",
+  "after": "39d61ea9582ed124b047095f51f32386476589965b730af31800608fd54d2a47",
+  "jass": "[warning] war3map.j:40437 ERROR_REDEFINE_GLOBAL | local destructable tkz_destructable=GetSpellTargetDestructable()\r\n[warning] war3map.j:40455 ERROR_REDEFINE_GLOBAL | local destructable tkz_destructable=GetSpellTargetDestructable()\r\nRESULT errors=0 warnings=2\r\n",
+  "archiveDiff": "DIFF\t(attributes)\t10144\t10144\r\nDIFF\twar3map.j\t4040395\t4044656\r\nRESULT entries=361 content_diffs=2 added=0 removed=0\r\n",
+  "inGameTested": false
+}
