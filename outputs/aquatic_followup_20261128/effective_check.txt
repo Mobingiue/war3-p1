@@ -1,0 +1,1 @@
+PASS: model scale and shallow nest placement script checked; archive readback verified.

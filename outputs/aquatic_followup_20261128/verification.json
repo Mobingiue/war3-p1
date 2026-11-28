@@ -1,0 +1,7 @@
+{
+  "passed": true,
+  "longNeckForms": 20,
+  "nestShallowPreAndPostCheck": true,
+  "nestPlacementRetries": 9,
+  "inGameTested": false
+}

@@ -1,0 +1,13 @@
+{
+  "passed": true,
+  "scenarios": 10,
+  "covers": [
+    "engine relocation",
+    "pathing restored",
+    "deep/disconnected rejection",
+    "occupied rejection",
+    "post-placement rejection",
+    "bounded shallow retries"
+  ],
+  "inGameTested": false
+}
