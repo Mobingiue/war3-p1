@@ -1,0 +1,7 @@
+{
+  "passed": true,
+  "behavior": "PASS: 64 behavior scenarios; 55 spatial points and object inheritance checked.\n",
+  "modelIssueResolved": false,
+  "modelResourceAudit": "model_audit.json",
+  "inGameTested": false
+}

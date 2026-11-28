@@ -1,0 +1,1 @@
+PASS: script, object inheritance, spatial points and archive readback verified. Model clipping investigation remains open.

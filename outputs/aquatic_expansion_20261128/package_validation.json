@@ -1,0 +1,45 @@
+{
+  "before": "8fce5e2e09522f5831f847c2cce581e7de819068c614fb86d950085e44555505",
+  "after": "eb075de64e33ef48cec53d84a2bf797a4846eb34062ee80cb490d603454fb591",
+  "jass": "[warning] war3map.j:40422 ERROR_REDEFINE_GLOBAL | local destructable tkz_destructable=GetSpellTargetDestructable()\r\n[warning] war3map.j:40440 ERROR_REDEFINE_GLOBAL | local destructable tkz_destructable=GetSpellTargetDestructable()\r\nRESULT errors=0 warnings=2\r\n",
+  "archiveDiff": "DIFF\t(attributes)\t9864\t10004\r\nDIFF\t(listfile)\t13268\t13409\r\nADDED\tAquatic\\Diplodocus.blp\r\nADDED\tAquatic\\Diplodocus.mdx\r\nADDED\ticons\\d_sjl.blp\r\nADDED\tmodels\\green_SJL.mdx\r\nDIFF\twar3map.j\t4011131\t4038771\r\nDIFF\twar3map.w3a\t477701\t479248\r\nDIFF\twar3map.w3t\t152524\t153684\r\nDIFF\twar3map.w3u\t941811\t981039\r\nADDED\tz_tt_se_qq_qun_941442872_sem_she_jing_long_3_tt1.blp\r\nRESULT entries=356 content_diffs=6 added=5 removed=0\r\n",
+  "entries": [
+    {
+      "entry": "war3map.j",
+      "sha256": "b2594258bbee4d2c49b2ca6783b3c8b2c708e6459760ef859b18e3eccf111db9"
+    },
+    {
+      "entry": "war3map.w3u",
+      "sha256": "2fa3b16a9ca7f80c83f974b4153764a1493fcaded88574b9df0ae78980c1db54"
+    },
+    {
+      "entry": "war3map.w3a",
+      "sha256": "5d8b75baaa2998853b0051298faa24dc7f3d39e62607a3d074e7b3466040f5ea"
+    },
+    {
+      "entry": "war3map.w3t",
+      "sha256": "eb6eec8974cdf542276f6ad8b1aa6f541d489855bbb51faa9dfa2df6509899dd"
+    },
+    {
+      "entry": "models\\green_SJL.mdx",
+      "sha256": "e8f708aec1ab5da37b64a74e53c1293a35af30d189740b98035f6a08c2c321be"
+    },
+    {
+      "entry": "z_tt_se_qq_qun_941442872_sem_she_jing_long_3_tt1.blp",
+      "sha256": "c5e7fa387fd6cb822aef35a2d5ee04e223bec8d9c75e893cefb18450e4ae92e3"
+    },
+    {
+      "entry": "icons\\d_sjl.blp",
+      "sha256": "deb77300e3baac4a4410846c6876663a80b7b9bd385c39d7151573e316b17671"
+    },
+    {
+      "entry": "Aquatic\\Diplodocus.mdx",
+      "sha256": "d13bed143c88a12fdd877f2fad99cacd335b28394dbae81d5622381df0142606"
+    },
+    {
+      "entry": "Aquatic\\Diplodocus.blp",
+      "sha256": "df869149c3b99d75b67f673f4840b19de62ed9744771ba79aca2a16e7f0f1c12"
+    }
+  ],
+  "inGameTested": false
+}

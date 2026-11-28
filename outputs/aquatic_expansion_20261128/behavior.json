@@ -1,0 +1,11 @@
+{
+  "passed": true,
+  "checks": 64,
+  "actualJassBodies": true,
+  "mockedEngine": true,
+  "spatialPointsVerified": 55,
+  "mainlinePlesiosaurStages": 5,
+  "longNeckStages": 5,
+  "inventoryVariants": 30,
+  "inGameTested": false
+}
