@@ -1,0 +1,37 @@
+[
+  {
+    "id": "aqS3",
+    "field": "ubba",
+    "before": 120,
+    "after": 24,
+    "offset": 948405
+  },
+  {
+    "id": "aqS4",
+    "field": "ubba",
+    "before": 120,
+    "after": 24,
+    "offset": 950411
+  },
+  {
+    "id": "aqS5",
+    "field": "ubba",
+    "before": 120,
+    "after": 24,
+    "offset": 952417
+  },
+  {
+    "id": "aqS6",
+    "field": "ubba",
+    "before": 120,
+    "after": 24,
+    "offset": 954423
+  },
+  {
+    "id": "aqN0",
+    "field": "usca",
+    "before": 1.06911039352417,
+    "after": 0.8018327951431274,
+    "offset": 956868
+  }
+]

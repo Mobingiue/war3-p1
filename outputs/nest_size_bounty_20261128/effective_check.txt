@@ -1,0 +1,1 @@
+PASS: only nest scale and four guardian bounty fields changed; archive readback verified.
