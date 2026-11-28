@@ -1,0 +1,384 @@
+{
+  "id": "aqN0",
+  "before": [
+    {
+      "key": "ubba",
+      "type": 0,
+      "value": 10,
+      "tail": "\u0000\u0000\u0000\u0000"
+    },
+    {
+      "key": "ides",
+      "type": 3,
+      "value": "攻击巢穴会使得巢穴里面的迅猛龙跑出来攻击入侵者",
+      "tail": "\u0000\u0000\u0000\u0000"
+    },
+    {
+      "key": "ugol",
+      "type": 0,
+      "value": 300,
+      "tail": "\u0000\u0000\u0000\u0000"
+    },
+    {
+      "key": "uhpm",
+      "type": 0,
+      "value": 3500,
+      "tail": "\u0000\u0000\u0000\u0000"
+    },
+    {
+      "key": "ulum",
+      "type": 0,
+      "value": 100,
+      "tail": "\u0000\u0000\u0000\u0000"
+    },
+    {
+      "key": "upri",
+      "type": 0,
+      "value": 20,
+      "tail": "\u0000\u0000\u0000\u0000"
+    },
+    {
+      "key": "urev",
+      "type": 0,
+      "value": 0,
+      "tail": "\u0000\u0000\u0000\u0000"
+    },
+    {
+      "key": "utra",
+      "type": 3,
+      "value": "",
+      "tail": "\u0000\u0000\u0000\u0000"
+    },
+    {
+      "key": "unam",
+      "type": 3,
+      "value": "鲨鱼巢穴",
+      "tail": "\u0000\u0000\u0000\u0000"
+    },
+    {
+      "key": "utip",
+      "type": 3,
+      "value": "鲨鱼巢穴",
+      "tail": "\u0000\u0000\u0000\u0000"
+    },
+    {
+      "key": "utub",
+      "type": 3,
+      "value": "浅海中的珊瑚巢穴，受到攻击或有敌人靠近时放出鲨鱼守卫。",
+      "tail": "\u0000\u0000\u0000\u0000"
+    },
+    {
+      "key": "umdl",
+      "type": 3,
+      "value": "Aquatic\\SharkNest.mdl",
+      "tail": "\u0000\u0000\u0000\u0000"
+    },
+    {
+      "key": "uico",
+      "type": 3,
+      "value": "ReplaceableTextures\\CommandButtons\\BTNCoralBed.blp",
+      "tail": "\u0000\u0000\u0000\u0000"
+    },
+    {
+      "key": "upat",
+      "type": 3,
+      "value": "PathTextures\\4x4Default.tga",
+      "tail": "\u0000\u0000\u0000\u0000"
+    },
+    {
+      "key": "umvt",
+      "type": 3,
+      "value": "float",
+      "tail": "\u0000\u0000\u0000\u0000"
+    },
+    {
+      "key": "uabi",
+      "type": 3,
+      "value": "Aegr",
+      "tail": "\u0000\u0000\u0000\u0000"
+    },
+    {
+      "key": "upgr",
+      "type": 3,
+      "value": "R02I",
+      "tail": "\u0000\u0000\u0000\u0000"
+    },
+    {
+      "key": "ushb",
+      "type": 3,
+      "value": "ShadowCoralBed",
+      "tail": "\u0000\u0000\u0000\u0000"
+    },
+    {
+      "key": "usca",
+      "type": 2,
+      "value": 1.425480604171753,
+      "tail": "\u0000\u0000\u0000\u0000"
+    },
+    {
+      "key": "upap",
+      "type": 3,
+      "value": "",
+      "tail": "\u0000\u0000\u0000\u0000"
+    },
+    {
+      "key": "upar",
+      "type": 3,
+      "value": "",
+      "tail": "\u0000\u0000\u0000\u0000"
+    }
+  ],
+  "after": [
+    {
+      "key": "ubba",
+      "type": 0,
+      "value": 10,
+      "tail": "\u0000\u0000\u0000\u0000"
+    },
+    {
+      "key": "ides",
+      "type": 3,
+      "value": "鲨鱼巢穴：受到攻击或有敌人靠近时放出鲨鱼守卫。",
+      "tail": "\u0000\u0000\u0000\u0000"
+    },
+    {
+      "key": "ugol",
+      "type": 0,
+      "value": 300,
+      "tail": "\u0000\u0000\u0000\u0000"
+    },
+    {
+      "key": "uhpm",
+      "type": 0,
+      "value": 3500,
+      "tail": "\u0000\u0000\u0000\u0000"
+    },
+    {
+      "key": "ulum",
+      "type": 0,
+      "value": 100,
+      "tail": "\u0000\u0000\u0000\u0000"
+    },
+    {
+      "key": "upri",
+      "type": 0,
+      "value": 20,
+      "tail": "\u0000\u0000\u0000\u0000"
+    },
+    {
+      "key": "urev",
+      "type": 0,
+      "value": 0,
+      "tail": "\u0000\u0000\u0000\u0000"
+    },
+    {
+      "key": "utra",
+      "type": 3,
+      "value": "",
+      "tail": "\u0000\u0000\u0000\u0000"
+    },
+    {
+      "key": "unam",
+      "type": 3,
+      "value": "鲨鱼巢穴",
+      "tail": "\u0000\u0000\u0000\u0000"
+    },
+    {
+      "key": "utip",
+      "type": 3,
+      "value": "鲨鱼巢穴",
+      "tail": "\u0000\u0000\u0000\u0000"
+    },
+    {
+      "key": "utub",
+      "type": 3,
+      "value": "鲨鱼巢穴。仅出现在浅海，受到攻击或有敌人靠近时放出鲨鱼守卫。",
+      "tail": "\u0000\u0000\u0000\u0000"
+    },
+    {
+      "key": "umdl",
+      "type": 3,
+      "value": "Aquatic\\SharkNest.mdl",
+      "tail": "\u0000\u0000\u0000\u0000"
+    },
+    {
+      "key": "uico",
+      "type": 3,
+      "value": "ReplaceableTextures\\CommandButtons\\BTNCoralBed.blp",
+      "tail": "\u0000\u0000\u0000\u0000"
+    },
+    {
+      "key": "upat",
+      "type": 3,
+      "value": "PathTextures\\4x4Default.tga",
+      "tail": "\u0000\u0000\u0000\u0000"
+    },
+    {
+      "key": "umvt",
+      "type": 3,
+      "value": "float",
+      "tail": "\u0000\u0000\u0000\u0000"
+    },
+    {
+      "key": "uabi",
+      "type": 3,
+      "value": "Aegr",
+      "tail": "\u0000\u0000\u0000\u0000"
+    },
+    {
+      "key": "upgr",
+      "type": 3,
+      "value": "R02I",
+      "tail": "\u0000\u0000\u0000\u0000"
+    },
+    {
+      "key": "ushb",
+      "type": 3,
+      "value": "ShadowCoralBed",
+      "tail": "\u0000\u0000\u0000\u0000"
+    },
+    {
+      "key": "usca",
+      "type": 2,
+      "value": 1.425480604171753,
+      "tail": "\u0000\u0000\u0000\u0000"
+    },
+    {
+      "key": "upap",
+      "type": 3,
+      "value": "",
+      "tail": "\u0000\u0000\u0000\u0000"
+    },
+    {
+      "key": "upar",
+      "type": 3,
+      "value": "",
+      "tail": "\u0000\u0000\u0000\u0000"
+    },
+    {
+      "key": "uani",
+      "tail": "\u0000\u0000\u0000\u0000",
+      "value": "upgrade,second",
+      "type": 3
+    }
+  ],
+  "sequences": [
+    {
+      "name": "Birth",
+      "start": 0,
+      "end": 60000
+    },
+    {
+      "name": "Stand",
+      "start": 61000,
+      "end": 64000
+    },
+    {
+      "name": "Stand Work",
+      "start": 65000,
+      "end": 69000
+    },
+    {
+      "name": "Birth Upgrade First",
+      "start": 70000,
+      "end": 80000
+    },
+    {
+      "name": "Stand Upgrade First",
+      "start": 81000,
+      "end": 84000
+    },
+    {
+      "name": "Stand Work Upgrade First",
+      "start": 85000,
+      "end": 89000
+    },
+    {
+      "name": "Birth Upgrade Second",
+      "start": 90000,
+      "end": 100000
+    },
+    {
+      "name": "Stand Upgrade Second",
+      "start": 101000,
+      "end": 104000
+    },
+    {
+      "name": "Stand Work Upgrade Second",
+      "start": 105000,
+      "end": 109000
+    },
+    {
+      "name": "Death",
+      "start": 110000,
+      "end": 119000
+    },
+    {
+      "name": "Decay",
+      "start": 120000,
+      "end": 160000
+    }
+  ],
+  "geos": [
+    {
+      "id": 0,
+      "stand": 1,
+      "complete": 1
+    },
+    {
+      "id": 1,
+      "stand": 1,
+      "complete": 1
+    },
+    {
+      "id": 2,
+      "stand": 0,
+      "complete": 1
+    },
+    {
+      "id": 3,
+      "stand": 0,
+      "complete": 1
+    },
+    {
+      "id": 4,
+      "stand": 1,
+      "complete": 1
+    },
+    {
+      "id": 5,
+      "stand": 0,
+      "complete": 1
+    },
+    {
+      "id": 6,
+      "stand": 1,
+      "complete": 1
+    },
+    {
+      "id": 7,
+      "stand": 1,
+      "complete": 1
+    },
+    {
+      "id": 8,
+      "stand": 1,
+      "complete": 1
+    },
+    {
+      "id": 9,
+      "stand": 1,
+      "complete": 1
+    },
+    {
+      "id": 10,
+      "stand": 0,
+      "complete": 1
+    },
+    {
+      "id": 11,
+      "stand": 0,
+      "complete": 1
+    }
+  ]
+}

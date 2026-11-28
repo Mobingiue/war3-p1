@@ -1,0 +1,1 @@
+PASS: full model animation exposes all 12 geosets; name and archive readback verified.
