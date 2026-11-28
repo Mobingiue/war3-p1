@@ -1,0 +1,1 @@
+PASS: archive and all-difficulty quest behavior verified; script readback matches; only script changed.

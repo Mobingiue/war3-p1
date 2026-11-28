@@ -1,0 +1,9 @@
+{
+  "passed": true,
+  "checks": 116,
+  "executedActualJassBodies": true,
+  "cloudIOmocked": true,
+  "gameEngineMocked": true,
+  "inGameTested": false,
+  "platformTested": false
+}

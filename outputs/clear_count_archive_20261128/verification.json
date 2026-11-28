@@ -1,0 +1,32 @@
+{
+  "passed": true,
+  "changedFunctions": [
+    "JPX_WushengFinalsClear",
+    "JPX_WushengStoryWin",
+    "JPX_WushengLaunchStory",
+    "JPX_WushengTryStory",
+    "JPX_EndingPlay",
+    "JPX_OnUnitDeath",
+    "JPX_TickActions",
+    "Trig_hill_Actions",
+    "Trig_Enderevent_Actions",
+    "Trig_WaterFall_Actions",
+    "Trig_unshiprepar_Actions",
+    "Trig_tankstart_Actions",
+    "Trig_swisland_Actions",
+    "Trig_airdragon_Actions",
+    "Trig_airflyspace_Actions",
+    "Trig_ISLANDHOMESTART_Actions",
+    "Trig_ISLANDHOMEAUTO_Actions",
+    "Trig_ship_area_Actions",
+    "tkz_escape_begin",
+    "Trig_airfly_Actions",
+    "Trig_WinCheck_Actions",
+    "main",
+    "Trig_Quest1_Actions"
+  ],
+  "onlyScriptChanged": true,
+  "behavior": "PASS: 116 archive, ending, eligibility and duplicate-settlement checks.\n",
+  "inGameTested": false,
+  "platformTested": false
+}
