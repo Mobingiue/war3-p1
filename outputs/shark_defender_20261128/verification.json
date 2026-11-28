@@ -1,0 +1,34 @@
+{
+  "passed": true,
+  "chain": [
+    "w009",
+    "w01X",
+    "w021",
+    "w022",
+    "w023",
+    "w02H",
+    "aqD0"
+  ],
+  "odds": [
+    10,
+    15,
+    30,
+    40,
+    50,
+    80
+  ],
+  "allNonterminalStagesCanEat": true,
+  "terminalStops": true,
+  "rulerStatsAndAbilitiesExactlyCopied": true,
+  "passiveRecognition": true,
+  "renamedForms": [
+    "ow5E",
+    "aq27",
+    "aq28",
+    "aq29"
+  ],
+  "nestScale": 0.601374626159668,
+  "modelPresent": true,
+  "readbackMatches": true,
+  "inGameTested": false
+}

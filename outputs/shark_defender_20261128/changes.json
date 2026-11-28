@@ -1,0 +1,4170 @@
+{
+  "objects": [
+    {
+      "id": "w02H",
+      "before": {
+        "table": 1,
+        "base": "otau",
+        "custom": "w02H",
+        "id": "w02H",
+        "mods": [
+          {
+            "key": "uico",
+            "type": 3,
+            "value": "icons\\fish_SY5.blp",
+            "tail": "\u0000\u0000\u0000\u0000"
+          },
+          {
+            "key": "uhpm",
+            "type": 0,
+            "value": 20000,
+            "tail": "\u0000\u0000\u0000\u0000"
+          },
+          {
+            "key": "umsl",
+            "type": 3,
+            "value": "SealWhat",
+            "tail": "\u0000\u0000\u0000\u0000"
+          },
+          {
+            "key": "unam",
+            "type": 3,
+            "value": "训练过的巨齿海洋超级霸主",
+            "tail": "\u0000\u0000\u0000\u0000"
+          },
+          {
+            "key": "ureq",
+            "type": 3,
+            "value": "",
+            "tail": "\u0000\u0000\u0000\u0000"
+          },
+          {
+            "key": "ua1t",
+            "type": 3,
+            "value": "chaos",
+            "tail": "\u0000\u0000\u0000\u0000"
+          },
+          {
+            "key": "uclb",
+            "type": 0,
+            "value": 189,
+            "tail": "\u0000\u0000\u0000\u0000"
+          },
+          {
+            "key": "ubdi",
+            "type": 0,
+            "value": 0,
+            "tail": "\u0000\u0000\u0000\u0000"
+          },
+          {
+            "key": "ubba",
+            "type": 0,
+            "value": 400,
+            "tail": "\u0000\u0000\u0000\u0000"
+          },
+          {
+            "key": "ubsi",
+            "type": 0,
+            "value": 0,
+            "tail": "\u0000\u0000\u0000\u0000"
+          },
+          {
+            "key": "ucar",
+            "type": 0,
+            "value": 8,
+            "tail": "\u0000\u0000\u0000\u0000"
+          },
+          {
+            "key": "ucol",
+            "type": 2,
+            "value": 65,
+            "tail": "\u0000\u0000\u0000\u0000"
+          },
+          {
+            "key": "ua1c",
+            "type": 2,
+            "value": 1,
+            "tail": "\u0000\u0000\u0000\u0000"
+          },
+          {
+            "key": "udef",
+            "type": 0,
+            "value": 30,
+            "tail": "\u0000\u0000\u0000\u0000"
+          },
+          {
+            "key": "ua1d",
+            "type": 0,
+            "value": 6,
+            "tail": "\u0000\u0000\u0000\u0000"
+          },
+          {
+            "key": "ua1b",
+            "type": 0,
+            "value": 292,
+            "tail": "\u0000\u0000\u0000\u0000"
+          },
+          {
+            "key": "umdl",
+            "type": 3,
+            "value": "Aquatic\\SharkGround.mdl",
+            "tail": "\u0000\u0000\u0000\u0000"
+          },
+          {
+            "key": "ufoo",
+            "type": 0,
+            "value": 0,
+            "tail": "\u0000\u0000\u0000\u0000"
+          },
+          {
+            "key": "ugol",
+            "type": 0,
+            "value": 500,
+            "tail": "\u0000\u0000\u0000\u0000"
+          },
+          {
+            "key": "uine",
+            "type": 0,
+            "value": 0,
+            "tail": "\u0000\u0000\u0000\u0000"
+          },
+          {
+            "key": "usca",
+            "type": 1,
+            "value": 4.5,
+            "tail": "\u0000\u0000\u0000\u0000"
+          },
+          {
+            "key": "uhpr",
+            "type": 2,
+            "value": 2,
+            "tail": "\u0000\u0000\u0000\u0000"
+          },
+          {
+            "key": "ussc",
+            "type": 1,
+            "value": 3.200000047683716,
+            "tail": "\u0000\u0000\u0000\u0000"
+          },
+          {
+            "key": "ua1s",
+            "type": 0,
+            "value": 3,
+            "tail": "\u0000\u0000\u0000\u0000"
+          },
+          {
+            "key": "umvs",
+            "type": 0,
+            "value": 322,
+            "tail": "\u0000\u0000\u0000\u0000"
+          },
+          {
+            "key": "utar",
+            "type": 3,
+            "value": "ground,organic",
+            "tail": "\u0000\u0000\u0000\u0000"
+          },
+          {
+            "key": "ua1g",
+            "type": 3,
+            "value": "air,debris,ground,item,structure,tree",
+            "tail": "\u0000\u0000\u0000\u0000"
+          },
+          {
+            "key": "umvr",
+            "type": 2,
+            "value": 0.6499999761581421,
+            "tail": "\u0000\u0000\u0000\u0000"
+          },
+          {
+            "key": "utyp",
+            "type": 3,
+            "value": "",
+            "tail": "\u0000\u0000\u0000\u0000"
+          },
+          {
+            "key": "usnd",
+            "type": 3,
+            "value": "KotoBeastNoRider",
+            "tail": "\u0000\u0000\u0000\u0000"
+          },
+          {
+            "key": "upgr",
+            "type": 3,
+            "value": "",
+            "tail": "\u0000\u0000\u0000\u0000"
+          },
+          {
+            "key": "urac",
+            "type": 3,
+            "value": "orc",
+            "tail": "\u0000\u0000\u0000\u0000"
+          },
+          {
+            "key": "upri",
+            "type": 0,
+            "value": 4,
+            "tail": "\u0000\u0000\u0000\u0000"
+          },
+          {
+            "key": "udea",
+            "type": 0,
+            "value": 3,
+            "tail": "\u0000\u0000\u0000\u0000"
+          },
+          {
+            "key": "udtm",
+            "type": 2,
+            "value": 3.140000104904175,
+            "tail": "\u0000\u0000\u0000\u0000"
+          },
+          {
+            "key": "uprw",
+            "type": 2,
+            "value": 60,
+            "tail": "\u0000\u0000\u0000\u0000"
+          },
+          {
+            "key": "uori",
+            "type": 0,
+            "value": 4,
+            "tail": "\u0000\u0000\u0000\u0000"
+          },
+          {
+            "key": "upat",
+            "type": 3,
+            "value": "_",
+            "tail": "\u0000\u0000\u0000\u0000"
+          },
+          {
+            "key": "upoi",
+            "type": 0,
+            "value": 100,
+            "tail": "\u0000\u0000\u0000\u0000"
+          },
+          {
+            "key": "uabt",
+            "type": 3,
+            "value": "_",
+            "tail": "\u0000\u0000\u0000\u0000"
+          },
+          {
+            "key": "ufle",
+            "type": 0,
+            "value": 1,
+            "tail": "\u0000\u0000\u0000\u0000"
+          },
+          {
+            "key": "ulev",
+            "type": 0,
+            "value": 5,
+            "tail": "\u0000\u0000\u0000\u0000"
+          },
+          {
+            "key": "ulum",
+            "type": 0,
+            "value": 80,
+            "tail": "\u0000\u0000\u0000\u0000"
+          },
+          {
+            "key": "ugor",
+            "type": 0,
+            "value": 280,
+            "tail": "\u0000\u0000\u0000\u0000"
+          },
+          {
+            "key": "ulur",
+            "type": 0,
+            "value": 80,
+            "tail": "\u0000\u0000\u0000\u0000"
+          },
+          {
+            "key": "usma",
+            "type": 0,
+            "value": 3,
+            "tail": "\u0000\u0000\u0000\u0000"
+          },
+          {
+            "key": "usrg",
+            "type": 0,
+            "value": 30,
+            "tail": "\u0000\u0000\u0000\u0000"
+          },
+          {
+            "key": "uhrt",
+            "type": 3,
+            "value": "always",
+            "tail": "\u0000\u0000\u0000\u0000"
+          },
+          {
+            "key": "udup",
+            "type": 0,
+            "value": 2,
+            "tail": "\u0000\u0000\u0000\u0000"
+          },
+          {
+            "key": "udty",
+            "type": 3,
+            "value": "fort",
+            "tail": "\u0000\u0000\u0000\u0000"
+          },
+          {
+            "key": "ubld",
+            "type": 0,
+            "value": 44,
+            "tail": "\u0000\u0000\u0000\u0000"
+          },
+          {
+            "key": "urtm",
+            "type": 0,
+            "value": 50,
+            "tail": "\u0000\u0000\u0000\u0000"
+          },
+          {
+            "key": "usid",
+            "type": 0,
+            "value": 1000,
+            "tail": "\u0000\u0000\u0000\u0000"
+          },
+          {
+            "key": "usin",
+            "type": 0,
+            "value": 1000,
+            "tail": "\u0000\u0000\u0000\u0000"
+          },
+          {
+            "key": "upra",
+            "type": 3,
+            "value": "_",
+            "tail": "\u0000\u0000\u0000\u0000"
+          },
+          {
+            "key": "util",
+            "type": 3,
+            "value": "*",
+            "tail": "\u0000\u0000\u0000\u0000"
+          },
+          {
+            "key": "upap",
+            "type": 3,
+            "value": "_",
+            "tail": "\u0000\u0000\u0000\u0000"
+          },
+          {
+            "key": "upar",
+            "type": 3,
+            "value": "_",
+            "tail": "\u0000\u0000\u0000\u0000"
+          },
+          {
+            "key": "uaen",
+            "type": 0,
+            "value": 1,
+            "tail": "\u0000\u0000\u0000\u0000"
+          },
+          {
+            "key": "uacq",
+            "type": 2,
+            "value": 500,
+            "tail": "\u0000\u0000\u0000\u0000"
+          },
+          {
+            "key": "ucpt",
+            "type": 2,
+            "value": 0.6800000071525574,
+            "tail": "\u0000\u0000\u0000\u0000"
+          },
+          {
+            "key": "ucbs",
+            "type": 2,
+            "value": 0.5899999737739563,
+            "tail": "\u0000\u0000\u0000\u0000"
+          },
+          {
+            "key": "ulpz",
+            "type": 2,
+            "value": 60,
+            "tail": "\u0000\u0000\u0000\u0000"
+          },
+          {
+            "key": "uimz",
+            "type": 2,
+            "value": 60,
+            "tail": "\u0000\u0000\u0000\u0000"
+          },
+          {
+            "key": "ucs1",
+            "type": 3,
+            "value": "MetalHeavySlice",
+            "tail": "\u0000\u0000\u0000\u0000"
+          },
+          {
+            "key": "uwu1",
+            "type": 0,
+            "value": 1,
+            "tail": "\u0000\u0000\u0000\u0000"
+          },
+          {
+            "key": "ua1r",
+            "type": 0,
+            "value": 100,
+            "tail": "\u0000\u0000\u0000\u0000"
+          },
+          {
+            "key": "urb1",
+            "type": 2,
+            "value": 250,
+            "tail": "\u0000\u0000\u0000\u0000"
+          },
+          {
+            "key": "ua1w",
+            "type": 3,
+            "value": "normal",
+            "tail": "\u0000\u0000\u0000\u0000"
+          },
+          {
+            "key": "udp1",
+            "type": 2,
+            "value": 0.36000001430511475,
+            "tail": "\u0000\u0000\u0000\u0000"
+          },
+          {
+            "key": "ubs1",
+            "type": 2,
+            "value": 0.9700000286102295,
+            "tail": "\u0000\u0000\u0000\u0000"
+          },
+          {
+            "key": "ua1p",
+            "type": 3,
+            "value": "_",
+            "tail": "\u0000\u0000\u0000\u0000"
+          },
+          {
+            "key": "utc1",
+            "type": 0,
+            "value": 1,
+            "tail": "\u0000\u0000\u0000\u0000"
+          },
+          {
+            "key": "ucs2",
+            "type": 3,
+            "value": "_",
+            "tail": "\u0000\u0000\u0000\u0000"
+          },
+          {
+            "key": "ua2g",
+            "type": 3,
+            "value": "_",
+            "tail": "\u0000\u0000\u0000\u0000"
+          },
+          {
+            "key": "uwu2",
+            "type": 0,
+            "value": 1,
+            "tail": "\u0000\u0000\u0000\u0000"
+          },
+          {
+            "key": "ua2t",
+            "type": 3,
+            "value": "normal",
+            "tail": "\u0000\u0000\u0000\u0000"
+          },
+          {
+            "key": "ua2w",
+            "type": 3,
+            "value": "_",
+            "tail": "\u0000\u0000\u0000\u0000"
+          },
+          {
+            "key": "ua2p",
+            "type": 3,
+            "value": "_",
+            "tail": "\u0000\u0000\u0000\u0000"
+          },
+          {
+            "key": "utc2",
+            "type": 0,
+            "value": 1,
+            "tail": "\u0000\u0000\u0000\u0000"
+          },
+          {
+            "key": "udro",
+            "type": 0,
+            "value": 1,
+            "tail": "\u0000\u0000\u0000\u0000"
+          },
+          {
+            "key": "uble",
+            "type": 1,
+            "value": 0.30000001192092896,
+            "tail": "\u0000\u0000\u0000\u0000"
+          },
+          {
+            "key": "uscb",
+            "type": 0,
+            "value": 1,
+            "tail": "\u0000\u0000\u0000\u0000"
+          },
+          {
+            "key": "umxp",
+            "type": 1,
+            "value": 10,
+            "tail": "\u0000\u0000\u0000\u0000"
+          },
+          {
+            "key": "umxr",
+            "type": 1,
+            "value": 10,
+            "tail": "\u0000\u0000\u0000\u0000"
+          },
+          {
+            "key": "uerd",
+            "type": 1,
+            "value": 50,
+            "tail": "\u0000\u0000\u0000\u0000"
+          },
+          {
+            "key": "uwal",
+            "type": 1,
+            "value": 240,
+            "tail": "\u0000\u0000\u0000\u0000"
+          },
+          {
+            "key": "urun",
+            "type": 1,
+            "value": 240,
+            "tail": "\u0000\u0000\u0000\u0000"
+          },
+          {
+            "key": "utco",
+            "type": 0,
+            "value": -1,
+            "tail": "\u0000\u0000\u0000\u0000"
+          },
+          {
+            "key": "uarm",
+            "type": 3,
+            "value": "Flesh",
+            "tail": "\u0000\u0000\u0000\u0000"
+          },
+          {
+            "key": "uclr",
+            "type": 0,
+            "value": 150,
+            "tail": "\u0000\u0000\u0000\u0000"
+          },
+          {
+            "key": "uclg",
+            "type": 0,
+            "value": 150,
+            "tail": "\u0000\u0000\u0000\u0000"
+          },
+          {
+            "key": "uubs",
+            "type": 3,
+            "value": "_",
+            "tail": "\u0000\u0000\u0000\u0000"
+          },
+          {
+            "key": "ushu",
+            "type": 3,
+            "value": "Shadow",
+            "tail": "\u0000\u0000\u0000\u0000"
+          },
+          {
+            "key": "ushb",
+            "type": 3,
+            "value": "_",
+            "tail": "\u0000\u0000\u0000\u0000"
+          },
+          {
+            "key": "ushw",
+            "type": 1,
+            "value": 190,
+            "tail": "\u0000\u0000\u0000\u0000"
+          },
+          {
+            "key": "ushh",
+            "type": 1,
+            "value": 190,
+            "tail": "\u0000\u0000\u0000\u0000"
+          },
+          {
+            "key": "ushx",
+            "type": 1,
+            "value": 80,
+            "tail": "\u0000\u0000\u0000\u0000"
+          },
+          {
+            "key": "ushy",
+            "type": 1,
+            "value": 80,
+            "tail": "\u0000\u0000\u0000\u0000"
+          },
+          {
+            "key": "ushr",
+            "type": 0,
+            "value": 1,
+            "tail": "\u0000\u0000\u0000\u0000"
+          },
+          {
+            "key": "udaa",
+            "type": 3,
+            "value": "_",
+            "tail": "\u0000\u0000\u0000\u0000"
+          },
+          {
+            "key": "uhab",
+            "type": 3,
+            "value": "undefined",
+            "tail": "\u0000\u0000\u0000\u0000"
+          },
+          {
+            "key": "uabi",
+            "type": 3,
+            "value": "Aion,ACsk,A06J,A03I,ASqR,A0B6",
+            "tail": "\u0000\u0000\u0000\u0000"
+          },
+          {
+            "key": "umvt",
+            "type": 3,
+            "value": "float",
+            "tail": "\u0000\u0000\u0000\u0000"
+          },
+          {
+            "key": "utip",
+            "type": 3,
+            "value": "训练过的巨齿海洋超级霸主",
+            "tail": "\u0000\u0000\u0000\u0000"
+          },
+          {
+            "key": "utub",
+            "type": 3,
+            "value": "训练过的巨齿海洋超级霸主。水生肉食生物。已达到本成长链的最终阶段。具备撕裂击、建筑破坏与突进。",
+            "tail": "\u0000\u0000\u0000\u0000"
+          },
+          {
+            "key": "umvh",
+            "type": 2,
+            "value": 0,
+            "tail": "\u0000\u0000\u0000\u0000"
+          }
+        ]
+      },
+      "after": {
+        "table": 1,
+        "base": "otau",
+        "custom": "w02H",
+        "id": "w02H",
+        "mods": [
+          {
+            "key": "uico",
+            "type": 3,
+            "value": "icons\\fish_SY5.blp",
+            "tail": "\u0000\u0000\u0000\u0000"
+          },
+          {
+            "key": "uhpm",
+            "type": 0,
+            "value": 20000,
+            "tail": "\u0000\u0000\u0000\u0000"
+          },
+          {
+            "key": "umsl",
+            "type": 3,
+            "value": "SealWhat",
+            "tail": "\u0000\u0000\u0000\u0000"
+          },
+          {
+            "key": "unam",
+            "type": 3,
+            "value": "训练过的巨齿海洋超级霸主",
+            "tail": "\u0000\u0000\u0000\u0000"
+          },
+          {
+            "key": "ureq",
+            "type": 3,
+            "value": "",
+            "tail": "\u0000\u0000\u0000\u0000"
+          },
+          {
+            "key": "ua1t",
+            "type": 3,
+            "value": "chaos",
+            "tail": "\u0000\u0000\u0000\u0000"
+          },
+          {
+            "key": "uclb",
+            "type": 0,
+            "value": 189,
+            "tail": "\u0000\u0000\u0000\u0000"
+          },
+          {
+            "key": "ubdi",
+            "type": 0,
+            "value": 0,
+            "tail": "\u0000\u0000\u0000\u0000"
+          },
+          {
+            "key": "ubba",
+            "type": 0,
+            "value": 400,
+            "tail": "\u0000\u0000\u0000\u0000"
+          },
+          {
+            "key": "ubsi",
+            "type": 0,
+            "value": 0,
+            "tail": "\u0000\u0000\u0000\u0000"
+          },
+          {
+            "key": "ucar",
+            "type": 0,
+            "value": 8,
+            "tail": "\u0000\u0000\u0000\u0000"
+          },
+          {
+            "key": "ucol",
+            "type": 2,
+            "value": 65,
+            "tail": "\u0000\u0000\u0000\u0000"
+          },
+          {
+            "key": "ua1c",
+            "type": 2,
+            "value": 1,
+            "tail": "\u0000\u0000\u0000\u0000"
+          },
+          {
+            "key": "udef",
+            "type": 0,
+            "value": 30,
+            "tail": "\u0000\u0000\u0000\u0000"
+          },
+          {
+            "key": "ua1d",
+            "type": 0,
+            "value": 6,
+            "tail": "\u0000\u0000\u0000\u0000"
+          },
+          {
+            "key": "ua1b",
+            "type": 0,
+            "value": 292,
+            "tail": "\u0000\u0000\u0000\u0000"
+          },
+          {
+            "key": "umdl",
+            "type": 3,
+            "value": "Aquatic\\SharkGround.mdl",
+            "tail": "\u0000\u0000\u0000\u0000"
+          },
+          {
+            "key": "ufoo",
+            "type": 0,
+            "value": 0,
+            "tail": "\u0000\u0000\u0000\u0000"
+          },
+          {
+            "key": "ugol",
+            "type": 0,
+            "value": 500,
+            "tail": "\u0000\u0000\u0000\u0000"
+          },
+          {
+            "key": "uine",
+            "type": 0,
+            "value": 0,
+            "tail": "\u0000\u0000\u0000\u0000"
+          },
+          {
+            "key": "usca",
+            "type": 1,
+            "value": 4.5,
+            "tail": "\u0000\u0000\u0000\u0000"
+          },
+          {
+            "key": "uhpr",
+            "type": 2,
+            "value": 2,
+            "tail": "\u0000\u0000\u0000\u0000"
+          },
+          {
+            "key": "ussc",
+            "type": 1,
+            "value": 3.200000047683716,
+            "tail": "\u0000\u0000\u0000\u0000"
+          },
+          {
+            "key": "ua1s",
+            "type": 0,
+            "value": 3,
+            "tail": "\u0000\u0000\u0000\u0000"
+          },
+          {
+            "key": "umvs",
+            "type": 0,
+            "value": 322,
+            "tail": "\u0000\u0000\u0000\u0000"
+          },
+          {
+            "key": "utar",
+            "type": 3,
+            "value": "ground,organic",
+            "tail": "\u0000\u0000\u0000\u0000"
+          },
+          {
+            "key": "ua1g",
+            "type": 3,
+            "value": "air,debris,ground,item,structure,tree",
+            "tail": "\u0000\u0000\u0000\u0000"
+          },
+          {
+            "key": "umvr",
+            "type": 2,
+            "value": 0.6499999761581421,
+            "tail": "\u0000\u0000\u0000\u0000"
+          },
+          {
+            "key": "utyp",
+            "type": 3,
+            "value": "",
+            "tail": "\u0000\u0000\u0000\u0000"
+          },
+          {
+            "key": "usnd",
+            "type": 3,
+            "value": "KotoBeastNoRider",
+            "tail": "\u0000\u0000\u0000\u0000"
+          },
+          {
+            "key": "upgr",
+            "type": 3,
+            "value": "",
+            "tail": "\u0000\u0000\u0000\u0000"
+          },
+          {
+            "key": "urac",
+            "type": 3,
+            "value": "orc",
+            "tail": "\u0000\u0000\u0000\u0000"
+          },
+          {
+            "key": "upri",
+            "type": 0,
+            "value": 4,
+            "tail": "\u0000\u0000\u0000\u0000"
+          },
+          {
+            "key": "udea",
+            "type": 0,
+            "value": 3,
+            "tail": "\u0000\u0000\u0000\u0000"
+          },
+          {
+            "key": "udtm",
+            "type": 2,
+            "value": 3.140000104904175,
+            "tail": "\u0000\u0000\u0000\u0000"
+          },
+          {
+            "key": "uprw",
+            "type": 2,
+            "value": 60,
+            "tail": "\u0000\u0000\u0000\u0000"
+          },
+          {
+            "key": "uori",
+            "type": 0,
+            "value": 4,
+            "tail": "\u0000\u0000\u0000\u0000"
+          },
+          {
+            "key": "upat",
+            "type": 3,
+            "value": "_",
+            "tail": "\u0000\u0000\u0000\u0000"
+          },
+          {
+            "key": "upoi",
+            "type": 0,
+            "value": 100,
+            "tail": "\u0000\u0000\u0000\u0000"
+          },
+          {
+            "key": "uabt",
+            "type": 3,
+            "value": "_",
+            "tail": "\u0000\u0000\u0000\u0000"
+          },
+          {
+            "key": "ufle",
+            "type": 0,
+            "value": 1,
+            "tail": "\u0000\u0000\u0000\u0000"
+          },
+          {
+            "key": "ulev",
+            "type": 0,
+            "value": 5,
+            "tail": "\u0000\u0000\u0000\u0000"
+          },
+          {
+            "key": "ulum",
+            "type": 0,
+            "value": 80,
+            "tail": "\u0000\u0000\u0000\u0000"
+          },
+          {
+            "key": "ugor",
+            "type": 0,
+            "value": 280,
+            "tail": "\u0000\u0000\u0000\u0000"
+          },
+          {
+            "key": "ulur",
+            "type": 0,
+            "value": 80,
+            "tail": "\u0000\u0000\u0000\u0000"
+          },
+          {
+            "key": "usma",
+            "type": 0,
+            "value": 3,
+            "tail": "\u0000\u0000\u0000\u0000"
+          },
+          {
+            "key": "usrg",
+            "type": 0,
+            "value": 30,
+            "tail": "\u0000\u0000\u0000\u0000"
+          },
+          {
+            "key": "uhrt",
+            "type": 3,
+            "value": "always",
+            "tail": "\u0000\u0000\u0000\u0000"
+          },
+          {
+            "key": "udup",
+            "type": 0,
+            "value": 2,
+            "tail": "\u0000\u0000\u0000\u0000"
+          },
+          {
+            "key": "udty",
+            "type": 3,
+            "value": "fort",
+            "tail": "\u0000\u0000\u0000\u0000"
+          },
+          {
+            "key": "ubld",
+            "type": 0,
+            "value": 44,
+            "tail": "\u0000\u0000\u0000\u0000"
+          },
+          {
+            "key": "urtm",
+            "type": 0,
+            "value": 50,
+            "tail": "\u0000\u0000\u0000\u0000"
+          },
+          {
+            "key": "usid",
+            "type": 0,
+            "value": 1000,
+            "tail": "\u0000\u0000\u0000\u0000"
+          },
+          {
+            "key": "usin",
+            "type": 0,
+            "value": 1000,
+            "tail": "\u0000\u0000\u0000\u0000"
+          },
+          {
+            "key": "upra",
+            "type": 3,
+            "value": "_",
+            "tail": "\u0000\u0000\u0000\u0000"
+          },
+          {
+            "key": "util",
+            "type": 3,
+            "value": "*",
+            "tail": "\u0000\u0000\u0000\u0000"
+          },
+          {
+            "key": "upap",
+            "type": 3,
+            "value": "_",
+            "tail": "\u0000\u0000\u0000\u0000"
+          },
+          {
+            "key": "upar",
+            "type": 3,
+            "value": "_",
+            "tail": "\u0000\u0000\u0000\u0000"
+          },
+          {
+            "key": "uaen",
+            "type": 0,
+            "value": 1,
+            "tail": "\u0000\u0000\u0000\u0000"
+          },
+          {
+            "key": "uacq",
+            "type": 2,
+            "value": 500,
+            "tail": "\u0000\u0000\u0000\u0000"
+          },
+          {
+            "key": "ucpt",
+            "type": 2,
+            "value": 0.6800000071525574,
+            "tail": "\u0000\u0000\u0000\u0000"
+          },
+          {
+            "key": "ucbs",
+            "type": 2,
+            "value": 0.5899999737739563,
+            "tail": "\u0000\u0000\u0000\u0000"
+          },
+          {
+            "key": "ulpz",
+            "type": 2,
+            "value": 60,
+            "tail": "\u0000\u0000\u0000\u0000"
+          },
+          {
+            "key": "uimz",
+            "type": 2,
+            "value": 60,
+            "tail": "\u0000\u0000\u0000\u0000"
+          },
+          {
+            "key": "ucs1",
+            "type": 3,
+            "value": "MetalHeavySlice",
+            "tail": "\u0000\u0000\u0000\u0000"
+          },
+          {
+            "key": "uwu1",
+            "type": 0,
+            "value": 1,
+            "tail": "\u0000\u0000\u0000\u0000"
+          },
+          {
+            "key": "ua1r",
+            "type": 0,
+            "value": 100,
+            "tail": "\u0000\u0000\u0000\u0000"
+          },
+          {
+            "key": "urb1",
+            "type": 2,
+            "value": 250,
+            "tail": "\u0000\u0000\u0000\u0000"
+          },
+          {
+            "key": "ua1w",
+            "type": 3,
+            "value": "normal",
+            "tail": "\u0000\u0000\u0000\u0000"
+          },
+          {
+            "key": "udp1",
+            "type": 2,
+            "value": 0.36000001430511475,
+            "tail": "\u0000\u0000\u0000\u0000"
+          },
+          {
+            "key": "ubs1",
+            "type": 2,
+            "value": 0.9700000286102295,
+            "tail": "\u0000\u0000\u0000\u0000"
+          },
+          {
+            "key": "ua1p",
+            "type": 3,
+            "value": "_",
+            "tail": "\u0000\u0000\u0000\u0000"
+          },
+          {
+            "key": "utc1",
+            "type": 0,
+            "value": 1,
+            "tail": "\u0000\u0000\u0000\u0000"
+          },
+          {
+            "key": "ucs2",
+            "type": 3,
+            "value": "_",
+            "tail": "\u0000\u0000\u0000\u0000"
+          },
+          {
+            "key": "ua2g",
+            "type": 3,
+            "value": "_",
+            "tail": "\u0000\u0000\u0000\u0000"
+          },
+          {
+            "key": "uwu2",
+            "type": 0,
+            "value": 1,
+            "tail": "\u0000\u0000\u0000\u0000"
+          },
+          {
+            "key": "ua2t",
+            "type": 3,
+            "value": "normal",
+            "tail": "\u0000\u0000\u0000\u0000"
+          },
+          {
+            "key": "ua2w",
+            "type": 3,
+            "value": "_",
+            "tail": "\u0000\u0000\u0000\u0000"
+          },
+          {
+            "key": "ua2p",
+            "type": 3,
+            "value": "_",
+            "tail": "\u0000\u0000\u0000\u0000"
+          },
+          {
+            "key": "utc2",
+            "type": 0,
+            "value": 1,
+            "tail": "\u0000\u0000\u0000\u0000"
+          },
+          {
+            "key": "udro",
+            "type": 0,
+            "value": 1,
+            "tail": "\u0000\u0000\u0000\u0000"
+          },
+          {
+            "key": "uble",
+            "type": 1,
+            "value": 0.30000001192092896,
+            "tail": "\u0000\u0000\u0000\u0000"
+          },
+          {
+            "key": "uscb",
+            "type": 0,
+            "value": 1,
+            "tail": "\u0000\u0000\u0000\u0000"
+          },
+          {
+            "key": "umxp",
+            "type": 1,
+            "value": 10,
+            "tail": "\u0000\u0000\u0000\u0000"
+          },
+          {
+            "key": "umxr",
+            "type": 1,
+            "value": 10,
+            "tail": "\u0000\u0000\u0000\u0000"
+          },
+          {
+            "key": "uerd",
+            "type": 1,
+            "value": 50,
+            "tail": "\u0000\u0000\u0000\u0000"
+          },
+          {
+            "key": "uwal",
+            "type": 1,
+            "value": 240,
+            "tail": "\u0000\u0000\u0000\u0000"
+          },
+          {
+            "key": "urun",
+            "type": 1,
+            "value": 240,
+            "tail": "\u0000\u0000\u0000\u0000"
+          },
+          {
+            "key": "utco",
+            "type": 0,
+            "value": -1,
+            "tail": "\u0000\u0000\u0000\u0000"
+          },
+          {
+            "key": "uarm",
+            "type": 3,
+            "value": "Flesh",
+            "tail": "\u0000\u0000\u0000\u0000"
+          },
+          {
+            "key": "uclr",
+            "type": 0,
+            "value": 150,
+            "tail": "\u0000\u0000\u0000\u0000"
+          },
+          {
+            "key": "uclg",
+            "type": 0,
+            "value": 150,
+            "tail": "\u0000\u0000\u0000\u0000"
+          },
+          {
+            "key": "uubs",
+            "type": 3,
+            "value": "_",
+            "tail": "\u0000\u0000\u0000\u0000"
+          },
+          {
+            "key": "ushu",
+            "type": 3,
+            "value": "Shadow",
+            "tail": "\u0000\u0000\u0000\u0000"
+          },
+          {
+            "key": "ushb",
+            "type": 3,
+            "value": "_",
+            "tail": "\u0000\u0000\u0000\u0000"
+          },
+          {
+            "key": "ushw",
+            "type": 1,
+            "value": 190,
+            "tail": "\u0000\u0000\u0000\u0000"
+          },
+          {
+            "key": "ushh",
+            "type": 1,
+            "value": 190,
+            "tail": "\u0000\u0000\u0000\u0000"
+          },
+          {
+            "key": "ushx",
+            "type": 1,
+            "value": 80,
+            "tail": "\u0000\u0000\u0000\u0000"
+          },
+          {
+            "key": "ushy",
+            "type": 1,
+            "value": 80,
+            "tail": "\u0000\u0000\u0000\u0000"
+          },
+          {
+            "key": "ushr",
+            "type": 0,
+            "value": 1,
+            "tail": "\u0000\u0000\u0000\u0000"
+          },
+          {
+            "key": "udaa",
+            "type": 3,
+            "value": "_",
+            "tail": "\u0000\u0000\u0000\u0000"
+          },
+          {
+            "key": "uhab",
+            "type": 3,
+            "value": "undefined",
+            "tail": "\u0000\u0000\u0000\u0000"
+          },
+          {
+            "key": "uabi",
+            "type": 3,
+            "value": "Aion,ACsk,A06J,A03I,ASqR,A0B6,A008,A1E1",
+            "tail": "\u0000\u0000\u0000\u0000"
+          },
+          {
+            "key": "umvt",
+            "type": 3,
+            "value": "float",
+            "tail": "\u0000\u0000\u0000\u0000"
+          },
+          {
+            "key": "utip",
+            "type": 3,
+            "value": "训练过的巨齿海洋超级霸主",
+            "tail": "\u0000\u0000\u0000\u0000"
+          },
+          {
+            "key": "utub",
+            "type": 3,
+            "value": "训练过的巨齿海洋超级霸主。水生肉食生物。吞食尸体或喂肉可概率进化为巨齿海洋保卫者。具备撕裂击、建筑破坏与突进。",
+            "tail": "\u0000\u0000\u0000\u0000"
+          },
+          {
+            "key": "umvh",
+            "type": 2,
+            "value": 0,
+            "tail": "\u0000\u0000\u0000\u0000"
+          }
+        ]
+      }
+    },
+    {
+      "id": "aqN0",
+      "before": {
+        "table": 1,
+        "base": "oalt",
+        "custom": "aqN0",
+        "id": "aqN0",
+        "mods": [
+          {
+            "key": "ubba",
+            "type": 0,
+            "value": 10,
+            "tail": "\u0000\u0000\u0000\u0000"
+          },
+          {
+            "key": "ides",
+            "type": 3,
+            "value": "鲨鱼巢穴：受到攻击或有敌人靠近时放出鲨鱼守卫。",
+            "tail": "\u0000\u0000\u0000\u0000"
+          },
+          {
+            "key": "ugol",
+            "type": 0,
+            "value": 300,
+            "tail": "\u0000\u0000\u0000\u0000"
+          },
+          {
+            "key": "uhpm",
+            "type": 0,
+            "value": 3500,
+            "tail": "\u0000\u0000\u0000\u0000"
+          },
+          {
+            "key": "ulum",
+            "type": 0,
+            "value": 100,
+            "tail": "\u0000\u0000\u0000\u0000"
+          },
+          {
+            "key": "upri",
+            "type": 0,
+            "value": 20,
+            "tail": "\u0000\u0000\u0000\u0000"
+          },
+          {
+            "key": "urev",
+            "type": 0,
+            "value": 0,
+            "tail": "\u0000\u0000\u0000\u0000"
+          },
+          {
+            "key": "utra",
+            "type": 3,
+            "value": "",
+            "tail": "\u0000\u0000\u0000\u0000"
+          },
+          {
+            "key": "unam",
+            "type": 3,
+            "value": "鲨鱼巢穴",
+            "tail": "\u0000\u0000\u0000\u0000"
+          },
+          {
+            "key": "utip",
+            "type": 3,
+            "value": "鲨鱼巢穴",
+            "tail": "\u0000\u0000\u0000\u0000"
+          },
+          {
+            "key": "utub",
+            "type": 3,
+            "value": "鲨鱼巢穴。仅出现在浅海，受到攻击或有敌人靠近时放出鲨鱼守卫。",
+            "tail": "\u0000\u0000\u0000\u0000"
+          },
+          {
+            "key": "umdl",
+            "type": 3,
+            "value": "Aquatic\\SharkNest.mdl",
+            "tail": "\u0000\u0000\u0000\u0000"
+          },
+          {
+            "key": "uico",
+            "type": 3,
+            "value": "ReplaceableTextures\\CommandButtons\\BTNCoralBed.blp",
+            "tail": "\u0000\u0000\u0000\u0000"
+          },
+          {
+            "key": "upat",
+            "type": 3,
+            "value": "PathTextures\\4x4Default.tga",
+            "tail": "\u0000\u0000\u0000\u0000"
+          },
+          {
+            "key": "umvt",
+            "type": 3,
+            "value": "float",
+            "tail": "\u0000\u0000\u0000\u0000"
+          },
+          {
+            "key": "uabi",
+            "type": 3,
+            "value": "Aegr",
+            "tail": "\u0000\u0000\u0000\u0000"
+          },
+          {
+            "key": "upgr",
+            "type": 3,
+            "value": "R02I",
+            "tail": "\u0000\u0000\u0000\u0000"
+          },
+          {
+            "key": "ushb",
+            "type": 3,
+            "value": "ShadowCoralBed",
+            "tail": "\u0000\u0000\u0000\u0000"
+          },
+          {
+            "key": "usca",
+            "type": 1,
+            "value": 0.8018327951431274,
+            "tail": "\u0000\u0000\u0000\u0000"
+          },
+          {
+            "key": "upap",
+            "type": 3,
+            "value": "",
+            "tail": "\u0000\u0000\u0000\u0000"
+          },
+          {
+            "key": "upar",
+            "type": 3,
+            "value": "",
+            "tail": "\u0000\u0000\u0000\u0000"
+          },
+          {
+            "key": "uani",
+            "type": 3,
+            "value": "upgrade,second",
+            "tail": "\u0000\u0000\u0000\u0000"
+          },
+          {
+            "key": "umvh",
+            "type": 2,
+            "value": 0,
+            "tail": "\u0000\u0000\u0000\u0000"
+          }
+        ]
+      },
+      "after": {
+        "table": 1,
+        "base": "oalt",
+        "custom": "aqN0",
+        "id": "aqN0",
+        "mods": [
+          {
+            "key": "ubba",
+            "type": 0,
+            "value": 10,
+            "tail": "\u0000\u0000\u0000\u0000"
+          },
+          {
+            "key": "ides",
+            "type": 3,
+            "value": "鲨鱼巢穴：受到攻击或有敌人靠近时放出鲨鱼守卫。",
+            "tail": "\u0000\u0000\u0000\u0000"
+          },
+          {
+            "key": "ugol",
+            "type": 0,
+            "value": 300,
+            "tail": "\u0000\u0000\u0000\u0000"
+          },
+          {
+            "key": "uhpm",
+            "type": 0,
+            "value": 3500,
+            "tail": "\u0000\u0000\u0000\u0000"
+          },
+          {
+            "key": "ulum",
+            "type": 0,
+            "value": 100,
+            "tail": "\u0000\u0000\u0000\u0000"
+          },
+          {
+            "key": "upri",
+            "type": 0,
+            "value": 20,
+            "tail": "\u0000\u0000\u0000\u0000"
+          },
+          {
+            "key": "urev",
+            "type": 0,
+            "value": 0,
+            "tail": "\u0000\u0000\u0000\u0000"
+          },
+          {
+            "key": "utra",
+            "type": 3,
+            "value": "",
+            "tail": "\u0000\u0000\u0000\u0000"
+          },
+          {
+            "key": "unam",
+            "type": 3,
+            "value": "鲨鱼巢穴",
+            "tail": "\u0000\u0000\u0000\u0000"
+          },
+          {
+            "key": "utip",
+            "type": 3,
+            "value": "鲨鱼巢穴",
+            "tail": "\u0000\u0000\u0000\u0000"
+          },
+          {
+            "key": "utub",
+            "type": 3,
+            "value": "鲨鱼巢穴。仅出现在浅海，受到攻击或有敌人靠近时放出鲨鱼守卫。",
+            "tail": "\u0000\u0000\u0000\u0000"
+          },
+          {
+            "key": "umdl",
+            "type": 3,
+            "value": "Aquatic\\SharkNest.mdl",
+            "tail": "\u0000\u0000\u0000\u0000"
+          },
+          {
+            "key": "uico",
+            "type": 3,
+            "value": "ReplaceableTextures\\CommandButtons\\BTNCoralBed.blp",
+            "tail": "\u0000\u0000\u0000\u0000"
+          },
+          {
+            "key": "upat",
+            "type": 3,
+            "value": "PathTextures\\4x4Default.tga",
+            "tail": "\u0000\u0000\u0000\u0000"
+          },
+          {
+            "key": "umvt",
+            "type": 3,
+            "value": "float",
+            "tail": "\u0000\u0000\u0000\u0000"
+          },
+          {
+            "key": "uabi",
+            "type": 3,
+            "value": "Aegr",
+            "tail": "\u0000\u0000\u0000\u0000"
+          },
+          {
+            "key": "upgr",
+            "type": 3,
+            "value": "R02I",
+            "tail": "\u0000\u0000\u0000\u0000"
+          },
+          {
+            "key": "ushb",
+            "type": 3,
+            "value": "ShadowCoralBed",
+            "tail": "\u0000\u0000\u0000\u0000"
+          },
+          {
+            "key": "usca",
+            "type": 1,
+            "value": 0.601374626159668,
+            "tail": "\u0000\u0000\u0000\u0000"
+          },
+          {
+            "key": "upap",
+            "type": 3,
+            "value": "",
+            "tail": "\u0000\u0000\u0000\u0000"
+          },
+          {
+            "key": "upar",
+            "type": 3,
+            "value": "",
+            "tail": "\u0000\u0000\u0000\u0000"
+          },
+          {
+            "key": "uani",
+            "type": 3,
+            "value": "upgrade,second",
+            "tail": "\u0000\u0000\u0000\u0000"
+          },
+          {
+            "key": "umvh",
+            "type": 2,
+            "value": 0,
+            "tail": "\u0000\u0000\u0000\u0000"
+          }
+        ]
+      }
+    },
+    {
+      "id": "ow5E",
+      "before": {
+        "table": 1,
+        "base": "otau",
+        "custom": "ow5E",
+        "id": "ow5E",
+        "mods": [
+          {
+            "key": "ubdi",
+            "type": 0,
+            "value": 0,
+            "tail": "\u0000\u0000\u0000\u0000"
+          },
+          {
+            "key": "ubba",
+            "type": 0,
+            "value": 365,
+            "tail": "\u0000\u0000\u0000\u0000"
+          },
+          {
+            "key": "ubsi",
+            "type": 0,
+            "value": 0,
+            "tail": "\u0000\u0000\u0000\u0000"
+          },
+          {
+            "key": "ucar",
+            "type": 0,
+            "value": 8,
+            "tail": "\u0000\u0000\u0000\u0000"
+          },
+          {
+            "key": "ucol",
+            "type": 2,
+            "value": 15,
+            "tail": "\u0000\u0000\u0000\u0000"
+          },
+          {
+            "key": "ufoo",
+            "type": 0,
+            "value": 0,
+            "tail": "\u0000\u0000\u0000\u0000"
+          },
+          {
+            "key": "ugol",
+            "type": 0,
+            "value": 5,
+            "tail": "\u0000\u0000\u0000\u0000"
+          },
+          {
+            "key": "ulum",
+            "type": 0,
+            "value": 6,
+            "tail": "\u0000\u0000\u0000\u0000"
+          },
+          {
+            "key": "uhpr",
+            "type": 2,
+            "value": 3,
+            "tail": "\u0000\u0000\u0000\u0000"
+          },
+          {
+            "key": "uhrt",
+            "type": 3,
+            "value": "none",
+            "tail": "\u0000\u0000\u0000\u0000"
+          },
+          {
+            "key": "ureq",
+            "type": 3,
+            "value": "",
+            "tail": "\u0000\u0000\u0000\u0000"
+          },
+          {
+            "key": "ua1s",
+            "type": 0,
+            "value": 16,
+            "tail": "\u0000\u0000\u0000\u0000"
+          },
+          {
+            "key": "usid",
+            "type": 0,
+            "value": 1200,
+            "tail": "\u0000\u0000\u0000\u0000"
+          },
+          {
+            "key": "umvs",
+            "type": 0,
+            "value": 290,
+            "tail": "\u0000\u0000\u0000\u0000"
+          },
+          {
+            "key": "usma",
+            "type": 0,
+            "value": 6,
+            "tail": "\u0000\u0000\u0000\u0000"
+          },
+          {
+            "key": "ua1g",
+            "type": 3,
+            "value": "air,debris,ground,item,structure,tree",
+            "tail": "\u0000\u0000\u0000\u0000"
+          },
+          {
+            "key": "utar",
+            "type": 3,
+            "value": "ground,organic",
+            "tail": "\u0000\u0000\u0000\u0000"
+          },
+          {
+            "key": "umvr",
+            "type": 2,
+            "value": 0.550000011920929,
+            "tail": "\u0000\u0000\u0000\u0000"
+          },
+          {
+            "key": "utyp",
+            "type": 3,
+            "value": "",
+            "tail": "\u0000\u0000\u0000\u0000"
+          },
+          {
+            "key": "usnd",
+            "type": 3,
+            "value": "Hydralisk",
+            "tail": "\u0000\u0000\u0000\u0000"
+          },
+          {
+            "key": "unam",
+            "type": 3,
+            "value": "巨型蛇颈龙",
+            "tail": "\u0000\u0000\u0000\u0000"
+          },
+          {
+            "key": "utip",
+            "type": 3,
+            "value": "巨型蛇颈龙",
+            "tail": "\u0000\u0000\u0000\u0000"
+          },
+          {
+            "key": "usca",
+            "type": 1,
+            "value": 4.5,
+            "tail": "\u0000\u0000\u0000\u0000"
+          },
+          {
+            "key": "uacq",
+            "type": 2,
+            "value": 1000,
+            "tail": "\u0000\u0000\u0000\u0000"
+          },
+          {
+            "key": "udef",
+            "type": 2,
+            "value": 40,
+            "tail": "\u0000\u0000\u0000\u0000"
+          },
+          {
+            "key": "ua1c",
+            "type": 2,
+            "value": 1.100000023841858,
+            "tail": "\u0000\u0000\u0000\u0000"
+          },
+          {
+            "key": "ua1r",
+            "type": 0,
+            "value": 800,
+            "tail": "\u0000\u0000\u0000\u0000"
+          },
+          {
+            "key": "ua1b",
+            "type": 0,
+            "value": 100,
+            "tail": "\u0000\u0000\u0000\u0000"
+          },
+          {
+            "key": "uhpm",
+            "type": 0,
+            "value": 20000,
+            "tail": "\u0000\u0000\u0000\u0000"
+          },
+          {
+            "key": "umdl",
+            "type": 3,
+            "value": "models\\green_SJL.mdl",
+            "tail": "\u0000\u0000\u0000\u0000"
+          },
+          {
+            "key": "uine",
+            "type": 0,
+            "value": 1,
+            "tail": "\u0000\u0000\u0000\u0000"
+          },
+          {
+            "key": "umvt",
+            "type": 3,
+            "value": "amph",
+            "tail": "\u0000\u0000\u0000\u0000"
+          },
+          {
+            "key": "uico",
+            "type": 3,
+            "value": "icons\\d_sjl.blp",
+            "tail": "\u0000\u0000\u0000\u0000"
+          },
+          {
+            "key": "ussc",
+            "type": 1,
+            "value": 4,
+            "tail": "\u0000\u0000\u0000\u0000"
+          },
+          {
+            "key": "uabi",
+            "type": 3,
+            "value": "aqHY,A0C0,A0DQ,A0BM,ANbh,ACsk,Aion",
+            "tail": "\u0000\u0000\u0000\u0000"
+          },
+          {
+            "key": "upgr",
+            "type": 3,
+            "value": "R00B",
+            "tail": "\u0000\u0000\u0000\u0000"
+          },
+          {
+            "key": "utub",
+            "type": 3,
+            "value": "巨兽纪元蛇颈龙。两栖，可进食尸体、肉类或树木成长。",
+            "tail": "\u0000\u0000\u0000\u0000"
+          },
+          {
+            "key": "umvh",
+            "type": 2,
+            "value": 0,
+            "tail": "\u0000\u0000\u0000\u0000"
+          }
+        ]
+      },
+      "after": {
+        "table": 1,
+        "base": "otau",
+        "custom": "ow5E",
+        "id": "ow5E",
+        "mods": [
+          {
+            "key": "ubdi",
+            "type": 0,
+            "value": 0,
+            "tail": "\u0000\u0000\u0000\u0000"
+          },
+          {
+            "key": "ubba",
+            "type": 0,
+            "value": 365,
+            "tail": "\u0000\u0000\u0000\u0000"
+          },
+          {
+            "key": "ubsi",
+            "type": 0,
+            "value": 0,
+            "tail": "\u0000\u0000\u0000\u0000"
+          },
+          {
+            "key": "ucar",
+            "type": 0,
+            "value": 8,
+            "tail": "\u0000\u0000\u0000\u0000"
+          },
+          {
+            "key": "ucol",
+            "type": 2,
+            "value": 15,
+            "tail": "\u0000\u0000\u0000\u0000"
+          },
+          {
+            "key": "ufoo",
+            "type": 0,
+            "value": 0,
+            "tail": "\u0000\u0000\u0000\u0000"
+          },
+          {
+            "key": "ugol",
+            "type": 0,
+            "value": 5,
+            "tail": "\u0000\u0000\u0000\u0000"
+          },
+          {
+            "key": "ulum",
+            "type": 0,
+            "value": 6,
+            "tail": "\u0000\u0000\u0000\u0000"
+          },
+          {
+            "key": "uhpr",
+            "type": 2,
+            "value": 3,
+            "tail": "\u0000\u0000\u0000\u0000"
+          },
+          {
+            "key": "uhrt",
+            "type": 3,
+            "value": "none",
+            "tail": "\u0000\u0000\u0000\u0000"
+          },
+          {
+            "key": "ureq",
+            "type": 3,
+            "value": "",
+            "tail": "\u0000\u0000\u0000\u0000"
+          },
+          {
+            "key": "ua1s",
+            "type": 0,
+            "value": 16,
+            "tail": "\u0000\u0000\u0000\u0000"
+          },
+          {
+            "key": "usid",
+            "type": 0,
+            "value": 1200,
+            "tail": "\u0000\u0000\u0000\u0000"
+          },
+          {
+            "key": "umvs",
+            "type": 0,
+            "value": 290,
+            "tail": "\u0000\u0000\u0000\u0000"
+          },
+          {
+            "key": "usma",
+            "type": 0,
+            "value": 6,
+            "tail": "\u0000\u0000\u0000\u0000"
+          },
+          {
+            "key": "ua1g",
+            "type": 3,
+            "value": "air,debris,ground,item,structure,tree",
+            "tail": "\u0000\u0000\u0000\u0000"
+          },
+          {
+            "key": "utar",
+            "type": 3,
+            "value": "ground,organic",
+            "tail": "\u0000\u0000\u0000\u0000"
+          },
+          {
+            "key": "umvr",
+            "type": 2,
+            "value": 0.550000011920929,
+            "tail": "\u0000\u0000\u0000\u0000"
+          },
+          {
+            "key": "utyp",
+            "type": 3,
+            "value": "",
+            "tail": "\u0000\u0000\u0000\u0000"
+          },
+          {
+            "key": "usnd",
+            "type": 3,
+            "value": "Hydralisk",
+            "tail": "\u0000\u0000\u0000\u0000"
+          },
+          {
+            "key": "unam",
+            "type": 3,
+            "value": "远古蛇颈龙",
+            "tail": "\u0000\u0000\u0000\u0000"
+          },
+          {
+            "key": "utip",
+            "type": 3,
+            "value": "远古蛇颈龙",
+            "tail": "\u0000\u0000\u0000\u0000"
+          },
+          {
+            "key": "usca",
+            "type": 1,
+            "value": 4.5,
+            "tail": "\u0000\u0000\u0000\u0000"
+          },
+          {
+            "key": "uacq",
+            "type": 2,
+            "value": 1000,
+            "tail": "\u0000\u0000\u0000\u0000"
+          },
+          {
+            "key": "udef",
+            "type": 2,
+            "value": 40,
+            "tail": "\u0000\u0000\u0000\u0000"
+          },
+          {
+            "key": "ua1c",
+            "type": 2,
+            "value": 1.100000023841858,
+            "tail": "\u0000\u0000\u0000\u0000"
+          },
+          {
+            "key": "ua1r",
+            "type": 0,
+            "value": 800,
+            "tail": "\u0000\u0000\u0000\u0000"
+          },
+          {
+            "key": "ua1b",
+            "type": 0,
+            "value": 100,
+            "tail": "\u0000\u0000\u0000\u0000"
+          },
+          {
+            "key": "uhpm",
+            "type": 0,
+            "value": 20000,
+            "tail": "\u0000\u0000\u0000\u0000"
+          },
+          {
+            "key": "umdl",
+            "type": 3,
+            "value": "models\\green_SJL.mdl",
+            "tail": "\u0000\u0000\u0000\u0000"
+          },
+          {
+            "key": "uine",
+            "type": 0,
+            "value": 1,
+            "tail": "\u0000\u0000\u0000\u0000"
+          },
+          {
+            "key": "umvt",
+            "type": 3,
+            "value": "amph",
+            "tail": "\u0000\u0000\u0000\u0000"
+          },
+          {
+            "key": "uico",
+            "type": 3,
+            "value": "icons\\d_sjl.blp",
+            "tail": "\u0000\u0000\u0000\u0000"
+          },
+          {
+            "key": "ussc",
+            "type": 1,
+            "value": 4,
+            "tail": "\u0000\u0000\u0000\u0000"
+          },
+          {
+            "key": "uabi",
+            "type": 3,
+            "value": "aqHY,A0C0,A0DQ,A0BM,ANbh,ACsk,Aion",
+            "tail": "\u0000\u0000\u0000\u0000"
+          },
+          {
+            "key": "upgr",
+            "type": 3,
+            "value": "R00B",
+            "tail": "\u0000\u0000\u0000\u0000"
+          },
+          {
+            "key": "utub",
+            "type": 3,
+            "value": "巨兽纪元蛇颈龙。两栖，可进食尸体、肉类或树木成长。",
+            "tail": "\u0000\u0000\u0000\u0000"
+          },
+          {
+            "key": "umvh",
+            "type": 2,
+            "value": 0,
+            "tail": "\u0000\u0000\u0000\u0000"
+          }
+        ]
+      }
+    },
+    {
+      "id": "aq27",
+      "before": {
+        "table": 1,
+        "base": "otau",
+        "custom": "aq27",
+        "id": "aq27",
+        "mods": [
+          {
+            "key": "ubdi",
+            "type": 0,
+            "value": 0,
+            "tail": "\u0000\u0000\u0000\u0000"
+          },
+          {
+            "key": "ubba",
+            "type": 0,
+            "value": 365,
+            "tail": "\u0000\u0000\u0000\u0000"
+          },
+          {
+            "key": "ubsi",
+            "type": 0,
+            "value": 0,
+            "tail": "\u0000\u0000\u0000\u0000"
+          },
+          {
+            "key": "ucar",
+            "type": 0,
+            "value": 8,
+            "tail": "\u0000\u0000\u0000\u0000"
+          },
+          {
+            "key": "ucol",
+            "type": 2,
+            "value": 15,
+            "tail": "\u0000\u0000\u0000\u0000"
+          },
+          {
+            "key": "ufoo",
+            "type": 0,
+            "value": 0,
+            "tail": "\u0000\u0000\u0000\u0000"
+          },
+          {
+            "key": "ugol",
+            "type": 0,
+            "value": 5,
+            "tail": "\u0000\u0000\u0000\u0000"
+          },
+          {
+            "key": "ulum",
+            "type": 0,
+            "value": 6,
+            "tail": "\u0000\u0000\u0000\u0000"
+          },
+          {
+            "key": "uhpr",
+            "type": 2,
+            "value": 3,
+            "tail": "\u0000\u0000\u0000\u0000"
+          },
+          {
+            "key": "uhrt",
+            "type": 3,
+            "value": "none",
+            "tail": "\u0000\u0000\u0000\u0000"
+          },
+          {
+            "key": "ureq",
+            "type": 3,
+            "value": "",
+            "tail": "\u0000\u0000\u0000\u0000"
+          },
+          {
+            "key": "ua1s",
+            "type": 0,
+            "value": 16,
+            "tail": "\u0000\u0000\u0000\u0000"
+          },
+          {
+            "key": "usid",
+            "type": 0,
+            "value": 1200,
+            "tail": "\u0000\u0000\u0000\u0000"
+          },
+          {
+            "key": "umvs",
+            "type": 0,
+            "value": 290,
+            "tail": "\u0000\u0000\u0000\u0000"
+          },
+          {
+            "key": "usma",
+            "type": 0,
+            "value": 6,
+            "tail": "\u0000\u0000\u0000\u0000"
+          },
+          {
+            "key": "ua1g",
+            "type": 3,
+            "value": "air,debris,ground,item,structure,tree",
+            "tail": "\u0000\u0000\u0000\u0000"
+          },
+          {
+            "key": "utar",
+            "type": 3,
+            "value": "ground,organic",
+            "tail": "\u0000\u0000\u0000\u0000"
+          },
+          {
+            "key": "umvr",
+            "type": 2,
+            "value": 0.550000011920929,
+            "tail": "\u0000\u0000\u0000\u0000"
+          },
+          {
+            "key": "utyp",
+            "type": 3,
+            "value": "",
+            "tail": "\u0000\u0000\u0000\u0000"
+          },
+          {
+            "key": "usnd",
+            "type": 3,
+            "value": "Hydralisk",
+            "tail": "\u0000\u0000\u0000\u0000"
+          },
+          {
+            "key": "unam",
+            "type": 3,
+            "value": "巨型蛇颈龙",
+            "tail": "\u0000\u0000\u0000\u0000"
+          },
+          {
+            "key": "utip",
+            "type": 3,
+            "value": "巨型蛇颈龙",
+            "tail": "\u0000\u0000\u0000\u0000"
+          },
+          {
+            "key": "usca",
+            "type": 1,
+            "value": 4.5,
+            "tail": "\u0000\u0000\u0000\u0000"
+          },
+          {
+            "key": "uacq",
+            "type": 2,
+            "value": 1000,
+            "tail": "\u0000\u0000\u0000\u0000"
+          },
+          {
+            "key": "udef",
+            "type": 2,
+            "value": 40,
+            "tail": "\u0000\u0000\u0000\u0000"
+          },
+          {
+            "key": "ua1c",
+            "type": 2,
+            "value": 1.100000023841858,
+            "tail": "\u0000\u0000\u0000\u0000"
+          },
+          {
+            "key": "ua1r",
+            "type": 0,
+            "value": 800,
+            "tail": "\u0000\u0000\u0000\u0000"
+          },
+          {
+            "key": "ua1b",
+            "type": 0,
+            "value": 100,
+            "tail": "\u0000\u0000\u0000\u0000"
+          },
+          {
+            "key": "uhpm",
+            "type": 0,
+            "value": 20000,
+            "tail": "\u0000\u0000\u0000\u0000"
+          },
+          {
+            "key": "umdl",
+            "type": 3,
+            "value": "models\\green_SJL.mdl",
+            "tail": "\u0000\u0000\u0000\u0000"
+          },
+          {
+            "key": "uine",
+            "type": 0,
+            "value": 1,
+            "tail": "\u0000\u0000\u0000\u0000"
+          },
+          {
+            "key": "umvt",
+            "type": 3,
+            "value": "amph",
+            "tail": "\u0000\u0000\u0000\u0000"
+          },
+          {
+            "key": "uico",
+            "type": 3,
+            "value": "icons\\d_sjl.blp",
+            "tail": "\u0000\u0000\u0000\u0000"
+          },
+          {
+            "key": "ussc",
+            "type": 1,
+            "value": 4,
+            "tail": "\u0000\u0000\u0000\u0000"
+          },
+          {
+            "key": "upgr",
+            "type": 3,
+            "value": "R00B",
+            "tail": "\u0000\u0000\u0000\u0000"
+          },
+          {
+            "key": "utub",
+            "type": 3,
+            "value": "巨兽纪元蛇颈龙。两栖，可进食尸体、肉类或树木成长。",
+            "tail": "\u0000\u0000\u0000\u0000"
+          },
+          {
+            "key": "umvh",
+            "type": 2,
+            "value": 0,
+            "tail": "\u0000\u0000\u0000\u0000"
+          },
+          {
+            "key": "uabi",
+            "type": 3,
+            "value": "aqHY,A0C0,A0DQ,A0BM,ANbh,ACsk,A0SN",
+            "tail": "\u0000\u0000\u0000\u0000"
+          }
+        ]
+      },
+      "after": {
+        "table": 1,
+        "base": "otau",
+        "custom": "aq27",
+        "id": "aq27",
+        "mods": [
+          {
+            "key": "ubdi",
+            "type": 0,
+            "value": 0,
+            "tail": "\u0000\u0000\u0000\u0000"
+          },
+          {
+            "key": "ubba",
+            "type": 0,
+            "value": 365,
+            "tail": "\u0000\u0000\u0000\u0000"
+          },
+          {
+            "key": "ubsi",
+            "type": 0,
+            "value": 0,
+            "tail": "\u0000\u0000\u0000\u0000"
+          },
+          {
+            "key": "ucar",
+            "type": 0,
+            "value": 8,
+            "tail": "\u0000\u0000\u0000\u0000"
+          },
+          {
+            "key": "ucol",
+            "type": 2,
+            "value": 15,
+            "tail": "\u0000\u0000\u0000\u0000"
+          },
+          {
+            "key": "ufoo",
+            "type": 0,
+            "value": 0,
+            "tail": "\u0000\u0000\u0000\u0000"
+          },
+          {
+            "key": "ugol",
+            "type": 0,
+            "value": 5,
+            "tail": "\u0000\u0000\u0000\u0000"
+          },
+          {
+            "key": "ulum",
+            "type": 0,
+            "value": 6,
+            "tail": "\u0000\u0000\u0000\u0000"
+          },
+          {
+            "key": "uhpr",
+            "type": 2,
+            "value": 3,
+            "tail": "\u0000\u0000\u0000\u0000"
+          },
+          {
+            "key": "uhrt",
+            "type": 3,
+            "value": "none",
+            "tail": "\u0000\u0000\u0000\u0000"
+          },
+          {
+            "key": "ureq",
+            "type": 3,
+            "value": "",
+            "tail": "\u0000\u0000\u0000\u0000"
+          },
+          {
+            "key": "ua1s",
+            "type": 0,
+            "value": 16,
+            "tail": "\u0000\u0000\u0000\u0000"
+          },
+          {
+            "key": "usid",
+            "type": 0,
+            "value": 1200,
+            "tail": "\u0000\u0000\u0000\u0000"
+          },
+          {
+            "key": "umvs",
+            "type": 0,
+            "value": 290,
+            "tail": "\u0000\u0000\u0000\u0000"
+          },
+          {
+            "key": "usma",
+            "type": 0,
+            "value": 6,
+            "tail": "\u0000\u0000\u0000\u0000"
+          },
+          {
+            "key": "ua1g",
+            "type": 3,
+            "value": "air,debris,ground,item,structure,tree",
+            "tail": "\u0000\u0000\u0000\u0000"
+          },
+          {
+            "key": "utar",
+            "type": 3,
+            "value": "ground,organic",
+            "tail": "\u0000\u0000\u0000\u0000"
+          },
+          {
+            "key": "umvr",
+            "type": 2,
+            "value": 0.550000011920929,
+            "tail": "\u0000\u0000\u0000\u0000"
+          },
+          {
+            "key": "utyp",
+            "type": 3,
+            "value": "",
+            "tail": "\u0000\u0000\u0000\u0000"
+          },
+          {
+            "key": "usnd",
+            "type": 3,
+            "value": "Hydralisk",
+            "tail": "\u0000\u0000\u0000\u0000"
+          },
+          {
+            "key": "unam",
+            "type": 3,
+            "value": "远古蛇颈龙",
+            "tail": "\u0000\u0000\u0000\u0000"
+          },
+          {
+            "key": "utip",
+            "type": 3,
+            "value": "远古蛇颈龙",
+            "tail": "\u0000\u0000\u0000\u0000"
+          },
+          {
+            "key": "usca",
+            "type": 1,
+            "value": 4.5,
+            "tail": "\u0000\u0000\u0000\u0000"
+          },
+          {
+            "key": "uacq",
+            "type": 2,
+            "value": 1000,
+            "tail": "\u0000\u0000\u0000\u0000"
+          },
+          {
+            "key": "udef",
+            "type": 2,
+            "value": 40,
+            "tail": "\u0000\u0000\u0000\u0000"
+          },
+          {
+            "key": "ua1c",
+            "type": 2,
+            "value": 1.100000023841858,
+            "tail": "\u0000\u0000\u0000\u0000"
+          },
+          {
+            "key": "ua1r",
+            "type": 0,
+            "value": 800,
+            "tail": "\u0000\u0000\u0000\u0000"
+          },
+          {
+            "key": "ua1b",
+            "type": 0,
+            "value": 100,
+            "tail": "\u0000\u0000\u0000\u0000"
+          },
+          {
+            "key": "uhpm",
+            "type": 0,
+            "value": 20000,
+            "tail": "\u0000\u0000\u0000\u0000"
+          },
+          {
+            "key": "umdl",
+            "type": 3,
+            "value": "models\\green_SJL.mdl",
+            "tail": "\u0000\u0000\u0000\u0000"
+          },
+          {
+            "key": "uine",
+            "type": 0,
+            "value": 1,
+            "tail": "\u0000\u0000\u0000\u0000"
+          },
+          {
+            "key": "umvt",
+            "type": 3,
+            "value": "amph",
+            "tail": "\u0000\u0000\u0000\u0000"
+          },
+          {
+            "key": "uico",
+            "type": 3,
+            "value": "icons\\d_sjl.blp",
+            "tail": "\u0000\u0000\u0000\u0000"
+          },
+          {
+            "key": "ussc",
+            "type": 1,
+            "value": 4,
+            "tail": "\u0000\u0000\u0000\u0000"
+          },
+          {
+            "key": "upgr",
+            "type": 3,
+            "value": "R00B",
+            "tail": "\u0000\u0000\u0000\u0000"
+          },
+          {
+            "key": "utub",
+            "type": 3,
+            "value": "巨兽纪元蛇颈龙。两栖，可进食尸体、肉类或树木成长。",
+            "tail": "\u0000\u0000\u0000\u0000"
+          },
+          {
+            "key": "umvh",
+            "type": 2,
+            "value": 0,
+            "tail": "\u0000\u0000\u0000\u0000"
+          },
+          {
+            "key": "uabi",
+            "type": 3,
+            "value": "aqHY,A0C0,A0DQ,A0BM,ANbh,ACsk,A0SN",
+            "tail": "\u0000\u0000\u0000\u0000"
+          }
+        ]
+      }
+    },
+    {
+      "id": "aq28",
+      "before": {
+        "table": 1,
+        "base": "otau",
+        "custom": "aq28",
+        "id": "aq28",
+        "mods": [
+          {
+            "key": "ubdi",
+            "type": 0,
+            "value": 0,
+            "tail": "\u0000\u0000\u0000\u0000"
+          },
+          {
+            "key": "ubba",
+            "type": 0,
+            "value": 365,
+            "tail": "\u0000\u0000\u0000\u0000"
+          },
+          {
+            "key": "ubsi",
+            "type": 0,
+            "value": 0,
+            "tail": "\u0000\u0000\u0000\u0000"
+          },
+          {
+            "key": "ucar",
+            "type": 0,
+            "value": 8,
+            "tail": "\u0000\u0000\u0000\u0000"
+          },
+          {
+            "key": "ucol",
+            "type": 2,
+            "value": 15,
+            "tail": "\u0000\u0000\u0000\u0000"
+          },
+          {
+            "key": "ufoo",
+            "type": 0,
+            "value": 0,
+            "tail": "\u0000\u0000\u0000\u0000"
+          },
+          {
+            "key": "ugol",
+            "type": 0,
+            "value": 5,
+            "tail": "\u0000\u0000\u0000\u0000"
+          },
+          {
+            "key": "ulum",
+            "type": 0,
+            "value": 6,
+            "tail": "\u0000\u0000\u0000\u0000"
+          },
+          {
+            "key": "uhpr",
+            "type": 2,
+            "value": 3,
+            "tail": "\u0000\u0000\u0000\u0000"
+          },
+          {
+            "key": "uhrt",
+            "type": 3,
+            "value": "none",
+            "tail": "\u0000\u0000\u0000\u0000"
+          },
+          {
+            "key": "ureq",
+            "type": 3,
+            "value": "",
+            "tail": "\u0000\u0000\u0000\u0000"
+          },
+          {
+            "key": "ua1s",
+            "type": 0,
+            "value": 16,
+            "tail": "\u0000\u0000\u0000\u0000"
+          },
+          {
+            "key": "usid",
+            "type": 0,
+            "value": 1200,
+            "tail": "\u0000\u0000\u0000\u0000"
+          },
+          {
+            "key": "umvs",
+            "type": 0,
+            "value": 290,
+            "tail": "\u0000\u0000\u0000\u0000"
+          },
+          {
+            "key": "usma",
+            "type": 0,
+            "value": 6,
+            "tail": "\u0000\u0000\u0000\u0000"
+          },
+          {
+            "key": "ua1g",
+            "type": 3,
+            "value": "air,debris,ground,item,structure,tree",
+            "tail": "\u0000\u0000\u0000\u0000"
+          },
+          {
+            "key": "utar",
+            "type": 3,
+            "value": "ground,organic",
+            "tail": "\u0000\u0000\u0000\u0000"
+          },
+          {
+            "key": "umvr",
+            "type": 2,
+            "value": 0.550000011920929,
+            "tail": "\u0000\u0000\u0000\u0000"
+          },
+          {
+            "key": "utyp",
+            "type": 3,
+            "value": "",
+            "tail": "\u0000\u0000\u0000\u0000"
+          },
+          {
+            "key": "usnd",
+            "type": 3,
+            "value": "Hydralisk",
+            "tail": "\u0000\u0000\u0000\u0000"
+          },
+          {
+            "key": "unam",
+            "type": 3,
+            "value": "巨型蛇颈龙",
+            "tail": "\u0000\u0000\u0000\u0000"
+          },
+          {
+            "key": "utip",
+            "type": 3,
+            "value": "巨型蛇颈龙",
+            "tail": "\u0000\u0000\u0000\u0000"
+          },
+          {
+            "key": "usca",
+            "type": 1,
+            "value": 4.5,
+            "tail": "\u0000\u0000\u0000\u0000"
+          },
+          {
+            "key": "uacq",
+            "type": 2,
+            "value": 1000,
+            "tail": "\u0000\u0000\u0000\u0000"
+          },
+          {
+            "key": "udef",
+            "type": 2,
+            "value": 40,
+            "tail": "\u0000\u0000\u0000\u0000"
+          },
+          {
+            "key": "ua1c",
+            "type": 2,
+            "value": 1.100000023841858,
+            "tail": "\u0000\u0000\u0000\u0000"
+          },
+          {
+            "key": "ua1r",
+            "type": 0,
+            "value": 800,
+            "tail": "\u0000\u0000\u0000\u0000"
+          },
+          {
+            "key": "ua1b",
+            "type": 0,
+            "value": 100,
+            "tail": "\u0000\u0000\u0000\u0000"
+          },
+          {
+            "key": "uhpm",
+            "type": 0,
+            "value": 20000,
+            "tail": "\u0000\u0000\u0000\u0000"
+          },
+          {
+            "key": "umdl",
+            "type": 3,
+            "value": "models\\green_SJL.mdl",
+            "tail": "\u0000\u0000\u0000\u0000"
+          },
+          {
+            "key": "uine",
+            "type": 0,
+            "value": 1,
+            "tail": "\u0000\u0000\u0000\u0000"
+          },
+          {
+            "key": "umvt",
+            "type": 3,
+            "value": "amph",
+            "tail": "\u0000\u0000\u0000\u0000"
+          },
+          {
+            "key": "uico",
+            "type": 3,
+            "value": "icons\\d_sjl.blp",
+            "tail": "\u0000\u0000\u0000\u0000"
+          },
+          {
+            "key": "ussc",
+            "type": 1,
+            "value": 4,
+            "tail": "\u0000\u0000\u0000\u0000"
+          },
+          {
+            "key": "upgr",
+            "type": 3,
+            "value": "R00B",
+            "tail": "\u0000\u0000\u0000\u0000"
+          },
+          {
+            "key": "utub",
+            "type": 3,
+            "value": "巨兽纪元蛇颈龙。两栖，可进食尸体、肉类或树木成长。",
+            "tail": "\u0000\u0000\u0000\u0000"
+          },
+          {
+            "key": "umvh",
+            "type": 2,
+            "value": 0,
+            "tail": "\u0000\u0000\u0000\u0000"
+          },
+          {
+            "key": "uabi",
+            "type": 3,
+            "value": "aqHY,A0C0,A0DQ,A0BM,ANbh,ACsk,A0SO",
+            "tail": "\u0000\u0000\u0000\u0000"
+          }
+        ]
+      },
+      "after": {
+        "table": 1,
+        "base": "otau",
+        "custom": "aq28",
+        "id": "aq28",
+        "mods": [
+          {
+            "key": "ubdi",
+            "type": 0,
+            "value": 0,
+            "tail": "\u0000\u0000\u0000\u0000"
+          },
+          {
+            "key": "ubba",
+            "type": 0,
+            "value": 365,
+            "tail": "\u0000\u0000\u0000\u0000"
+          },
+          {
+            "key": "ubsi",
+            "type": 0,
+            "value": 0,
+            "tail": "\u0000\u0000\u0000\u0000"
+          },
+          {
+            "key": "ucar",
+            "type": 0,
+            "value": 8,
+            "tail": "\u0000\u0000\u0000\u0000"
+          },
+          {
+            "key": "ucol",
+            "type": 2,
+            "value": 15,
+            "tail": "\u0000\u0000\u0000\u0000"
+          },
+          {
+            "key": "ufoo",
+            "type": 0,
+            "value": 0,
+            "tail": "\u0000\u0000\u0000\u0000"
+          },
+          {
+            "key": "ugol",
+            "type": 0,
+            "value": 5,
+            "tail": "\u0000\u0000\u0000\u0000"
+          },
+          {
+            "key": "ulum",
+            "type": 0,
+            "value": 6,
+            "tail": "\u0000\u0000\u0000\u0000"
+          },
+          {
+            "key": "uhpr",
+            "type": 2,
+            "value": 3,
+            "tail": "\u0000\u0000\u0000\u0000"
+          },
+          {
+            "key": "uhrt",
+            "type": 3,
+            "value": "none",
+            "tail": "\u0000\u0000\u0000\u0000"
+          },
+          {
+            "key": "ureq",
+            "type": 3,
+            "value": "",
+            "tail": "\u0000\u0000\u0000\u0000"
+          },
+          {
+            "key": "ua1s",
+            "type": 0,
+            "value": 16,
+            "tail": "\u0000\u0000\u0000\u0000"
+          },
+          {
+            "key": "usid",
+            "type": 0,
+            "value": 1200,
+            "tail": "\u0000\u0000\u0000\u0000"
+          },
+          {
+            "key": "umvs",
+            "type": 0,
+            "value": 290,
+            "tail": "\u0000\u0000\u0000\u0000"
+          },
+          {
+            "key": "usma",
+            "type": 0,
+            "value": 6,
+            "tail": "\u0000\u0000\u0000\u0000"
+          },
+          {
+            "key": "ua1g",
+            "type": 3,
+            "value": "air,debris,ground,item,structure,tree",
+            "tail": "\u0000\u0000\u0000\u0000"
+          },
+          {
+            "key": "utar",
+            "type": 3,
+            "value": "ground,organic",
+            "tail": "\u0000\u0000\u0000\u0000"
+          },
+          {
+            "key": "umvr",
+            "type": 2,
+            "value": 0.550000011920929,
+            "tail": "\u0000\u0000\u0000\u0000"
+          },
+          {
+            "key": "utyp",
+            "type": 3,
+            "value": "",
+            "tail": "\u0000\u0000\u0000\u0000"
+          },
+          {
+            "key": "usnd",
+            "type": 3,
+            "value": "Hydralisk",
+            "tail": "\u0000\u0000\u0000\u0000"
+          },
+          {
+            "key": "unam",
+            "type": 3,
+            "value": "远古蛇颈龙",
+            "tail": "\u0000\u0000\u0000\u0000"
+          },
+          {
+            "key": "utip",
+            "type": 3,
+            "value": "远古蛇颈龙",
+            "tail": "\u0000\u0000\u0000\u0000"
+          },
+          {
+            "key": "usca",
+            "type": 1,
+            "value": 4.5,
+            "tail": "\u0000\u0000\u0000\u0000"
+          },
+          {
+            "key": "uacq",
+            "type": 2,
+            "value": 1000,
+            "tail": "\u0000\u0000\u0000\u0000"
+          },
+          {
+            "key": "udef",
+            "type": 2,
+            "value": 40,
+            "tail": "\u0000\u0000\u0000\u0000"
+          },
+          {
+            "key": "ua1c",
+            "type": 2,
+            "value": 1.100000023841858,
+            "tail": "\u0000\u0000\u0000\u0000"
+          },
+          {
+            "key": "ua1r",
+            "type": 0,
+            "value": 800,
+            "tail": "\u0000\u0000\u0000\u0000"
+          },
+          {
+            "key": "ua1b",
+            "type": 0,
+            "value": 100,
+            "tail": "\u0000\u0000\u0000\u0000"
+          },
+          {
+            "key": "uhpm",
+            "type": 0,
+            "value": 20000,
+            "tail": "\u0000\u0000\u0000\u0000"
+          },
+          {
+            "key": "umdl",
+            "type": 3,
+            "value": "models\\green_SJL.mdl",
+            "tail": "\u0000\u0000\u0000\u0000"
+          },
+          {
+            "key": "uine",
+            "type": 0,
+            "value": 1,
+            "tail": "\u0000\u0000\u0000\u0000"
+          },
+          {
+            "key": "umvt",
+            "type": 3,
+            "value": "amph",
+            "tail": "\u0000\u0000\u0000\u0000"
+          },
+          {
+            "key": "uico",
+            "type": 3,
+            "value": "icons\\d_sjl.blp",
+            "tail": "\u0000\u0000\u0000\u0000"
+          },
+          {
+            "key": "ussc",
+            "type": 1,
+            "value": 4,
+            "tail": "\u0000\u0000\u0000\u0000"
+          },
+          {
+            "key": "upgr",
+            "type": 3,
+            "value": "R00B",
+            "tail": "\u0000\u0000\u0000\u0000"
+          },
+          {
+            "key": "utub",
+            "type": 3,
+            "value": "巨兽纪元蛇颈龙。两栖，可进食尸体、肉类或树木成长。",
+            "tail": "\u0000\u0000\u0000\u0000"
+          },
+          {
+            "key": "umvh",
+            "type": 2,
+            "value": 0,
+            "tail": "\u0000\u0000\u0000\u0000"
+          },
+          {
+            "key": "uabi",
+            "type": 3,
+            "value": "aqHY,A0C0,A0DQ,A0BM,ANbh,ACsk,A0SO",
+            "tail": "\u0000\u0000\u0000\u0000"
+          }
+        ]
+      }
+    },
+    {
+      "id": "aq29",
+      "before": {
+        "table": 1,
+        "base": "otau",
+        "custom": "aq29",
+        "id": "aq29",
+        "mods": [
+          {
+            "key": "ubdi",
+            "type": 0,
+            "value": 0,
+            "tail": "\u0000\u0000\u0000\u0000"
+          },
+          {
+            "key": "ubba",
+            "type": 0,
+            "value": 365,
+            "tail": "\u0000\u0000\u0000\u0000"
+          },
+          {
+            "key": "ubsi",
+            "type": 0,
+            "value": 0,
+            "tail": "\u0000\u0000\u0000\u0000"
+          },
+          {
+            "key": "ucar",
+            "type": 0,
+            "value": 8,
+            "tail": "\u0000\u0000\u0000\u0000"
+          },
+          {
+            "key": "ucol",
+            "type": 2,
+            "value": 15,
+            "tail": "\u0000\u0000\u0000\u0000"
+          },
+          {
+            "key": "ufoo",
+            "type": 0,
+            "value": 0,
+            "tail": "\u0000\u0000\u0000\u0000"
+          },
+          {
+            "key": "ugol",
+            "type": 0,
+            "value": 5,
+            "tail": "\u0000\u0000\u0000\u0000"
+          },
+          {
+            "key": "ulum",
+            "type": 0,
+            "value": 6,
+            "tail": "\u0000\u0000\u0000\u0000"
+          },
+          {
+            "key": "uhpr",
+            "type": 2,
+            "value": 3,
+            "tail": "\u0000\u0000\u0000\u0000"
+          },
+          {
+            "key": "uhrt",
+            "type": 3,
+            "value": "none",
+            "tail": "\u0000\u0000\u0000\u0000"
+          },
+          {
+            "key": "ureq",
+            "type": 3,
+            "value": "",
+            "tail": "\u0000\u0000\u0000\u0000"
+          },
+          {
+            "key": "ua1s",
+            "type": 0,
+            "value": 16,
+            "tail": "\u0000\u0000\u0000\u0000"
+          },
+          {
+            "key": "usid",
+            "type": 0,
+            "value": 1200,
+            "tail": "\u0000\u0000\u0000\u0000"
+          },
+          {
+            "key": "umvs",
+            "type": 0,
+            "value": 290,
+            "tail": "\u0000\u0000\u0000\u0000"
+          },
+          {
+            "key": "usma",
+            "type": 0,
+            "value": 6,
+            "tail": "\u0000\u0000\u0000\u0000"
+          },
+          {
+            "key": "ua1g",
+            "type": 3,
+            "value": "air,debris,ground,item,structure,tree",
+            "tail": "\u0000\u0000\u0000\u0000"
+          },
+          {
+            "key": "utar",
+            "type": 3,
+            "value": "ground,organic",
+            "tail": "\u0000\u0000\u0000\u0000"
+          },
+          {
+            "key": "umvr",
+            "type": 2,
+            "value": 0.550000011920929,
+            "tail": "\u0000\u0000\u0000\u0000"
+          },
+          {
+            "key": "utyp",
+            "type": 3,
+            "value": "",
+            "tail": "\u0000\u0000\u0000\u0000"
+          },
+          {
+            "key": "usnd",
+            "type": 3,
+            "value": "Hydralisk",
+            "tail": "\u0000\u0000\u0000\u0000"
+          },
+          {
+            "key": "unam",
+            "type": 3,
+            "value": "巨型蛇颈龙",
+            "tail": "\u0000\u0000\u0000\u0000"
+          },
+          {
+            "key": "utip",
+            "type": 3,
+            "value": "巨型蛇颈龙",
+            "tail": "\u0000\u0000\u0000\u0000"
+          },
+          {
+            "key": "usca",
+            "type": 1,
+            "value": 4.5,
+            "tail": "\u0000\u0000\u0000\u0000"
+          },
+          {
+            "key": "uacq",
+            "type": 2,
+            "value": 1000,
+            "tail": "\u0000\u0000\u0000\u0000"
+          },
+          {
+            "key": "udef",
+            "type": 2,
+            "value": 40,
+            "tail": "\u0000\u0000\u0000\u0000"
+          },
+          {
+            "key": "ua1c",
+            "type": 2,
+            "value": 1.100000023841858,
+            "tail": "\u0000\u0000\u0000\u0000"
+          },
+          {
+            "key": "ua1r",
+            "type": 0,
+            "value": 800,
+            "tail": "\u0000\u0000\u0000\u0000"
+          },
+          {
+            "key": "ua1b",
+            "type": 0,
+            "value": 100,
+            "tail": "\u0000\u0000\u0000\u0000"
+          },
+          {
+            "key": "uhpm",
+            "type": 0,
+            "value": 20000,
+            "tail": "\u0000\u0000\u0000\u0000"
+          },
+          {
+            "key": "umdl",
+            "type": 3,
+            "value": "models\\green_SJL.mdl",
+            "tail": "\u0000\u0000\u0000\u0000"
+          },
+          {
+            "key": "uine",
+            "type": 0,
+            "value": 1,
+            "tail": "\u0000\u0000\u0000\u0000"
+          },
+          {
+            "key": "umvt",
+            "type": 3,
+            "value": "amph",
+            "tail": "\u0000\u0000\u0000\u0000"
+          },
+          {
+            "key": "uico",
+            "type": 3,
+            "value": "icons\\d_sjl.blp",
+            "tail": "\u0000\u0000\u0000\u0000"
+          },
+          {
+            "key": "ussc",
+            "type": 1,
+            "value": 4,
+            "tail": "\u0000\u0000\u0000\u0000"
+          },
+          {
+            "key": "upgr",
+            "type": 3,
+            "value": "R00B",
+            "tail": "\u0000\u0000\u0000\u0000"
+          },
+          {
+            "key": "utub",
+            "type": 3,
+            "value": "巨兽纪元蛇颈龙。两栖，可进食尸体、肉类或树木成长。",
+            "tail": "\u0000\u0000\u0000\u0000"
+          },
+          {
+            "key": "umvh",
+            "type": 2,
+            "value": 0,
+            "tail": "\u0000\u0000\u0000\u0000"
+          },
+          {
+            "key": "uabi",
+            "type": 3,
+            "value": "aqHY,A0C0,A0DQ,A0BM,ANbh,ACsk,A0SP",
+            "tail": "\u0000\u0000\u0000\u0000"
+          }
+        ]
+      },
+      "after": {
+        "table": 1,
+        "base": "otau",
+        "custom": "aq29",
+        "id": "aq29",
+        "mods": [
+          {
+            "key": "ubdi",
+            "type": 0,
+            "value": 0,
+            "tail": "\u0000\u0000\u0000\u0000"
+          },
+          {
+            "key": "ubba",
+            "type": 0,
+            "value": 365,
+            "tail": "\u0000\u0000\u0000\u0000"
+          },
+          {
+            "key": "ubsi",
+            "type": 0,
+            "value": 0,
+            "tail": "\u0000\u0000\u0000\u0000"
+          },
+          {
+            "key": "ucar",
+            "type": 0,
+            "value": 8,
+            "tail": "\u0000\u0000\u0000\u0000"
+          },
+          {
+            "key": "ucol",
+            "type": 2,
+            "value": 15,
+            "tail": "\u0000\u0000\u0000\u0000"
+          },
+          {
+            "key": "ufoo",
+            "type": 0,
+            "value": 0,
+            "tail": "\u0000\u0000\u0000\u0000"
+          },
+          {
+            "key": "ugol",
+            "type": 0,
+            "value": 5,
+            "tail": "\u0000\u0000\u0000\u0000"
+          },
+          {
+            "key": "ulum",
+            "type": 0,
+            "value": 6,
+            "tail": "\u0000\u0000\u0000\u0000"
+          },
+          {
+            "key": "uhpr",
+            "type": 2,
+            "value": 3,
+            "tail": "\u0000\u0000\u0000\u0000"
+          },
+          {
+            "key": "uhrt",
+            "type": 3,
+            "value": "none",
+            "tail": "\u0000\u0000\u0000\u0000"
+          },
+          {
+            "key": "ureq",
+            "type": 3,
+            "value": "",
+            "tail": "\u0000\u0000\u0000\u0000"
+          },
+          {
+            "key": "ua1s",
+            "type": 0,
+            "value": 16,
+            "tail": "\u0000\u0000\u0000\u0000"
+          },
+          {
+            "key": "usid",
+            "type": 0,
+            "value": 1200,
+            "tail": "\u0000\u0000\u0000\u0000"
+          },
+          {
+            "key": "umvs",
+            "type": 0,
+            "value": 290,
+            "tail": "\u0000\u0000\u0000\u0000"
+          },
+          {
+            "key": "usma",
+            "type": 0,
+            "value": 6,
+            "tail": "\u0000\u0000\u0000\u0000"
+          },
+          {
+            "key": "ua1g",
+            "type": 3,
+            "value": "air,debris,ground,item,structure,tree",
+            "tail": "\u0000\u0000\u0000\u0000"
+          },
+          {
+            "key": "utar",
+            "type": 3,
+            "value": "ground,organic",
+            "tail": "\u0000\u0000\u0000\u0000"
+          },
+          {
+            "key": "umvr",
+            "type": 2,
+            "value": 0.550000011920929,
+            "tail": "\u0000\u0000\u0000\u0000"
+          },
+          {
+            "key": "utyp",
+            "type": 3,
+            "value": "",
+            "tail": "\u0000\u0000\u0000\u0000"
+          },
+          {
+            "key": "usnd",
+            "type": 3,
+            "value": "Hydralisk",
+            "tail": "\u0000\u0000\u0000\u0000"
+          },
+          {
+            "key": "unam",
+            "type": 3,
+            "value": "远古蛇颈龙",
+            "tail": "\u0000\u0000\u0000\u0000"
+          },
+          {
+            "key": "utip",
+            "type": 3,
+            "value": "远古蛇颈龙",
+            "tail": "\u0000\u0000\u0000\u0000"
+          },
+          {
+            "key": "usca",
+            "type": 1,
+            "value": 4.5,
+            "tail": "\u0000\u0000\u0000\u0000"
+          },
+          {
+            "key": "uacq",
+            "type": 2,
+            "value": 1000,
+            "tail": "\u0000\u0000\u0000\u0000"
+          },
+          {
+            "key": "udef",
+            "type": 2,
+            "value": 40,
+            "tail": "\u0000\u0000\u0000\u0000"
+          },
+          {
+            "key": "ua1c",
+            "type": 2,
+            "value": 1.100000023841858,
+            "tail": "\u0000\u0000\u0000\u0000"
+          },
+          {
+            "key": "ua1r",
+            "type": 0,
+            "value": 800,
+            "tail": "\u0000\u0000\u0000\u0000"
+          },
+          {
+            "key": "ua1b",
+            "type": 0,
+            "value": 100,
+            "tail": "\u0000\u0000\u0000\u0000"
+          },
+          {
+            "key": "uhpm",
+            "type": 0,
+            "value": 20000,
+            "tail": "\u0000\u0000\u0000\u0000"
+          },
+          {
+            "key": "umdl",
+            "type": 3,
+            "value": "models\\green_SJL.mdl",
+            "tail": "\u0000\u0000\u0000\u0000"
+          },
+          {
+            "key": "uine",
+            "type": 0,
+            "value": 1,
+            "tail": "\u0000\u0000\u0000\u0000"
+          },
+          {
+            "key": "umvt",
+            "type": 3,
+            "value": "amph",
+            "tail": "\u0000\u0000\u0000\u0000"
+          },
+          {
+            "key": "uico",
+            "type": 3,
+            "value": "icons\\d_sjl.blp",
+            "tail": "\u0000\u0000\u0000\u0000"
+          },
+          {
+            "key": "ussc",
+            "type": 1,
+            "value": 4,
+            "tail": "\u0000\u0000\u0000\u0000"
+          },
+          {
+            "key": "upgr",
+            "type": 3,
+            "value": "R00B",
+            "tail": "\u0000\u0000\u0000\u0000"
+          },
+          {
+            "key": "utub",
+            "type": 3,
+            "value": "巨兽纪元蛇颈龙。两栖，可进食尸体、肉类或树木成长。",
+            "tail": "\u0000\u0000\u0000\u0000"
+          },
+          {
+            "key": "umvh",
+            "type": 2,
+            "value": 0,
+            "tail": "\u0000\u0000\u0000\u0000"
+          },
+          {
+            "key": "uabi",
+            "type": 3,
+            "value": "aqHY,A0C0,A0DQ,A0BM,ANbh,ACsk,A0SP",
+            "tail": "\u0000\u0000\u0000\u0000"
+          }
+        ]
+      }
+    },
+    {
+      "id": "aqD0",
+      "before": null,
+      "after": {
+        "table": 1,
+        "base": "otau",
+        "custom": "aqD0",
+        "id": "aqD0",
+        "mods": [
+          {
+            "key": "uico",
+            "type": 3,
+            "value": "icons\\fish_SY5.blp",
+            "tail": "\u0000\u0000\u0000\u0000"
+          },
+          {
+            "key": "uhpm",
+            "type": 0,
+            "value": 65000,
+            "tail": "\u0000\u0000\u0000\u0000"
+          },
+          {
+            "key": "umsl",
+            "type": 3,
+            "value": "SealWhat",
+            "tail": "\u0000\u0000\u0000\u0000"
+          },
+          {
+            "key": "unam",
+            "type": 3,
+            "value": "巨齿海洋保卫者",
+            "tail": "\u0000\u0000\u0000\u0000"
+          },
+          {
+            "key": "ureq",
+            "type": 3,
+            "value": "",
+            "tail": "\u0000\u0000\u0000\u0000"
+          },
+          {
+            "key": "uacq",
+            "type": 2,
+            "value": 600,
+            "tail": "\u0000\u0000\u0000\u0000"
+          },
+          {
+            "key": "ua1t",
+            "type": 3,
+            "value": "chaos",
+            "tail": "\u0000\u0000\u0000\u0000"
+          },
+          {
+            "key": "uclb",
+            "type": 0,
+            "value": 150,
+            "tail": "\u0000\u0000\u0000\u0000"
+          },
+          {
+            "key": "ubdi",
+            "type": 0,
+            "value": 0,
+            "tail": "\u0000\u0000\u0000\u0000"
+          },
+          {
+            "key": "ubba",
+            "type": 0,
+            "value": 1000,
+            "tail": "\u0000\u0000\u0000\u0000"
+          },
+          {
+            "key": "ubsi",
+            "type": 0,
+            "value": 0,
+            "tail": "\u0000\u0000\u0000\u0000"
+          },
+          {
+            "key": "ucar",
+            "type": 0,
+            "value": 8,
+            "tail": "\u0000\u0000\u0000\u0000"
+          },
+          {
+            "key": "ucbs",
+            "type": 2,
+            "value": 0.20000000298023224,
+            "tail": "\u0000\u0000\u0000\u0000"
+          },
+          {
+            "key": "ucpt",
+            "type": 2,
+            "value": 0.20000000298023224,
+            "tail": "\u0000\u0000\u0000\u0000"
+          },
+          {
+            "key": "ucol",
+            "type": 2,
+            "value": 65,
+            "tail": "\u0000\u0000\u0000\u0000"
+          },
+          {
+            "key": "ua1c",
+            "type": 2,
+            "value": 1.100000023841858,
+            "tail": "\u0000\u0000\u0000\u0000"
+          },
+          {
+            "key": "udef",
+            "type": 0,
+            "value": 50,
+            "tail": "\u0000\u0000\u0000\u0000"
+          },
+          {
+            "key": "ua1d",
+            "type": 0,
+            "value": 6,
+            "tail": "\u0000\u0000\u0000\u0000"
+          },
+          {
+            "key": "ua1b",
+            "type": 0,
+            "value": 350,
+            "tail": "\u0000\u0000\u0000\u0000"
+          },
+          {
+            "key": "umdl",
+            "type": 3,
+            "value": "Aquatic\\SharkGround.mdl",
+            "tail": "\u0000\u0000\u0000\u0000"
+          },
+          {
+            "key": "ufoo",
+            "type": 0,
+            "value": 0,
+            "tail": "\u0000\u0000\u0000\u0000"
+          },
+          {
+            "key": "ugol",
+            "type": 0,
+            "value": 500,
+            "tail": "\u0000\u0000\u0000\u0000"
+          },
+          {
+            "key": "uclg",
+            "type": 0,
+            "value": 100,
+            "tail": "\u0000\u0000\u0000\u0000"
+          },
+          {
+            "key": "usca",
+            "type": 1,
+            "value": 5,
+            "tail": "\u0000\u0000\u0000\u0000"
+          },
+          {
+            "key": "uclr",
+            "type": 0,
+            "value": 100,
+            "tail": "\u0000\u0000\u0000\u0000"
+          },
+          {
+            "key": "uhpr",
+            "type": 2,
+            "value": 2,
+            "tail": "\u0000\u0000\u0000\u0000"
+          },
+          {
+            "key": "ussc",
+            "type": 1,
+            "value": 3.200000047683716,
+            "tail": "\u0000\u0000\u0000\u0000"
+          },
+          {
+            "key": "ua1s",
+            "type": 0,
+            "value": 3,
+            "tail": "\u0000\u0000\u0000\u0000"
+          },
+          {
+            "key": "umvs",
+            "type": 0,
+            "value": 325,
+            "tail": "\u0000\u0000\u0000\u0000"
+          },
+          {
+            "key": "utar",
+            "type": 3,
+            "value": "ground,organic",
+            "tail": "\u0000\u0000\u0000\u0000"
+          },
+          {
+            "key": "ua1g",
+            "type": 3,
+            "value": "air,debris,ground,item,structure,tree",
+            "tail": "\u0000\u0000\u0000\u0000"
+          },
+          {
+            "key": "umvr",
+            "type": 2,
+            "value": 0.6499999761581421,
+            "tail": "\u0000\u0000\u0000\u0000"
+          },
+          {
+            "key": "utyp",
+            "type": 3,
+            "value": "",
+            "tail": "\u0000\u0000\u0000\u0000"
+          },
+          {
+            "key": "usnd",
+            "type": 3,
+            "value": "KotoBeastNoRider",
+            "tail": "\u0000\u0000\u0000\u0000"
+          },
+          {
+            "key": "upgr",
+            "type": 3,
+            "value": "",
+            "tail": "\u0000\u0000\u0000\u0000"
+          },
+          {
+            "key": "urac",
+            "type": 3,
+            "value": "orc",
+            "tail": "\u0000\u0000\u0000\u0000"
+          },
+          {
+            "key": "upri",
+            "type": 0,
+            "value": 4,
+            "tail": "\u0000\u0000\u0000\u0000"
+          },
+          {
+            "key": "udea",
+            "type": 0,
+            "value": 3,
+            "tail": "\u0000\u0000\u0000\u0000"
+          },
+          {
+            "key": "udtm",
+            "type": 2,
+            "value": 3.140000104904175,
+            "tail": "\u0000\u0000\u0000\u0000"
+          },
+          {
+            "key": "uprw",
+            "type": 2,
+            "value": 60,
+            "tail": "\u0000\u0000\u0000\u0000"
+          },
+          {
+            "key": "uori",
+            "type": 0,
+            "value": 4,
+            "tail": "\u0000\u0000\u0000\u0000"
+          },
+          {
+            "key": "upat",
+            "type": 3,
+            "value": "_",
+            "tail": "\u0000\u0000\u0000\u0000"
+          },
+          {
+            "key": "upoi",
+            "type": 0,
+            "value": 100,
+            "tail": "\u0000\u0000\u0000\u0000"
+          },
+          {
+            "key": "uabt",
+            "type": 3,
+            "value": "_",
+            "tail": "\u0000\u0000\u0000\u0000"
+          },
+          {
+            "key": "ufle",
+            "type": 0,
+            "value": 1,
+            "tail": "\u0000\u0000\u0000\u0000"
+          },
+          {
+            "key": "ulev",
+            "type": 0,
+            "value": 5,
+            "tail": "\u0000\u0000\u0000\u0000"
+          },
+          {
+            "key": "ulum",
+            "type": 0,
+            "value": 80,
+            "tail": "\u0000\u0000\u0000\u0000"
+          },
+          {
+            "key": "ugor",
+            "type": 0,
+            "value": 280,
+            "tail": "\u0000\u0000\u0000\u0000"
+          },
+          {
+            "key": "ulur",
+            "type": 0,
+            "value": 80,
+            "tail": "\u0000\u0000\u0000\u0000"
+          },
+          {
+            "key": "usma",
+            "type": 0,
+            "value": 3,
+            "tail": "\u0000\u0000\u0000\u0000"
+          },
+          {
+            "key": "usrg",
+            "type": 0,
+            "value": 30,
+            "tail": "\u0000\u0000\u0000\u0000"
+          },
+          {
+            "key": "uhrt",
+            "type": 3,
+            "value": "always",
+            "tail": "\u0000\u0000\u0000\u0000"
+          },
+          {
+            "key": "udup",
+            "type": 0,
+            "value": 2,
+            "tail": "\u0000\u0000\u0000\u0000"
+          },
+          {
+            "key": "udty",
+            "type": 3,
+            "value": "fort",
+            "tail": "\u0000\u0000\u0000\u0000"
+          },
+          {
+            "key": "ubld",
+            "type": 0,
+            "value": 44,
+            "tail": "\u0000\u0000\u0000\u0000"
+          },
+          {
+            "key": "urtm",
+            "type": 0,
+            "value": 50,
+            "tail": "\u0000\u0000\u0000\u0000"
+          },
+          {
+            "key": "usid",
+            "type": 0,
+            "value": 1000,
+            "tail": "\u0000\u0000\u0000\u0000"
+          },
+          {
+            "key": "usin",
+            "type": 0,
+            "value": 1000,
+            "tail": "\u0000\u0000\u0000\u0000"
+          },
+          {
+            "key": "upra",
+            "type": 3,
+            "value": "_",
+            "tail": "\u0000\u0000\u0000\u0000"
+          },
+          {
+            "key": "util",
+            "type": 3,
+            "value": "*",
+            "tail": "\u0000\u0000\u0000\u0000"
+          },
+          {
+            "key": "upap",
+            "type": 3,
+            "value": "_",
+            "tail": "\u0000\u0000\u0000\u0000"
+          },
+          {
+            "key": "upar",
+            "type": 3,
+            "value": "_",
+            "tail": "\u0000\u0000\u0000\u0000"
+          },
+          {
+            "key": "uaen",
+            "type": 0,
+            "value": 1,
+            "tail": "\u0000\u0000\u0000\u0000"
+          },
+          {
+            "key": "ulpz",
+            "type": 2,
+            "value": 60,
+            "tail": "\u0000\u0000\u0000\u0000"
+          },
+          {
+            "key": "uimz",
+            "type": 2,
+            "value": 60,
+            "tail": "\u0000\u0000\u0000\u0000"
+          },
+          {
+            "key": "ucs1",
+            "type": 3,
+            "value": "MetalHeavySlice",
+            "tail": "\u0000\u0000\u0000\u0000"
+          },
+          {
+            "key": "uwu1",
+            "type": 0,
+            "value": 1,
+            "tail": "\u0000\u0000\u0000\u0000"
+          },
+          {
+            "key": "ua1r",
+            "type": 0,
+            "value": 100,
+            "tail": "\u0000\u0000\u0000\u0000"
+          },
+          {
+            "key": "urb1",
+            "type": 2,
+            "value": 250,
+            "tail": "\u0000\u0000\u0000\u0000"
+          },
+          {
+            "key": "ua1w",
+            "type": 3,
+            "value": "normal",
+            "tail": "\u0000\u0000\u0000\u0000"
+          },
+          {
+            "key": "udp1",
+            "type": 2,
+            "value": 0.36000001430511475,
+            "tail": "\u0000\u0000\u0000\u0000"
+          },
+          {
+            "key": "ubs1",
+            "type": 2,
+            "value": 0.9700000286102295,
+            "tail": "\u0000\u0000\u0000\u0000"
+          },
+          {
+            "key": "ua1p",
+            "type": 3,
+            "value": "_",
+            "tail": "\u0000\u0000\u0000\u0000"
+          },
+          {
+            "key": "utc1",
+            "type": 0,
+            "value": 1,
+            "tail": "\u0000\u0000\u0000\u0000"
+          },
+          {
+            "key": "ucs2",
+            "type": 3,
+            "value": "_",
+            "tail": "\u0000\u0000\u0000\u0000"
+          },
+          {
+            "key": "ua2g",
+            "type": 3,
+            "value": "_",
+            "tail": "\u0000\u0000\u0000\u0000"
+          },
+          {
+            "key": "uwu2",
+            "type": 0,
+            "value": 1,
+            "tail": "\u0000\u0000\u0000\u0000"
+          },
+          {
+            "key": "ua2t",
+            "type": 3,
+            "value": "normal",
+            "tail": "\u0000\u0000\u0000\u0000"
+          },
+          {
+            "key": "ua2w",
+            "type": 3,
+            "value": "_",
+            "tail": "\u0000\u0000\u0000\u0000"
+          },
+          {
+            "key": "ua2p",
+            "type": 3,
+            "value": "_",
+            "tail": "\u0000\u0000\u0000\u0000"
+          },
+          {
+            "key": "utc2",
+            "type": 0,
+            "value": 1,
+            "tail": "\u0000\u0000\u0000\u0000"
+          },
+          {
+            "key": "uine",
+            "type": 0,
+            "value": 0,
+            "tail": "\u0000\u0000\u0000\u0000"
+          },
+          {
+            "key": "udro",
+            "type": 0,
+            "value": 1,
+            "tail": "\u0000\u0000\u0000\u0000"
+          },
+          {
+            "key": "uble",
+            "type": 1,
+            "value": 0.30000001192092896,
+            "tail": "\u0000\u0000\u0000\u0000"
+          },
+          {
+            "key": "uscb",
+            "type": 0,
+            "value": 1,
+            "tail": "\u0000\u0000\u0000\u0000"
+          },
+          {
+            "key": "umxp",
+            "type": 1,
+            "value": 10,
+            "tail": "\u0000\u0000\u0000\u0000"
+          },
+          {
+            "key": "umxr",
+            "type": 1,
+            "value": 10,
+            "tail": "\u0000\u0000\u0000\u0000"
+          },
+          {
+            "key": "uerd",
+            "type": 1,
+            "value": 50,
+            "tail": "\u0000\u0000\u0000\u0000"
+          },
+          {
+            "key": "uwal",
+            "type": 1,
+            "value": 240,
+            "tail": "\u0000\u0000\u0000\u0000"
+          },
+          {
+            "key": "urun",
+            "type": 1,
+            "value": 240,
+            "tail": "\u0000\u0000\u0000\u0000"
+          },
+          {
+            "key": "utco",
+            "type": 0,
+            "value": -1,
+            "tail": "\u0000\u0000\u0000\u0000"
+          },
+          {
+            "key": "uarm",
+            "type": 3,
+            "value": "Flesh",
+            "tail": "\u0000\u0000\u0000\u0000"
+          },
+          {
+            "key": "uubs",
+            "type": 3,
+            "value": "_",
+            "tail": "\u0000\u0000\u0000\u0000"
+          },
+          {
+            "key": "ushu",
+            "type": 3,
+            "value": "Shadow",
+            "tail": "\u0000\u0000\u0000\u0000"
+          },
+          {
+            "key": "ushb",
+            "type": 3,
+            "value": "_",
+            "tail": "\u0000\u0000\u0000\u0000"
+          },
+          {
+            "key": "ushw",
+            "type": 1,
+            "value": 190,
+            "tail": "\u0000\u0000\u0000\u0000"
+          },
+          {
+            "key": "ushh",
+            "type": 1,
+            "value": 190,
+            "tail": "\u0000\u0000\u0000\u0000"
+          },
+          {
+            "key": "ushx",
+            "type": 1,
+            "value": 80,
+            "tail": "\u0000\u0000\u0000\u0000"
+          },
+          {
+            "key": "ushy",
+            "type": 1,
+            "value": 80,
+            "tail": "\u0000\u0000\u0000\u0000"
+          },
+          {
+            "key": "ushr",
+            "type": 0,
+            "value": 1,
+            "tail": "\u0000\u0000\u0000\u0000"
+          },
+          {
+            "key": "udaa",
+            "type": 3,
+            "value": "_",
+            "tail": "\u0000\u0000\u0000\u0000"
+          },
+          {
+            "key": "uhab",
+            "type": 3,
+            "value": "undefined",
+            "tail": "\u0000\u0000\u0000\u0000"
+          },
+          {
+            "key": "uabi",
+            "type": 3,
+            "value": "Aion,ACsk,A06J,A03I,ASqR,A0B6,Amim,ANb2,A0BM,Ask1",
+            "tail": "\u0000\u0000\u0000\u0000"
+          },
+          {
+            "key": "umvt",
+            "type": 3,
+            "value": "float",
+            "tail": "\u0000\u0000\u0000\u0000"
+          },
+          {
+            "key": "utip",
+            "type": 3,
+            "value": "巨齿海洋保卫者",
+            "tail": "\u0000\u0000\u0000\u0000"
+          },
+          {
+            "key": "utub",
+            "type": 3,
+            "value": "巨齿海洋保卫者。水生肉食生物。已达到本成长链的最终阶段。具备撕裂击、建筑破坏与突进。具备血腥本性，生命值越低，攻击和攻速越高。",
+            "tail": "\u0000\u0000\u0000\u0000"
+          },
+          {
+            "key": "umvh",
+            "type": 2,
+            "value": 0,
+            "tail": "\u0000\u0000\u0000\u0000"
+          }
+        ]
+      }
+    }
+  ],
+  "script": [
+    {
+      "before": "if tkz_z15=='w02H' then\nreturn\nendif",
+      "after": "if tkz_z15=='w02H' then\ncall tkz_Grow(tkz_u,'w02H',80,'aqD0')\nreturn\nendif\nif tkz_z15=='aqD0' then\nreturn\nendif"
+    },
+    {
+      "before": "call SaveReal(tkz_SpawnMeta,'jcs6',1,65.0)",
+      "after": "call SaveReal(tkz_SpawnMeta,'jcs6',1,65.0)\ncall SaveInteger(tkz_SpawnMeta,'aqD0',0,1)\ncall SaveReal(tkz_SpawnMeta,'aqD0',1,81.0)"
+    },
+    {
+      "before": "function tkz_SharkIs takes integer id returns boolean\n    return id=='jcs0' or id=='jcs1' or id=='jcs2' or id=='jcs3' or id=='jcs4' or id=='jcs5' or id=='jcs6' or id=='w01G' or id=='w02I' or id=='w02R' or id=='w00X' or id=='wF0X' or id=='w009' or id=='w01X' or id=='w021' or id=='w022' or id=='w023' or id=='w02H'\nendfunction",
+      "after": "function tkz_SharkIs takes integer id returns boolean\n    return id=='aqD0' or id=='jcs0' or id=='jcs1' or id=='jcs2' or id=='jcs3' or id=='jcs4' or id=='jcs5' or id=='jcs6' or id=='w01G' or id=='w02I' or id=='w02R' or id=='w00X' or id=='wF0X' or id=='w009' or id=='w01X' or id=='w021' or id=='w022' or id=='w023' or id=='w02H'\nendfunction"
+    }
+  ]
+}

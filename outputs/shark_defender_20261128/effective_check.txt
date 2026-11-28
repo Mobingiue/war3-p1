@@ -1,0 +1,1 @@
+PASS: growth chain, eating abilities, terminal stats/passive integration, names, nest scale and MPQ readback verified.
