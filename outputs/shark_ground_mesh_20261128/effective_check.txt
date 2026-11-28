@@ -1,0 +1,1 @@
+PASS: translated model coordinates, object scope and JASS verified; archive readback identical.

@@ -1,0 +1,33 @@
+{
+  "before": "715a6dac958058641dad508f67a207a580a6a28980e985a4fa808e4dc2b3fc23",
+  "after": "6ad506edb9fa1e87561234aebd1b5ed1ce06ed9c13aae62bd9424fda1fe35031",
+  "jass": "[warning] war3map.j:40434 ERROR_REDEFINE_GLOBAL | local destructable tkz_destructable=GetSpellTargetDestructable()\r\n[warning] war3map.j:40452 ERROR_REDEFINE_GLOBAL | local destructable tkz_destructable=GetSpellTargetDestructable()\r\nRESULT errors=0 warnings=2\r\n",
+  "archiveDiff": "DIFF\t(attributes)\t10032\t10144\r\nDIFF\t(listfile)\t13432\t13546\r\nADDED\tAquatic\\BossSharkGround.mdx\r\nADDED\tAquatic\\SharkGround.mdx\r\nADDED\tAquatic\\SharkNestGround.mdx\r\nADDED\tAquatic\\YellowSharkGround.mdx\r\nDIFF\twar3map.j\t4040003\t4040322\r\nDIFF\twar3map.w3u\t981470\t981742\r\nRESULT entries=361 content_diffs=4 added=4 removed=0\r\n",
+  "entries": [
+    {
+      "entry": "war3map.j",
+      "sha256": "6328faf609f318f40c7ffc74dd47b0a32a91d76fa1e180063a8f5ed7e3fe83e2"
+    },
+    {
+      "entry": "war3map.w3u",
+      "sha256": "4c5ee5d4948772242a9465ed3447dc7300cf4c30ddab42dca5db00da7efc093a"
+    },
+    {
+      "entry": "Aquatic\\SharkGround.mdx",
+      "sha256": "2ef4876460210b7876d9b7c05109eb637ae58c64449b626d829fbfc886b20d5f"
+    },
+    {
+      "entry": "Aquatic\\BossSharkGround.mdx",
+      "sha256": "9c0a04d70bf22fc7257903d2d8875a39835f20bf35827ad2a506795552609c65"
+    },
+    {
+      "entry": "Aquatic\\YellowSharkGround.mdx",
+      "sha256": "b9a22e39d110c3d13c3d366e368ac30dd5eb3f600ae7d4c5e5eee230bf5c6dc5"
+    },
+    {
+      "entry": "Aquatic\\SharkNestGround.mdx",
+      "sha256": "89cbc79b9cc521f94f871bbc3920a1ebf6ad7319f245f76dcd48ac2ecc7c9982"
+    }
+  ],
+  "inGameTested": false
+}

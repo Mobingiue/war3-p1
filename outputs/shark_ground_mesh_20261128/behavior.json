@@ -1,0 +1,6 @@
+{
+  "passed": true,
+  "scenarios": 35,
+  "verified": "all seven nest forms: low-health bonus, repeated tick without stacking, recovery, cleanup without new loot, exact existing shark combat skills",
+  "inGameTested": false
+}
