@@ -1,0 +1,14 @@
+{
+  "passed": true,
+  "flightHeight": 500,
+  "spinupSeconds": 1,
+  "ascentSeconds": 2,
+  "animationIndices": [
+    8,
+    1
+  ],
+  "restoresControl": true,
+  "timerCleanupOnDeath": true,
+  "onlyExpectedChanges": true,
+  "inGameTested": false
+}
