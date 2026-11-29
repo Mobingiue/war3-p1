@@ -1,0 +1,1 @@
+PASS: eight ancient dilophosaurus variants attack and acquire at 1500; MPQ readback matched.
