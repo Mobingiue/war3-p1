@@ -1,0 +1,62 @@
+{
+  "passed": true,
+  "before": "5034c879d0189f6ee50644847b8620f1c3e08b7c6e921e965b60934bbd6d4ddc",
+  "after": "df87daf1e2e7fc4bd5b66062908e5af1ee8996a7d12d4d029a7f20d9a722c19c",
+  "addedAbility": "A1E1",
+  "changedUnits": 32,
+  "terminalUnitsUnchanged": [
+    "aqL4",
+    "aq12",
+    "aq13",
+    "aq14",
+    "ow5E",
+    "aq27",
+    "aq28",
+    "aq29"
+  ],
+  "meatTreeGrowthMatches": [
+    [
+      "aqL0",
+      9,
+      "aqL1"
+    ],
+    [
+      "aqL1",
+      12,
+      "aqL2"
+    ],
+    [
+      "aqL2",
+      18,
+      "aqL3"
+    ],
+    [
+      "aqL3",
+      18,
+      "aqL4"
+    ],
+    [
+      "ow4A",
+      10,
+      "ow4B"
+    ],
+    [
+      "ow4B",
+      20,
+      "ow4C"
+    ],
+    [
+      "ow4C",
+      30,
+      "ow4E"
+    ],
+    [
+      "ow4E",
+      70,
+      "ow5E"
+    ]
+  ],
+  "genePotionGold": 400,
+  "archiveDiff": "DIFF\t(attributes)\t10144\t10144\r\nDIFF\twar3map.w3u\t992666\t992826\r\nRESULT entries=361 content_diffs=2 added=0 removed=0\r\n",
+  "inGameTested": false
+}

@@ -1,0 +1,194 @@
+[
+  {
+    "id": "aqL0",
+    "name": "小长颈龙",
+    "before": "A0DK,Aion,Awan,A008",
+    "after": "A1E1,A0DK,Aion,Awan,A008"
+  },
+  {
+    "id": "aqL1",
+    "name": "幼长颈龙",
+    "before": "A09F,A1F1,A0DM,Aion,Awan,A008",
+    "after": "A1E1,A09F,A1F1,A0DM,Aion,Awan,A008"
+  },
+  {
+    "id": "aqL2",
+    "name": "中型长颈龙",
+    "before": "A0DQ,ANbh,A0DL,Aion,Awan,A008",
+    "after": "A1E1,A0DQ,ANbh,A0DL,Aion,Awan,A008"
+  },
+  {
+    "id": "aqL3",
+    "name": "成年长颈龙",
+    "before": "A0DQ,A0BM,ANbh,A0DP,Aion,Awan,A008",
+    "after": "A1E1,A0DQ,A0BM,ANbh,A0DP,Aion,Awan,A008"
+  },
+  {
+    "id": "aq00",
+    "name": "小长颈龙",
+    "before": "A0DK,Awan,A0SN,A008",
+    "after": "A1E1,A0DK,Awan,A0SN,A008"
+  },
+  {
+    "id": "aq01",
+    "name": "小长颈龙",
+    "before": "A0DK,Awan,A0SO,A008",
+    "after": "A1E1,A0DK,Awan,A0SO,A008"
+  },
+  {
+    "id": "aq02",
+    "name": "小长颈龙",
+    "before": "A0DK,Awan,A0SP,A008",
+    "after": "A1E1,A0DK,Awan,A0SP,A008"
+  },
+  {
+    "id": "aq03",
+    "name": "幼长颈龙",
+    "before": "A09F,A1F1,A0DM,Awan,A0SN,A008",
+    "after": "A1E1,A09F,A1F1,A0DM,Awan,A0SN,A008"
+  },
+  {
+    "id": "aq04",
+    "name": "幼长颈龙",
+    "before": "A09F,A1F1,A0DM,Awan,A0SO,A008",
+    "after": "A1E1,A09F,A1F1,A0DM,Awan,A0SO,A008"
+  },
+  {
+    "id": "aq05",
+    "name": "幼长颈龙",
+    "before": "A09F,A1F1,A0DM,Awan,A0SP,A008",
+    "after": "A1E1,A09F,A1F1,A0DM,Awan,A0SP,A008"
+  },
+  {
+    "id": "aq06",
+    "name": "中型长颈龙",
+    "before": "A0DQ,ANbh,A0DL,Awan,A0SN,A008",
+    "after": "A1E1,A0DQ,ANbh,A0DL,Awan,A0SN,A008"
+  },
+  {
+    "id": "aq07",
+    "name": "中型长颈龙",
+    "before": "A0DQ,ANbh,A0DL,Awan,A0SO,A008",
+    "after": "A1E1,A0DQ,ANbh,A0DL,Awan,A0SO,A008"
+  },
+  {
+    "id": "aq08",
+    "name": "中型长颈龙",
+    "before": "A0DQ,ANbh,A0DL,Awan,A0SP,A008",
+    "after": "A1E1,A0DQ,ANbh,A0DL,Awan,A0SP,A008"
+  },
+  {
+    "id": "aq09",
+    "name": "成年长颈龙",
+    "before": "A0DQ,A0BM,ANbh,A0DP,Awan,A0SN,A008",
+    "after": "A1E1,A0DQ,A0BM,ANbh,A0DP,Awan,A0SN,A008"
+  },
+  {
+    "id": "aq10",
+    "name": "成年长颈龙",
+    "before": "A0DQ,A0BM,ANbh,A0DP,Awan,A0SO,A008",
+    "after": "A1E1,A0DQ,A0BM,ANbh,A0DP,Awan,A0SO,A008"
+  },
+  {
+    "id": "aq11",
+    "name": "成年长颈龙",
+    "before": "A0DQ,A0BM,ANbh,A0DP,Awan,A0SP,A008",
+    "after": "A1E1,A0DQ,A0BM,ANbh,A0DP,Awan,A0SP,A008"
+  },
+  {
+    "id": "ow4A",
+    "name": "小蛇颈龙",
+    "before": "A008,Aeat,Aion,Awan",
+    "after": "A1E1,A008,Aeat,Aion,Awan"
+  },
+  {
+    "id": "ow4B",
+    "name": "幼蛇颈龙",
+    "before": "A008,A09F,ANbh,ACsk,Aeat,Aion,Awan",
+    "after": "A1E1,A008,A09F,ANbh,ACsk,Aeat,Aion,Awan"
+  },
+  {
+    "id": "ow4C",
+    "name": "中型蛇颈龙",
+    "before": "A008,A0DQ,ANbh,ACsk,Aeat,Aion,Awan",
+    "after": "A1E1,A008,A0DQ,ANbh,ACsk,Aeat,Aion,Awan"
+  },
+  {
+    "id": "ow4E",
+    "name": "成年蛇颈龙",
+    "before": "aqHY,A008,A0DQ,A0BM,ANbh,ACsk,Aeat,Aion,Awan",
+    "after": "A1E1,aqHY,A008,A0DQ,A0BM,ANbh,ACsk,Aeat,Aion,Awan"
+  },
+  {
+    "id": "aq15",
+    "name": "小蛇颈龙",
+    "before": "A008,Aeat,Awan,A0SN",
+    "after": "A1E1,A008,Aeat,Awan,A0SN"
+  },
+  {
+    "id": "aq16",
+    "name": "小蛇颈龙",
+    "before": "A008,Aeat,Awan,A0SO",
+    "after": "A1E1,A008,Aeat,Awan,A0SO"
+  },
+  {
+    "id": "aq17",
+    "name": "小蛇颈龙",
+    "before": "A008,Aeat,Awan,A0SP",
+    "after": "A1E1,A008,Aeat,Awan,A0SP"
+  },
+  {
+    "id": "aq18",
+    "name": "幼蛇颈龙",
+    "before": "A008,A09F,ANbh,ACsk,Aeat,Awan,A0SN",
+    "after": "A1E1,A008,A09F,ANbh,ACsk,Aeat,Awan,A0SN"
+  },
+  {
+    "id": "aq19",
+    "name": "幼蛇颈龙",
+    "before": "A008,A09F,ANbh,ACsk,Aeat,Awan,A0SO",
+    "after": "A1E1,A008,A09F,ANbh,ACsk,Aeat,Awan,A0SO"
+  },
+  {
+    "id": "aq20",
+    "name": "幼蛇颈龙",
+    "before": "A008,A09F,ANbh,ACsk,Aeat,Awan,A0SP",
+    "after": "A1E1,A008,A09F,ANbh,ACsk,Aeat,Awan,A0SP"
+  },
+  {
+    "id": "aq21",
+    "name": "中型蛇颈龙",
+    "before": "A008,A0DQ,ANbh,ACsk,Aeat,Awan,A0SN",
+    "after": "A1E1,A008,A0DQ,ANbh,ACsk,Aeat,Awan,A0SN"
+  },
+  {
+    "id": "aq22",
+    "name": "中型蛇颈龙",
+    "before": "A008,A0DQ,ANbh,ACsk,Aeat,Awan,A0SO",
+    "after": "A1E1,A008,A0DQ,ANbh,ACsk,Aeat,Awan,A0SO"
+  },
+  {
+    "id": "aq23",
+    "name": "中型蛇颈龙",
+    "before": "A008,A0DQ,ANbh,ACsk,Aeat,Awan,A0SP",
+    "after": "A1E1,A008,A0DQ,ANbh,ACsk,Aeat,Awan,A0SP"
+  },
+  {
+    "id": "aq24",
+    "name": "成年蛇颈龙",
+    "before": "aqHY,A008,A0DQ,A0BM,ANbh,ACsk,Aeat,Awan,A0SN",
+    "after": "A1E1,aqHY,A008,A0DQ,A0BM,ANbh,ACsk,Aeat,Awan,A0SN"
+  },
+  {
+    "id": "aq25",
+    "name": "成年蛇颈龙",
+    "before": "aqHY,A008,A0DQ,A0BM,ANbh,ACsk,Aeat,Awan,A0SO",
+    "after": "A1E1,aqHY,A008,A0DQ,A0BM,ANbh,ACsk,Aeat,Awan,A0SO"
+  },
+  {
+    "id": "aq26",
+    "name": "成年蛇颈龙",
+    "before": "aqHY,A008,A0DQ,A0BM,ANbh,ACsk,Aeat,Awan,A0SP",
+    "after": "A1E1,aqHY,A008,A0DQ,A0BM,ANbh,ACsk,Aeat,Awan,A0SP"
+  }
+]
