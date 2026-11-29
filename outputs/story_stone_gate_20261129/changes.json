@@ -1,0 +1,38 @@
+[
+  {
+    "before": "boolean tkz_base_gate_broken=false",
+    "after": "boolean tkz_base_gate_broken=false\ndestructable tkz_base_gate_keep=null\ninteger tkz_base_gate_type=0\nreal tkz_base_gate_x=0.0\nreal tkz_base_gate_y=0.0"
+  },
+  {
+    "before": "function CreateAllDestructables takes nothing returns nothing",
+    "after": "function tkz_base_gate_match takes nothing returns nothing\nlocal destructable d=GetEnumDestructable()\nif GetDestructableTypeId(d)==tkz_base_gate_type and RAbsBJ(GetDestructableX(d)-tkz_base_gate_x)<=1.0 and RAbsBJ(GetDestructableY(d)-tkz_base_gate_y)<=1.0 then\nif tkz_base_gate_keep==null then\nset tkz_base_gate_keep=d\nelseif d!=tkz_base_gate_keep then\n// Remove only an overlapping copy, without firing another gate death story.\ncall RemoveDestructable(d)\nendif\nendif\nset d=null\nendfunction\nfunction tkz_base_gate_bind takes destructable preferred,integer id,real x,real y,real facing returns destructable\nlocal rect r=Rect(x-32.0,y-32.0,x+32.0,y+32.0)\nlocal destructable result\nset tkz_base_gate_keep=preferred\nset tkz_base_gate_type=id\nset tkz_base_gate_x=x\nset tkz_base_gate_y=y\ncall EnumDestructablesInRect(r,null,function tkz_base_gate_match)\nif tkz_base_gate_keep==null then\nset tkz_base_gate_keep=CreateDestructable(id,x,y,facing,0.900,0)\nendif\nset result=tkz_base_gate_keep\nset tkz_base_gate_keep=null\ncall RemoveRect(r)\nset r=null\nreturn result\nendfunction\n\nfunction CreateAllDestructables takes nothing returns nothing"
+  },
+  {
+    "before": "set gg_dest_ZTd7_0363=CreateDestructable('ZTd7',-6784.000,2176.000,90.000,0.900,0)",
+    "after": "set gg_dest_ZTd7_0363=tkz_base_gate_bind(null,'ZTd7',-6784.0,2176.0,90.0)"
+  },
+  {
+    "before": "set gg_dest_ZTd8_0376=CreateDestructable('ZTd8',-7296.000,1600.000,180.000,0.900,0)",
+    "after": "set gg_dest_ZTd8_0376=tkz_base_gate_bind(null,'ZTd8',-7296.0,1600.0,180.0)"
+  },
+  {
+    "before": "set tkz_base_gate_broken=GetDestructableLife(gg_dest_ZTd7_0363)<=0.0",
+    "after": "set gg_dest_ZTd7_0363=tkz_base_gate_bind(gg_dest_ZTd7_0363,'ZTd7',-6784.0,2176.0,90.0)\nset gg_dest_ZTd8_0376=tkz_base_gate_bind(gg_dest_ZTd8_0376,'ZTd8',-7296.0,1600.0,180.0)\nset tkz_base_gate_broken=GetDestructableLife(gg_dest_ZTd7_0363)<=0.0"
+  },
+  {
+    "before": "call SetDestructableLifePercentBJ(gg_dest_ZTd7_0363,76.00)",
+    "after": "if not tkz_base_gate_broken then\ncall SetDestructableLifePercentBJ(gg_dest_ZTd7_0363,76.00)\nendif"
+  },
+  {
+    "before": "function Trig_AttackDoor_Actions takes nothing returns nothing",
+    "after": "function Trig_AttackDoor_Actions takes nothing returns nothing\nif tkz_base_attackers==null then\nset tkz_base_attackers=CreateGroup()\nendif\ncall GroupAddUnit(tkz_base_attackers,GetTriggerUnit())"
+  },
+  {
+    "before": "set tkz_base_gate_broken=true\ncall DisableTrigger(gg_trg_AttackDoor)",
+    "after": "set tkz_base_gate_broken=true\n// Keep the entrance listener active: later enemies must attack into the base.\nset gg_dest_ZTd7_0363=tkz_base_gate_bind(gg_dest_ZTd7_0363,'ZTd7',-6784.0,2176.0,90.0)"
+  },
+  {
+    "before": "function Trig_IncomeDoor_Actions takes nothing returns nothing",
+    "after": "function Trig_IncomeDoor_Actions takes nothing returns nothing\nset gg_dest_ZTd8_0376=tkz_base_gate_bind(gg_dest_ZTd8_0376,'ZTd8',-7296.0,1600.0,180.0)"
+  }
+]

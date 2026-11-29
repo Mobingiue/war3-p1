@@ -1,0 +1,1 @@
+PASS: singleton gate binding and post-death attack routing tested; only JASS changed; archive readback matched.

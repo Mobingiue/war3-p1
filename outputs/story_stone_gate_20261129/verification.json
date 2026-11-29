@@ -1,0 +1,9 @@
+{
+  "passed": true,
+  "cases": 36,
+  "duplicateCopiesRemoved": true,
+  "unrelatedObjectsPreserved": true,
+  "deadGateNotRecreated": true,
+  "lateEnemiesAttackBase": true,
+  "inGameTested": false
+}
