@@ -1,0 +1,26 @@
+{
+  "guardianHP": [
+    {
+      "id": "aqS3",
+      "before": 4000,
+      "after": 6000
+    },
+    {
+      "id": "aqS4",
+      "before": 4000,
+      "after": 6000
+    },
+    {
+      "id": "aqS5",
+      "before": 4000,
+      "after": 6000
+    },
+    {
+      "id": "aqS6",
+      "before": 4000,
+      "after": 6000
+    }
+  ],
+  "guardianArmor": 4,
+  "rageRule": "Restored original global condition exactly"
+}

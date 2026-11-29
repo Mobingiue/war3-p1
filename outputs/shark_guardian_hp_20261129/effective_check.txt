@@ -1,0 +1,1 @@
+PASS: guardian HP 6000 and armor 4; original JASS restored byte-for-byte; all nine difficulty calculations passed; archive readback matched.

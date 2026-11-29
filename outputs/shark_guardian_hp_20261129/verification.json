@@ -1,0 +1,99 @@
+{
+  "passed": true,
+  "scenarios": [
+    {
+      "selected": 1,
+      "difficulty": 1,
+      "handicapPercent": 100,
+      "baseHP": 6000,
+      "maxHP": 6000,
+      "requiresMoreThan": 15000,
+      "lowHPPercent": 2,
+      "eligibleAtLowHP": false
+    },
+    {
+      "selected": 2,
+      "difficulty": 2,
+      "handicapPercent": 100,
+      "baseHP": 6000,
+      "maxHP": 6000,
+      "requiresMoreThan": 14000,
+      "lowHPPercent": 4,
+      "eligibleAtLowHP": false
+    },
+    {
+      "selected": 3,
+      "difficulty": 3,
+      "handicapPercent": 105,
+      "baseHP": 6000,
+      "maxHP": 6300,
+      "requiresMoreThan": 13000,
+      "lowHPPercent": 6,
+      "eligibleAtLowHP": false
+    },
+    {
+      "selected": 4,
+      "difficulty": 4,
+      "handicapPercent": 110,
+      "baseHP": 6000,
+      "maxHP": 6600,
+      "requiresMoreThan": 12000,
+      "lowHPPercent": 8,
+      "eligibleAtLowHP": false
+    },
+    {
+      "selected": 5,
+      "difficulty": 5,
+      "handicapPercent": 120,
+      "baseHP": 6000,
+      "maxHP": 7200,
+      "requiresMoreThan": 11000,
+      "lowHPPercent": 10,
+      "eligibleAtLowHP": false
+    },
+    {
+      "selected": 6,
+      "difficulty": 6,
+      "handicapPercent": 125,
+      "baseHP": 6000,
+      "maxHP": 7500,
+      "requiresMoreThan": 10000,
+      "lowHPPercent": 12,
+      "eligibleAtLowHP": false
+    },
+    {
+      "selected": 7,
+      "difficulty": 7,
+      "handicapPercent": 130,
+      "baseHP": 6000,
+      "maxHP": 7800,
+      "requiresMoreThan": 9000,
+      "lowHPPercent": 14,
+      "eligibleAtLowHP": false
+    },
+    {
+      "selected": 8,
+      "difficulty": 8,
+      "handicapPercent": 135,
+      "baseHP": 6000,
+      "maxHP": 8100,
+      "requiresMoreThan": 8000,
+      "lowHPPercent": 16,
+      "eligibleAtLowHP": true
+    },
+    {
+      "selected": 9,
+      "difficulty": 8,
+      "handicapPercent": 135,
+      "baseHP": 6000,
+      "maxHP": 8100,
+      "requiresMoreThan": 8000,
+      "lowHPPercent": 16,
+      "eligibleAtLowHP": true
+    }
+  ],
+  "originalScriptRestoredExactly": true,
+  "guardianArmor": 4,
+  "onlyGuardianHPChanged": true,
+  "inGameTested": false
+}
