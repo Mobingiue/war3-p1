@@ -1,0 +1,38 @@
+{
+  "changes": [
+    {
+      "ability": "A1E1",
+      "field": "atp1",
+      "before": "吃肉(|cffffcc00C|r)",
+      "after": "TRIGSTR_999441"
+    },
+    {
+      "ability": "A1E1",
+      "field": "aut1",
+      "before": "吃肉",
+      "after": "TRIGSTR_999441"
+    },
+    {
+      "ability": "A1E1",
+      "field": "aub1",
+      "before": "吞食附近的尸体，恢复生命并获得成长机会。|n|cffcccccc右键可开启自动吃肉。|r",
+      "after": "TRIGSTR_999442"
+    },
+    {
+      "ability": "A1E1",
+      "field": "auu1",
+      "before": "",
+      "after": "TRIGSTR_999442"
+    }
+  ],
+  "strings": [
+    {
+      "id": 999441,
+      "value": "吃肉(|cffffcc00C|r)"
+    },
+    {
+      "id": 999442,
+      "value": "吞食附近生物的残骸，恢复生命并积蓄成长，让恐龙有机会进化为更强大的形态。|n|n|cffffcc00左键：吞食附近尸体。|n右键：开启或关闭自动吃肉。|r|n自动吃肉仅在空闲且附近没有敌人时进行。"
+    }
+  ]
+}
