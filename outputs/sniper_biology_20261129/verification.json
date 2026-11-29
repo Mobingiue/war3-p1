@@ -1,0 +1,10 @@
+{
+  "passed": true,
+  "sniperVariants": 20,
+  "sniperAttackRange": 1000,
+  "sniperAcquisitionRange": 1000,
+  "sharkVariants": 26,
+  "biologyUpgrade": "R00B",
+  "onlyExpectedUnitFieldsChanged": true,
+  "inGameTested": false
+}
