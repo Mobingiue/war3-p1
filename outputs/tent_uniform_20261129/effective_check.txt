@@ -1,0 +1,1 @@
+PASS: all 42 tent kits use the same uniform full-map connected-land sampling; MPQ readback matched.

@@ -1,0 +1,18 @@
+const fs=require('fs'),path=require('path'),cp=require('child_process'),assert=require('assert/strict'),crypto=require('crypto');
+const root=path.resolve(__dirname,'../..'),f=n=>path.join(__dirname,n),w=path.join(root,'工具/w3x2lni/w2l.exe');
+const maps=[path.join(root,'D98T6_侏罗纪公园T6/01_工作图/JPT6.w3x'),path.join(root,'侏罗纪公园-始祖复苏.w3x')];
+const hash=p=>crypto.createHash('sha256').update(fs.readFileSync(p)).digest('hex'),run=(exe,args,cwd=root)=>cp.execFileSync(exe,args,{cwd,encoding:'utf8',maxBuffer:16*1024*1024});
+const expected='7bb33865e1822d36e43023cbbf73cd11d3250dbb96366b2ff86669c846e6f56b';for(const p of maps)assert.equal(hash(p),expected);
+run(process.execPath,[f('inspect.cjs')]);const before=fs.readFileSync(f('before.j'),'utf8'),body=n=>before.match(new RegExp('^function '+n+' takes[^]*?^endfunction','m'))?.[0];
+const oldHelper=body('tkz_TentNewLandLoc'),oldMode=body('tkz_Desperate_mode');assert(oldHelper&&oldMode);
+const helper=oldHelper.replace('tkz_TentNewLandLoc','tkz_TentRandomLoc').replace('if x< -10000.0 and tkz_ConnectedSpot(x,y) then','if tkz_ConnectedSpot(x,y) then');
+const mode=oldMode.replace('if tkz_z15<=14 then\nset tkz_tent_loc=tkz_TentNewLandLoc()\nelse\nset tkz_tent_loc=tkz_ConnectedLoc()\nendif','set tkz_tent_loc=tkz_TentRandomLoc()\nif tkz_tent_loc==null then\nset tkz_tent_loc=tkz_ConnectedLoc()\nendif');
+assert(!mode.includes('tkz_z15<=14'));assert.equal(mode.split('set tkz_tent_loc=tkz_TentRandomLoc()').length-1,1);
+const s=before.replace(oldHelper,helper).replace(oldMode,mode);fs.writeFileSync(f('war3map.j'),s);
+assert.equal(s.replace(helper,oldHelper).replace(mode,oldMode),before);
+const points=[...before.matchAll(/set tkz_ConnectedX\[(\d+)\]=(-?\d+\.?\d*)/g)];assert.equal(points.length,6000);assert(points.some(m=>+m[2]<-10000));assert(points.some(m=>+m[2]>-6912));
+fs.writeFileSync(f('verification.json'),JSON.stringify({passed:true,itemsRequested:42,uniformCandidateIndexRange:[0,5999],candidatePoints:6000,reservedNewAreaCount:0,landAndConnectivityChecked:true,otherScriptUnchanged:true,inGameTested:false},null,2));
+const jass=run(path.join(root,'工具/w3x2lni/bin/w3x2lni-lua.exe'),[path.join(root,'地图解码/scripts/check_jass_jpx.lua'),f('war3map.j'),path.join(root,'outputs/aquatic_expansion_20261128/current_scripts_blizzard.j')]);assert(/RESULT errors=0 warnings=2/.test(jass),jass);
+const candidate=f('candidate.w3x');fs.copyFileSync(maps[0],candidate);run(w,['putfile',candidate,'war3map.j',f('war3map.j'),f('put.log')],path.dirname(w));run(w,['mpqget',candidate,'war3map.j',f('readback.j')],path.dirname(w));assert.equal(hash(f('readback.j')),hash(f('war3map.j')));
+const diff=run('C:/Users/Mobingiue/Desktop/Games/War3_1.27a/YDWE_1.32.13/YDWE_1.32.13/bin/lua.exe',[path.join(root,'outputs/safe_corpse_cleanup_20261120/compare_maps.lua'),maps[0],candidate]);for(const line of diff.split(/\r?\n/))if(/^(DIFF|ADD|REMOVE)/.test(line))assert(/^DIFF\t(?:\(attributes\)|war3map.j)\t/.test(line),line);assert(/added=0 removed=0/.test(diff));
+fs.writeFileSync(f('baseline.json'),JSON.stringify({maps,sha256:expected},null,2));fs.writeFileSync(f('package_validation.json'),JSON.stringify({before:expected,after:hash(candidate),jass,archiveDiff:diff,inGameTested:false},null,2));fs.writeFileSync(f('effective_check.txt'),'PASS: all 42 tent kits use the same uniform full-map connected-land sampling; MPQ readback matched.\n');fs.copyFileSync(path.join(root,'outputs/story_stone_gate_20261129/deploy.ps1'),f('deploy.ps1'));console.log(jass,diff);

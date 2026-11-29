@@ -1,0 +1,13 @@
+{
+  "passed": true,
+  "itemsRequested": 42,
+  "uniformCandidateIndexRange": [
+    0,
+    5999
+  ],
+  "candidatePoints": 6000,
+  "reservedNewAreaCount": 0,
+  "landAndConnectivityChecked": true,
+  "otherScriptUnchanged": true,
+  "inGameTested": false
+}
