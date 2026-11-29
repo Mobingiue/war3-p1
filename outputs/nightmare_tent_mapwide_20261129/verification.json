@@ -1,0 +1,10 @@
+{
+  "passed": true,
+  "itemsRequested": 42,
+  "newLandReserved": 14,
+  "connectedNewLandCandidates": 2410,
+  "oldLandAndNewLandPool": true,
+  "sourceModeCallCount": 2,
+  "otherScriptUnchanged": true,
+  "inGameTested": false
+}
