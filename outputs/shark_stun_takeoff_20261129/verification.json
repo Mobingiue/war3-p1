@@ -1,0 +1,15 @@
+{
+  "passed": true,
+  "cases": 23,
+  "sharkIds": [
+    "jcs6",
+    "w02R",
+    "aqD0"
+  ],
+  "nativeMagicImmunityAndExistingStunLogic": true,
+  "techOnlyTakeoff": true,
+  "fuelAndFailureSafety": true,
+  "noTargetOrSurvivorRequired": true,
+  "noFalseRescueCredit": true,
+  "inGameTested": false
+}

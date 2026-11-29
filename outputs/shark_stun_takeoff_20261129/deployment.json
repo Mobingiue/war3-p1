@@ -1,0 +1,11 @@
+{
+    "bothMapsMatch":  true,
+    "exclusiveLocks":  true,
+    "after":  "4081ee16f7b1f34cff6a3f56fe10453bc7cec3d36765737205e6c0653ddc5dcf",
+    "before":  "251596387dd52ab42fec6728a980a3b62e2cc9759a07b1ccadc76cb2bd4cc088",
+    "maps":  [
+                 "C:\\Users\\Mobingiue\\Desktop\\war3_p1\\D98T6_侏罗纪公园T6\\01_工作图\\JPT6.w3x",
+                 "C:\\Users\\Mobingiue\\Desktop\\war3_p1\\侏罗纪公园-始祖复苏.w3x"
+             ],
+    "inGameTested":  false
+}

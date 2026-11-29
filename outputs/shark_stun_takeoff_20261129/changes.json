@@ -1,0 +1,125 @@
+{
+  "script": [
+    {
+      "before": "function tkz_player_helicopter_start takes unit craft,unit driver returns nothing\nlocal player owner=GetOwningPlayer(craft)\nlocal integer pid=GetPlayerId(owner)\nlocal integer did\nlocal integer i=0\nlocal integer fuel=0\nlocal integer used=0\nlocal item it=null\nlocal unit plane=null\nlocal real ratio\nif craft==null or GetUnitTypeId(craft)!='h045' or pid<0 or pid>6 or not IsUnitAliveBJ(craft) then\nreturn\nendif\nif driver==null then\nreturn\nendif\nset did=GetPlayerId(GetOwningPlayer(driver))\nif did<0 or did>6 then\nreturn\nendif\nif driver!=tkz_000[did] or not IsUnitAliveBJ(driver) or IsUnitLoaded(driver) or IsUnitHidden(driver) or not IsUnitAlly(driver,owner) or GetPlayerTechCountSimple('R028',GetOwningPlayer(driver))<1 then\ncall DisplayTextToPlayer(owner,0,0,\"请指定一名存活、未装载且掌握直升机驾驶的友方幸存者。\")\nreturn\nendif\nloop\nexitwhen i>=6\nif GetItemTypeId(UnitItemInSlot(craft,i))=='I03P' then\nset fuel=fuel+1\nendif\nset i=i+1\nendloop\nif fuel<3 then\ncall DisplayTextToPlayer(owner,0,0,\"请先将3桶航空燃料放入直升机的物品栏。\")\nreturn\nendif\nset plane=CreateUnit(owner,'h1PF',GetUnitX(craft),GetUnitY(craft),GetUnitFacing(craft))\nif plane==null then\ncall DisplayTextToPlayer(owner,0,0,\"直升机启动失败，燃料与机体均已保留。\")\nreturn\nendif\nset ratio=GetUnitState(craft,UNIT_STATE_LIFE)/GetUnitState(craft,UNIT_STATE_MAX_LIFE)\ncall SetUnitState(plane,UNIT_STATE_LIFE,GetUnitState(plane,UNIT_STATE_MAX_LIFE)*ratio)\ncall JPX_CopyZhikong(craft,plane)\nset i=0\nloop\nexitwhen i>=6\nset it=UnitItemInSlot(craft,i)\nif it!=null then\nif GetItemTypeId(it)=='I03P' and used<3 then\ncall RemoveItem(it)\nset used=used+1\nelse\ncall UnitRemoveItem(craft,it)\nif not UnitAddItem(plane,it) then\ncall SetItemPosition(it,GetUnitX(plane),GetUnitY(plane))\nendif\nendif\nendif\nset i=i+1\nendloop\ncall RemoveUnit(craft)\ncall IssueTargetOrder(plane,\"load\",driver)\ncall SelectUnitForPlayerSingle(plane,owner)\ncall DisplayTextToPlayer(owner,0,0,\"直升机已启动：可作战、装载与卸载乘员，不会启动撤离剧情。\")\nset it=null\nset plane=null\nset owner=null\nendfunction",
+      "after": "function tkz_player_helicopter_start takes unit craft returns nothing\nlocal player owner=GetOwningPlayer(craft)\nlocal integer pid=GetPlayerId(owner)\nlocal integer i=0\nlocal integer fuel=0\nlocal integer used=0\nlocal item it=null\nlocal unit plane=null\nlocal real ratio\nif craft==null or GetUnitTypeId(craft)!='h045' or pid<0 or pid>6 or not IsUnitAliveBJ(craft) then\nreturn\nendif\nif GetPlayerTechCountSimple('R028',owner)<1 then\ncall DisplayTextToPlayer(owner,0,0,\"请先研究直升机驾驶科技。\")\nreturn\nendif\nloop\nexitwhen i>=6\nif GetItemTypeId(UnitItemInSlot(craft,i))=='I03P' then\nset fuel=fuel+1\nendif\nset i=i+1\nendloop\nif fuel<3 then\ncall DisplayTextToPlayer(owner,0,0,\"请先将3桶航空燃料放入直升机的物品栏。\")\nreturn\nendif\nset plane=CreateUnit(owner,'h1PF',GetUnitX(craft),GetUnitY(craft),GetUnitFacing(craft))\nif plane==null then\ncall DisplayTextToPlayer(owner,0,0,\"直升机启动失败，燃料与机体均已保留。\")\nreturn\nendif\nset ratio=GetUnitState(craft,UNIT_STATE_LIFE)/GetUnitState(craft,UNIT_STATE_MAX_LIFE)\ncall SetUnitState(plane,UNIT_STATE_LIFE,GetUnitState(plane,UNIT_STATE_MAX_LIFE)*ratio)\ncall JPX_CopyZhikong(craft,plane)\nset i=0\nloop\nexitwhen i>=6\nset it=UnitItemInSlot(craft,i)\nif it!=null then\nif GetItemTypeId(it)=='I03P' and used<3 then\ncall RemoveItem(it)\nset used=used+1\nelse\ncall UnitRemoveItem(craft,it)\nif not UnitAddItem(plane,it) then\ncall SetItemPosition(it,GetUnitX(plane),GetUnitY(plane))\nendif\nendif\nendif\nset i=i+1\nendloop\ncall RemoveUnit(craft)\ncall SelectUnitForPlayerSingle(plane,owner)\ncall DisplayTextToPlayer(owner,0,0,\"直升机已启动：可作战、装载与卸载乘员，不会启动撤离剧情。\")\nset it=null\nset plane=null\nset owner=null\nendfunction",
+      "count": 1
+    },
+    {
+      "before": "function Trig_S38_Actions takes nothing returns nothing\nlocal real tkz_real\nlocal location tkz_l\nlocal unit tkz_unit\nlocal player tkz_z05\nif GetUnitTypeId(GetTriggerUnit())=='h045' and GetPlayerId(GetOwningPlayer(GetTriggerUnit()))>=0 and GetPlayerId(GetOwningPlayer(GetTriggerUnit()))<=6 then\ncall tkz_player_helicopter_start(GetTriggerUnit(),GetSpellTargetUnit())\nreturn\nendif\nif GetSpellAbilityId()=='A1HS' then\nreturn\nendif\nset udg_a=0\nset bj_forLoopAIndex=1\nset bj_forLoopAIndexEnd=6\nloop\nexitwhen bj_forLoopAIndex>bj_forLoopAIndexEnd\nif(Trig_S38_Func003003001())then\nset udg_a=(udg_a+1)\nendif\nset bj_forLoopAIndex=bj_forLoopAIndex+1\nendloop\nif(Trig_S38_Func004C())then\nset tkz_z05=GetOwningPlayer(GetSpellTargetUnit())\nset tkz_l=GetUnitLoc(GetTriggerUnit())\nset tkz_unit=CreateUnitAtLoc(Player(13),'hgyr',tkz_l,bj_UNIT_FACING)\ncall ShowUnit(tkz_unit,false)\nset udg_N_SurvRescued=(udg_N_SurvRescued+1)\nset udg_HasBoarded[GetConvertedPlayerId(GetOwningPlayer(GetSpellTargetUnit()))]=1\nset udg_HelicopterEnd_Unit[GetConvertedPlayerId(GetOwningPlayer(GetSpellTargetUnit()))]=GetSpellTargetUnit()\ncall RescueUnitBJ(GetSpellTargetUnit(),Player(PLAYER_NEUTRAL_PASSIVE),false)\ncall UnitAddAbilityBJ('Avul',GetSpellTargetUnit())\ncall ShowUnitHide(GetSpellTargetUnit())\ncall DisplayTimedTextToPlayer(GetLocalPlayer(),0,0,Tka_Z1,\"驾驶玩家成功的登上了直升机!!\")\ncall DestroyTimerDialogBJ(GetLastCreatedTimerDialogBJ())\ncall ForForce(GetPlayersEnemies(Player(0)),function Trig_S38_Func004Func010002)\nset tkz_real=0.00\ncall SetUnitAnimationByIndex(GetTriggerUnit(),8)\nloop\ncall SetUnitAnimationByIndex(GetTriggerUnit(),8)\ncall SetUnitTimeScale(GetTriggerUnit(),tkz_real)\ncall TriggerSleepAction(0.1)\nset tkz_real=tkz_real+0.05\nexitwhen tkz_real==2.05\nendloop\ncall TriggerSleepAction(1.)\ncall SetUnitTimeScale(GetTriggerUnit(),1.)\ncall SetUnitAnimationByIndex(GetTriggerUnit(),1)\ncall TriggerSleepAction(2.)\ncall ShowUnitHide(GetTriggerUnit())\ncall EnableTrigger(gg_trg_ProtectionOff)\ncall DisableTrigger(gg_trg_TRex_Pee)\nset udg_TempGroup=GetUnitsOfTypeIdAll('h000')\ncall ForGroupBJ(udg_TempGroup,function Trig_S38_Func004Func014002)\ncall DestroyGroup(udg_TempGroup)\nset udg_TempGroup=GetUnitsOfTypeIdAll('h00O')\ncall ForGroupBJ(udg_TempGroup,function Trig_S38_Func004Func014002)\ncall DestroyGroup(udg_TempGroup)\nset udg_TempGroup=GetUnitsOfTypeIdAll('h00W')\ncall ForGroupBJ(udg_TempGroup,function Trig_S38_Func004Func014002)\ncall DestroyGroup(udg_TempGroup)\nset udg_TempGroup=GetUnitsOfTypeIdAll('h016')\ncall ForGroupBJ(udg_TempGroup,function Trig_S38_Func004Func014002)\ncall DestroyGroup(udg_TempGroup)\nset udg_TempGroup=GetUnitsOfTypeIdAll('h00V')\ncall ForGroupBJ(udg_TempGroup,function Trig_S38_Func004Func014002)\ncall DestroyGroup(udg_TempGroup)\nset udg_TempGroup=GetUnitsOfTypeIdAll('h00B')\ncall ForGroupBJ(udg_TempGroup,function Trig_S38_Func004Func014002)\ncall DestroyGroup(udg_TempGroup)\nset udg_TempGroup=GetUnitsOfTypeIdAll('h014')\ncall ForGroupBJ(udg_TempGroup,function Trig_S38_Func004Func014002)\ncall DestroyGroup(udg_TempGroup)\nset udg_TempGroup=GetUnitsOfTypeIdAll('h015')\ncall ForGroupBJ(udg_TempGroup,function Trig_S38_Func004Func014002)\ncall DestroyGroup(udg_TempGroup)\ncall ConditionalTriggerExecute(gg_trg_CreateExtraDinos)\ncall ForForce(GetPlayersEnemies(Player(0)),function Trig_S38_Func004Func038002)\ncall EnableTrigger(gg_trg_Approachinghelicopter)\ncall EnableTrigger(gg_trg_Dino_ARange)\ncall EnableTrigger(gg_trg_DinoARange2)\ncall EnableTrigger(gg_trg_WinCheck)\ncall EnableTrigger(tkz_EnterHelicopter_trigger)\ncall CreateTimerDialogBJ(udg_Timer5min,\"燃料耗尽时间...\")\ncall StartTimerBJ(udg_Timer5min,false,300.00)\ncall ShowUnit(tkz_unit,true)\ncall tkz_v51_safe_set_unit_position_loc(tkz_unit,tkz_l)\ncall SetUnitOwner(tkz_unit,tkz_z05,true)\ncall SetUnitPathing(tkz_unit,false)\ncall SetUnitFlyHeightBJ(tkz_unit,500.,4.)\ncall ForForce(GetPlayersEnemies(Player(0)),function AttackAttackAttack)\ncall PingMinimapLocForForceEx(GetPlayersAll(),tkz_l,300.00,bj_MINIMAPPINGSTYLE_SIMPLE,0.00,100.00,0.00)\ncall DisplayTimedTextToPlayer(GetLocalPlayer(),0,0,Tka_Z1,\"直升机已经成功启动，直升机驾驶赶快驾驶直升机去救援其他幸存者吧!!!\\n\\n由於燃料有限你只有5分钟的时间可以去救援其他幸存者\")\ncall RemoveUnit(GetTriggerUnit())\ncall ForForce(GetPlayersAll(),function Trig_S38_Func004Func064A)\nset tkz_unit=null\nset tkz_z05=null\nset tkz_l=null\nelse\ncall DisplayTimedTextToPlayer(GetLocalPlayer(),0,0,Tka_Z1,\"请将3桶航空燃料放至直升机上并指定有驾驶能力的幸存者登机\")\nendif\nendfunction",
+      "after": "function Trig_S38_Actions takes nothing returns nothing\nlocal real tkz_real\nlocal location tkz_l\nlocal unit tkz_unit\nlocal player tkz_z05\nif GetUnitTypeId(GetTriggerUnit())=='h045' and GetPlayerId(GetOwningPlayer(GetTriggerUnit()))>=0 and GetPlayerId(GetOwningPlayer(GetTriggerUnit()))<=6 then\ncall tkz_player_helicopter_start(GetTriggerUnit())\nreturn\nendif\nif GetSpellAbilityId()=='A1HS' then\nreturn\nendif\nset udg_a=0\nset bj_forLoopAIndex=1\nset bj_forLoopAIndexEnd=6\nloop\nexitwhen bj_forLoopAIndex>bj_forLoopAIndexEnd\nif(Trig_S38_Func003003001())then\nset udg_a=(udg_a+1)\nendif\nset bj_forLoopAIndex=bj_forLoopAIndex+1\nendloop\nif(Trig_S38_Func004C())then\nset tkz_z05=GetOwningPlayer(GetTriggerUnit())\nset tkz_l=GetUnitLoc(GetTriggerUnit())\nset tkz_unit=CreateUnitAtLoc(Player(13),'hgyr',tkz_l,bj_UNIT_FACING)\ncall ShowUnit(tkz_unit,false)\ncall DisplayTimedTextToPlayer(GetLocalPlayer(),0,0,Tka_Z1,\"直升机准备起飞！\")\ncall DestroyTimerDialogBJ(GetLastCreatedTimerDialogBJ())\ncall ForForce(GetPlayersEnemies(Player(0)),function Trig_S38_Func004Func010002)\nset tkz_real=0.00\ncall SetUnitAnimationByIndex(GetTriggerUnit(),8)\nloop\ncall SetUnitAnimationByIndex(GetTriggerUnit(),8)\ncall SetUnitTimeScale(GetTriggerUnit(),tkz_real)\ncall TriggerSleepAction(0.1)\nset tkz_real=tkz_real+0.05\nexitwhen tkz_real==2.05\nendloop\ncall TriggerSleepAction(1.)\ncall SetUnitTimeScale(GetTriggerUnit(),1.)\ncall SetUnitAnimationByIndex(GetTriggerUnit(),1)\ncall TriggerSleepAction(2.)\ncall ShowUnitHide(GetTriggerUnit())\ncall EnableTrigger(gg_trg_ProtectionOff)\ncall DisableTrigger(gg_trg_TRex_Pee)\nset udg_TempGroup=GetUnitsOfTypeIdAll('h000')\ncall ForGroupBJ(udg_TempGroup,function Trig_S38_Func004Func014002)\ncall DestroyGroup(udg_TempGroup)\nset udg_TempGroup=GetUnitsOfTypeIdAll('h00O')\ncall ForGroupBJ(udg_TempGroup,function Trig_S38_Func004Func014002)\ncall DestroyGroup(udg_TempGroup)\nset udg_TempGroup=GetUnitsOfTypeIdAll('h00W')\ncall ForGroupBJ(udg_TempGroup,function Trig_S38_Func004Func014002)\ncall DestroyGroup(udg_TempGroup)\nset udg_TempGroup=GetUnitsOfTypeIdAll('h016')\ncall ForGroupBJ(udg_TempGroup,function Trig_S38_Func004Func014002)\ncall DestroyGroup(udg_TempGroup)\nset udg_TempGroup=GetUnitsOfTypeIdAll('h00V')\ncall ForGroupBJ(udg_TempGroup,function Trig_S38_Func004Func014002)\ncall DestroyGroup(udg_TempGroup)\nset udg_TempGroup=GetUnitsOfTypeIdAll('h00B')\ncall ForGroupBJ(udg_TempGroup,function Trig_S38_Func004Func014002)\ncall DestroyGroup(udg_TempGroup)\nset udg_TempGroup=GetUnitsOfTypeIdAll('h014')\ncall ForGroupBJ(udg_TempGroup,function Trig_S38_Func004Func014002)\ncall DestroyGroup(udg_TempGroup)\nset udg_TempGroup=GetUnitsOfTypeIdAll('h015')\ncall ForGroupBJ(udg_TempGroup,function Trig_S38_Func004Func014002)\ncall DestroyGroup(udg_TempGroup)\ncall ConditionalTriggerExecute(gg_trg_CreateExtraDinos)\ncall ForForce(GetPlayersEnemies(Player(0)),function Trig_S38_Func004Func038002)\ncall EnableTrigger(gg_trg_Approachinghelicopter)\ncall EnableTrigger(gg_trg_Dino_ARange)\ncall EnableTrigger(gg_trg_DinoARange2)\ncall EnableTrigger(gg_trg_WinCheck)\ncall EnableTrigger(tkz_EnterHelicopter_trigger)\ncall CreateTimerDialogBJ(udg_Timer5min,\"燃料耗尽时间...\")\ncall StartTimerBJ(udg_Timer5min,false,300.00)\ncall ShowUnit(tkz_unit,true)\ncall tkz_v51_safe_set_unit_position_loc(tkz_unit,tkz_l)\ncall SetUnitOwner(tkz_unit,tkz_z05,true)\ncall SetUnitPathing(tkz_unit,false)\ncall SetUnitFlyHeightBJ(tkz_unit,500.,4.)\ncall ForForce(GetPlayersEnemies(Player(0)),function AttackAttackAttack)\ncall PingMinimapLocForForceEx(GetPlayersAll(),tkz_l,300.00,bj_MINIMAPPINGSTYLE_SIMPLE,0.00,100.00,0.00)\ncall DisplayTimedTextToPlayer(GetLocalPlayer(),0,0,Tka_Z1,\"直升机已经成功启动，直升机驾驶赶快驾驶直升机去救援其他幸存者吧!!!\\n\\n由於燃料有限你只有5分钟的时间可以去救援其他幸存者\")\ncall RemoveUnit(GetTriggerUnit())\ncall ForForce(GetPlayersAll(),function Trig_S38_Func004Func064A)\nset tkz_unit=null\nset tkz_z05=null\nset tkz_l=null\nelse\ncall DisplayTimedTextToPlayer(GetLocalPlayer(),0,0,Tka_Z1,\"请先研究直升机驾驶科技，并将3桶航空燃料放至直升机上。\")\nendif\nendfunction",
+      "count": 1
+    },
+    {
+      "before": "function Trig_S38_Func004C takes nothing returns boolean\nif(not(udg_a>=3))then\nreturn false\nendif\nif(not(UnitHasItemOfTypeBJ(GetTriggerUnit(),'I03P')==true))then\nreturn false\nendif\nif(not(GetPlayerTechCountSimple('R028',GetOwningPlayer(GetSpellTargetUnit()))>=1))then\nreturn false\nendif\nif(not(Alive(GetSpellTargetUnit())))then\nreturn false\nendif\nreturn true\nendfunction",
+      "after": "function Trig_S38_Func004C takes nothing returns boolean\nif(not(udg_a>=3))then\nreturn false\nendif\nif(not(UnitHasItemOfTypeBJ(GetTriggerUnit(),'I03P')==true))then\nreturn false\nendif\nif(not(GetPlayerTechCountSimple('R028',GetOwningPlayer(GetTriggerUnit()))>=1))then\nreturn false\nendif\nreturn true\nendfunction",
+      "count": 1
+    }
+  ],
+  "objects": [
+    {
+      "ext": "w3u",
+      "id": "jcs6",
+      "key": "uabi",
+      "before": "Aion,ACsk,A06J,A03I,ASqR,A0B6,Amim,ANb2,A0BM,Ask1",
+      "after": "Aion,ACsk,A06J,A03I,ASqR,A0B6,ACmi,ANb2,A0BM,Ask1"
+    },
+    {
+      "ext": "w3u",
+      "id": "w02R",
+      "key": "uabi",
+      "before": "Aion,ACsk,A06J,A03I,ASqR,A0B6,Amim,ANb2,A0BM,Ask1",
+      "after": "Aion,ACsk,A06J,A03I,ASqR,A0B6,ACmi,ANb2,A0BM,Ask1"
+    },
+    {
+      "ext": "w3u",
+      "id": "aqD0",
+      "key": "uabi",
+      "before": "Aion,ACsk,A06J,A03I,ASqR,A0B6,Amim,ANb2,A0BM,Ask1",
+      "after": "Aion,ACsk,A06J,A03I,ASqR,A0B6,ACmi,ANb2,A0BM,Ask1"
+    },
+    {
+      "ext": "w3a",
+      "id": "A0BR",
+      "key": "Ncl2",
+      "before": 1,
+      "after": 0
+    },
+    {
+      "ext": "w3a",
+      "id": "A0BR",
+      "key": "areq",
+      "after": "R028"
+    },
+    {
+      "ext": "w3a",
+      "id": "A0BR",
+      "key": "anam",
+      "before": "TRIGSTR_5343",
+      "after": "起飞"
+    },
+    {
+      "ext": "w3a",
+      "id": "A0BR",
+      "key": "atp1",
+      "before": "TRIGSTR_5344",
+      "after": "起飞(|cffffcc00L|r)"
+    },
+    {
+      "ext": "w3a",
+      "id": "A0BR",
+      "key": "ahky",
+      "before": "TRIGSTR_5342",
+      "after": "L"
+    },
+    {
+      "ext": "w3a",
+      "id": "A0BR",
+      "key": "aub1",
+      "before": "TRIGSTR_5345",
+      "after": "研究直升机驾驶科技并放入3桶航空燃料后，点击即可起飞，无需选择幸存者。启动救援直升机并开始撤离剧情。"
+    },
+    {
+      "ext": "w3a",
+      "id": "A1HS",
+      "key": "Ncl2",
+      "before": 1,
+      "after": 0
+    },
+    {
+      "ext": "w3a",
+      "id": "A1HS",
+      "key": "areq",
+      "before": "",
+      "after": "R028"
+    },
+    {
+      "ext": "w3a",
+      "id": "A1HS",
+      "key": "anam",
+      "before": "启动自造直升机",
+      "after": "起飞"
+    },
+    {
+      "ext": "w3a",
+      "id": "A1HS",
+      "key": "atp1",
+      "before": "启动直升机(|cffffcc00L|r)",
+      "after": "起飞(|cffffcc00L|r)"
+    },
+    {
+      "ext": "w3a",
+      "id": "A1HS",
+      "key": "ahky",
+      "before": "TRIGSTR_5342",
+      "after": "L"
+    },
+    {
+      "ext": "w3a",
+      "id": "A1HS",
+      "key": "aub1",
+      "before": "先将3桶航空燃料放入飞机，再指定掌握直升机驾驶的友方幸存者。|n启动后可作战及运输乘员，不触发撤离剧情。",
+      "after": "研究直升机驾驶科技并放入3桶航空燃料后，点击即可起飞，无需选择幸存者。启动后可作战及运输乘员，不触发撤离剧情。"
+    }
+  ]
+}
