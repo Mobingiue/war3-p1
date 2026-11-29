@@ -1,0 +1,1 @@
+PASS: rat6 tooltip matches current damage formula and existing 30% attack-speed ability; MPQ readback matched.

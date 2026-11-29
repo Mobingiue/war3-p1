@@ -1,0 +1,11 @@
+{
+  "passed": true,
+  "itemId": "rat6",
+  "description": "首颗提供120%增伤，第二颗提供48%增伤，依次衰减，总共200%增伤上限。增加30%攻速。",
+  "firstToothBonusPercent": 120,
+  "secondToothBonusPercent": 48,
+  "asymptoticCapPercent": 200,
+  "existingAttackSpeedPercent": 30,
+  "onlyTooltipChanged": true,
+  "inGameTested": false
+}
