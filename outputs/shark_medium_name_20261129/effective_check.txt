@@ -1,0 +1,1 @@
+PASS: only three medium nest shark names/tooltips changed; other object fields and script unchanged; archive readback verified.

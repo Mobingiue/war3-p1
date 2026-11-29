@@ -1,0 +1,1 @@
+PASS: seven growth routes, one stage per meal, all prior capture rates preserved, new capture probabilities and bag aliases verified.

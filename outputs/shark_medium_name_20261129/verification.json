@@ -1,0 +1,13 @@
+{
+  "passed": true,
+  "renamedIds": [
+    "aqS0",
+    "aqS1",
+    "aqS2"
+  ],
+  "changedStringFields": 6,
+  "allOtherObjectFieldsUnchanged": true,
+  "scriptUnchanged": true,
+  "readbackMatches": true,
+  "inGameTested": false
+}
