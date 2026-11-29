@@ -1,0 +1,14 @@
+{
+  "passed": true,
+  "cases": 238,
+  "noRefill": true,
+  "diloRetention": 0.5,
+  "sharkForwardAndReverseTiersVerified": true,
+  "huntCount": 50,
+  "rewardGold": 100,
+  "rewardPoints": 20,
+  "oldItemsUnchanged": true,
+  "oldHuntMappingsUnchanged": true,
+  "aliasSettlementVerified": true,
+  "inGameTested": false
+}

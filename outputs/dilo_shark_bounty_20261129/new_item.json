@@ -1,0 +1,96 @@
+{
+  "base": "mort",
+  "id": "IqSB",
+  "custom": "IqSB",
+  "table": 1,
+  "mods": [
+    {
+      "key": "iabi",
+      "type": 3,
+      "level": 0,
+      "data": 0,
+      "value": "A0DF",
+      "tail": "\u0000\u0000\u0000\u0000"
+    },
+    {
+      "key": "iico",
+      "type": 3,
+      "level": 0,
+      "data": 0,
+      "value": "icons\\fish_SY3.blp",
+      "tail": "\u0000\u0000\u0000\u0000"
+    },
+    {
+      "key": "ides",
+      "type": 3,
+      "level": 0,
+      "data": 0,
+      "value": "悬赏任务",
+      "tail": "\u0000\u0000\u0000\u0000"
+    },
+    {
+      "key": "idro",
+      "type": 0,
+      "level": 0,
+      "data": 0,
+      "value": 0,
+      "tail": "\u0000\u0000\u0000\u0000"
+    },
+    {
+      "key": "ifil",
+      "type": 3,
+      "level": 0,
+      "data": 0,
+      "value": "Doodads\\Terrain\\LOSBlocker\\IntentionallyLeftBlank.mdl",
+      "tail": "\u0000\u0000\u0000\u0000"
+    },
+    {
+      "key": "unam",
+      "type": 3,
+      "level": 0,
+      "data": 0,
+      "value": "悬赏任务(狂暴成年巨齿鲨)",
+      "tail": "\u0000\u0000\u0000\u0000"
+    },
+    {
+      "key": "iper",
+      "type": 0,
+      "level": 0,
+      "data": 0,
+      "value": 1,
+      "tail": "\u0000\u0000\u0000\u0000"
+    },
+    {
+      "key": "utip",
+      "type": 3,
+      "level": 0,
+      "data": 0,
+      "value": "领取 悬赏任务",
+      "tail": "\u0000\u0000\u0000\u0000"
+    },
+    {
+      "key": "utub",
+      "type": 3,
+      "level": 0,
+      "data": 0,
+      "value": "狩猎目标: |cffffcc00狂暴成年巨齿鲨|r|n任务难度: |cffffcc00S|r|n奖励金额: |cffffcc00100|r|n基础积分: |cffffcc0020 点|r|n额外奖励: |cffffcc00无|r|n任务栏、持卡与高级永久悬赏均可获得以上奖励。|n对应现有巨型狂暴巨齿鲨，含其同阶段变体。",
+      "tail": "\u0000\u0000\u0000\u0000"
+    },
+    {
+      "key": "iusa",
+      "type": 0,
+      "level": 0,
+      "data": 0,
+      "value": 1,
+      "tail": "\u0000\u0000\u0000\u0000"
+    },
+    {
+      "key": "iuse",
+      "type": 0,
+      "level": 0,
+      "data": 0,
+      "value": 1,
+      "tail": "\u0000\u0000\u0000\u0000"
+    }
+  ]
+}

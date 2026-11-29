@@ -1,0 +1,117 @@
+[
+  {
+    "before": "function tkz_spawn_is_dilo takes integer raw returns boolean\nlocal integer id=JPX_TID(raw)\nreturn id=='u045' or id=='u02G' or id=='oJXB' or id=='oJXA' or id=='oJX9' or id=='oJX8' or id=='oJX7' or id=='oJX6' or id=='oJX5' or id=='oJX4' or id=='oJX3' or id=='oJX2' or id=='o045' or id=='o03P' or id=='o03O' or id=='o03I' or id=='o02G' or id=='o02E' or id=='o02D' or id=='o02C' or id=='o01S' or id=='o01M' or id=='o01K' or id=='o013' or id=='o002' or id=='k02G'\nendfunction",
+    "after": "",
+    "count": 1
+  },
+  {
+    "before": "function JPX_HormPool takes boolean top returns integer\nlocal integer id=JPX_HormPoolRaw(top)\nlocal integer attempt=0\nif not tkz_spawn_is_dilo(id) then\nreturn id\nendif\nif GetRandomInt(0,1)==0 then\nreturn id\nendif\n// Keep this successful slot, but choose a non-dilo from the same hormone tier.\nloop\nexitwhen attempt>=32\nset id=JPX_HormPoolRaw(top)\nif id!=0 and id!='o02R' and not tkz_spawn_is_dilo(id) then\nreturn id\nendif\nset attempt=attempt+1\nendloop\nif top then\nreturn 'o047'\nendif\nreturn 'o008'\nendfunction",
+    "after": "",
+    "count": 1
+  },
+  {
+    "before": "function tkz_wave5_balance_dilo takes integer id returns integer\nlocal integer attempt=0\nlocal integer replacement\nif not tkz_spawn_is_dilo(id) then\nreturn id\nendif\nif GetRandomInt(0,1)==0 then\nreturn id\nendif\n// Use the existing ordinary pool so a reduced dilo slot adds no rare-tier roll.\nif tkz_wave5_safe_count>0 then\nloop\nexitwhen attempt>=32\nset replacement=tkz_wave5_safe_common[GetRandomInt(0,tkz_wave5_safe_count-1)]\nif replacement!=0 and replacement!='o02R' and replacement!='oJX1' and not tkz_spawn_is_dilo(replacement) then\nreturn replacement\nendif\nset attempt=attempt+1\nendloop\nendif\nreturn 'o00N'\nendfunction",
+    "after": "",
+    "count": 1
+  },
+  {
+    "before": "function JPX_HormPoolRaw ",
+    "after": "function JPX_HormPool ",
+    "count": 1
+  },
+  {
+    "before": "set tkz_t=tkz_wave5_balance_dilo(tkz_t)\n",
+    "after": "",
+    "count": 1
+  },
+  {
+    "before": "function JPX_HormPool takes boolean top returns integer\n    local integer r\n    if top then\n        set r=GetRandomInt(0,10)\n        if r==0 then\n            if(GetRandomInt(1,3)!=1)then//刷新概率降为1/3\n                return 0\n            endif\n            return 'o02R'\n        elseif r==1 then\n            if(GetRandomInt(1,2)!=1)then//刷新概率降为1/2\n                return 0\n            endif\n            return 'o03A'\n        elseif r==2 then\n            return 'o040'\n        elseif r==3 then\n            if(GetRandomInt(1,2)!=1)then//刷新概率降为1/2\n                return 0\n            endif\n            return 'o045'\n        elseif r==4 then\n            if(GetRandomInt(1,2)!=1)then//刷新概率降为1/2\n                return 0\n            endif\n            return 'u045'\n        elseif r==5 then\n            return 'oJX6'\n        elseif r==6 then\n            return 'o02A'\n        elseif r==7 then\n            return 'o03E'\n        elseif r==8 then\n            return 'o03V'\n        elseif r==9 then\n            return 'o02Y'\n        endif\n        return 'o047'\n    endif\n    set r=GetRandomInt(0,17)\n    if r==0 then\n        return 'o007'\n    elseif r==1 then\n        return 'o001'\n    elseif r==2 then\n        return 'o00F'\n    elseif r==3 then\n        return 'o000'\n    elseif r==4 then\n        return 'o028'\n    elseif r==5 then\n        return 'o029'\n    elseif r==6 then\n        return 'o02C'\n    elseif r==7 then\n        return 'o002'\n    elseif r==8 then\n        return 'o03I'\n    elseif r==9 then\n        return 'o03G'\n    elseif r==10 then\n        return 'o03R'\n    elseif r==11 then\n        return 'o03Q'\n    elseif r==12 then\n        return 'o03T'\n    elseif r==13 then\n        return 'o03Y'\n    elseif r==14 then\n        return 'o04G'\n    elseif r==15 then\n        return 'o048'\n    elseif r==16 then\n        return 'o049'\n    endif\n    return 'o008'\nendfunction",
+    "after": "function tkz_spawn_dilo_roll takes integer raw returns integer\nlocal integer id=JPX_TID(raw)\nif id=='u045' or id=='u02G' or id=='oJXB' or id=='oJXA' or id=='oJX9' or id=='oJX8' or id=='oJX7' or id=='oJX6' or id=='oJX5' or id=='oJX4' or id=='oJX3' or id=='oJX2' or id=='o045' or id=='o03P' or id=='o03O' or id=='o03I' or id=='o02G' or id=='o02E' or id=='o02D' or id=='o02C' or id=='o01S' or id=='o01M' or id=='o01K' or id=='o013' or id=='o002' or id=='k02G' then\nif GetRandomInt(0,1)==1 then\nreturn 0\nendif\nendif\nreturn raw\nendfunction\nfunction JPX_HormPoolRaw takes boolean top returns integer\n    local integer r\n    if top then\n        set r=GetRandomInt(0,10)\n        if r==0 then\n            if(GetRandomInt(1,3)!=1)then//刷新概率降为1/3\n                return 0\n            endif\n            return 'o02R'\n        elseif r==1 then\n            if(GetRandomInt(1,2)!=1)then//刷新概率降为1/2\n                return 0\n            endif\n            return 'o03A'\n        elseif r==2 then\n            return 'o040'\n        elseif r==3 then\n            if(GetRandomInt(1,2)!=1)then//刷新概率降为1/2\n                return 0\n            endif\n            return 'o045'\n        elseif r==4 then\n            if(GetRandomInt(1,2)!=1)then//刷新概率降为1/2\n                return 0\n            endif\n            return 'u045'\n        elseif r==5 then\n            return 'oJX6'\n        elseif r==6 then\n            return 'o02A'\n        elseif r==7 then\n            return 'o03E'\n        elseif r==8 then\n            return 'o03V'\n        elseif r==9 then\n            return 'o02Y'\n        endif\n        return 'o047'\n    endif\n    set r=GetRandomInt(0,17)\n    if r==0 then\n        return 'o007'\n    elseif r==1 then\n        return 'o001'\n    elseif r==2 then\n        return 'o00F'\n    elseif r==3 then\n        return 'o000'\n    elseif r==4 then\n        return 'o028'\n    elseif r==5 then\n        return 'o029'\n    elseif r==6 then\n        return 'o02C'\n    elseif r==7 then\n        return 'o002'\n    elseif r==8 then\n        return 'o03I'\n    elseif r==9 then\n        return 'o03G'\n    elseif r==10 then\n        return 'o03R'\n    elseif r==11 then\n        return 'o03Q'\n    elseif r==12 then\n        return 'o03T'\n    elseif r==13 then\n        return 'o03Y'\n    elseif r==14 then\n        return 'o04G'\n    elseif r==15 then\n        return 'o048'\n    elseif r==16 then\n        return 'o049'\n    endif\n    return 'o008'\nendfunction\nfunction JPX_HormPool takes boolean top returns integer\nreturn tkz_spawn_dilo_roll(JPX_HormPoolRaw(top))\nendfunction",
+    "count": 1
+  },
+  {
+    "before": "function tkz_wave5_fire takes integer tkz_wn returns integer\nlocal integer tkz_n=GetRandomInt(0,40)//龙潮数量恢复为0~40(0~20时每波仅6~10只,体感几乎不刷龙)\nlocal integer tkz_room=200-JPX_DragonCount()\nlocal integer tkz_c\nlocal integer tkz_i=1\nlocal integer tkz_t\nlocal integer tkz_primordial_count=0\nlocal integer tkz_cnt=0\nlocal boolean tkz_allowed=true\nlocal location tkz_l\nlocal group tkz_g=null\n// All extra-wave callers share the same global remaining capacity.\nif tkz_room<=0 then\nreturn 0\nendif\nset tkz_c=IMinBJ(JPX_ScaleSpawn(tkz_n,27),tkz_room)\nloop\nexitwhen tkz_i>tkz_c\n// Only the original base slots can draw rare species. Difficulty bonus slots are common-only.\nif tkz_i>tkz_n then\nset tkz_t=tkz_wave5_bonus_type(tkz_wn)\nelse\nif(tkz_wn<=6)then\nif(GetRandomInt(1,5)<=1)then\nset tkz_t=tkz_tooth_mid[GetRandomInt(0,tkz_tooth_mid_count-1)]\nelse\nset tkz_t=udg_VelcoType\nif(tkz_t==0)then\nset tkz_t='o00N'\nendif\nendif\nelse\nif(GetRandomInt(1,4)==1)then\nset tkz_t=tkz_tooth_all[GetRandomInt(0,tkz_tooth_all_count-1)]\nelse\nset tkz_t=tkz_land_dino[GetRandomInt(0,tkz_land_dino_count-1)]\nendif\nendif\nendif\n// Decide rarity exactly once. Rejected post-30-minute slots become ordinary dinosaurs.\nset tkz_allowed=true\nif tkz_t=='oJXJ' then\nset tkz_allowed=GetRandomInt(1,2)==1\nendif\nif tkz_allowed and tkz_t=='o02R' and TimerGetElapsed(krm_gametimer)<2400.0 then\nset tkz_allowed=GetRandomInt(1,3)==1\nendif\nif tkz_allowed then\n// After 40 minutes waves retain permanent species bans but skip the one-third rarity gates.\nset tkz_allowed=tkz_wild_spawn_allowed_ex(tkz_t,TimerGetElapsed(krm_gametimer)<2400.0)\nendif\nif not tkz_allowed and TimerGetElapsed(krm_gametimer)>=1800.0 then\nset tkz_t=tkz_wave5_common[GetRandomInt(0,tkz_wave5_common_count-1)]\nset tkz_allowed=true\nendif\n// One successful primordial spawn per wave across all species; keep the slot as a common dragon.\nif tkz_allowed and tkz_primordial_count>=1 and tkz_wave5_is_primordial(tkz_t) then\nset tkz_t=tkz_wave5_common[GetRandomInt(0,tkz_wave5_common_count-1)]\nendif\n// Apply difficulty limits after every rarity/primordial replacement path.\nif tkz_allowed then\nset tkz_t=tkz_wave5_tier_type(tkz_t)\nset tkz_l=tkz_wave5_pick()\nif(tkz_l!=null)then\ncall GroupClear(bj_lastCreatedGroup)\n// The selected type already passed rarity, including the normal replacement.\nset tkz_g=tkz_CreateRexWildUnitsEx(1,tkz_t,Player(tkz_wave5_owner),tkz_l,bj_UNIT_FACING,false)\nif(CountUnitsInGroup(tkz_g)>0)then\nset tkz_cnt=tkz_cnt+1\nif tkz_wave5_is_primordial(tkz_t) then\nset tkz_primordial_count=tkz_primordial_count+1\nendif\nset tkz_wave5_owner=tkz_wave5_owner+1\nif tkz_wave5_owner>10 then\nset tkz_wave5_owner=7\nendif\nendif\nendif\nendif\nset tkz_i=tkz_i+1\nendloop\nset tkz_l=null\nset tkz_g=null\nreturn tkz_cnt\nendfunction",
+    "after": "function tkz_wave5_fire takes integer tkz_wn returns integer\nlocal integer tkz_n=GetRandomInt(0,40)//龙潮数量恢复为0~40(0~20时每波仅6~10只,体感几乎不刷龙)\nlocal integer tkz_room=200-JPX_DragonCount()\nlocal integer tkz_c\nlocal integer tkz_i=1\nlocal integer tkz_t\nlocal integer tkz_primordial_count=0\nlocal integer tkz_cnt=0\nlocal boolean tkz_allowed=true\nlocal location tkz_l\nlocal group tkz_g=null\n// All extra-wave callers share the same global remaining capacity.\nif tkz_room<=0 then\nreturn 0\nendif\nset tkz_c=IMinBJ(JPX_ScaleSpawn(tkz_n,27),tkz_room)\nloop\nexitwhen tkz_i>tkz_c\n// Only the original base slots can draw rare species. Difficulty bonus slots are common-only.\nif tkz_i>tkz_n then\nset tkz_t=tkz_wave5_bonus_type(tkz_wn)\nelse\nif(tkz_wn<=6)then\nif(GetRandomInt(1,5)<=1)then\nset tkz_t=tkz_tooth_mid[GetRandomInt(0,tkz_tooth_mid_count-1)]\nelse\nset tkz_t=udg_VelcoType\nif(tkz_t==0)then\nset tkz_t='o00N'\nendif\nendif\nelse\nif(GetRandomInt(1,4)==1)then\nset tkz_t=tkz_tooth_all[GetRandomInt(0,tkz_tooth_all_count-1)]\nelse\nset tkz_t=tkz_land_dino[GetRandomInt(0,tkz_land_dino_count-1)]\nendif\nendif\nendif\n// Decide rarity exactly once. Rejected post-30-minute slots become ordinary dinosaurs.\nset tkz_allowed=true\nif tkz_t=='oJXJ' then\nset tkz_allowed=GetRandomInt(1,2)==1\nendif\nif tkz_allowed and tkz_t=='o02R' and TimerGetElapsed(krm_gametimer)<2400.0 then\nset tkz_allowed=GetRandomInt(1,3)==1\nendif\nif tkz_allowed then\n// After 40 minutes waves retain permanent species bans but skip the one-third rarity gates.\nset tkz_allowed=tkz_wild_spawn_allowed_ex(tkz_t,TimerGetElapsed(krm_gametimer)<2400.0)\nendif\nif not tkz_allowed and TimerGetElapsed(krm_gametimer)>=1800.0 then\nset tkz_t=tkz_wave5_common[GetRandomInt(0,tkz_wave5_common_count-1)]\nset tkz_allowed=true\nendif\n// One successful primordial spawn per wave across all species; keep the slot as a common dragon.\nif tkz_allowed and tkz_primordial_count>=1 and tkz_wave5_is_primordial(tkz_t) then\nset tkz_t=tkz_wave5_common[GetRandomInt(0,tkz_wave5_common_count-1)]\nendif\n// Apply difficulty limits after every rarity/primordial replacement path.\nif tkz_allowed then\nset tkz_t=tkz_wave5_tier_type(tkz_t)\nset tkz_t=tkz_spawn_dilo_roll(tkz_t)\nif tkz_t!=0 then\nset tkz_l=tkz_wave5_pick()\nif(tkz_l!=null)then\ncall GroupClear(bj_lastCreatedGroup)\n// The selected type already passed rarity, including the normal replacement.\nset tkz_g=tkz_CreateRexWildUnitsEx(1,tkz_t,Player(tkz_wave5_owner),tkz_l,bj_UNIT_FACING,false)\nif(CountUnitsInGroup(tkz_g)>0)then\nset tkz_cnt=tkz_cnt+1\nif tkz_wave5_is_primordial(tkz_t) then\nset tkz_primordial_count=tkz_primordial_count+1\nendif\nset tkz_wave5_owner=tkz_wave5_owner+1\nif tkz_wave5_owner>10 then\nset tkz_wave5_owner=7\nendif\nendif\nendif\nendif\nendif\nset tkz_i=tkz_i+1\nendloop\nset tkz_l=null\nset tkz_g=null\nreturn tkz_cnt\nendfunction",
+    "count": 1
+  },
+  {
+    "before": "elseif uid=='o02R' then\nreturn 'jcs6'",
+    "after": "elseif uid=='o02R' then\nreturn 'jcs5'",
+    "count": 1
+  },
+  {
+    "before": "function tkz_aqRexType takes integer id returns integer\nif id=='jcs0' then\nreturn 'o007'\nelseif id=='jcs1' then\nreturn 'o001'\nelseif id=='jcs2' then\nreturn 'o00F'\nelseif id=='jcs3' then\nreturn 'o00L'\nelseif id=='w00X' then\nreturn 'o00X'\nelseif id=='wF0X' then\nreturn 'o00X'\nelseif id=='jcs4' then\nreturn 'o024'\nelseif id=='w01G' then\nreturn 'o01G'\nelseif id=='jcs5' then\nreturn 'o025'\nelseif id=='w02I' then\nreturn 'o02I'\nelseif id=='jcs6' then\nreturn 'o02R'\nelseif id=='w02R' then\nreturn 'o02R'\nelseif id=='aqS0' then\nreturn 'o00F'\nelseif id=='aqS1' then\nreturn 'o00F'\nelseif id=='aqS2' then\nreturn 'o00F'\nelseif id=='aqS3' then\nreturn 'o00L'\nelseif id=='aqS4' then\nreturn 'o00L'\nelseif id=='aqS5' then\nreturn 'o00L'\nelseif id=='aqS6' then\nreturn 'o00L'\nendif\nreturn 0\nendfunction",
+    "after": "function tkz_aqRexType takes integer id returns integer\nif id=='jcs0' then\nreturn 'o007'\nelseif id=='jcs1' then\nreturn 'o001'\nelseif id=='jcs2' then\nreturn 'o00F'\nelseif id=='jcs3' then\nreturn 'o00L'\nelseif id=='w00X' then\nreturn 'o00X'\nelseif id=='wF0X' then\nreturn 'o00X'\nelseif id=='jcs4' then\nreturn 'o024'\nelseif id=='w01G' then\nreturn 'o01G'\nelseif id=='jcs5' then\nreturn 'o02R'\nelseif id=='w02I' then\nreturn 'o02R'\nelseif id=='jcs6' then\nreturn 'oJX1'\nelseif id=='w02R' then\nreturn 'oJX1'\nelseif id=='aqS0' then\nreturn 'o00F'\nelseif id=='aqS1' then\nreturn 'o00F'\nelseif id=='aqS2' then\nreturn 'o00F'\nelseif id=='aqS3' then\nreturn 'o00L'\nelseif id=='aqS4' then\nreturn 'o00L'\nelseif id=='aqS5' then\nreturn 'o00L'\nelseif id=='aqS6' then\nreturn 'o00L'\nendif\nreturn 0\nendfunction",
+    "count": 1
+  },
+  {
+    "before": "function JPX_HuntIdxOfUnit takes integer tid returns integer",
+    "after": "function tkz_hunt_unit_type takes integer raw returns integer\nlocal integer id=JPX_TID(raw)\nif id=='wF0X' then\nreturn 'w00X'\nendif\nreturn id\nendfunction\nfunction JPX_HuntIdxOfUnit takes integer tid returns integer",
+    "count": 1
+  },
+  {
+    "before": "function JPX_HuntIdxOfItem takes integer iid returns integer\nlocal integer idx=0\nloop\nexitwhen idx>=49\nif(JPX_HuntItem[idx]==iid)then\nreturn idx\nendif\nset idx=idx+1\nendloop\nreturn -1\nendfunction",
+    "after": "function JPX_HuntIdxOfItem takes integer iid returns integer\nlocal integer idx=0\nloop\nexitwhen idx>=50\nif(JPX_HuntItem[idx]==iid)then\nreturn idx\nendif\nset idx=idx+1\nendloop\nreturn -1\nendfunction",
+    "count": 1
+  },
+  {
+    "before": "function JPX_HuntIdxOfUnit takes integer tid returns integer\nlocal integer idx=0\nloop\nexitwhen idx>=49\nif(JPX_HuntUnit[idx]==tid)then\nreturn idx\nendif\nset idx=idx+1\nendloop\nreturn -1\nendfunction",
+    "after": "function JPX_HuntIdxOfUnit takes integer tid returns integer\nlocal integer idx=0\nloop\nexitwhen idx>=50\nif(JPX_HuntUnit[idx]==tid)then\nreturn idx\nendif\nset idx=idx+1\nendloop\nreturn -1\nendfunction",
+    "count": 1
+  },
+  {
+    "before": "function JPX_HuntInit takes nothing returns nothing\nlocal integer idx=0\nlocal timer t=CreateTimer()\nset JPX_HuntItem[0]='I06S'\nset JPX_HuntItem[1]='I06T'\nset JPX_HuntItem[2]='I06U'\nset JPX_HuntItem[3]='I06V'\nset JPX_HuntItem[4]='I06W'\nset JPX_HuntItem[5]='I06X'\nset JPX_HuntItem[6]='I06Y'\nset JPX_HuntItem[7]='I06Z'\nset JPX_HuntItem[8]='I070'\nset JPX_HuntItem[9]='I071'\nset JPX_HuntItem[10]='I072'\nset JPX_HuntItem[11]='I073'\nset JPX_HuntItem[12]='I074'\nset JPX_HuntItem[13]='I075'\nset JPX_HuntItem[14]='I076'\nset JPX_HuntItem[15]='I077'\nset JPX_HuntItem[16]='I078'\nset JPX_HuntItem[17]='I079'\nset JPX_HuntItem[18]='I07A'\nset JPX_HuntItem[19]='I07B'\nset JPX_HuntItem[20]='I07C'\nset JPX_HuntItem[21]='I07D'\nset JPX_HuntItem[22]='I07E'\nset JPX_HuntItem[23]='I07F'\nset JPX_HuntItem[24]='I07G'\nset JPX_HuntItem[25]='I07H'\nset JPX_HuntItem[26]='I07I'\nset JPX_HuntItem[27]='I07K'\nset JPX_HuntItem[28]='I07L'\nset JPX_HuntItem[29]='I07M'\nset JPX_HuntItem[30]='I07N'\nset JPX_HuntItem[31]='I07O'\nset JPX_HuntItem[32]='I07P'\nset JPX_HuntItem[33]='I07Q'\nset JPX_HuntItem[34]='I07R'\nset JPX_HuntItem[35]='I07S'\nset JPX_HuntItem[36]='I081'\nset JPX_HuntItem[37]='I08E'\nset JPX_HuntItem[38]='I08I'\nset JPX_HuntItem[39]='I09B'\nset JPX_HuntItem[40]='I09D'\nset JPX_HuntItem[41]='I09E'\nset JPX_HuntItem[42]='I09F'\nset JPX_HuntItem[43]='I09G'\nset JPX_HuntItem[44]='I09H'\nset JPX_HuntItem[45]='I09I'\nset JPX_HuntItem[46]='I09J'\nset JPX_HuntItem[47]='I09K'\nset JPX_HuntItem[48]='I09L'\nloop\nexitwhen idx>=49\nset JPX_HuntUnit[idx]=tkz_hunt_unit_of_item(JPX_HuntItem[idx])\nset JPX_HuntRwd[idx]=tkz_hunt_reward_of_item(JPX_HuntItem[idx])\nset idx=idx+1\nendloop\ncall TimerStart(t,1.00,true,function JPX_HuntScan)\nset t=null\nendfunction",
+    "after": "function JPX_HuntInit takes nothing returns nothing\nlocal integer idx=0\nlocal timer t=CreateTimer()\nset JPX_HuntItem[0]='I06S'\nset JPX_HuntItem[1]='I06T'\nset JPX_HuntItem[2]='I06U'\nset JPX_HuntItem[3]='I06V'\nset JPX_HuntItem[4]='I06W'\nset JPX_HuntItem[5]='I06X'\nset JPX_HuntItem[6]='I06Y'\nset JPX_HuntItem[7]='I06Z'\nset JPX_HuntItem[8]='I070'\nset JPX_HuntItem[9]='I071'\nset JPX_HuntItem[10]='I072'\nset JPX_HuntItem[11]='I073'\nset JPX_HuntItem[12]='I074'\nset JPX_HuntItem[13]='I075'\nset JPX_HuntItem[14]='I076'\nset JPX_HuntItem[15]='I077'\nset JPX_HuntItem[16]='I078'\nset JPX_HuntItem[17]='I079'\nset JPX_HuntItem[18]='I07A'\nset JPX_HuntItem[19]='I07B'\nset JPX_HuntItem[20]='I07C'\nset JPX_HuntItem[21]='I07D'\nset JPX_HuntItem[22]='I07E'\nset JPX_HuntItem[23]='I07F'\nset JPX_HuntItem[24]='I07G'\nset JPX_HuntItem[25]='I07H'\nset JPX_HuntItem[26]='I07I'\nset JPX_HuntItem[27]='I07K'\nset JPX_HuntItem[28]='I07L'\nset JPX_HuntItem[29]='I07M'\nset JPX_HuntItem[30]='I07N'\nset JPX_HuntItem[31]='I07O'\nset JPX_HuntItem[32]='I07P'\nset JPX_HuntItem[33]='I07Q'\nset JPX_HuntItem[34]='I07R'\nset JPX_HuntItem[35]='I07S'\nset JPX_HuntItem[36]='I081'\nset JPX_HuntItem[37]='I08E'\nset JPX_HuntItem[38]='I08I'\nset JPX_HuntItem[39]='I09B'\nset JPX_HuntItem[40]='I09D'\nset JPX_HuntItem[41]='I09E'\nset JPX_HuntItem[42]='I09F'\nset JPX_HuntItem[43]='I09G'\nset JPX_HuntItem[44]='I09H'\nset JPX_HuntItem[45]='I09I'\nset JPX_HuntItem[46]='I09J'\nset JPX_HuntItem[47]='I09K'\nset JPX_HuntItem[48]='I09L'\nloop\nexitwhen idx>=50\nset JPX_HuntUnit[idx]=tkz_hunt_unit_of_item(JPX_HuntItem[idx])\nset JPX_HuntRwd[idx]=tkz_hunt_reward_of_item(JPX_HuntItem[idx])\nset idx=idx+1\nendloop\ncall TimerStart(t,1.00,true,function JPX_HuntScan)\nset t=null\nendfunction",
+    "count": 1
+  },
+  {
+    "before": "JPX_HuntPerm[pid*49+idx]",
+    "after": "JPX_HuntPerm[pid*50+idx]",
+    "count": 2
+  },
+  {
+    "before": "JPX_HuntPerm[(tkz_eb_pid-1)*49+tkz_eb_idx]",
+    "after": "JPX_HuntPerm[(tkz_eb_pid-1)*50+tkz_eb_idx]",
+    "count": 1
+  },
+  {
+    "before": "set JPX_HuntItem[48]='I09L'",
+    "after": "set JPX_HuntItem[48]='I09L'\nset JPX_HuntItem[49]='IqSB'",
+    "count": 1
+  },
+  {
+    "before": "elseif(tkz_i=='I07B')then\nreturn 'o00X'",
+    "after": "elseif(tkz_i=='I07B')then\nreturn 'o00X'\nelseif(tkz_i=='IqSB')then\nreturn 'w00X'",
+    "count": 1
+  },
+  {
+    "before": "elseif(tkz_i=='I07B')then\nreturn 10020",
+    "after": "elseif(tkz_i=='I07B')then\nreturn 10020\nelseif(tkz_i=='IqSB')then\nreturn 10020",
+    "count": 1
+  },
+  {
+    "before": "set udg_Q_Item[77]='I09L'",
+    "after": "set udg_Q_Item[77]='I09L'\nset udg_Q_Item[78]='IqSB'\nset udg_Q_Item[79]='IqSB'",
+    "count": 1
+  },
+  {
+    "before": "udg_Q_Item[GetRandomInt(41,77)]",
+    "after": "udg_Q_Item[GetRandomInt(41,79)]",
+    "count": 2
+  },
+  {
+    "before": "set udg_Hunt_Unit[udg_a]='o00X'\nset udg_QM[udg_a]=100\nset udg_QPP[udg_a]=20\nendif",
+    "after": "set udg_Hunt_Unit[udg_a]='o00X'\nset udg_QM[udg_a]=100\nset udg_QPP[udg_a]=20\nendif\nif(GetItemTypeId(GetManipulatedItem())=='IqSB')then\nset udg_Hunt_Unit[udg_a]='w00X'\nset udg_QM[udg_a]=100\nset udg_QPP[udg_a]=20\nendif",
+    "count": 3
+  },
+  {
+    "before": "set tkz_eb_tid=JPX_TID(GetUnitTypeId(tkz_eb_t))",
+    "after": "set tkz_eb_tid=tkz_hunt_unit_type(GetUnitTypeId(tkz_eb_t))",
+    "count": 1
+  },
+  {
+    "before": "JPX_TID(GetUnitTypeId(GetTriggerUnit()))==udg_Hunt_Unit",
+    "after": "tkz_hunt_unit_type(GetUnitTypeId(GetTriggerUnit()))==udg_Hunt_Unit",
+    "count": 16
+  }
+]
