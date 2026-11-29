@@ -1,0 +1,37 @@
+{
+  "passed": true,
+  "oldGold": 800,
+  "newGold": 400,
+  "addedMeatTo": [
+    "aqL0",
+    "aqL1",
+    "aqL2",
+    "aqL3",
+    "aq00",
+    "aq01",
+    "aq02",
+    "aq03",
+    "aq04",
+    "aq05",
+    "aq06",
+    "aq07",
+    "aq08",
+    "aq09",
+    "aq10",
+    "aq11"
+  ],
+  "maxStageUnchanged": [
+    "aqL4",
+    "aq12",
+    "aq13",
+    "aq14",
+    "ow5E",
+    "aq27",
+    "aq28",
+    "aq29"
+  ],
+  "existingSnakeStagesChecked": 16,
+  "growthOddsMatched": true,
+  "archiveDiff": "DIFF\t(attributes)\t10144\t10144\r\nDIFF\twar3map.w3t\t154259\t154259\r\nDIFF\twar3map.w3u\t992586\t992666\r\nRESULT entries=361 content_diffs=3 added=0 removed=0\r\n",
+  "inGameTested": false
+}
