@@ -1,0 +1,1 @@
+PASS: four guardian armor fields 8 -> 4; only rage condition changed; scenario tests and JASS passed; archive readback matched.

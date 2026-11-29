@@ -1,0 +1,9 @@
+{
+  "passed": true,
+  "cases": 59136,
+  "lowerDifficultiesBlockedEvenAtHighHP": true,
+  "nightmareAndWushengCovered": true,
+  "healthBoundaryCovered": true,
+  "nonGuardiansMatchOriginal": true,
+  "inGameTested": false
+}
