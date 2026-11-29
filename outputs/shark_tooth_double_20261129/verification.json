@@ -1,0 +1,15 @@
+{
+  "passed": true,
+  "probabilities": {
+    "Iw3G": 0.08,
+    "Iw3Z": 0.022222222222222223,
+    "Iw5H": 0.013333333333333334
+  },
+  "independentRolls": true,
+  "illusionsAllowed": true,
+  "summonedIllusionsAllowed": true,
+  "ordinarySummonsExcluded": true,
+  "eligibilityCases": 48,
+  "otherScriptUnchanged": true,
+  "inGameTested": false
+}

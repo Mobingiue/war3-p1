@@ -1,0 +1,1 @@
+PASS: three independent death-drop probabilities exactly doubled; illusions allowed; MPQ readback matched.

@@ -1,0 +1,6 @@
+[
+  [
+    "not IsUnitIllusion(u) and not IsUnitType(u,UNIT_TYPE_SUMMONED)",
+    "(IsUnitIllusion(u) or not IsUnitType(u,UNIT_TYPE_SUMMONED))"
+  ]
+]
