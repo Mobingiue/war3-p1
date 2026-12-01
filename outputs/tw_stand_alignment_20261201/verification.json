@@ -1,0 +1,9 @@
+{
+  "passed": true,
+  "before": "66c20841e35c73020d37e5b7092dd7a9a9080816ae3917d6c7350f3cf46f7d41",
+  "after": "a75eee9ab280a35130957a460bfaad632a1159afc93498688deb5fba21670fa3",
+  "jass": "[warning] war3map.j:41473 ERROR_REDEFINE_GLOBAL | local destructable tkz_destructable=GetSpellTargetDestructable()\r\n[warning] war3map.j:41485 ERROR_REDEFINE_GLOBAL | local destructable tkz_destructable=GetSpellTargetDestructable()\r\nRESULT errors=0 warnings=2",
+  "facing": "reference source-to-target direction, target far-side placement, facing back toward target",
+  "sound": "one-shot positional punch with audible distances",
+  "inGameTested": false
+}
