@@ -1,0 +1,14 @@
+{
+  "passed": true,
+  "before": "1939dec79eb413e4b927dd42d7ca5976634dc5c83fd84aa100b8c8df340fa410",
+  "after": "f7c6e0518f5dc6c29312f9a5c56e483460040584a56027d4fe4d594d0669f313",
+  "removedPrompts": [
+    "call DisplayTimedTextToPlayer(Player(pid),0,0,8.,\"世界暂停；五秒后觉醒天堂。\")",
+    "call DisplayTimedTextToPlayer(Player(pid),0,0,8.,\"七项要件已齐备：等待语音结束后发动世界时停。\")",
+    "call DisplayTimedTextToPlayer(p,0,0,10.,\"|cFFFF0033替身觉醒：获得技能「替身·世界·超越天堂」——替身跟随，每次攻击追加一击 2000 点伤害。|r\")"
+  ],
+  "jass": "[warning] war3map.j:41470 ERROR_REDEFINE_GLOBAL | local destructable tkz_destructable=GetSpellTargetDestructable()\r\n[warning] war3map.j:41482 ERROR_REDEFINE_GLOBAL | local destructable tkz_destructable=GetSpellTargetDestructable()\r\nRESULT errors=0 warnings=2",
+  "classicJass": "Parse successful:     2418 lines: C:\\Users\\Mobingiue\\Desktop\\war3_p1\\����\\w3x2lni\\data\\enUS-1.27.1\\mpq\\Scripts\\Common.j\r\nParse successful:     6539 lines: C:\\Users\\Mobingiue\\Desktop\\war3_p1\\outputs\\tw_stand_skill_20261130\\blizzard.j\r\nParse successful:   102370 lines: C:\\Users\\Mobingiue\\Desktop\\war3_p1\\outputs\\stand_heaven_prompt_cleanup_20261202\\war3map.j\r\nParse successful:   111327 lines: <total>",
+  "archiveDiff": "DIFF\t(attributes)\t10928\t10928\r\nDIFF\twar3map.j\t4080260\t4079869\r\nRESULT entries=389 content_diffs=2 added=0 removed=0",
+  "inGameTested": false
+}
