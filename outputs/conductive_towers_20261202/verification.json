@@ -1,0 +1,24 @@
+{
+  "passed": true,
+  "before": "8207ebb267e7476b131f497065fe05ecf049d79559995d6b208debc2b3c3f4a9",
+  "after": "7d92b0b0487a59fbf5ef0fe2a81096776507bba3eb9e1b4d6452b15b36684196",
+  "tauntRadius": 700,
+  "conductAbility": "A4CD",
+  "conductTowerIds": [
+    "h03K",
+    "hZZW",
+    "j159",
+    "j160",
+    "j161"
+  ],
+  "maxTargets": 3,
+  "hopRadius": 500,
+  "hopDamageMultipliers": [
+    0.5,
+    0.25
+  ],
+  "jass": "[warning] war3map.j:41473 ERROR_REDEFINE_GLOBAL | local destructable tkz_destructable=GetSpellTargetDestructable()\r\n[warning] war3map.j:41485 ERROR_REDEFINE_GLOBAL | local destructable tkz_destructable=GetSpellTargetDestructable()\r\nRESULT errors=0 warnings=2",
+  "classicJass": "Parse successful:     2418 lines: C:\\Users\\Mobingiue\\Desktop\\war3_p1\\����\\w3x2lni\\data\\enUS-1.27.1\\mpq\\Scripts\\Common.j\r\nParse successful:     6539 lines: C:\\Users\\Mobingiue\\Desktop\\war3_p1\\outputs\\tw_stand_skill_20261130\\blizzard.j\r\nParse successful:   102543 lines: C:\\Users\\Mobingiue\\Desktop\\war3_p1\\outputs\\conductive_towers_20261202\\war3map.j\r\nParse successful:   111500 lines: <total>",
+  "archiveDiff": "DIFF\t(attributes)\t10928\t10928\r\nDIFF\twar3map.j\t4082546\t4086057\r\nDIFF\twar3map.w3a\t481943\t482477\r\nDIFF\twar3map.w3u\t993474\t994024\r\nRESULT entries=389 content_diffs=4 added=0 removed=0",
+  "inGameTested": false
+}
