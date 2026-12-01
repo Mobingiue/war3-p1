@@ -1,0 +1,18 @@
+{
+  "passed": true,
+  "before": "ca72dc0f5e8b768f842156a479ef8d1180acefca5e5e530e80cbbbad6a723b4f",
+  "after": "8207ebb267e7476b131f497065fe05ecf049d79559995d6b208debc2b3c3f4a9",
+  "tauntUnits": [
+    "o00V",
+    "o02O",
+    "o0RF"
+  ],
+  "tauntRadius": 900,
+  "tauntMaxTargets": 20,
+  "tauntIntervalSeconds": 3,
+  "towerRedirect": "wild dragon attacking a defense tower prefers a closer allied armed burrow or ground dinosaur within 900",
+  "jass": "[warning] war3map.j:41470 ERROR_REDEFINE_GLOBAL | local destructable tkz_destructable=GetSpellTargetDestructable()\r\n[warning] war3map.j:41482 ERROR_REDEFINE_GLOBAL | local destructable tkz_destructable=GetSpellTargetDestructable()\r\nRESULT errors=0 warnings=2",
+  "classicJass": "Parse successful:     2418 lines: C:\\Users\\Mobingiue\\Desktop\\war3_p1\\����\\w3x2lni\\data\\enUS-1.27.1\\mpq\\Scripts\\Common.j\r\nParse successful:     6539 lines: C:\\Users\\Mobingiue\\Desktop\\war3_p1\\outputs\\tw_stand_skill_20261130\\blizzard.j\r\nParse successful:   102444 lines: C:\\Users\\Mobingiue\\Desktop\\war3_p1\\outputs\\taunt_target_balance_20261202\\war3map.j\r\nParse successful:   111401 lines: <total>",
+  "archiveDiff": "DIFF\t(attributes)\t10928\t10928\r\nDIFF\twar3map.j\t4079869\t4082546\r\nDIFF\twar3map.w3u\t993313\t993474\r\nRESULT entries=389 content_diffs=3 added=0 removed=0",
+  "inGameTested": false
+}
