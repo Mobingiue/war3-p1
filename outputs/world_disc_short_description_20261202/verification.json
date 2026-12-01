@@ -1,0 +1,19 @@
+{
+  "passed": true,
+  "before": "697b3aee90021332c89f4c72dcbad33f17ca9916ae2f56b33f99a62037cdf523",
+  "after": "84441a4acdcf8f24ade873c1050d5cc244ca8dcc04ee3b55516e8af51f25d58b",
+  "item": "I0TW",
+  "name": "“世界”DISC",
+  "field": "utub",
+  "lines": [
+    "要件之一，——拥有替身「世界」",
+    "要件之二，是值得信赖的「友人」。——拯救一名队友",
+    "要件之三，——杀死恐龙数达到360",
+    "要件之四，——完成任意悬赏任务14个",
+    "要件之五，——突破武道极境",
+    "等我枯朽的替身，逐渐吸收36名罪人的灵魂之后，就会诞生「全新的自我」。",
+    "最后一个要件就是地点，——到达岛屿上中央的正方形区域"
+  ],
+  "archiveDiff": "DIFF\t(attributes)\t10928\t10928\r\nDIFF\twar3map.w3t\t155331\t155043\r\nRESULT entries=389 content_diffs=2 added=0 removed=0",
+  "inGameTested": false
+}
