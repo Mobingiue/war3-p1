@@ -1,0 +1,13 @@
+{
+  "passed": true,
+  "before": "a75eee9ab280a35130957a460bfaad632a1159afc93498688deb5fba21670fa3",
+  "after": "fe01afea523907d47b99ace324ea3518e52eba9fa27390b11e37a05029d5da06",
+  "itemName": "“世界”DISC",
+  "itemId": "I0TW",
+  "planeChancePercent": 60,
+  "maximumPlaneDrops": 1,
+  "jass": "[warning] war3map.j:41473 ERROR_REDEFINE_GLOBAL | local destructable tkz_destructable=GetSpellTargetDestructable()\r\n[warning] war3map.j:41485 ERROR_REDEFINE_GLOBAL | local destructable tkz_destructable=GetSpellTargetDestructable()\r\nRESULT errors=0 warnings=2",
+  "classicJass": "Parse successful:     2418 lines: C:\\Users\\Mobingiue\\Desktop\\war3_p1\\����\\w3x2lni\\data\\enUS-1.27.1\\mpq\\Scripts\\Common.j\r\nParse successful:     6539 lines: C:\\Users\\Mobingiue\\Desktop\\war3_p1\\outputs\\tw_stand_skill_20261130\\blizzard.j\r\nParse successful:   102373 lines: C:\\Users\\Mobingiue\\Desktop\\war3_p1\\outputs\\research_plane_world_disc_20261201\\war3map.j\r\nParse successful:   111330 lines: <total>",
+  "archiveDiff": "DIFF\t(attributes)\t10928\t10928\r\nDIFF\twar3map.j\t4080083\t4080260\r\nRESULT entries=389 content_diffs=2 added=0 removed=0",
+  "inGameTested": false
+}
