@@ -1,0 +1,20 @@
+{
+  "passed": true,
+  "before": "5a7460758c2f60e1c859f29a312890e0d3f363520528afa283e7389ad49bef0f",
+  "after": "9b5d9947d2944f55f6a4a23a673298a1a817f0a7f71c7f441822e78a13517ffe",
+  "script": "2444ac6f815e4da9a9f22d22a69d589bf830bd2712d38a1b10a93560d07e1d71",
+  "opening": {
+    "total": 70,
+    "land": {
+      "smallStego": 32,
+      "smallBrachiosaurus": 8
+    },
+    "water": {
+      "smallMosasaurus": 5,
+      "smallMegalodon": 25
+    }
+  },
+  "syntax": "pjass-classic passed",
+  "archiveDiff": "DIFF\t(attributes)\t11236\t11236\r\nDIFF\twar3map.j\t4098562\t4098520\r\nRESULT entries=400 content_diffs=2 added=0 removed=0",
+  "inGameTested": false
+}
