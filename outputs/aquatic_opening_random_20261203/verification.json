@@ -1,0 +1,20 @@
+{
+  "passed": true,
+  "before": "8b319859e010ff896e951fe235c96abeb959c3fe4bbc7098310fd5639707e752",
+  "after": "5a7460758c2f60e1c859f29a312890e0d3f363520528afa283e7389ad49bef0f",
+  "script": "2a3241f21598f9d8aebd43a17cf28c14b253e6b7582cf1f5d24b4cd6d0ad8385",
+  "opening": {
+    "total": 40,
+    "land": {
+      "smallStego": 25,
+      "largeStego": 5
+    },
+    "water": {
+      "smallMosa": 5,
+      "smallShark": 5
+    }
+  },
+  "syntax": "pjass-classic passed",
+  "archiveDiff": "DIFF\t(attributes)\t11236\t11236\r\nDIFF\twar3map.j\t4098101\t4098562\r\nRESULT entries=400 content_diffs=2 added=0 removed=0",
+  "inGameTested": false
+}
