@@ -1,0 +1,11 @@
+{
+  "passed": true,
+  "before": "9b5d9947d2944f55f6a4a23a673298a1a817f0a7f71c7f441822e78a13517ffe",
+  "after": "f191eb44e92203eb0459880c4b9d2cdf6e2fd790d67af432b4ba47487e856ca5",
+  "script": "04a455587b34743dfefb84fb90d3d5e49db35d47f5cd23dc54cfc4b7afec5005",
+  "fix": "Exclude successfully captured dinosaurs awaiting rescue from both 250 and 200 wild spawn caps; invalidate cached 250-cap count.",
+  "captureSites": 3,
+  "syntax": "pjass-classic passed",
+  "archiveDiff": "DIFF\t(attributes)\t11236\t11236\r\nDIFF\twar3map.j\t4098520\t4099216\r\nRESULT entries=400 content_diffs=2 added=0 removed=0",
+  "inGameTested": false
+}
