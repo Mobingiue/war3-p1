@@ -1,0 +1,11 @@
+{
+  "passed": true,
+  "before": "995bc80675548cb04938f4dab36d17f727a5be52c16e3015afdbe1784afd7aae",
+  "after": "8b319859e010ff896e951fe235c96abeb959c3fe4bbc7098310fd5639707e752",
+  "script": "2a7ef63f11613d3c0d36a509c0e38ffe8e628b92edcb729a8e1c8230cfae1196",
+  "radius": 1500,
+  "treeExpires": false,
+  "syntax": "pjass-classic passed",
+  "archiveDiff": "DIFF\t(attributes)\t11236\t11236\r\nDIFF\twar3map.j\t4098638\t4098101\r\nRESULT entries=400 content_diffs=2 added=0 removed=0",
+  "inGameTested": false
+}

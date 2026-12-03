@@ -1,0 +1,9 @@
+{
+  "passed": true,
+  "before": "2ab8b309d7b3901fb2d8887e76de3339c53fb3508e301c2a55e195b707630c9a",
+  "after": "995bc80675548cb04938f4dab36d17f727a5be52c16e3015afdbe1784afd7aae",
+  "script": "c47419331664429743887b5d30ee126008e5bb1fe0d973e9cdc5c89d1b007287",
+  "syntax": "Parse successful:     2418 lines: C:\\Users\\Mobingiue\\Desktop\\war3_p1\\����\\w3x2lni\\data\\enUS-1.27.1\\mpq\\Scripts\\Common.j\r\nParse successful:     6539 lines: C:\\Users\\Mobingiue\\Desktop\\war3_p1\\outputs\\lifeless_final_20261203\\blizzard.j\r\nParse successful:   102913 lines: C:\\Users\\Mobingiue\\Desktop\\war3_p1\\outputs\\lifeless_final_20261203\\war3map.j\r\nParse successful:   111870 lines: <total>",
+  "archiveDiff": "DIFF\t(attributes)\t11236\t11236\r\nDIFF\twar3map.j\t4097697\t4098638\r\nRESULT entries=400 content_diffs=2 added=0 removed=0",
+  "inGameTested": false
+}
