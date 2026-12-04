@@ -1,0 +1,32 @@
+const fs = require('fs');
+const path = require('path');
+const cp = require('child_process');
+const crypto = require('crypto');
+
+const root = path.resolve(__dirname, '../..');
+const sourceDir = path.join(root, '其他地图参考', '苍月之下');
+const source = path.join(sourceDir, fs.readdirSync(sourceDir).find(n => n.endsWith('.w3x')));
+const w2l = path.join(root, '工具', 'w3x2lni', 'w2l.exe');
+const candidate = path.join(__dirname, '苍月之下_WE可读取.w3x');
+const repairedWts = path.join(__dirname, 'repaired_war3map.wts');
+const units = path.join(__dirname, 'empty_war3mapUnits.doo');
+const emptyWtg = path.join(__dirname, 'empty_war3map.wtg');
+const emptyWct = path.join(__dirname, 'empty_war3map.wct');
+const run = (...args) => cp.execFileSync(w2l, args, {cwd: root, encoding: 'utf8', maxBuffer: 16 * 1024 * 1024});
+const hash = p => crypto.createHash('sha256').update(fs.readFileSync(p)).digest('hex');
+
+const sourceWts = path.join(__dirname, 'source_war3map.wts');
+run('mpqget', source, 'war3map.wts', sourceWts);
+const wts = fs.readFileSync(sourceWts);
+if (wts.subarray(0, 8).toString('ascii') !== 'ING 4760') throw new Error('Unexpected WTS header');
+fs.writeFileSync(repairedWts, Buffer.concat([Buffer.from('STR'), wts]));
+fs.copyFileSync(source, candidate);
+run('putfile', candidate, 'war3map.wts', repairedWts);
+console.log(JSON.stringify({source, sourceSha256: hash(source), candidate, candidateSha256: hash(candidate)}));
+fs.writeFileSync(units, Buffer.from('5733646f080000000b00000000000000', 'hex'));
+fs.writeFileSync(emptyWtg, Buffer.from('575447210700000000000000020000000000000000000000', 'hex'));
+fs.writeFileSync(emptyWct, Buffer.from('01000000000000000000000000', 'hex'));
+run('putfile', candidate, 'war3mapUnits.doo', units);
+run('putfile', candidate, 'war3map.wtg', emptyWtg);
+run('putfile', candidate, 'war3map.wct', emptyWct);
+console.log(JSON.stringify({candidateSha256: hash(candidate), candidateBytes: fs.statSync(candidate).size}));
