@@ -1,0 +1,32 @@
+{
+  "before": "60cb069ba7a8581417b6bfc9144a383ea03dca5fc2156cdf184760f58ade98fb",
+  "after": "6245707d7b668c27c5e024bd531ffbaeb0f21a1d96f402702ef113b266c05f42",
+  "applied": true,
+  "longneck": [
+    {
+      "id": "aqL4",
+      "oldHp": 65000,
+      "newHp": 55000
+    },
+    {
+      "id": "aq12",
+      "oldHp": 65000,
+      "newHp": 55000
+    },
+    {
+      "id": "aq13",
+      "oldHp": 65000,
+      "newHp": 55000
+    },
+    {
+      "id": "aq14",
+      "oldHp": 65000,
+      "newHp": 55000
+    }
+  ],
+  "dagger": "I04N before career initialization, including zombie 90-second wait",
+  "jass": "[warning] war3map.j:41924 ERROR_REDEFINE_GLOBAL | local destructable tkz_destructable=GetSpellTargetDestructable()\r\n[warning] war3map.j:41936 ERROR_REDEFINE_GLOBAL | local destructable tkz_destructable=GetSpellTargetDestructable()\r\nRESULT errors=0 warnings=2",
+  "pjass": "Parse successful:     2418 lines: C:\\Users\\Mobingiue\\Desktop\\Games\\War3_1.27a\\YDWE_1.32.13\\YDWE_1.32.13\\compiler\\jass\\24\\common.j\r\nParse successful:     6539 lines: C:\\Users\\Mobingiue\\Desktop\\war3_p1\\outputs\\plesiosaur_longneck_zombie_20261205\\blizzard.j\r\nParse successful:   103148 lines: C:\\Users\\Mobingiue\\Desktop\\war3_p1\\outputs\\plesiosaur_longneck_zombie_20261205\\patched.j\r\nParse successful:   112105 lines: <total>",
+  "archiveDiff": "DIFF\t(attributes)\t11712\t11712\r\nDIFF\twar3map.j\t4105048\t4105048\r\nDIFF\twar3map.w3u\t1163023\t1163023\r\nRESULT entries=417 content_diffs=3 added=0 removed=0",
+  "inGameTested": false
+}
