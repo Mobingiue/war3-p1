@@ -1,0 +1,83 @@
+{
+  "before": "ccda0a85aa1f4c988349a9f5e759c85b8aad6ab962cccfbd939fd9a09d7288c6",
+  "after": "5de840022415c94fe94ed70519358be9b59681fea0dd16f74f0630ce77c2cc0d",
+  "applied": true,
+  "removedHundredLevelAbilities": [
+    "A1N0",
+    "A1N1",
+    "A1N2",
+    "A1N3"
+  ],
+  "newSingleLevelAbilities": 26,
+  "samples": [
+    {
+      "level": 0,
+      "totals": {
+        "speed": 0,
+        "attack": 0,
+        "life": 0,
+        "regen": 0
+      },
+      "activeCount": 0
+    },
+    {
+      "level": 1,
+      "totals": {
+        "speed": 0.03,
+        "attack": 3,
+        "life": 10,
+        "regen": 0
+      },
+      "activeCount": 3
+    },
+    {
+      "level": 17,
+      "totals": {
+        "speed": 0.51,
+        "attack": 51,
+        "life": 170,
+        "regen": 5
+      },
+      "activeCount": 8
+    },
+    {
+      "level": 50,
+      "totals": {
+        "speed": 1.5,
+        "attack": 150,
+        "life": 500,
+        "regen": 15
+      },
+      "activeCount": 13
+    },
+    {
+      "level": 83,
+      "totals": {
+        "speed": 2.4899999999999998,
+        "attack": 249,
+        "life": 830,
+        "regen": 25
+      },
+      "activeCount": 15
+    },
+    {
+      "level": 100,
+      "totals": {
+        "speed": 3,
+        "attack": 300,
+        "life": 1000,
+        "regen": 30
+      },
+      "activeCount": 13
+    }
+  ],
+  "oldNightEffectsKept": true,
+  "dayZeroKept": true,
+  "moonShardDurationSeconds": 35,
+  "moonShardEventSetsMidnight": true,
+  "moonShardRefreshesBuffImmediately": true,
+  "jass": "[warning] war3map.j:41988 ERROR_REDEFINE_GLOBAL | local destructable tkz_destructable=GetSpellTargetDestructable()\r\n[warning] war3map.j:42000 ERROR_REDEFINE_GLOBAL | local destructable tkz_destructable=GetSpellTargetDestructable()\r\nRESULT errors=0 warnings=2",
+  "pjass": "Parse successful:     2418 lines: C:\\Users\\Mobingiue\\Desktop\\Games\\War3_1.27a\\YDWE_1.32.13\\YDWE_1.32.13\\compiler\\jass\\24\\common.j\r\nParse successful:     6539 lines: C:\\Users\\Mobingiue\\Desktop\\war3_p1\\outputs\\dark_monster_item_fix_20261206\\blizzard.j\r\nParse successful:   103212 lines: C:\\Users\\Mobingiue\\Desktop\\war3_p1\\outputs\\dark_monster_item_fix_20261206\\patched.j\r\nParse successful:   112169 lines: <total>",
+  "archiveDiff": "DIFF\t(attributes)\t11712\t11712\r\nDIFF\twar3map.j\t4105688\t4106553\r\nDIFF\twar3map.w3a\t495683\t489101\r\nRESULT entries=417 content_diffs=3 added=0 removed=0",
+  "inGameTested": false
+}
