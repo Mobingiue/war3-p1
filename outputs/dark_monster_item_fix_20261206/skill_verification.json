@@ -1,0 +1,14 @@
+{
+  "before": "3f8bbe3b5e08d77adac549e6079254f093dc99260168aaf8d1fbfbfd5b6a063f",
+  "after": "7b0a77161fa2d110fc8ad28728533db084f95be6b8aa0cae67b99d10ebdc2f09",
+  "applied": true,
+  "bonusCondition": "GetUnitAbilityLevel(unit,'A0ZX')>0",
+  "professionForceUsedOnlyForOriginalNightPackage": true,
+  "skillHoldersRefreshedEverySecond": true,
+  "currentGameTimeUsed": true,
+  "oldSkillIconKept": true,
+  "jass": "[warning] war3map.j:42077 ERROR_REDEFINE_GLOBAL | local destructable tkz_destructable=GetSpellTargetDestructable()\r\n[warning] war3map.j:42089 ERROR_REDEFINE_GLOBAL | local destructable tkz_destructable=GetSpellTargetDestructable()\r\nRESULT errors=0 warnings=2",
+  "pjass": "Parse successful:     2418 lines: C:\\Users\\Mobingiue\\Desktop\\Games\\War3_1.27a\\YDWE_1.32.13\\YDWE_1.32.13\\compiler\\jass\\24\\common.j\r\nParse successful:     6539 lines: C:\\Users\\Mobingiue\\Desktop\\war3_p1\\outputs\\dark_monster_item_fix_20261206\\blizzard.j\r\nParse successful:   103301 lines: C:\\Users\\Mobingiue\\Desktop\\war3_p1\\outputs\\dark_monster_item_fix_20261206\\skill_patched.j\r\nParse successful:   112258 lines: <total>",
+  "archiveDiff": "DIFF\t(attributes)\t11712\t11712\r\nDIFF\twar3map.j\t4106906\t4107963\r\nRESULT entries=417 content_diffs=2 added=0 removed=0",
+  "inGameTested": false
+}
