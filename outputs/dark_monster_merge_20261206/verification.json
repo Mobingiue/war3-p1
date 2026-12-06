@@ -1,0 +1,26 @@
+{
+  "before": "880281285ee5aa03085a9d51d20df8bcae629acd82424ea0718f62981ddec02b",
+  "after": "ccda0a85aa1f4c988349a9f5e759c85b8aad6ab962cccfbd939fd9a09d7288c6",
+  "applied": true,
+  "oldNightAbilities": [
+    "A0ZT",
+    "A0B6",
+    "A0ZX",
+    "A0ZU",
+    "A0ZV"
+  ],
+  "restoredNightKillHealPercent": 5,
+  "midnightAbilities": [
+    "A1N0",
+    "A1N1",
+    "A1N2",
+    "A1N3"
+  ],
+  "visibleOriginalIcon": "A0ZX",
+  "dayAuraRemoved": true,
+  "descriptionHidesValues": true,
+  "jass": "[warning] war3map.j:41962 ERROR_REDEFINE_GLOBAL | local destructable tkz_destructable=GetSpellTargetDestructable()\r\n[warning] war3map.j:41974 ERROR_REDEFINE_GLOBAL | local destructable tkz_destructable=GetSpellTargetDestructable()\r\nRESULT errors=0 warnings=2",
+  "pjass": "Parse successful:     2418 lines: C:\\Users\\Mobingiue\\Desktop\\Games\\War3_1.27a\\YDWE_1.32.13\\YDWE_1.32.13\\compiler\\jass\\24\\common.j\r\nParse successful:     6539 lines: C:\\Users\\Mobingiue\\Desktop\\war3_p1\\outputs\\dark_monster_merge_20261206\\blizzard.j\r\nParse successful:   103186 lines: C:\\Users\\Mobingiue\\Desktop\\war3_p1\\outputs\\dark_monster_merge_20261206\\patched.j\r\nParse successful:   112143 lines: <total>",
+  "archiveDiff": "DIFF\t(attributes)\t11712\t11712\r\nDIFF\twar3map.j\t4104610\t4105688\r\nRESULT entries=417 content_diffs=2 added=0 removed=0",
+  "inGameTested": false
+}
