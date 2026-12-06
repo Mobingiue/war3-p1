@@ -1,0 +1,48 @@
+{
+  "before": "6cf719b85fe608a2819657b5f03093c0ae6ab2009523bbce98c69fe07154a2b9",
+  "after": "798e3d7a8984363bfbd58a9a50a19667ece6baae87baea2ffb7fba8192080c79",
+  "applied": true,
+  "regenMechanism": "Arel fixed regeneration ability, one hourly variant active",
+  "hourlyRegen": [
+    {
+      "level": 0,
+      "id": "A0ZU",
+      "regenPerSecond": 12
+    },
+    {
+      "level": 1,
+      "id": "AZR1",
+      "regenPerSecond": 17
+    },
+    {
+      "level": 2,
+      "id": "AZR2",
+      "regenPerSecond": 22
+    },
+    {
+      "level": 3,
+      "id": "AZR3",
+      "regenPerSecond": 27
+    },
+    {
+      "level": 4,
+      "id": "AZR4",
+      "regenPerSecond": 32
+    },
+    {
+      "level": 5,
+      "id": "AZR5",
+      "regenPerSecond": 37
+    },
+    {
+      "level": 6,
+      "id": "AZR6",
+      "regenPerSecond": 42
+    }
+  ],
+  "directHealingRemoved": true,
+  "jass": "[warning] war3map.j:42031 ERROR_REDEFINE_GLOBAL | local destructable tkz_destructable=GetSpellTargetDestructable()\r\n[warning] war3map.j:42043 ERROR_REDEFINE_GLOBAL | local destructable tkz_destructable=GetSpellTargetDestructable()\r\nRESULT errors=0 warnings=2",
+  "pjass": "Parse successful:     2418 lines: C:\\Users\\Mobingiue\\Desktop\\Games\\War3_1.27a\\YDWE_1.32.13\\YDWE_1.32.13\\compiler\\jass\\24\\common.j\r\nParse successful:     6539 lines: C:\\Users\\Mobingiue\\Desktop\\war3_p1\\outputs\\dark_monster_item_fix_20261206\\blizzard.j\r\nParse successful:   103255 lines: C:\\Users\\Mobingiue\\Desktop\\war3_p1\\outputs\\dark_monster_item_fix_20261206\\regen_patched.j\r\nParse successful:   112212 lines: <total>",
+  "archiveDiff": "DIFF\t(attributes)\t11712\t11712\r\nDIFF\twar3map.j\t4107120\t4107624\r\nDIFF\twar3map.w3a\t485591\t486257\r\nRESULT entries=417 content_diffs=3 added=0 removed=0",
+  "inGameTested": false
+}
