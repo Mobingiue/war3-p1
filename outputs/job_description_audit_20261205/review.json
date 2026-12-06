@@ -1,0 +1,3385 @@
+[
+  {
+    "id": 1,
+    "random": true,
+    "preview": "你是一名在未来负责测试新型武器的人，但在测试期间旁边的实验室出现意外引发了时空风暴，你醒来的时候已经发现自己身处这个充满古代生物的地方。",
+    "descriptions": [
+      "你是一名在未来负责测试新型武器的人，但在测试期间旁边的实验室出现意外引发了时空风暴，你醒来的时候已经发现自己身处这个充满古代生物的地方。",
+      "你负责的是一种物质分解武器，由於还在实验阶段冷却时间非常长，但杀伤力并非生物能承受的，你很幸运这武器没有在风暴期间遗失。"
+    ],
+    "body": "if(JPX_job_choice[tkz_z15]==1)then\ncall tkz_save_your_job(tkz_z15,\"|cffffcc00你是一名在未来负责测试新型武器的人，但在测试期间旁边的实验室出现意外引发了时空风暴，你醒来的时候已经发现自己身处这个充满古代生物的地方。\")\ncall tkz_save_your_job(tkz_z15,\"|cffffcc00你负责的是一种物质分解武器，由於还在实验阶段冷却时间非常长，但杀伤力并非生物能承受的，你很幸运这武器没有在风暴期间遗失。\")\ncall UnitAddAbilityBJ('A0ZQ',tkz_000[tkz_z15])\ncall tkz_your_job(tkz_z15)\nreturn\nendif",
+    "calls": [
+      "UnitAddAbilityBJ('A0ZQ',tkz_000[tkz_z15])"
+    ],
+    "set": [],
+    "line": 36531,
+    "issues": [],
+    "feature": "获得技能 物質分解武器（A0ZQ）",
+    "reviewStatus": "通过",
+    "reviewNote": "",
+    "randomStatus": "随机池停用"
+  },
+  {
+    "id": 2,
+    "random": true,
+    "preview": "你是一位与丧尸病毒融合的成功实验体，虽然逃出实验所的控制，但竟不小心进入这个充满恐龙的岛屿。",
+    "descriptions": [
+      "你是一位与丧尸病毒融合的成功实验体，虽然逃出实验所的控制，但竟不小心进入这个充满恐龙的岛屿。",
+      "与病毒融合後，身体被强化，并且感觉不到痛楚，即使严重受伤也能进行快速逃亡。 但相对下会失去当生命值很低时的装甲加成"
+    ],
+    "body": "if(JPX_job_choice[tkz_z15]==2)then\ncall tkz_save_your_job(tkz_z15,\"|cffffcc00你是一位与丧尸病毒融合的成功实验体，虽然逃出实验所的控制，但竟不小心进入这个充满恐龙的岛屿。\")\ncall tkz_save_your_job(tkz_z15,\"|cffffcc00与病毒融合後，身体被强化，并且感觉不到痛楚，即使严重受伤也能进行快速逃亡。\\n但相对下会失去当生命值很低时的装甲加成\")\ncall SetPlayerTechResearchedSwap('RZZZ',1,Player(tkz_z15))\ncall SetPlayerTechResearchedSwap('RZZY',1,Player(tkz_z15))\ncall UnitAddAbilityBJ('AZZY',tkz_000[tkz_z15])\nset tkz_acc_zombie[tkz_z15]=true\ncall tkz_your_job(tkz_z15)\nreturn\nendif",
+    "calls": [
+      "SetPlayerTechResearchedSwap('RZZZ',1,Player(tkz_z15))",
+      "SetPlayerTechResearchedSwap('RZZY',1,Player(tkz_z15))",
+      "UnitAddAbilityBJ('AZZY',tkz_000[tkz_z15])"
+    ],
+    "set": [
+      "tkz_acc_zombie[tkz_z15]=true"
+    ],
+    "line": 36538,
+    "issues": [],
+    "feature": "获得科技 喪屍病毒(攻擊)（RZZZ） 等级 1；获得科技 喪屍病毒(生命)（RZZY） 等级 1；获得技能 喪屍病毒（AZZY）",
+    "reviewStatus": "通过",
+    "reviewNote": "",
+    "randomStatus": "随机池可达"
+  },
+  {
+    "id": 3,
+    "random": true,
+    "preview": "你是一位核子学的研究员，并且为政府研究控制核聚变反应，因此你对核聚变反应有很深的理解。",
+    "descriptions": [
+      "你是一位核子学的研究员，并且为政府研究控制核聚变反应，因此你对核聚变反应有很深的理解。",
+      "你应该好好运行对核聚变的知识在这岛屿中生存下去。"
+    ],
+    "body": "if(JPX_job_choice[tkz_z15]==3)then\ncall tkz_save_your_job(tkz_z15,\"|cffffcc00你是一位核子学的研究员，并且为政府研究控制核聚变反应，因此你对核聚变反应有很深的理解。\")\ncall tkz_save_your_job(tkz_z15,\"|cffffcc00你应该好好运行对核聚变的知识在这岛屿中生存下去。\")\ncall UnitAddItemByIdSwapped('I03X',tkz_000[tkz_z15])\ncall SetPlayerTechMaxAllowedSwap('hZZZ',1,Player(tkz_z15))\ncall SetPlayerTechMaxAllowedSwap('hZZX',1,Player(tkz_z15))\ncall SetPlayerTechMaxAllowedSwap('hZZY',1,Player(tkz_z15))\ncall SetPlayerTechMaxAllowedSwap('hZZW',1,Player(tkz_z15))\ncall SetPlayerTechResearchedSwap('R01A',1,Player(tkz_z15))\ncall SetPlayerTechResearchedSwap('R00N',1,Player(tkz_z15))\ncall tkz_your_job(tkz_z15)\nreturn\nendif",
+    "calls": [
+      "UnitAddItemByIdSwapped('I03X',tkz_000[tkz_z15])",
+      "SetPlayerTechMaxAllowedSwap('hZZZ',1,Player(tkz_z15))",
+      "SetPlayerTechMaxAllowedSwap('hZZX',1,Player(tkz_z15))",
+      "SetPlayerTechMaxAllowedSwap('hZZY',1,Player(tkz_z15))",
+      "SetPlayerTechMaxAllowedSwap('hZZW',1,Player(tkz_z15))",
+      "SetPlayerTechResearchedSwap('R01A',1,Player(tkz_z15))",
+      "SetPlayerTechResearchedSwap('R00N',1,Player(tkz_z15))"
+    ],
+    "set": [],
+    "line": 36548,
+    "issues": [],
+    "feature": "获得物品 装有核废料的箱子（I03X）；限制科技或单位 hZZZ 上限 1；限制科技或单位 hZZX 上限 1；限制科技或单位 hZZY 上限 1；限制科技或单位 hZZW 上限 1；获得科技 物理研究: 核子学（R01A） 等级 1；获得科技 物理研究: 强力发电（R00N） 等级 1",
+    "reviewStatus": "通过",
+    "reviewNote": "",
+    "randomStatus": "随机池可达"
+  },
+  {
+    "id": 4,
+    "random": true,
+    "preview": "你是一位懂得施展还魂术的高人，虽然你可以让死者回到人间，但此法术属於邪术的一种，一但使用便会使体力耗尽并且进入濒死状态，如非必要你也不会使用到这法术。",
+    "descriptions": [
+      "你是一位懂得施展还魂术的高人，虽然你可以让死者回到人间，但此法术属於邪术的一种，一但使用便会使体力耗尽并且进入濒死状态，如非必要你也不会使用到这法术。"
+    ],
+    "body": "if(JPX_job_choice[tkz_z15]==4)then\ncall tkz_save_your_job(tkz_z15,\"|cffffcc00你是一位懂得施展还魂术的高人，虽然你可以让死者回到人间，但此法术属於邪术的一种，一但使用便会使体力耗尽并且进入濒死状态，如非必要你也不会使用到这法术。\")\ncall UnitAddAbilityBJ('AZZW',tkz_000[tkz_z15])\ncall tkz_your_job(tkz_z15)\nreturn\nendif",
+    "calls": [
+      "UnitAddAbilityBJ('AZZW',tkz_000[tkz_z15])"
+    ],
+    "set": [],
+    "line": 36561,
+    "issues": [],
+    "feature": "获得技能 邪術 - 還魂（AZZW）",
+    "reviewStatus": "通过",
+    "reviewNote": "",
+    "randomStatus": "随机池停用"
+  },
+  {
+    "id": 5,
+    "random": true,
+    "preview": "你是其中一位实现侏罗纪公园的生物学家，你精通这公园的恐龙的习惯及产生方法，为了逃出已经失控了的侏罗纪公园，你将在这里再一次大展拳脚，虽说如此但你手上并没有捕捉恐龙的工具。",
+    "descriptions": [
+      "你是其中一位实现侏罗纪公园的生物学家，你精通这公园的恐龙的习惯及产生方法，为了逃出已经失控了的侏罗纪公园，你将在这里再一次大展拳脚，虽说如此但你手上并没有捕捉恐龙的工具。"
+    ],
+    "body": "if(JPX_job_choice[tkz_z15]==5)then\ncall tkz_save_your_job(tkz_z15,\"|cffffcc00你是其中一位实现侏罗纪公园的生物学家，你精通这公园的恐龙的习惯及产生方法，为了逃出已经失控了的侏罗纪公园，你将在这里再一次大展拳脚，虽说如此但你手上并没有捕捉恐龙的工具。\")\ncall SetPlayerTechResearchedSwap('R00B',10,Player(tkz_z15))\ncall SetPlayerTechResearchedSwap('R00C',4,Player(tkz_z15))\ncall SetPlayerTechResearchedSwap('R02B',1,Player(tkz_z15))\ncall tkz_your_job(tkz_z15)\nreturn\nendif",
+    "calls": [
+      "SetPlayerTechResearchedSwap('R00B',10,Player(tkz_z15))",
+      "SetPlayerTechResearchedSwap('R00C',4,Player(tkz_z15))",
+      "SetPlayerTechResearchedSwap('R02B',1,Player(tkz_z15))"
+    ],
+    "set": [],
+    "line": 36567,
+    "issues": [],
+    "feature": "获得科技 生物学研究: 恐龙饮食 Lv1（R00B） 等级 10；获得科技 生物学研究: 恐龙习性研究 (1 / 4)（R00C） 等级 4；获得科技 高阶研究: 恐龙繁殖（R02B） 等级 1",
+    "reviewStatus": "通过",
+    "reviewNote": "",
+    "randomStatus": "随机池可达"
+  },
+  {
+    "id": 6,
+    "random": true,
+    "preview": "你是一位私校教师，本来你和学生们一起前去旅行，谁知遇着空难，机上只有你和数名学生幸存，你决定要保护他们并且一起等待救援。",
+    "descriptions": [
+      "你是一位私校教师，本来你和学生们一起前去旅行，谁知遇着空难，机上只有你和数名学生幸存，你决定要保护他们并且一起等待救援。"
+    ],
+    "body": "if(JPX_job_choice[tkz_z15]==6)then\ncall tkz_save_your_job(tkz_z15,\"|cffffcc00你是一位私校教师，本来你和学生们一起前去旅行，谁知遇着空难，机上只有你和数名学生幸存，你决定要保护他们并且一起等待救援。\")\ncall tkz_CreateNUnitsAtLoc(GetRandomInt(3,6),'n00D',Player(tkz_z15),GetUnitLoc(tkz_000[tkz_z15]),bj_UNIT_FACING)\ncall JPX_SyncGeneAbilities(Player(tkz_z15),GetPlayerTechCountSimple('R00T',Player(tkz_z15))-1)\ncall tkz_your_job(tkz_z15)\nreturn\nendif",
+    "calls": [
+      "tkz_CreateNUnitsAtLoc(GetRandomInt(3,6),'n00D',Player(tkz_z15),GetUnitLoc(tkz_000[tkz_z15]),bj_UNIT_FACING)",
+      "JPX_SyncGeneAbilities(Player(tkz_z15),GetPlayerTechCountSimple('R00T',Player(tkz_z15))-1)"
+    ],
+    "set": [],
+    "line": 36575,
+    "issues": [],
+    "feature": "生成单位 幸存者（n00D） × GetRandomInt(3,6)",
+    "reviewStatus": "通过",
+    "reviewNote": "",
+    "randomStatus": "随机池可达"
+  },
+  {
+    "id": 7,
+    "random": true,
+    "preview": "你是一位研究光学的研究员，今天本来应该已到达北方的军事基地，但运输机失事了，在这个恐怖的岛屿中你相信花费了自己大半人生制作的光学迷彩衣能够让你活下去。",
+    "descriptions": [
+      "你是一位研究光学的研究员，今天本来应该已到达北方的军事基地，但运输机失事了，在这个恐怖的岛屿中你相信花费了自己大半人生制作的光学迷彩衣能够让你活下去。"
+    ],
+    "body": "if(JPX_job_choice[tkz_z15]==7)then\ncall tkz_save_your_job(tkz_z15,\"|cffffcc00你是一位研究光学的研究员，今天本来应该已到达北方的军事基地，但运输机失事了，在这个恐怖的岛屿中你相信花费了自己大半人生制作的光学迷彩衣能够让你活下去。\")\ncall UnitAddItemByIdSwapped('I064',tkz_000[tkz_z15])\ncall UnitAddItemByIdSwapped('I06F',tkz_000[tkz_z15])\ncall SetPlayerTechResearchedSwap('R000',1,Player(tkz_z15))\ncall tkz_your_job(tkz_z15)\nreturn\nendif",
+    "calls": [
+      "UnitAddItemByIdSwapped('I064',tkz_000[tkz_z15])",
+      "UnitAddItemByIdSwapped('I06F',tkz_000[tkz_z15])",
+      "SetPlayerTechResearchedSwap('R000',1,Player(tkz_z15))"
+    ],
+    "set": [],
+    "line": 36582,
+    "issues": [],
+    "feature": "获得物品 光学迷彩衣（I064）；获得物品 光学望远镜（I06F）；获得科技 物理研究: 粒子发射 I（R000） 等级 1",
+    "reviewStatus": "通过",
+    "reviewNote": "",
+    "randomStatus": "随机池可达"
+  },
+  {
+    "id": 8,
+    "random": true,
+    "preview": "你是一位疯狂的生物学家，多年来你为政府研究复制人的工作，但可惜被传媒发现了这件事，一切研究工作也被腰斩，而且你还成了负上这次研究全责的人，你为了避免坐牢而独自逃出了国家，谁知来到这个危险的小岛，你只好期望别国的救援队来营救你。",
+    "descriptions": [
+      "你是一位疯狂的生物学家，多年来你为政府研究复制人的工作，但可惜被传媒发现了这件事，一切研究工作也被腰斩，而且你还成了负上这次研究全责的人，你为了避免坐牢而独自逃出了国家，谁知来到这个危险的小岛，你只好期望别国的救援队来营救你。",
+      "提示 : 你对复制人的制作方法极度了解，因为懂得控制的方法，你制造的复制人数量并不受限制。"
+    ],
+    "body": "if(JPX_job_choice[tkz_z15]==8)then\ncall tkz_save_your_job(tkz_z15,\"|cffffcc00你是一位疯狂的生物学家，多年来你为政府研究复制人的工作，但可惜被传媒发现了这件事，一切研究工作也被腰斩，而且你还成了负上这次研究全责的人，你为了避免坐牢而独自逃出了国家，谁知来到这个危险的小岛，你只好期望别国的救援队来营救你。\")\ncall SetPlayerTechMaxAllowedSwap('h00P',999,Player(tkz_z15))\ncall SetPlayerTechMaxAllowedSwap('h01R',999,Player(tkz_z15))\ncall SetPlayerTechResearchedSwap('R00G',1,Player(tkz_z15))\ncall SetPlayerTechResearchedSwap('R00H',1,Player(tkz_z15))\ncall TriggerSleepAction(3.00)\ncall tkz_save_your_job(tkz_z15,\"|cffffcc00提示 : 你对复制人的制作方法极度了解，因为懂得控制的方法，你制造的复制人数量并不受限制。\")\ncall tkz_your_job(tkz_z15)\nreturn\nendif",
+    "calls": [
+      "SetPlayerTechMaxAllowedSwap('h00P',999,Player(tkz_z15))",
+      "SetPlayerTechMaxAllowedSwap('h01R',999,Player(tkz_z15))",
+      "SetPlayerTechResearchedSwap('R00G',1,Player(tkz_z15))",
+      "SetPlayerTechResearchedSwap('R00H',1,Player(tkz_z15))",
+      "TriggerSleepAction(3.00)"
+    ],
+    "set": [],
+    "line": 36590,
+    "issues": [],
+    "feature": "限制科技或单位 h00P 上限 999；限制科技或单位 h01R 上限 999；获得科技 生物学研究: 基础复制技术（R00G） 等级 1；获得科技 生物学研究: 进阶复制技术（R00H） 等级 1；等待 3.00 秒后继续初始化",
+    "reviewStatus": "通过",
+    "reviewNote": "",
+    "randomStatus": "随机池可达"
+  },
+  {
+    "id": 9,
+    "random": true,
+    "preview": "你是一位时空旅行者，你经常到不同时空旅行，但是这次你的遇到时空风暴，正当你为自己没有死去而松一口气，你便渐渐意识到自己生处的地方多麽危险。",
+    "descriptions": [
+      "你是一位时空旅行者，你经常到不同时空旅行，但是这次你的遇到时空风暴，正当你为自己没有死去而松一口气，你便渐渐意识到自己生处的地方多麽危险。"
+    ],
+    "body": "if(JPX_job_choice[tkz_z15]==9)then\ncall tkz_save_your_job(tkz_z15,\"|cffffcc00你是一位时空旅行者，你经常到不同时空旅行，但是这次你的遇到时空风暴，正当你为自己没有死去而松一口气，你便渐渐意识到自己生处的地方多麽危险。\")\ncall UnitAddItemByIdSwapped('I03T',tkz_000[tkz_z15])\ncall UnitAddItemByIdSwapped('I03V',tkz_000[tkz_z15])\ncall UnitAddAbilityBJ('A0JE',tkz_000[tkz_z15])\ncall tkz_your_job(tkz_z15)\nreturn\nendif",
+    "calls": [
+      "UnitAddItemByIdSwapped('I03T',tkz_000[tkz_z15])",
+      "UnitAddItemByIdSwapped('I03V',tkz_000[tkz_z15])",
+      "UnitAddAbilityBJ('A0JE',tkz_000[tkz_z15])"
+    ],
+    "set": [],
+    "line": 36601,
+    "issues": [],
+    "feature": "获得物品 手提传送器（I03T）；获得物品 充满电流的石头（I03V）；获得技能 闪现（A0JE）",
+    "reviewStatus": "通过",
+    "reviewNote": "",
+    "randomStatus": "随机池可达"
+  },
+  {
+    "id": 10,
+    "random": true,
+    "preview": "你是一只刚诞生的黑暗怪物，在夜间是你猎杀时间，你有极强的再生能力但是一但到了早上，你便受到严重的烧伤即使你的再生能力也跟不上，你发现在这岛上的人类满有趣的，你便化身为人类的样子和他们混在一起了。",
+    "descriptions": [
+      "你是一只刚诞生的黑暗怪物，在夜间是你猎杀时间，你有极强的再生能力但是一但到了早上，你便受到严重的烧伤即使你的再生能力也跟不上，你发现在这岛上的人类满有趣的，你便化身为人类的样子和他们混在一起了。"
+    ],
+    "body": "if(JPX_job_choice[tkz_z15]==10)then\ncall tkz_save_your_job(tkz_z15,\"|cffffcc00你是一只刚诞生的黑暗怪物，在夜间是你猎杀时间，你有极强的再生能力但是一但到了早上，你便受到严重的烧伤即使你的再生能力也跟不上，你发现在这岛上的人类满有趣的，你便化身为人类的样子和他们混在一起了。\")\ncall UnitAddItemByIdSwapped('I02L',tkz_000[tkz_z15])\ncall SetItemCharges(GetLastCreatedItem(),4)\ncall SetUnitVertexColorBJ(tkz_000[tkz_z15],0,0,0,70.00)\ncall ForceAddPlayer(tkz_Nocturnal_creatures_force,Player(tkz_z15))\ncall tkz_your_job(tkz_z15)\nreturn\nendif",
+    "calls": [
+      "UnitAddItemByIdSwapped('I02L',tkz_000[tkz_z15])",
+      "SetItemCharges(GetLastCreatedItem(),4)",
+      "SetUnitVertexColorBJ(tkz_000[tkz_z15],0,0,0,70.00)",
+      "ForceAddPlayer(tkz_Nocturnal_creatures_force,Player(tkz_z15))"
+    ],
+    "set": [],
+    "line": 36609,
+    "issues": [],
+    "feature": "获得物品 月亮碎片（I02L）",
+    "reviewStatus": "通过",
+    "reviewNote": "",
+    "randomStatus": "随机池可达"
+  },
+  {
+    "id": 11,
+    "random": true,
+    "preview": "你是一位身份特殊的幸存者，你是受到军方最高机密实验的军人，体内存在着极度危险的基因，你逃脱了军方的控制来到了这个未知的地方，只有等待救援你才能获得真正的自由......",
+    "descriptions": [
+      "你是一位身份特殊的幸存者，你是受到军方最高机密实验的军人，体内存在着极度危险的基因，你逃脱了军方的控制来到了这个未知的地方，只有等待救援你才能获得真正的自由......"
+    ],
+    "body": "if(JPX_job_choice[tkz_z15]==11)then\ncall tkz_save_your_job(tkz_z15,\"|cffffcc00你是一位身份特殊的幸存者，你是受到军方最高机密实验的军人，体内存在着极度危险的基因，你逃脱了军方的控制来到了这个未知的地方，只有等待救援你才能获得真正的自由......\")\ncall UnitAddItemByIdSwapped('I00M',tkz_000[tkz_z15])\ncall UnitAddItemByIdSwapped('I00L',tkz_000[tkz_z15])\ncall SetPlayerTechResearchedSwap('R01C',1,Player(tkz_z15))\ncall SetPlayerTechResearchedSwap('R01D',1,Player(tkz_z15))\ncall SetPlayerAbilityAvailableBJ(true,'A0AU',Player(tkz_z15))\ncall tkz_your_job(tkz_z15)\nreturn\nendif",
+    "calls": [
+      "UnitAddItemByIdSwapped('I00M',tkz_000[tkz_z15])",
+      "UnitAddItemByIdSwapped('I00L',tkz_000[tkz_z15])",
+      "SetPlayerTechResearchedSwap('R01C',1,Player(tkz_z15))",
+      "SetPlayerTechResearchedSwap('R01D',1,Player(tkz_z15))",
+      "SetPlayerAbilityAvailableBJ(true,'A0AU',Player(tkz_z15))"
+    ],
+    "set": [],
+    "line": 36618,
+    "issues": [],
+    "feature": "获得物品 手枪 (L)（I00M）；获得物品 手枪子弹 (7 发)（I00L）；获得科技 基本战斗技巧（R01C） 等级 1；获得科技 进阶战斗技巧（R01D） 等级 1",
+    "reviewStatus": "通过",
+    "reviewNote": "",
+    "randomStatus": "随机池可达"
+  },
+  {
+    "id": 12,
+    "random": true,
+    "preview": "你是一位来自外星球的纳美人，你的各种技能都突破正常的人类",
+    "descriptions": [
+      "你是一位来自外星球的纳美人，你的各种技能都突破正常的人类"
+    ],
+    "body": "if(JPX_job_choice[tkz_z15]==12)then\ncall tkz_save_your_job(tkz_z15,\"|cffffcc00你是一位来自外星球的纳美人，你的各种技能都突破正常的人类\")\ncall IncUnitAbilityLevelSwapped('Ahrp',tkz_000[tkz_z15])\ncall IncUnitAbilityLevelSwapped('Ahrp',tkz_000[tkz_z15])\ncall SetPlayerTechResearchedSwap('Rhar',1,Player(tkz_z15))\ncall SetPlayerTechResearchedSwap('R00T',5,Player(tkz_z15))\ncall SetPlayerTechResearchedSwap('R01C',1,Player(tkz_z15))\ncall SetPlayerTechResearchedSwap('R01D',1,Player(tkz_z15))\ncall UnitRemoveAbilityBJ('Ahar',tkz_000[tkz_z15])\ncall UnitAddAbilityBJ('A01Y',tkz_000[tkz_z15])\ncall UnitMakeAbilityPermanent(tkz_000[tkz_z15],true,'A01Y')\nset udg_HarvestAmount[tkz_z15+1]=3\ncall SetUnitVertexColorBJ(tkz_000[tkz_z15],26.00,40.00,100,0)\ncall SetUnitScalePercent(tkz_000[tkz_z15],105.00,105.00,110.00)\ncall tkz_your_job(tkz_z15)\nreturn\nendif",
+    "calls": [
+      "IncUnitAbilityLevelSwapped('Ahrp',tkz_000[tkz_z15])",
+      "IncUnitAbilityLevelSwapped('Ahrp',tkz_000[tkz_z15])",
+      "SetPlayerTechResearchedSwap('Rhar',1,Player(tkz_z15))",
+      "SetPlayerTechResearchedSwap('R00T',5,Player(tkz_z15))",
+      "SetPlayerTechResearchedSwap('R01C',1,Player(tkz_z15))",
+      "SetPlayerTechResearchedSwap('R01D',1,Player(tkz_z15))",
+      "UnitRemoveAbilityBJ('Ahar',tkz_000[tkz_z15])",
+      "UnitAddAbilityBJ('A01Y',tkz_000[tkz_z15])",
+      "UnitMakeAbilityPermanent(tkz_000[tkz_z15],true,'A01Y')",
+      "SetUnitVertexColorBJ(tkz_000[tkz_z15],26.00,40.00,100,0)",
+      "SetUnitScalePercent(tkz_000[tkz_z15],105.00,105.00,110.00)"
+    ],
+    "set": [
+      "udg_HarvestAmount[tkz_z15+1]=3"
+    ],
+    "line": 36628,
+    "issues": [],
+    "feature": "提升技能等级 未命名（Ahrp）；提升技能等级 未命名（Ahrp）；获得科技 未命名（Rhar） 等级 1；获得科技 生物学研究: 人类基因工程 I（R00T） 等级 5；获得科技 基本战斗技巧（R01C） 等级 1；获得科技 进阶战斗技巧（R01D） 等级 1；移除技能 未命名（Ahar）；获得技能 Harvest 4（A01Y）",
+    "reviewStatus": "背景联系弱",
+    "reviewNote": "只说来自外星球，未说明为何来到侏罗纪公园。",
+    "randomStatus": "随机池可达"
+  },
+  {
+    "id": 13,
+    "random": true,
+    "preview": "你是一位便衣警探， 你本是来调查侏罗纪公园上的一件秘密案件，但由於 调查队的直升机因不明原因墬毁了，你现在只有寻找 其他幸存者并与他们一同等待救援。",
+    "descriptions": [
+      "你是一位便衣警探， 你本是来调查侏罗纪公园上的一件秘密案件，但由於 调查队的直升机因不明原因墬毁了，你现在只有寻找 其他幸存者并与他们一同等待救援。"
+    ],
+    "body": "if(JPX_job_choice[tkz_z15]==13)then\ncall tkz_save_your_job(tkz_z15,\"|cffffcc00你是一位便衣警探，\\n你本是来调查侏罗纪公园上的一件秘密案件，但由於\\n调查队的直升机因不明原因墬毁了，你现在只有寻找\\n其他幸存者并与他们一同等待救援。\")\ncall UnitAddItemByIdSwapped('I03A',tkz_000[tkz_z15])\ncall UnitAddItemByIdSwapped('fgun',tkz_000[tkz_z15])\ncall UnitAddItemByIdSwapped('I00M',tkz_000[tkz_z15])\ncall UnitAddItemByIdSwapped('I00L',tkz_000[tkz_z15])\ncall SetPlayerTechResearchedSwap('R01B',1,Player(tkz_z15))\ncall SetPlayerTechResearchedSwap('R01C',1,Player(tkz_z15))\ncall SetPlayerTechResearchedSwap('R01D',1,Player(tkz_z15))\ncall tkz_your_job(tkz_z15)\nreturn\nendif",
+    "calls": [
+      "UnitAddItemByIdSwapped('I03A',tkz_000[tkz_z15])",
+      "UnitAddItemByIdSwapped('fgun',tkz_000[tkz_z15])",
+      "UnitAddItemByIdSwapped('I00M',tkz_000[tkz_z15])",
+      "UnitAddItemByIdSwapped('I00L',tkz_000[tkz_z15])",
+      "SetPlayerTechResearchedSwap('R01B',1,Player(tkz_z15))",
+      "SetPlayerTechResearchedSwap('R01C',1,Player(tkz_z15))",
+      "SetPlayerTechResearchedSwap('R01D',1,Player(tkz_z15))"
+    ],
+    "set": [],
+    "line": 36645,
+    "issues": [],
+    "feature": "获得物品 防弹衣（I03A）；获得物品 未命名（fgun）；获得物品 手枪 (L)（I00M）；获得物品 手枪子弹 (7 发)（I00L）；获得科技 加入武馆（R01B） 等级 1；获得科技 基本战斗技巧（R01C） 等级 1；获得科技 进阶战斗技巧（R01D） 等级 1",
+    "reviewStatus": "通过",
+    "reviewNote": "",
+    "randomStatus": "随机池可达"
+  },
+  {
+    "id": 14,
+    "random": true,
+    "preview": "你是一位武装组织成员， 你的组织已经被瓦解，你在单身逃亡路途上不幸落入 这个与世隔绝的岛屿上，当你以为安全的时候才发现 四处布满危险的恐龙．．．",
+    "descriptions": [
+      "你是一位武装组织成员， 你的组织已经被瓦解，你在单身逃亡路途上不幸落入 这个与世隔绝的岛屿上，当你以为安全的时候才发现 四处布满危险的恐龙．．．",
+      "也许你找到其他幸存者的话，可以混在幸存者中与他们 一同逃亡，至少逗留在这里远比任何地方危险。"
+    ],
+    "body": "if(JPX_job_choice[tkz_z15]==14)then\ncall tkz_save_your_job(tkz_z15,\"|cffffcc00你是一位武装组织成员，\\n你的组织已经被瓦解，你在单身逃亡路途上不幸落入\\n这个与世隔绝的岛屿上，当你以为安全的时候才发现\\n四处布满危险的恐龙．．．\")\ncall UnitAddItemByIdSwapped('gobm',tkz_000[tkz_z15])\ncall UnitAddItemByIdSwapped('I002',tkz_000[tkz_z15])\ncall UnitAddItemByIdSwapped('I00A',tkz_000[tkz_z15])\ncall SetPlayerTechResearchedSwap('R00Z',1,Player(tkz_z15))\ncall SetPlayerTechResearchedSwap('R018',3,Player(tkz_z15))\ncall TriggerSleepAction(3.00)\ncall tkz_save_your_job(tkz_z15,\"|cffffcc00也许你找到其他幸存者的话，可以混在幸存者中与他们\\n一同逃亡，至少逗留在这里远比任何地方危险。\")\ncall tkz_your_job(tkz_z15)\nreturn\nendif",
+    "calls": [
+      "UnitAddItemByIdSwapped('gobm',tkz_000[tkz_z15])",
+      "UnitAddItemByIdSwapped('I002',tkz_000[tkz_z15])",
+      "UnitAddItemByIdSwapped('I00A',tkz_000[tkz_z15])",
+      "SetPlayerTechResearchedSwap('R00Z',1,Player(tkz_z15))",
+      "SetPlayerTechResearchedSwap('R018',3,Player(tkz_z15))",
+      "TriggerSleepAction(3.00)"
+    ],
+    "set": [],
+    "line": 36657,
+    "issues": [],
+    "feature": "获得物品 未命名（gobm）；获得物品 散弹枪 (G)（I002）；获得物品 散弹枪子弹 (2 发)（I00A）；获得科技 加入火力协会（R00Z） 等级 1；获得科技 火力研究: 精准射击训练 (熟练级)（R018） 等级 3；等待 3.00 秒后继续初始化",
+    "reviewStatus": "通过",
+    "reviewNote": "",
+    "randomStatus": "随机池可达"
+  },
+  {
+    "id": 15,
+    "random": true,
+    "preview": "你是一位武术修行者， 你在到处修行的路途中游经此地，却被困在这岛屿上， 你必须找寻其他同道中人或幸存者继续奋战不懈的活下 去，不要忘记你已经有基本的战斗能力可以让你保护其他 幸者者。",
+    "descriptions": [
+      "你是一位武术修行者， 你在到处修行的路途中游经此地，却被困在这岛屿上， 你必须找寻其他同道中人或幸存者继续奋战不懈的活下 去，不要忘记你已经有基本的战斗能力可以让你保护其他 幸者者。"
+    ],
+    "body": "if(JPX_job_choice[tkz_z15]==15)then\ncall tkz_save_your_job(tkz_z15,\"|cffffcc00你是一位武术修行者，\\n你在到处修行的路途中游经此地，却被困在这岛屿上，\\n你必须找寻其他同道中人或幸存者继续奋战不懈的活下\\n去，不要忘记你已经有基本的战斗能力可以让你保护其他\\n幸者者。\")\ncall SetPlayerTechResearchedSwap('R01C',1,Player(tkz_z15))\ncall SetPlayerTechResearchedSwap('R01D',1,Player(tkz_z15))\ncall SetPlayerTechResearchedSwap('R01B',1,Player(tkz_z15))\ncall tkz_your_job(tkz_z15)\nreturn\nendif",
+    "calls": [
+      "SetPlayerTechResearchedSwap('R01C',1,Player(tkz_z15))",
+      "SetPlayerTechResearchedSwap('R01D',1,Player(tkz_z15))",
+      "SetPlayerTechResearchedSwap('R01B',1,Player(tkz_z15))"
+    ],
+    "set": [],
+    "line": 36669,
+    "issues": [],
+    "feature": "获得科技 基本战斗技巧（R01C） 等级 1；获得科技 进阶战斗技巧（R01D） 等级 1；获得科技 加入武馆（R01B） 等级 1",
+    "reviewStatus": "通过",
+    "reviewNote": "",
+    "randomStatus": "随机池可达"
+  },
+  {
+    "id": 16,
+    "random": true,
+    "preview": "你是一位车手， 在空难中你落入这个危险的公园，你已经找回你的 吉普车，但不幸的是再有良好的驾驶技术－－没有 瓦斯车子是开不动的。",
+    "descriptions": [
+      "你是一位车手， 在空难中你落入这个危险的公园，你已经找回你的 吉普车，但不幸的是再有良好的驾驶技术－－没有 瓦斯车子是开不动的。"
+    ],
+    "body": "if(JPX_job_choice[tkz_z15]==16)then\ncall tkz_save_your_job(tkz_z15,\"|cffffcc00你是一位车手，\\n在空难中你落入这个危险的公园，你已经找回你的\\n吉普车，但不幸的是再有良好的驾驶技术－－没有\\n瓦斯车子是开不动的。\")\ncall tkz_CreateNUnitsAtLoc(1,'h00W',Player(tkz_z15),GetUnitLoc(tkz_000[tkz_z15]),bj_UNIT_FACING)\ncall SetPlayerTechResearchedSwap('R01N',1,Player(tkz_z15))\ncall tkz_your_job(tkz_z15)\nreturn\nendif",
+    "calls": [
+      "tkz_CreateNUnitsAtLoc(1,'h00W',Player(tkz_z15),GetUnitLoc(tkz_000[tkz_z15]),bj_UNIT_FACING)",
+      "SetPlayerTechResearchedSwap('R01N',1,Player(tkz_z15))"
+    ],
+    "set": [],
+    "line": 36677,
+    "issues": [],
+    "feature": "生成单位 黑鸟（h00W） × 1；获得科技 speed高级驾驶（R01N） 等级 1",
+    "reviewStatus": "通过",
+    "reviewNote": "",
+    "randomStatus": "随机池可达"
+  },
+  {
+    "id": 17,
+    "random": true,
+    "preview": "你是一位美食品尝家， 你发誓要活下去为了能品尝更多不同的美食。",
+    "descriptions": [
+      "你是一位美食品尝家， 你发誓要活下去为了能品尝更多不同的美食。"
+    ],
+    "body": "if(JPX_job_choice[tkz_z15]==17)then\ncall tkz_save_your_job(tkz_z15,\"|cffffcc00你是一位美食品尝家，\\n你发誓要活下去为了能品尝更多不同的美食。\")\ncall UnitAddItemByIdSwapped('I00C',tkz_000[tkz_z15])\ncall UnitAddItemByIdSwapped('I029',tkz_000[tkz_z15])\ncall UnitAddItemByIdSwapped('I00D',tkz_000[tkz_z15])\ncall UnitAddItemByIdSwapped('I0J9',tkz_000[tkz_z15])\ncall tkz_your_job(tkz_z15)\nreturn\nendif",
+    "calls": [
+      "UnitAddItemByIdSwapped('I00C',tkz_000[tkz_z15])",
+      "UnitAddItemByIdSwapped('I029',tkz_000[tkz_z15])",
+      "UnitAddItemByIdSwapped('I00D',tkz_000[tkz_z15])",
+      "UnitAddItemByIdSwapped('I0J9',tkz_000[tkz_z15])"
+    ],
+    "set": [],
+    "line": 36684,
+    "issues": [],
+    "feature": "获得物品 披萨（I00C）；获得物品 果实（I029）；获得物品 百事可乐（I00D）；获得物品 炊具（I0J9）",
+    "reviewStatus": "通过",
+    "reviewNote": "",
+    "randomStatus": "随机池可达"
+  },
+  {
+    "id": 18,
+    "random": true,
+    "preview": "你是一位长跑好手， 在上一次赛事胜出的你选了一个往侏罗纪旅行团 作休假，你後悔当初应选择更好的旅行社，导游 居然把你掉到这个岛上就撘船溜了，你最好在岛上 找寻一下其他幸存者，否则，即使你有比常人有更好 气量去跑，也是难逃一劫！",
+    "descriptions": [
+      "你是一位长跑好手， 在上一次赛事胜出的你选了一个往侏罗纪旅行团 作休假，你後悔当初应选择更好的旅行社，导游 居然把你掉到这个岛上就撘船溜了，你最好在岛上 找寻一下其他幸存者，否则，即使你有比常人有更好 气量去跑，也是难逃一劫！"
+    ],
+    "body": "if(JPX_job_choice[tkz_z15]==18)then\ncall tkz_save_your_job(tkz_z15,\"|cffffcc00你是一位长跑好手，\\n在上一次赛事胜出的你选了一个往侏罗纪旅行团\\n作休假，你後悔当初应选择更好的旅行社，导游\\n居然把你掉到这个岛上就撘船溜了，你最好在岛上\\n找寻一下其他幸存者，否则，即使你有比常人有更好\\n气量去跑，也是难逃一劫！\")\ncall UnitAddItemByIdSwapped('I02O',tkz_000[tkz_z15])\ncall SetPlayerTechResearchedSwap('R01M',1,Player(tkz_z15))\ncall tkz_your_job(tkz_z15)\nreturn\nendif",
+    "calls": [
+      "UnitAddItemByIdSwapped('I02O',tkz_000[tkz_z15])",
+      "SetPlayerTechResearchedSwap('R01M',1,Player(tkz_z15))"
+    ],
+    "set": [],
+    "line": 36693,
+    "issues": [],
+    "feature": "获得物品 跑鞋（I02O）；获得科技 内功呼吸法（R01M） 等级 1",
+    "reviewStatus": "通过",
+    "reviewNote": "",
+    "randomStatus": "随机池可达"
+  },
+  {
+    "id": 19,
+    "random": true,
+    "preview": "你是一位记者， 你个人为了让外界知道侏罗纪公园的真相， 来了实地采访。",
+    "descriptions": [
+      "你是一位记者， 你个人为了让外界知道侏罗纪公园的真相， 来了实地采访。"
+    ],
+    "body": "if(JPX_job_choice[tkz_z15]==19)then\ncall tkz_save_your_job(tkz_z15,\"|cffffcc00你是一位记者，\\n你个人为了让外界知道侏罗纪公园的真相，\\n来了实地采访。\")\ncall UnitAddItemByIdSwapped('I02M',tkz_000[tkz_z15])\nset tkz_jpx_reporter[tkz_z15]=true\ncall tkz_your_job(tkz_z15)\nreturn\nendif",
+    "calls": [
+      "UnitAddItemByIdSwapped('I02M',tkz_000[tkz_z15])"
+    ],
+    "set": [
+      "tkz_jpx_reporter[tkz_z15]=true"
+    ],
+    "line": 36700,
+    "issues": [],
+    "feature": "获得物品 摄影机（I02M）",
+    "reviewStatus": "通过",
+    "reviewNote": "",
+    "randomStatus": "随机池可达"
+  },
+  {
+    "id": 20,
+    "random": true,
+    "preview": "你是一位生物学家， 拥有良好的驯服技巧的你也许可以靠着你的本能： 驯服这里的恐龙们并让自己活存。",
+    "descriptions": [
+      "你是一位生物学家， 拥有良好的驯服技巧的你也许可以靠着你的本能： 驯服这里的恐龙们并让自己活存。",
+      "提示：较小的恐龙比较容易驯服，当网子用尽可以 到其他的幸存者的商店(或自己建造)购买更多的网子"
+    ],
+    "body": "if(JPX_job_choice[tkz_z15]==20)then\ncall tkz_save_your_job(tkz_z15,\"|cffffcc00你是一位生物学家，\\n拥有良好的驯服技巧的你也许可以靠着你的本能：\\n驯服这里的恐龙们并让自己活存。\")\ncall UnitAddItemByIdSwapped('I01S',tkz_000[tkz_z15])\ncall SetPlayerTechResearchedSwap('R00B',3,Player(tkz_z15))\ncall SetPlayerTechResearchedSwap('R012',1,Player(tkz_z15))\ncall SetPlayerTechResearchedSwap('R00W',1,Player(tkz_z15))\ncall TriggerSleepAction(3.00)\ncall tkz_save_your_job(tkz_z15,\"|cffffcc00提示：较小的恐龙比较容易驯服，当网子用尽可以\\n到其他的幸存者的商店(或自己建造)购买更多的网子\")\ncall tkz_your_job(tkz_z15)\nreturn\nendif",
+    "calls": [
+      "UnitAddItemByIdSwapped('I01S',tkz_000[tkz_z15])",
+      "SetPlayerTechResearchedSwap('R00B',3,Player(tkz_z15))",
+      "SetPlayerTechResearchedSwap('R012',1,Player(tkz_z15))",
+      "SetPlayerTechResearchedSwap('R00W',1,Player(tkz_z15))",
+      "TriggerSleepAction(3.00)"
+    ],
+    "set": [],
+    "line": 36707,
+    "issues": [],
+    "feature": "获得物品 网子 (6 个)（I01S）；获得科技 生物学研究: 恐龙饮食 Lv1（R00B） 等级 3；获得科技 生物学研究: 恐龙训练（R012） 等级 1；获得科技 加入生物学会（R00W） 等级 1；等待 3.00 秒后继续初始化",
+    "reviewStatus": "通过",
+    "reviewNote": "",
+    "randomStatus": "随机池可达"
+  },
+  {
+    "id": 21,
+    "random": true,
+    "preview": "你是一位炮台设计师， 由於你反对军队首领的意见，你遭到军方放逐至此， 现在，你的机会来了！看来有其他幸存者因不明原因 被困此地，他们呼唤了直升机救援并设法支撑一去， 被军方放逐在此的你也许可以设计良好的炮塔保护 其他幸存者，同时混在幸存者之中以让你可以逃离。",
+    "descriptions": [
+      "你是一位炮台设计师， 由於你反对军队首领的意见，你遭到军方放逐至此， 现在，你的机会来了！看来有其他幸存者因不明原因 被困此地，他们呼唤了直升机救援并设法支撑一去， 被军方放逐在此的你也许可以设计良好的炮塔保护 其他幸存者，同时混在幸存者之中以让你可以逃离。"
+    ],
+    "body": "if(JPX_job_choice[tkz_z15]==21)then\ncall tkz_save_your_job(tkz_z15,\"|cffffcc00你是一位炮台设计师，\\n由於你反对军队首领的意见，你遭到军方放逐至此，\\n现在，你的机会来了！看来有其他幸存者因不明原因\\n被困此地，他们呼唤了直升机救援并设法支撑一去，\\n被军方放逐在此的你也许可以设计良好的炮塔保护\\n其他幸存者，同时混在幸存者之中以让你可以逃离。\")\ncall SetPlayerTechResearchedSwap('R00Y',1,Player(tkz_z15))\ncall SetPlayerTechResearchedSwap('R009',1,Player(tkz_z15))\ncall SetPlayerTechResearchedSwap('R000',1,Player(tkz_z15))\ncall SetPlayerTechResearchedSwap('R005',1,Player(tkz_z15))\ncall SetPlayerTechResearchedSwap('R006',1,Player(tkz_z15))\ncall SetPlayerTechResearchedSwap('Rgfo',1,Player(tkz_z15))\ncall UnitAddItemByIdSwapped('I00E',tkz_000[tkz_z15])\ncall UnitAddItemByIdSwapped('I04G',tkz_000[tkz_z15])\ncall tkz_your_job(tkz_z15)\nreturn\nendif",
+    "calls": [
+      "SetPlayerTechResearchedSwap('R00Y',1,Player(tkz_z15))",
+      "SetPlayerTechResearchedSwap('R009',1,Player(tkz_z15))",
+      "SetPlayerTechResearchedSwap('R000',1,Player(tkz_z15))",
+      "SetPlayerTechResearchedSwap('R005',1,Player(tkz_z15))",
+      "SetPlayerTechResearchedSwap('R006',1,Player(tkz_z15))",
+      "SetPlayerTechResearchedSwap('Rgfo',1,Player(tkz_z15))",
+      "UnitAddItemByIdSwapped('I00E',tkz_000[tkz_z15])",
+      "UnitAddItemByIdSwapped('I04G',tkz_000[tkz_z15])"
+    ],
+    "set": [],
+    "line": 36718,
+    "issues": [],
+    "feature": "获得科技 加入物理学会（R00Y） 等级 1；获得科技 物理研究: 火箭科学 I（R009） 等级 1；获得科技 物理研究: 粒子发射 I（R000） 等级 1；获得科技 物理研究: 火箭科学 I (N/A)（R005） 等级 1；获得科技 物理研究: 高级炮塔底盘（R006） 等级 1；获得科技 未命名（Rgfo） 等级 1；获得物品 发电厂建造工具组（I00E）；获得物品 火箭哨塔建造工具组（I04G）",
+    "reviewStatus": "通过",
+    "reviewNote": "",
+    "randomStatus": "随机池可达"
+  },
+  {
+    "id": 22,
+    "random": true,
+    "preview": "你是一位伤者， 在空难中你摔伤了你的双腿，你无法跑步，也 许寻找其他幸存者帮忙是明智之举。",
+    "descriptions": [
+      "你是一位伤者， 在空难中你摔伤了你的双腿，你无法跑步，也 许寻找其他幸存者帮忙是明智之举。"
+    ],
+    "body": "if(JPX_job_choice[tkz_z15]==22)then\ncall tkz_save_your_job(tkz_z15,\"|cffffcc00你是一位伤者，\\n在空难中你摔伤了你的双腿，你无法跑步，也\\n许寻找其他幸存者帮忙是明智之举。\")\ncall UnitRemoveAbilityBJ('A001',tkz_000[tkz_z15])\ncall SetUnitLifePercentBJ(tkz_000[tkz_z15],65.00)\ncall SetUnitManaPercentBJ(tkz_000[tkz_z15],20.00)\ncall SetPlayerTechResearchedSwap('R00V',1,Player(tkz_z15))\ncall SetPlayerTechResearchedSwap('R00O',1,Player(tkz_z15))\ncall SetPlayerTechResearchedSwap('R00P',1,Player(tkz_z15))\ncall SetPlayerTechResearchedSwap('R003',1,Player(tkz_z15))\ncall SetPlayerTechResearchedSwap('R002',1,Player(tkz_z15))\ncall SetPlayerTechResearchedSwap('R007',1,Player(tkz_z15))\ncall SetPlayerTechResearchedSwap('R01N',1,Player(tkz_z15))\ncall tkz_your_job(tkz_z15)\nreturn\nendif",
+    "calls": [
+      "UnitRemoveAbilityBJ('A001',tkz_000[tkz_z15])",
+      "SetUnitLifePercentBJ(tkz_000[tkz_z15],65.00)",
+      "SetUnitManaPercentBJ(tkz_000[tkz_z15],20.00)",
+      "SetPlayerTechResearchedSwap('R00V',1,Player(tkz_z15))",
+      "SetPlayerTechResearchedSwap('R00O',1,Player(tkz_z15))",
+      "SetPlayerTechResearchedSwap('R00P',1,Player(tkz_z15))",
+      "SetPlayerTechResearchedSwap('R003',1,Player(tkz_z15))",
+      "SetPlayerTechResearchedSwap('R002',1,Player(tkz_z15))",
+      "SetPlayerTechResearchedSwap('R007',1,Player(tkz_z15))",
+      "SetPlayerTechResearchedSwap('R01N',1,Player(tkz_z15))"
+    ],
+    "set": [],
+    "line": 36731,
+    "issues": [],
+    "feature": "移除技能 Run（A001）；调整开局生命比例；获得科技 加入机械学会（R00V） 等级 1；获得科技 机械研究: 车辆底盘 I（R00O） 等级 1；获得科技 机械研究: 车辆底盘 II（R00P） 等级 1；获得科技 机械研究: 陆战车设计 101（R003） 等级 1；获得科技 机械研究: 陆战车设计 105（R002） 等级 1；获得科技 机械研究: 坦克设计 101（R007） 等级 1；获得科技 speed高级驾驶（R01N） 等级 1",
+    "reviewStatus": "通过",
+    "reviewNote": "",
+    "randomStatus": "随机池停用"
+  },
+  {
+    "id": 23,
+    "random": true,
+    "preview": "你是一位医生， 你拥有进阶的治疗技巧－－你能使用急救包 更有效率地治疗其他伤者。",
+    "descriptions": [
+      "你是一位医生， 你拥有进阶的治疗技巧－－你能使用急救包 更有效率地治疗其他伤者。"
+    ],
+    "body": "if(JPX_job_choice[tkz_z15]==23)then\ncall SetPlayerTechResearchedSwap('R00T',4,Player(tkz_z15))\ncall UnitRemoveAbilityBJ('Ahar',tkz_000[tkz_z15])\ncall UnitAddAbilityBJ('A01Y',tkz_000[tkz_z15])\ncall UnitMakeAbilityPermanent(tkz_000[tkz_z15],true,'A01Y')\nset udg_HarvestAmount[tkz_z15+1]=3\ncall tkz_save_your_job(tkz_z15,\"|cffffcc00你是一位医生，\\n你拥有进阶的治疗技巧－－你能使用急救包\\n更有效率地治疗其他伤者。\")\ncall UnitAddItemByIdSwapped('I025',tkz_000[tkz_z15])\ncall tkz_your_job(tkz_z15)\nreturn\nendif",
+    "calls": [
+      "SetPlayerTechResearchedSwap('R00T',4,Player(tkz_z15))",
+      "UnitRemoveAbilityBJ('Ahar',tkz_000[tkz_z15])",
+      "UnitAddAbilityBJ('A01Y',tkz_000[tkz_z15])",
+      "UnitMakeAbilityPermanent(tkz_000[tkz_z15],true,'A01Y')",
+      "UnitAddItemByIdSwapped('I025',tkz_000[tkz_z15])"
+    ],
+    "set": [
+      "udg_HarvestAmount[tkz_z15+1]=3"
+    ],
+    "line": 36746,
+    "issues": [],
+    "feature": "获得科技 生物学研究: 人类基因工程 I（R00T） 等级 4；移除技能 未命名（Ahar）；获得技能 Harvest 4（A01Y）；获得物品 急救包 (E)（I025）",
+    "reviewStatus": "通过",
+    "reviewNote": "",
+    "randomStatus": "随机池可达"
+  },
+  {
+    "id": 24,
+    "random": true,
+    "preview": "你是一位传教士， 四处传教的你，终於来到侏罗纪公园传教了。 寻找其他幸存者以神圣的心告诉他们神会保知他们， 让他们不再害怕吧",
+    "descriptions": [
+      "你是一位传教士， 四处传教的你，终於来到侏罗纪公园传教了。 寻找其他幸存者以神圣的心告诉他们神会保知他们， 让他们不再害怕吧"
+    ],
+    "body": "if(JPX_job_choice[tkz_z15]==24)then\ncall tkz_save_your_job(tkz_z15,\"|cffffcc00你是一位传教士，\\n四处传教的你，终於来到侏罗纪公园传教了。\\n寻找其他幸存者以神圣的心告诉他们神会保知他们，\\n让他们不再害怕吧\")\ncall UnitAddItemByIdSwapped('I03C',tkz_000[tkz_z15])\ncall UnitAddItemByIdSwapped('I03E',tkz_000[tkz_z15])\ncall tkz_your_job(tkz_z15)\nreturn\nendif",
+    "calls": [
+      "UnitAddItemByIdSwapped('I03C',tkz_000[tkz_z15])",
+      "UnitAddItemByIdSwapped('I03E',tkz_000[tkz_z15])"
+    ],
+    "set": [],
+    "line": 36757,
+    "issues": [],
+    "feature": "获得物品 十字架（I03C）；获得物品 圣经典籍（I03E）",
+    "reviewStatus": "通过",
+    "reviewNote": "",
+    "randomStatus": "随机池可达"
+  },
+  {
+    "id": 25,
+    "random": true,
+    "preview": "你是一位被遗弃的 复制人，你的制作者因不明原因把你弃置在这里， 然而，你拥有和人一般的智能，并拥有自我复制能力 ，现在是你的逃离好时机，混进其他幸存者中与他们 一同逃离吧。",
+    "descriptions": [
+      "你是一位被遗弃的 复制人，你的制作者因不明原因把你弃置在这里， 然而，你拥有和人一般的智能，并拥有自我复制能力 ，现在是你的逃离好时机，混进其他幸存者中与他们 一同逃离吧。",
+      "你是一个拥有强大工作能力的复制人，再度自我复制的 复制人也会跟你有相同的能力，但你无法研究人类基因工程。"
+    ],
+    "body": "if(JPX_job_choice[tkz_z15]==25)then\ncall tkz_save_your_job(tkz_z15,\"|cffffcc00你是一位被遗弃的\\n复制人，你的制作者因不明原因把你弃置在这里，\\n然而，你拥有和人一般的智能，并拥有自我复制能力\\n，现在是你的逃离好时机，混进其他幸存者中与他们\\n一同逃离吧。\")\ncall SetPlayerTechResearchedSwap('R00W',1,Player(tkz_z15))\ncall SetPlayerTechResearchedSwap('R00T',5,Player(tkz_z15))\ncall SetPlayerTechResearchedSwap('R00G',1,Player(tkz_z15))\ncall SetPlayerTechResearchedSwap('R00H',1,Player(tkz_z15))\ncall tkz_CreateNUnitsAtLoc(2,'h00P',Player(tkz_z15),GetUnitLoc(tkz_000[tkz_z15]),bj_UNIT_FACING)\ncall JPX_SyncGeneAbilities(Player(tkz_z15),3)\ncall TriggerSleepAction(3.00)\ncall tkz_save_your_job(tkz_z15,\"|cffffcc00你是一个拥有强大工作能力的复制人，再度自我复制的\\n复制人也会跟你有相同的能力，但你无法研究人类基因工程。\")\ncall tkz_your_job(tkz_z15)\nreturn\nendif",
+    "calls": [
+      "SetPlayerTechResearchedSwap('R00W',1,Player(tkz_z15))",
+      "SetPlayerTechResearchedSwap('R00T',5,Player(tkz_z15))",
+      "SetPlayerTechResearchedSwap('R00G',1,Player(tkz_z15))",
+      "SetPlayerTechResearchedSwap('R00H',1,Player(tkz_z15))",
+      "tkz_CreateNUnitsAtLoc(2,'h00P',Player(tkz_z15),GetUnitLoc(tkz_000[tkz_z15]),bj_UNIT_FACING)",
+      "JPX_SyncGeneAbilities(Player(tkz_z15),3)",
+      "TriggerSleepAction(3.00)"
+    ],
+    "set": [],
+    "line": 36764,
+    "issues": [],
+    "feature": "获得科技 加入生物学会（R00W） 等级 1；获得科技 生物学研究: 人类基因工程 I（R00T） 等级 5；获得科技 生物学研究: 基础复制技术（R00G） 等级 1；获得科技 生物学研究: 进阶复制技术（R00H） 等级 1；生成单位 幸存者的基础复制人（h00P） × 2；等待 3.00 秒后继续初始化",
+    "reviewStatus": "通过",
+    "reviewNote": "",
+    "randomStatus": "随机池可达"
+  },
+  {
+    "id": 26,
+    "random": true,
+    "preview": "你是一位身份特殊的幸存者，你是上一批的救援队员， 但你的装备在直升机堕落时都损毁掉，寻找其他幸存者 并跟他们一起活下去吧！",
+    "descriptions": [
+      "你是一位身份特殊的幸存者，你是上一批的救援队员， 但你的装备在直升机堕落时都损毁掉，寻找其他幸存者 并跟他们一起活下去吧！"
+    ],
+    "body": "if(JPX_job_choice[tkz_z15]==26)then\ncall tkz_save_your_job(tkz_z15,\"|cffffcc00你是一位身份特殊的幸存者，你是上一批的救援队员，\\n但你的装备在直升机堕落时都损毁掉，寻找其他幸存者\\n并跟他们一起活下去吧！\")\ncall UnitAddItemByIdSwapped('I03B',tkz_000[tkz_z15])\ncall UnitAddItemByIdSwapped('fgun',tkz_000[tkz_z15])\ncall UnitAddItemByIdSwapped('I02D',tkz_000[tkz_z15])\ncall SetPlayerTechResearchedSwap('R00T',3,Player(tkz_z15))\ncall UnitRemoveAbilityBJ('Ahar',tkz_000[tkz_z15])\ncall UnitAddAbilityBJ('A01X',tkz_000[tkz_z15])\ncall UnitMakeAbilityPermanent(tkz_000[tkz_z15],true,'A01X')\nset udg_HarvestAmount[tkz_z15+1]=2\ncall tkz_your_job(tkz_z15)\nreturn\nendif",
+    "calls": [
+      "UnitAddItemByIdSwapped('I03B',tkz_000[tkz_z15])",
+      "UnitAddItemByIdSwapped('fgun',tkz_000[tkz_z15])",
+      "UnitAddItemByIdSwapped('I02D',tkz_000[tkz_z15])",
+      "SetPlayerTechResearchedSwap('R00T',3,Player(tkz_z15))",
+      "UnitRemoveAbilityBJ('Ahar',tkz_000[tkz_z15])",
+      "UnitAddAbilityBJ('A01X',tkz_000[tkz_z15])",
+      "UnitMakeAbilityPermanent(tkz_000[tkz_z15],true,'A01X')"
+    ],
+    "set": [
+      "udg_HarvestAmount[tkz_z15+1]=2"
+    ],
+    "line": 36777,
+    "issues": [],
+    "feature": "获得物品 破损的防弹衣（I03B）；获得物品 未命名（fgun）；获得物品 进阶望远镜（I02D）；获得科技 生物学研究: 人类基因工程 I（R00T） 等级 3；移除技能 未命名（Ahar）；获得技能 Harvest 3（A01X）",
+    "reviewStatus": "通过",
+    "reviewNote": "",
+    "randomStatus": "随机池可达"
+  },
+  {
+    "id": 27,
+    "random": true,
+    "preview": "你是一位富豪， 你在旅游的途中因为飞机遇上恐怖份子骑劫， 你和你的保镳幸运地避过一劫，但却因此落入 这个危境，你们能够成功逃出吗?",
+    "descriptions": [
+      "你是一位富豪， 你在旅游的途中因为飞机遇上恐怖份子骑劫， 你和你的保镳幸运地避过一劫，但却因此落入 这个危境，你们能够成功逃出吗?"
+    ],
+    "body": "if(JPX_job_choice[tkz_z15]==27)then\ncall tkz_save_your_job(tkz_z15,\"|cffffcc00你是一位富豪，\\n你在旅游的途中因为飞机遇上恐怖份子骑劫，\\n你和你的保镳幸运地避过一劫，但却因此落入\\n这个危境，你们能够成功逃出吗?\")\ncall UnitAddItemByIdSwapped('I027',tkz_000[tkz_z15])\ncall UnitAddItemByIdSwapped('I027',tkz_000[tkz_z15])\ncall tkz_CreateNUnitsAtLoc(GetRandomInt(1,6),'z004',Player(tkz_z15),GetUnitLoc(tkz_000[tkz_z15]),bj_UNIT_FACING)\ncall tkz_your_job(tkz_z15)\nreturn\nendif",
+    "calls": [
+      "UnitAddItemByIdSwapped('I027',tkz_000[tkz_z15])",
+      "UnitAddItemByIdSwapped('I027',tkz_000[tkz_z15])",
+      "tkz_CreateNUnitsAtLoc(GetRandomInt(1,6),'z004',Player(tkz_z15),GetUnitLoc(tkz_000[tkz_z15]),bj_UNIT_FACING)"
+    ],
+    "set": [],
+    "line": 36790,
+    "issues": [],
+    "feature": "获得物品 金蛋（I027）；获得物品 金蛋（I027）；生成单位 专业保镳（z004） × GetRandomInt(1,6)",
+    "reviewStatus": "通过",
+    "reviewNote": "",
+    "randomStatus": "随机池可达"
+  },
+  {
+    "id": 28,
+    "random": true,
+    "preview": "你是一位猎人， 为了取得珍贵各式恐龙遗物图利的你，不惜 冒险来到侏罗纪公园，领取你的收获後离开 这个地方吧!",
+    "descriptions": [
+      "你是一位猎人， 为了取得珍贵各式恐龙遗物图利的你，不惜 冒险来到侏罗纪公园，领取你的收获後离开 这个地方吧!"
+    ],
+    "body": "if(JPX_job_choice[tkz_z15]==28)then\ncall tkz_save_your_job(tkz_z15,\"|cffffcc00你是一位猎人，\\n为了取得珍贵各式恐龙遗物图利的你，不惜\\n冒险来到侏罗纪公园，领取你的收获後离开\\n这个地方吧!\")\ncall UnitAddItemByIdSwapped('I003',tkz_000[tkz_z15])\ncall UnitAddItemByIdSwapped('I00B',tkz_000[tkz_z15])\ncall UnitAddItemByIdSwapped('I001',tkz_000[tkz_z15])\ncall SetPlayerTechResearchedSwap('R00Q',1,Player(tkz_z15))\ncall SetPlayerTechResearchedSwap('R00S',1,Player(tkz_z15))\ncall tkz_your_job(tkz_z15)\nreturn\nendif",
+    "calls": [
+      "UnitAddItemByIdSwapped('I003',tkz_000[tkz_z15])",
+      "UnitAddItemByIdSwapped('I00B',tkz_000[tkz_z15])",
+      "UnitAddItemByIdSwapped('I001',tkz_000[tkz_z15])",
+      "SetPlayerTechResearchedSwap('R00Q',1,Player(tkz_z15))",
+      "SetPlayerTechResearchedSwap('R00S',1,Player(tkz_z15))"
+    ],
+    "set": [],
+    "line": 36798,
+    "issues": [],
+    "feature": "获得物品 麻醉枪 (O)（I003）；获得物品 麻醉针子弹 (4 发)（I00B）；获得物品 网子 (2 个) (N)（I001）；获得科技 火力研究: 额外利润 I（R00Q） 等级 1；获得科技 火力研究: 额外利润 II（R00S） 等级 1",
+    "reviewStatus": "通过",
+    "reviewNote": "",
+    "randomStatus": "随机池可达"
+  },
+  {
+    "id": 29,
+    "random": true,
+    "preview": "你是一位寻宝家 ，传说中的宝藏就在这片土地上，你经历千辛 万苦才来到这个岛屿上，你绝不容许自己两手 空空的回去!",
+    "descriptions": [
+      "你是一位寻宝家 ，传说中的宝藏就在这片土地上，你经历千辛 万苦才来到这个岛屿上，你绝不容许自己两手 空空的回去!"
+    ],
+    "body": "if(JPX_job_choice[tkz_z15]==29)then\ncall tkz_save_your_job(tkz_z15,\"|cffffcc00你是一位寻宝家\\n，传说中的宝藏就在这片土地上，你经历千辛\\n万苦才来到这个岛屿上，你绝不容许自己两手\\n空空的回去!\")\ncall UnitAddItemByIdSwapped('I00J',tkz_000[tkz_z15])\ncall UnitAddItemByIdSwapped('I02O',tkz_000[tkz_z15])\ncall UnitAddItemByIdSwapped('I03N',tkz_000[tkz_z15])\ncall tkz_your_job(tkz_z15)\nreturn\nendif",
+    "calls": [
+      "UnitAddItemByIdSwapped('I00J',tkz_000[tkz_z15])",
+      "UnitAddItemByIdSwapped('I02O',tkz_000[tkz_z15])",
+      "UnitAddItemByIdSwapped('I03N',tkz_000[tkz_z15])"
+    ],
+    "set": [],
+    "line": 36808,
+    "issues": [],
+    "feature": "获得物品 望远镜（I00J）；获得物品 跑鞋（I02O）；获得物品 藏宝图（I03N）",
+    "reviewStatus": "通过",
+    "reviewNote": "",
+    "randomStatus": "随机池可达"
+  },
+  {
+    "id": 30,
+    "random": true,
+    "preview": "你是一位念力师 ，身处在这个险恶的世界上，相信没一样东西 比念力更有自卫的能力。",
+    "descriptions": [
+      "你是一位念力师 ，身处在这个险恶的世界上，相信没一样东西 比念力更有自卫的能力。"
+    ],
+    "body": "if(JPX_job_choice[tkz_z15]==30)then\ncall tkz_save_your_job(tkz_z15,\"|cffffcc00你是一位念力师\\n，身处在这个险恶的世界上，相信没一样东西\\n比念力更有自卫的能力。\")\ncall UnitAddAbilityBJ('A05M',tkz_000[tkz_z15])\ncall tkz_your_job(tkz_z15)\nreturn\nendif",
+    "calls": [
+      "UnitAddAbilityBJ('A05M',tkz_000[tkz_z15])"
+    ],
+    "set": [],
+    "line": 36816,
+    "issues": [],
+    "feature": "获得技能 Magic念力（A05M）",
+    "reviewStatus": "通过",
+    "reviewNote": "",
+    "randomStatus": "随机池可达"
+  },
+  {
+    "id": 31,
+    "random": true,
+    "preview": "你是一位吉普车 设计师，你不但可以设计优良的吉普车，此外 你制作的吉普车会比正常的有更佳性能。",
+    "descriptions": [
+      "你是一位吉普车 设计师，你不但可以设计优良的吉普车，此外 你制作的吉普车会比正常的有更佳性能。"
+    ],
+    "body": "if(JPX_job_choice[tkz_z15]==31)then\ncall tkz_save_your_job(tkz_z15,\"|cffffcc00你是一位吉普车\\n设计师，你不但可以设计优良的吉普车，此外\\n你制作的吉普车会比正常的有更佳性能。\")\ncall UnitAddItemByIdSwapped('I022',tkz_000[tkz_z15])\ncall SetPlayerTechResearchedSwap('R01N',1,Player(tkz_z15))\ncall SetPlayerTechResearchedSwap('R00O',1,Player(tkz_z15))\ncall tkz_your_job(tkz_z15)\nreturn\nendif",
+    "calls": [
+      "UnitAddItemByIdSwapped('I022',tkz_000[tkz_z15])",
+      "SetPlayerTechResearchedSwap('R01N',1,Player(tkz_z15))",
+      "SetPlayerTechResearchedSwap('R00O',1,Player(tkz_z15))"
+    ],
+    "set": [],
+    "line": 36822,
+    "issues": [],
+    "feature": "获得物品 进阶遥控吉普车（I022）；获得科技 speed高级驾驶（R01N） 等级 1；获得科技 机械研究: 车辆底盘 I（R00O） 等级 1",
+    "reviewStatus": "通过",
+    "reviewNote": "",
+    "randomStatus": "随机池可达"
+  },
+  {
+    "id": 32,
+    "random": true,
+    "preview": "你是一位机械人设计师， 你对各种机械人设计有良好的研究， 在找到良好的位置之後，生产各式机械人以让 你生存下去吧。",
+    "descriptions": [
+      "你是一位机械人设计师， 你对各种机械人设计有良好的研究， 在找到良好的位置之後，生产各式机械人以让 你生存下去吧。"
+    ],
+    "body": "if(JPX_job_choice[tkz_z15]==32)then\ncall tkz_save_your_job(tkz_z15,\"|cffffcc00你是一位机械人设计师，\\n你对各种机械人设计有良好的研究，\\n在找到良好的位置之後，生产各式机械人以让\\n你生存下去吧。\")\ncall SetPlayerTechResearchedSwap('R013',1,Player(tkz_z15))\ncall SetPlayerTechResearchedSwap('R015',1,Player(tkz_z15))\ncall SetPlayerTechResearchedSwap('R016',1,Player(tkz_z15))\ncall SetPlayerTechResearchedSwap('R00M',1,Player(tkz_z15))\ncall tkz_your_job(tkz_z15)\nreturn\nendif",
+    "calls": [
+      "SetPlayerTechResearchedSwap('R013',1,Player(tkz_z15))",
+      "SetPlayerTechResearchedSwap('R015',1,Player(tkz_z15))",
+      "SetPlayerTechResearchedSwap('R016',1,Player(tkz_z15))",
+      "SetPlayerTechResearchedSwap('R00M',1,Player(tkz_z15))"
+    ],
+    "set": [],
+    "line": 36830,
+    "issues": [],
+    "feature": "获得科技 生物学研究: 机械治疗师（R013） 等级 1；获得科技 火力研究: 机械兵（R015） 等级 1；获得科技 机械研究: 机器矿工（R016） 等级 1；获得科技 物理研究: 机械维修工（R00M） 等级 1",
+    "reviewStatus": "通过",
+    "reviewNote": "",
+    "randomStatus": "随机池可达"
+  },
+  {
+    "id": 33,
+    "random": true,
+    "preview": "你是一位运油工人 ，你公司的运油船因为受到暴风而搁浅在这个岛 屿上，万万想不到的是这里居然是侏罗纪公园， 现在，你只有用你的方法生存并等待救援吧",
+    "descriptions": [
+      "你是一位运油工人 ，你公司的运油船因为受到暴风而搁浅在这个岛 屿上，万万想不到的是这里居然是侏罗纪公园， 现在，你只有用你的方法生存并等待救援吧"
+    ],
+    "body": "if(JPX_job_choice[tkz_z15]==33)then\ncall tkz_save_your_job(tkz_z15,\"|cffffcc00你是一位运油工人\\n，你公司的运油船因为受到暴风而搁浅在这个岛\\n屿上，万万想不到的是这里居然是侏罗纪公园，\\n现在，你只有用你的方法生存并等待救援吧\")\ncall UnitAddItemByIdSwapped('I000',tkz_000[tkz_z15])\ncall UnitAddItemByIdSwapped('I017',tkz_000[tkz_z15])\ncall UnitAddItemByIdSwapped('I03P',tkz_000[tkz_z15])\ncall tkz_your_job(tkz_z15)\nreturn\nendif",
+    "calls": [
+      "UnitAddItemByIdSwapped('I000',tkz_000[tkz_z15])",
+      "UnitAddItemByIdSwapped('I017',tkz_000[tkz_z15])",
+      "UnitAddItemByIdSwapped('I03P',tkz_000[tkz_z15])"
+    ],
+    "set": [],
+    "line": 36839,
+    "issues": [],
+    "feature": "获得物品 瓦斯（I000）；获得物品 物质电池（I017）；获得物品 航空燃料（I03P）",
+    "reviewStatus": "通过",
+    "reviewNote": "",
+    "randomStatus": "随机池停用"
+  },
+  {
+    "id": 34,
+    "random": true,
+    "preview": "你是一位身患传染病 的病人，显然这个岛屿上没有设施可以治理你， 现在你只有寄望救援快点到来，以把你送回城市治疗。 提示: 你的药品有限，但必须定时服药以抗御病情。 若果你跟任何人有近距离接触，都会传染的可能。",
+    "descriptions": [
+      "你是一位身患传染病 的病人，显然这个岛屿上没有设施可以治理你， 现在你只有寄望救援快点到来，以把你送回城市治疗。 提示: 你的药品有限，但必须定时服药以抗御病情。 若果你跟任何人有近距离接触，都会传染的可能。"
+    ],
+    "body": "if(JPX_job_choice[tkz_z15]==34)then\ncall tkz_save_your_job(tkz_z15,\"|cffffcc00你是一位身患传染病\\n的病人，显然这个岛屿上没有设施可以治理你，\\n现在你只有寄望救援快点到来，以把你送回城市治疗。\\n\\n提示: 你的药品有限，但必须定时服药以抗御病情。\\n若果你跟任何人有近距离接触，都会传染的可能。\")\ncall UnitAddAbilityBJ('A05N',tkz_000[tkz_z15])\ncall UnitAddItemByIdSwapped('I03Q',tkz_000[tkz_z15])\ncall tkz_your_job(tkz_z15)\nreturn\nendif",
+    "calls": [
+      "UnitAddAbilityBJ('A05N',tkz_000[tkz_z15])",
+      "UnitAddItemByIdSwapped('I03Q',tkz_000[tkz_z15])"
+    ],
+    "set": [],
+    "line": 36847,
+    "issues": [],
+    "feature": "获得技能 sick传染病（A05N）；获得物品 抗生素（I03Q）",
+    "reviewStatus": "通过",
+    "reviewNote": "",
+    "randomStatus": "随机池停用"
+  },
+  {
+    "id": 35,
+    "random": true,
+    "preview": "唔...你感到身体有点不对劲，是出了什麽问题吗?",
+    "descriptions": [
+      "唔...你感到身体有点不对劲，是出了什麽问题吗?"
+    ],
+    "body": "if(JPX_job_choice[tkz_z15]==35)then\nset tkz_z05=Player(tkz_z15)\ncall tkz_save_your_job(tkz_z15,\"|cffffcc00唔...你感到身体有点不对劲，是出了什麽问题吗?\")\ncall SetUnitOwner(tkz_000[tkz_z15],Player(PLAYER_NEUTRAL_PASSIVE),false)\ncall UnitAddAbilityBJ('A05Q',tkz_000[tkz_z15])\ncall IssueTargetOrderBJ(tkz_000[tkz_z15],\"parasite\",tkz_000[tkz_z15])\ncall TriggerSleepAction(0.50)\ncall UnitRemoveAbilityBJ('A05Q',tkz_000[tkz_z15])\ncall SetUnitOwner(tkz_000[tkz_z15],tkz_z05,true)\ncall UnitAddAbilityBJ('A0J8',tkz_000[tkz_z15])\ncall UnitMakeAbilityPermanent(tkz_000[tkz_z15],true,'A0J8')\nset tkz_z05=null\ncall tkz_your_job(tkz_z15)\nreturn\nendif",
+    "calls": [
+      "SetUnitOwner(tkz_000[tkz_z15],Player(PLAYER_NEUTRAL_PASSIVE),false)",
+      "UnitAddAbilityBJ('A05Q',tkz_000[tkz_z15])",
+      "IssueTargetOrderBJ(tkz_000[tkz_z15],\"parasite\",tkz_000[tkz_z15])",
+      "TriggerSleepAction(0.50)",
+      "UnitRemoveAbilityBJ('A05Q',tkz_000[tkz_z15])",
+      "SetUnitOwner(tkz_000[tkz_z15],tkz_z05,true)",
+      "UnitAddAbilityBJ('A0J8',tkz_000[tkz_z15])",
+      "UnitMakeAbilityPermanent(tkz_000[tkz_z15],true,'A0J8')"
+    ],
+    "set": [
+      "tkz_z05=Player(tkz_z15)",
+      "tkz_z05=null"
+    ],
+    "line": 36854,
+    "issues": [],
+    "feature": "获得技能 x寄生（A05Q）；等待 0.50 秒后继续初始化；移除技能 x寄生（A05Q）；获得技能 寄生虫强化（A0J8）",
+    "reviewStatus": "描述含糊",
+    "reviewNote": "只说身体异常，未说明开局寄生变化；可保留悬念，但建议点明会获得异常能力。",
+    "randomStatus": "随机池停用"
+  },
+  {
+    "id": 36,
+    "random": true,
+    "preview": "你突然感到一阵晕眩，当你醒来你才发现自己被 困在一个笼子里... 如没人帮助你那麽你只有在笼子内等死...",
+    "descriptions": [
+      "你突然感到一阵晕眩，当你醒来你才发现自己被 困在一个笼子里... 如没人帮助你那麽你只有在笼子内等死..."
+    ],
+    "body": "if(JPX_job_choice[tkz_z15]==36)then\ncall tkz_save_your_job(tkz_z15,\"|cffffcc00你突然感到一阵晕眩，当你醒来你才发现自己被\\n困在一个笼子里...\\n\\n如没人帮助你那麽你只有在笼子内等死...\")\ncall tkz_CreateNUnitsAtLoc(1,'n009',Player(7),GetUnitLoc(tkz_000[tkz_z15]),bj_UNIT_FACING)\ncall IssueTargetOrderBJ(GetLastCreatedUnit(),\"devour\",tkz_000[tkz_z15])\ncall UnitAddItemByIdSwapped('I048',tkz_000[tkz_z15])\ncall UnitAddItemByIdSwapped('I04C',tkz_000[tkz_z15])\ncall UnitAddItemByIdSwapped('I04C',tkz_000[tkz_z15])\ncall tkz_your_job(tkz_z15)\nreturn\nendif",
+    "calls": [
+      "tkz_CreateNUnitsAtLoc(1,'n009',Player(7),GetUnitLoc(tkz_000[tkz_z15]),bj_UNIT_FACING)",
+      "IssueTargetOrderBJ(GetLastCreatedUnit(),\"devour\",tkz_000[tkz_z15])",
+      "UnitAddItemByIdSwapped('I048',tkz_000[tkz_z15])",
+      "UnitAddItemByIdSwapped('I04C',tkz_000[tkz_z15])",
+      "UnitAddItemByIdSwapped('I04C',tkz_000[tkz_z15])"
+    ],
+    "set": [],
+    "line": 36869,
+    "issues": [],
+    "feature": "生成单位 笼子（n009） × 1；获得物品 迅猛龙蛋（I048）；获得物品 剑龙蛋（I04C）；获得物品 剑龙蛋（I04C）",
+    "reviewStatus": "通过",
+    "reviewNote": "",
+    "randomStatus": "随机池停用"
+  },
+  {
+    "id": 37,
+    "random": true,
+    "preview": "你是一位修理技工 ，你的修理速度比常人快。",
+    "descriptions": [
+      "你是一位修理技工 ，你的修理速度比常人快。"
+    ],
+    "body": "if(JPX_job_choice[tkz_z15]==37)then\ncall tkz_save_your_job(tkz_z15,\"|cffffcc00你是一位修理技工\\n，你的修理速度比常人快。\")\ncall IncUnitAbilityLevelSwapped('Ahrp',tkz_000[tkz_z15])\nset tkz_jpx_repair[tkz_z15]=true\ncall tkz_your_job(tkz_z15)\nreturn\nendif",
+    "calls": [
+      "IncUnitAbilityLevelSwapped('Ahrp',tkz_000[tkz_z15])"
+    ],
+    "set": [
+      "tkz_jpx_repair[tkz_z15]=true"
+    ],
+    "line": 36879,
+    "issues": [],
+    "feature": "提升技能等级 未命名（Ahrp）；维修专长标记",
+    "reviewStatus": "通过",
+    "reviewNote": "",
+    "randomStatus": "随机池可达"
+  },
+  {
+    "id": 38,
+    "random": true,
+    "preview": "你是一位建筑大师 ，你的建筑速度及修理速度是大师级的，良好地 运用你的本能活下去吧",
+    "descriptions": [
+      "你是一位建筑大师 ，你的建筑速度及修理速度是大师级的，良好地 运用你的本能活下去吧"
+    ],
+    "body": "if(JPX_job_choice[tkz_z15]==38)then\ncall tkz_save_your_job(tkz_z15,\"|cffffcc00你是一位建筑大师\\n，你的建筑速度及修理速度是大师级的，良好地\\n运用你的本能活下去吧\")\ncall IncUnitAbilityLevelSwapped('Ahrp',tkz_000[tkz_z15])\ncall IncUnitAbilityLevelSwapped('Ahrp',tkz_000[tkz_z15])\nset tkz_jpx_builder[tkz_z15]=true\ncall tkz_your_job(tkz_z15)\nreturn\nendif",
+    "calls": [
+      "IncUnitAbilityLevelSwapped('Ahrp',tkz_000[tkz_z15])",
+      "IncUnitAbilityLevelSwapped('Ahrp',tkz_000[tkz_z15])"
+    ],
+    "set": [
+      "tkz_jpx_builder[tkz_z15]=true"
+    ],
+    "line": 36886,
+    "issues": [],
+    "feature": "提升技能等级 未命名（Ahrp）；提升技能等级 未命名（Ahrp）；建造专长标记",
+    "reviewStatus": "通过",
+    "reviewNote": "",
+    "randomStatus": "随机池可达"
+  },
+  {
+    "id": 39,
+    "random": true,
+    "preview": "你是一位跌伤左腿 的狗主，幸好你的爱犬在旁能助你渡过难关",
+    "descriptions": [
+      "你是一位跌伤左腿 的狗主，幸好你的爱犬在旁能助你渡过难关",
+      "你的爱犬能通过吞食尸体渐渐长大"
+    ],
+    "body": "if(JPX_job_choice[tkz_z15]==39)then\ncall tkz_save_your_job(tkz_z15,\"|cffffcc00你是一位跌伤左腿\\n的狗主，幸好你的爱犬在旁能助你渡过难关\")\ncall UnitRemoveAbilityBJ('A001',tkz_000[tkz_z15])\ncall SetUnitLifePercentBJ(tkz_000[tkz_z15],81.00)\ncall SetUnitManaPercentBJ(tkz_000[tkz_z15],11.00)\ncall tkz_CreateNUnitsAtLoc(1,'n00B',Player(tkz_z15),GetUnitLoc(tkz_000[tkz_z15]),bj_UNIT_FACING)\ncall TriggerSleepAction(3.00)\ncall tkz_save_your_job(tkz_z15,\"|cffffcc00你的爱犬能通过吞食尸体渐渐长大\")\ncall tkz_your_job(tkz_z15)\nreturn\nendif",
+    "calls": [
+      "UnitRemoveAbilityBJ('A001',tkz_000[tkz_z15])",
+      "SetUnitLifePercentBJ(tkz_000[tkz_z15],81.00)",
+      "SetUnitManaPercentBJ(tkz_000[tkz_z15],11.00)",
+      "tkz_CreateNUnitsAtLoc(1,'n00B',Player(tkz_z15),GetUnitLoc(tkz_000[tkz_z15]),bj_UNIT_FACING)",
+      "TriggerSleepAction(3.00)"
+    ],
+    "set": [],
+    "line": 36894,
+    "issues": [],
+    "feature": "移除技能 Run（A001）；调整开局生命比例；生成单位 狗（n00B） × 1；等待 3.00 秒后继续初始化",
+    "reviewStatus": "通过",
+    "reviewNote": "",
+    "randomStatus": "随机池停用"
+  },
+  {
+    "id": 40,
+    "random": true,
+    "preview": "你是一位狗主， 你决定要跟自己的爱犬努力奋斗下去。",
+    "descriptions": [
+      "你是一位狗主， 你决定要跟自己的爱犬努力奋斗下去。",
+      "你的爱犬能通过吞食尸体渐渐长大"
+    ],
+    "body": "if(JPX_job_choice[tkz_z15]==40)then\ncall tkz_save_your_job(tkz_z15,\"|cffffcc00你是一位狗主，\\n你决定要跟自己的爱犬努力奋斗下去。\")\ncall tkz_CreateNUnitsAtLoc(1,'n00B',Player(tkz_z15),GetUnitLoc(tkz_000[tkz_z15]),bj_UNIT_FACING)\ncall TriggerSleepAction(3.00)\ncall tkz_save_your_job(tkz_z15,\"|cffffcc00你的爱犬能通过吞食尸体渐渐长大\")\ncall tkz_your_job(tkz_z15)\nreturn\nendif",
+    "calls": [
+      "tkz_CreateNUnitsAtLoc(1,'n00B',Player(tkz_z15),GetUnitLoc(tkz_000[tkz_z15]),bj_UNIT_FACING)",
+      "TriggerSleepAction(3.00)"
+    ],
+    "set": [],
+    "line": 36905,
+    "issues": [],
+    "feature": "生成单位 狗（n00B） × 1；等待 3.00 秒后继续初始化",
+    "reviewStatus": "通过",
+    "reviewNote": "",
+    "randomStatus": "随机池可达"
+  },
+  {
+    "id": 41,
+    "random": true,
+    "preview": "你是一位充满电流 的超能力人仕，你自身能够发电，亦能控制附近 电流。",
+    "descriptions": [
+      "你是一位充满电流 的超能力人仕，你自身能够发电，亦能控制附近 电流。"
+    ],
+    "body": "if(JPX_job_choice[tkz_z15]==41)then\ncall tkz_save_your_job(tkz_z15,\"|cffffcc00你是一位充满电流\\n的超能力人仕，你自身能够发电，亦能控制附近\\n电流。\")\ncall SetUnitVertexColorBJ(tkz_000[tkz_z15],22.00,22.00,100.00,50.00)\ncall UnitAddAbilityBJ('A063',tkz_000[tkz_z15])\ncall UnitAddAbilityBJ('A068',tkz_000[tkz_z15])\ncall tkz_CreateNUnitsAtLoc(1,'h02M',Player(tkz_z15),GetRectCenter(gg_rct_Exit_WaterWay2),bj_UNIT_FACING)\ncall tkz_CreateNUnitsAtLoc(1,'h004',Player(tkz_z15),JPX_PathableLocInRect(GetPlayableMapRect()),bj_UNIT_FACING)\ncall ShowUnitHide(GetLastCreatedUnit())\ncall tkz_your_job(tkz_z15)\nreturn\nendif",
+    "calls": [
+      "SetUnitVertexColorBJ(tkz_000[tkz_z15],22.00,22.00,100.00,50.00)",
+      "UnitAddAbilityBJ('A063',tkz_000[tkz_z15])",
+      "UnitAddAbilityBJ('A068',tkz_000[tkz_z15])",
+      "tkz_CreateNUnitsAtLoc(1,'h02M',Player(tkz_z15),GetRectCenter(gg_rct_Exit_WaterWay2),bj_UNIT_FACING)",
+      "tkz_CreateNUnitsAtLoc(1,'h004',Player(tkz_z15),JPX_PathableLocInRect(GetPlayableMapRect()),bj_UNIT_FACING)",
+      "ShowUnitHide(GetLastCreatedUnit())"
+    ],
+    "set": [],
+    "line": 36913,
+    "issues": [],
+    "feature": "获得技能 i电流力场（A063）；获得技能 i电流（A068）；生成单位 n 电力（h02M） × 1；生成单位 发电厂（h004） × 1",
+    "reviewStatus": "通过",
+    "reviewNote": "",
+    "randomStatus": "随机池可达"
+  },
+  {
+    "id": 42,
+    "random": true,
+    "preview": "你是一位吸血症 患者，你十分嗜血，必须一直吸食其他生物的 血以维持你的生命。",
+    "descriptions": [
+      "你是一位吸血症 患者，你十分嗜血，必须一直吸食其他生物的 血以维持你的生命。"
+    ],
+    "body": "if(JPX_job_choice[tkz_z15]==42)then\ncall tkz_save_your_job(tkz_z15,\"|cffffcc00你是一位吸血症\\n患者，你十分嗜血，必须一直吸食其他生物的\\n血以维持你的生命。\")\ncall SetUnitVertexColorBJ(tkz_000[tkz_z15],100,0.00,0.00,50.00)\ncall SetPlayerTechResearchedSwap('R01C',1,Player(tkz_z15))\ncall SetPlayerTechResearchedSwap('R01D',1,Player(tkz_z15))\ncall UnitAddAbilityBJ('A09V',tkz_000[tkz_z15])\ncall UnitAddAbilityBJ('A065',tkz_000[tkz_z15])\ncall UnitAddItemByIdSwapped('I037',tkz_000[tkz_z15])\ncall tkz_your_job(tkz_z15)\nreturn\nendif",
+    "calls": [
+      "SetUnitVertexColorBJ(tkz_000[tkz_z15],100,0.00,0.00,50.00)",
+      "SetPlayerTechResearchedSwap('R01C',1,Player(tkz_z15))",
+      "SetPlayerTechResearchedSwap('R01D',1,Player(tkz_z15))",
+      "UnitAddAbilityBJ('A09V',tkz_000[tkz_z15])",
+      "UnitAddAbilityBJ('A065',tkz_000[tkz_z15])",
+      "UnitAddItemByIdSwapped('I037',tkz_000[tkz_z15])"
+    ],
+    "set": [],
+    "line": 36924,
+    "issues": [],
+    "feature": "获得科技 基本战斗技巧（R01C） 等级 1；获得科技 进阶战斗技巧（R01D） 等级 1；获得技能 sick吸血病（A09V）；获得技能 blood吸血（A065）；获得物品 吸血药剂（I037）",
+    "reviewStatus": "通过",
+    "reviewNote": "",
+    "randomStatus": "随机池可达"
+  },
+  {
+    "id": 43,
+    "random": true,
+    "preview": "你是一位食人族 的後裔，虽然你已经不在吃人的尸体，但是你 和你的祖先拥有相同问题，你必须不停吞食尸 体活下去",
+    "descriptions": [
+      "你是一位食人族 的後裔，虽然你已经不在吃人的尸体，但是你 和你的祖先拥有相同问题，你必须不停吞食尸 体活下去",
+      "每次成功吃肉永久增加1点攻击力，保留原有回血和成长效果；你无法研究人类基因工程"
+    ],
+    "body": "if(JPX_job_choice[tkz_z15]==43)then\ncall tkz_save_your_job(tkz_z15,\"|cffffcc00你是一位食人族\\n的後裔，虽然你已经不在吃人的尸体，但是你\\n和你的祖先拥有相同问题，你必须不停吞食尸\\n体活下去\")\ncall SetUnitScalePercent(tkz_000[tkz_z15],111.00,111.00,111.00)\ncall SetPlayerTechResearchedSwap('R01C',1,Player(tkz_z15))\ncall SetPlayerTechResearchedSwap('R01D',1,Player(tkz_z15))\ncall SetPlayerTechResearchedSwap('R00T',5,Player(tkz_z15))\ncall UnitAddAbilityBJ('A09Y',tkz_000[tkz_z15])\ncall UnitAddAbilityBJ('A008',tkz_000[tkz_z15])\ncall UnitAddAbilityBJ('A1E1',tkz_000[tkz_z15])\ncall UnitAddAbilityBJ('A0J0',tkz_000[tkz_z15])\ncall UnitMakeAbilityPermanent(tkz_000[tkz_z15],true,'A0J0')\ncall TriggerSleepAction(3.00)\ncall tkz_save_your_job(tkz_z15,\"|cffffcc00每次成功吃肉永久增加1点攻击力，保留原有回血和成长效果；你无法研究人类基因工程\")\ncall tkz_your_job(tkz_z15)\nreturn\nendif",
+    "calls": [
+      "SetUnitScalePercent(tkz_000[tkz_z15],111.00,111.00,111.00)",
+      "SetPlayerTechResearchedSwap('R01C',1,Player(tkz_z15))",
+      "SetPlayerTechResearchedSwap('R01D',1,Player(tkz_z15))",
+      "SetPlayerTechResearchedSwap('R00T',5,Player(tkz_z15))",
+      "UnitAddAbilityBJ('A09Y',tkz_000[tkz_z15])",
+      "UnitAddAbilityBJ('A008',tkz_000[tkz_z15])",
+      "UnitAddAbilityBJ('A1E1',tkz_000[tkz_z15])",
+      "UnitAddAbilityBJ('A0J0',tkz_000[tkz_z15])",
+      "UnitMakeAbilityPermanent(tkz_000[tkz_z15],true,'A0J0')",
+      "TriggerSleepAction(3.00)"
+    ],
+    "set": [],
+    "line": 36935,
+    "issues": [],
+    "feature": "获得科技 基本战斗技巧（R01C） 等级 1；获得科技 进阶战斗技巧（R01D） 等级 1；获得科技 生物学研究: 人类基因工程 I（R00T） 等级 5；获得技能 sick野人病（A09Y）；获得技能 Eat Meat（A008）；获得技能 吃肉（A1E1）；获得技能 攻击叠加（A0J0）；等待 3.00 秒后继续初始化",
+    "reviewStatus": "通过",
+    "reviewNote": "",
+    "randomStatus": "随机池可达"
+  },
+  {
+    "id": 44,
+    "random": true,
+    "preview": "你是一位罕见的大魔法师，运用魔法活下去 以向这个世界展示魔法的实用性吧。",
+    "descriptions": [
+      "你是一位罕见的大魔法师，运用魔法活下去 以向这个世界展示魔法的实用性吧。"
+    ],
+    "body": "if(JPX_job_choice[tkz_z15]==44)then\ncall tkz_save_your_job(tkz_z15,\"|cffffcc00你是一位罕见的大魔法师，运用魔法活下去\\n以向这个世界展示魔法的实用性吧。\")\ncall UnitAddAbilityBJ('A05K',tkz_000[tkz_z15])\ncall UnitAddAbilityBJ('A0J5',tkz_000[tkz_z15])\ncall SetUnitAbilityLevel(tkz_000[tkz_z15],'A0J5',3)\ncall UnitMakeAbilityPermanent(tkz_000[tkz_z15],true,'A0J5')\ncall tkz_your_job(tkz_z15)\nreturn\nendif",
+    "calls": [
+      "UnitAddAbilityBJ('A05K',tkz_000[tkz_z15])",
+      "UnitAddAbilityBJ('A0J5',tkz_000[tkz_z15])",
+      "SetUnitAbilityLevel(tkz_000[tkz_z15],'A0J5',3)",
+      "UnitMakeAbilityPermanent(tkz_000[tkz_z15],true,'A0J5')"
+    ],
+    "set": [],
+    "line": 36951,
+    "issues": [],
+    "feature": "获得技能 Magic魔术（A05K）；获得技能 回蓝光环（A0J5）",
+    "reviewStatus": "通过",
+    "reviewNote": "",
+    "randomStatus": "随机池可达"
+  },
+  {
+    "id": 45,
+    "random": true,
+    "preview": "你是一位茅山道士，为了不让操尸之术失传， 你发誓在寻找到传人之前绝不能死去。",
+    "descriptions": [
+      "你是一位茅山道士，为了不让操尸之术失传， 你发誓在寻找到传人之前绝不能死去。"
+    ],
+    "body": "if(JPX_job_choice[tkz_z15]==45)then\ncall tkz_save_your_job(tkz_z15,\"|cffffcc00你是一位茅山道士，为了不让操尸之术失传，\\n你发誓在寻找到传人之前绝不能死去。\")\ncall UnitAddAbilityBJ('A05W',tkz_000[tkz_z15])\ncall tkz_your_job(tkz_z15)\nreturn\nendif",
+    "calls": [
+      "UnitAddAbilityBJ('A05W',tkz_000[tkz_z15])"
+    ],
+    "set": [],
+    "line": 36960,
+    "issues": [],
+    "feature": "获得技能 a尸操术（A05W）",
+    "reviewStatus": "通过",
+    "reviewNote": "",
+    "randomStatus": "随机池可达"
+  },
+  {
+    "id": 46,
+    "random": true,
+    "preview": "你是一位木材收集商，在你发现这里有大量树木， 发财理想梦达成同时，你将觉悟这里是什麽地方...",
+    "descriptions": [
+      "你是一位木材收集商，在你发现这里有大量树木， 发财理想梦达成同时，你将觉悟这里是什麽地方..."
+    ],
+    "body": "if(JPX_job_choice[tkz_z15]==46)then\ncall tkz_save_your_job(tkz_z15,\"|cffffcc00你是一位木材收集商，在你发现这里有大量树木，\\n发财理想梦达成同时，你将觉悟这里是什麽地方...\")\ncall UnitAddItemByIdSwapped('I03D',tkz_000[tkz_z15])\ncall UnitAddItemByIdSwapped('I01G',tkz_000[tkz_z15])\ncall UnitAddItemByIdSwapped('I01G',tkz_000[tkz_z15])\ncall UnitAddItemByIdSwapped('I01G',tkz_000[tkz_z15])\ncall tkz_your_job(tkz_z15)\nreturn\nendif",
+    "calls": [
+      "UnitAddItemByIdSwapped('I03D',tkz_000[tkz_z15])",
+      "UnitAddItemByIdSwapped('I01G',tkz_000[tkz_z15])",
+      "UnitAddItemByIdSwapped('I01G',tkz_000[tkz_z15])",
+      "UnitAddItemByIdSwapped('I01G',tkz_000[tkz_z15])"
+    ],
+    "set": [],
+    "line": 36966,
+    "issues": [],
+    "feature": "获得物品 奇异种子（I03D）；获得物品 原木（I01G）；获得物品 原木（I01G）；获得物品 原木（I01G）",
+    "reviewStatus": "通过",
+    "reviewNote": "",
+    "randomStatus": "随机池可达"
+  },
+  {
+    "id": 47,
+    "random": true,
+    "preview": "你是一位复仇者，在十二年前，你和你的家人们 来到这迷失的世界，但结果他们遭恐龙袭击，只 余下你活下来，十二年後的今天，你带来武器和 物资，决意回来为家人复仇，你告诉自己－－在 离开这里前你必定要先讨回这笔血债！消灭这里 的恐龙和它们的巢穴！！",
+    "descriptions": [
+      "你是一位复仇者，在十二年前，你和你的家人们 来到这迷失的世界，但结果他们遭恐龙袭击，只 余下你活下来，十二年後的今天，你带来武器和 物资，决意回来为家人复仇，你告诉自己－－在 离开这里前你必定要先讨回这笔血债！消灭这里 的恐龙和它们的巢穴！！"
+    ],
+    "body": "if(JPX_job_choice[tkz_z15]==47)then\ncall tkz_save_your_job(tkz_z15,\"|cffffcc00你是一位复仇者，在十二年前，你和你的家人们\\n来到这迷失的世界，但结果他们遭恐龙袭击，只\\n余下你活下来，十二年後的今天，你带来武器和\\n物资，决意回来为家人复仇，你告诉自己－－在\\n离开这里前你必定要先讨回这笔血债！消灭这里\\n的恐龙和它们的巢穴！！\")\ncall SetPlayerTechResearchedSwap('R00Z',1,Player(tkz_z15))\ncall UnitAddItemByIdSwapped('I03A',tkz_000[tkz_z15])\ncall UnitAddItemByIdSwapped('I002',tkz_000[tkz_z15])\ncall UnitAddItemByIdSwapped('I00A',tkz_000[tkz_z15])\ncall SetItemCharges(GetLastCreatedItem(),48)\ncall UnitAddItemByIdSwapped('I03Y',tkz_000[tkz_z15])\ncall SetItemCharges(GetLastCreatedItem(),18)\ncall UnitAddItemByIdSwapped('I01X',tkz_000[tkz_z15])\ncall SetItemCharges(GetLastCreatedItem(),5)\ncall tkz_your_job(tkz_z15)\nreturn\nendif",
+    "calls": [
+      "SetPlayerTechResearchedSwap('R00Z',1,Player(tkz_z15))",
+      "UnitAddItemByIdSwapped('I03A',tkz_000[tkz_z15])",
+      "UnitAddItemByIdSwapped('I002',tkz_000[tkz_z15])",
+      "UnitAddItemByIdSwapped('I00A',tkz_000[tkz_z15])",
+      "SetItemCharges(GetLastCreatedItem(),48)",
+      "UnitAddItemByIdSwapped('I03Y',tkz_000[tkz_z15])",
+      "SetItemCharges(GetLastCreatedItem(),18)",
+      "UnitAddItemByIdSwapped('I01X',tkz_000[tkz_z15])",
+      "SetItemCharges(GetLastCreatedItem(),5)"
+    ],
+    "set": [],
+    "line": 36975,
+    "issues": [],
+    "feature": "获得科技 加入火力协会（R00Z） 等级 1；获得物品 防弹衣（I03A）；获得物品 散弹枪 (G)（I002）；获得物品 散弹枪子弹 (2 发)（I00A）；获得物品 手榴弹 X 12（I03Y）；获得物品 GPS（I01X）",
+    "reviewStatus": "通过",
+    "reviewNote": "",
+    "randomStatus": "随机池可达"
+  },
+  {
+    "id": 48,
+    "random": true,
+    "preview": "你是一位战车战斗员，你的小队被派来 拯救幸存者，可是却全灭了，只余下你孤身 一人，但即使如此你仍要继续任务，快寻找 并协助其他幸存者等待下一批救援吧。",
+    "descriptions": [
+      "你是一位战车战斗员，你的小队被派来 拯救幸存者，可是却全灭了，只余下你孤身 一人，但即使如此你仍要继续任务，快寻找 并协助其他幸存者等待下一批救援吧。",
+      "一旦战车的燃料用光，你则可能 要考虑放弃战车徒步寻找幸存者。"
+    ],
+    "body": "if(JPX_job_choice[tkz_z15]==48)then\ncall tkz_save_your_job(tkz_z15,\"|cffffcc00你是一位战车战斗员，你的小队被派来\\n拯救幸存者，可是却全灭了，只余下你孤身\\n一人，但即使如此你仍要继续任务，快寻找\\n并协助其他幸存者等待下一批救援吧。\")\ncall UnitAddItemByIdSwapped('I00M',tkz_000[tkz_z15])\ncall SetPlayerTechResearchedSwap('R007',1,Player(tkz_z15))\ncall SetPlayerTechResearchedSwap('R00V',1,Player(tkz_z15))\ncall SetPlayerTechResearchedSwap('R00L',3,Player(tkz_z15))\ncall SetPlayerTechResearchedSwap('R00K',3,Player(tkz_z15))\ncall UnitAddItemByIdSwapped('I00L',tkz_000[tkz_z15])\ncall tkz_CreateNUnitsAtLoc(1,'h014',Player(tkz_z15),GetUnitLoc(tkz_000[tkz_z15]),bj_UNIT_FACING)\ncall SetUnitManaPercentBJ(GetLastCreatedUnit(),85.00)\ncall UnitAddItemByIdSwapped('I019',tkz_000[tkz_z15])\ncall UnitAddItemByIdSwapped('I017',tkz_000[tkz_z15])\ncall UnitAddItemByIdSwapped('I017',tkz_000[tkz_z15])\ncall TriggerSleepAction(3.00)\ncall tkz_save_your_job(tkz_z15,\"|cffffcc00一旦战车的燃料用光，你则可能\\n要考虑放弃战车徒步寻找幸存者。\")\ncall tkz_your_job(tkz_z15)\nreturn\nendif",
+    "calls": [
+      "UnitAddItemByIdSwapped('I00M',tkz_000[tkz_z15])",
+      "SetPlayerTechResearchedSwap('R007',1,Player(tkz_z15))",
+      "SetPlayerTechResearchedSwap('R00V',1,Player(tkz_z15))",
+      "SetPlayerTechResearchedSwap('R00L',3,Player(tkz_z15))",
+      "SetPlayerTechResearchedSwap('R00K',3,Player(tkz_z15))",
+      "UnitAddItemByIdSwapped('I00L',tkz_000[tkz_z15])",
+      "tkz_CreateNUnitsAtLoc(1,'h014',Player(tkz_z15),GetUnitLoc(tkz_000[tkz_z15]),bj_UNIT_FACING)",
+      "SetUnitManaPercentBJ(GetLastCreatedUnit(),85.00)",
+      "UnitAddItemByIdSwapped('I019',tkz_000[tkz_z15])",
+      "UnitAddItemByIdSwapped('I017',tkz_000[tkz_z15])",
+      "UnitAddItemByIdSwapped('I017',tkz_000[tkz_z15])",
+      "TriggerSleepAction(3.00)"
+    ],
+    "set": [],
+    "line": 36989,
+    "issues": [],
+    "feature": "获得物品 手枪 (L)（I00M）；获得科技 机械研究: 坦克设计 101（R007） 等级 1；获得科技 加入机械学会（R00V） 等级 1；获得科技 机械研究: 引擎效率 I（R00L） 等级 3；获得科技 机械研究: 物质电池压缩装填技术 I（R00K） 等级 3；获得物品 手枪子弹 (7 发)（I00L）；生成单位 刺鸟（h014） × 1；获得物品 启动 火箭发射器（I019）；获得物品 物质电池（I017）；获得物品 物质电池（I017）；等待 3.00 秒后继续初始化",
+    "reviewStatus": "通过",
+    "reviewNote": "",
+    "randomStatus": "随机池可达"
+  },
+  {
+    "id": 49,
+    "random": true,
+    "preview": "你是一位飞行员，你的救援直升机燃油用尽而失事了， 如今已经破损，而且亦无航空燃油，等待下一批救援来 临，或是设法修理这直升机机以及寻找足够的航空燃油 与其他幸存者逃离吧。",
+    "descriptions": [
+      "你是一位飞行员，你的救援直升机燃油用尽而失事了， 如今已经破损，而且亦无航空燃油，等待下一批救援来 临，或是设法修理这直升机机以及寻找足够的航空燃油 与其他幸存者逃离吧。"
+    ],
+    "body": "if(JPX_job_choice[tkz_z15]==49)then\ncall tkz_save_your_job(tkz_z15,\"|cffffcc00你是一位飞行员，你的救援直升机燃油用尽而失事了，\\n如今已经破损，而且亦无航空燃油，等待下一批救援来\\n临，或是设法修理这直升机机以及寻找足够的航空燃油\\n与其他幸存者逃离吧。\")\ncall SetPlayerTechResearchedSwap('R028',1,Player(tkz_z15))\ncall UnitAddItemByIdSwapped('I03B',tkz_000[tkz_z15])\ncall UnitAddItemByIdSwapped('I03P',tkz_000[tkz_z15])\ncall UnitAddItemByIdSwapped('I03P',tkz_000[tkz_z15])\ncall UnitAddItemByIdSwapped('I03P',tkz_000[tkz_z15])\ncall tkz_SetUnitPositionLoc(tkz_000[tkz_z15],GetRandomLocInRect(gg_rct_Rain))\nset tkz_unit=CreateUnitAtLoc(Player(tkz_z15),'h045',GetUnitLoc(tkz_000[tkz_z15]),GetRandomReal(0,360.))\ncall SetUnitLifePercentBJ(tkz_unit,100.)\ncall tkz_your_job(tkz_z15)\nreturn\nendif",
+    "calls": [
+      "SetPlayerTechResearchedSwap('R028',1,Player(tkz_z15))",
+      "UnitAddItemByIdSwapped('I03B',tkz_000[tkz_z15])",
+      "UnitAddItemByIdSwapped('I03P',tkz_000[tkz_z15])",
+      "UnitAddItemByIdSwapped('I03P',tkz_000[tkz_z15])",
+      "UnitAddItemByIdSwapped('I03P',tkz_000[tkz_z15])",
+      "tkz_SetUnitPositionLoc(tkz_000[tkz_z15],GetRandomLocInRect(gg_rct_Rain))",
+      "SetUnitLifePercentBJ(tkz_unit,100.)"
+    ],
+    "set": [
+      "tkz_unit=CreateUnitAtLoc(Player(tkz_z15),'h045',GetUnitLoc(tkz_000[tkz_z15]),GetRandomReal(0,360.))"
+    ],
+    "line": 37007,
+    "issues": [],
+    "feature": "获得科技 高阶研究: 直升机驾驶（R028） 等级 1；获得物品 破损的防弹衣（I03B）；获得物品 航空燃料（I03P）；获得物品 航空燃料（I03P）；获得物品 航空燃料（I03P）；调整开局生命比例",
+    "reviewStatus": "通过",
+    "reviewNote": "",
+    "randomStatus": "随机池可达"
+  },
+  {
+    "id": 50,
+    "random": true,
+    "preview": "你是一位除虫公司职员，你回乡所撘的客机遇到意外，而你醒来已经在这一个可怕的侏罗纪公园上。",
+    "descriptions": [
+      "你是一位除虫公司职员，你回乡所撘的客机遇到意外，而你醒来已经在这一个可怕的侏罗纪公园上。"
+    ],
+    "body": "if(JPX_job_choice[tkz_z15]==50)then\ncall tkz_save_your_job(tkz_z15,\"|cffffcc00你是一位除虫公司职员，你回乡所撘的客机遇到意外，而你醒来已经在这一个可怕的侏罗纪公园上。\")\ncall UnitAddItemByIdSwapped('I01F',tkz_000[tkz_z15])\ncall UnitAddItemByIdSwapped('I01F',tkz_000[tkz_z15])\ncall UnitAddItemByIdSwapped('I04H',tkz_000[tkz_z15])\ncall UnitAddItemByIdSwapped('I04H',tkz_000[tkz_z15])\ncall UnitAddItemByIdSwapped('I04H',tkz_000[tkz_z15])\ncall UnitAddItemByIdSwapped('I04H',tkz_000[tkz_z15])\ncall tkz_your_job(tkz_z15)\nreturn\nendif",
+    "calls": [
+      "UnitAddItemByIdSwapped('I01F',tkz_000[tkz_z15])",
+      "UnitAddItemByIdSwapped('I01F',tkz_000[tkz_z15])",
+      "UnitAddItemByIdSwapped('I04H',tkz_000[tkz_z15])",
+      "UnitAddItemByIdSwapped('I04H',tkz_000[tkz_z15])",
+      "UnitAddItemByIdSwapped('I04H',tkz_000[tkz_z15])",
+      "UnitAddItemByIdSwapped('I04H',tkz_000[tkz_z15])"
+    ],
+    "set": [],
+    "line": 37020,
+    "issues": [],
+    "feature": "获得物品 杀虫剂（I01F）；获得物品 杀虫剂（I01F）；获得物品 驱虫装置建造工具组（I04H）；获得物品 驱虫装置建造工具组（I04H）；获得物品 驱虫装置建造工具组（I04H）；获得物品 驱虫装置建造工具组（I04H）",
+    "reviewStatus": "通过",
+    "reviewNote": "",
+    "randomStatus": "随机池可达"
+  },
+  {
+    "id": 51,
+    "random": true,
+    "preview": "你是一位爆破专家，虽然你已经退休多年，但你的特长可不是白费的。",
+    "descriptions": [
+      "你是一位爆破专家，虽然你已经退休多年，但你的特长可不是白费的。"
+    ],
+    "body": "if(JPX_job_choice[tkz_z15]==51)then\ncall tkz_save_your_job(tkz_z15,\"|cffffcc00你是一位爆破专家，虽然你已经退休多年，但你的特长可不是白费的。\")\ncall UnitAddItemByIdSwapped('I03Y',tkz_000[tkz_z15])\ncall UnitAddItemByIdSwapped('I01E',tkz_000[tkz_z15])\ncall UnitAddItemByIdSwapped('gobm',tkz_000[tkz_z15])\ncall tkz_your_job(tkz_z15)\nreturn\nendif",
+    "calls": [
+      "UnitAddItemByIdSwapped('I03Y',tkz_000[tkz_z15])",
+      "UnitAddItemByIdSwapped('I01E',tkz_000[tkz_z15])",
+      "UnitAddItemByIdSwapped('gobm',tkz_000[tkz_z15])"
+    ],
+    "set": [],
+    "line": 37031,
+    "issues": [],
+    "feature": "获得物品 手榴弹 X 12（I03Y）；获得物品 重槌 (Y)（I01E）；获得物品 未命名（gobm）",
+    "reviewStatus": "通过",
+    "reviewNote": "",
+    "randomStatus": "随机池可达"
+  },
+  {
+    "id": 52,
+    "random": true,
+    "preview": "你是一位侦察特工，救援部队派出你出来确定幸存者们的位置，执行你的任务: 协助其他幸存者支持到救援到达为止吧。",
+    "descriptions": [
+      "你是一位侦察特工，救援部队派出你出来确定幸存者们的位置，执行你的任务: 协助其他幸存者支持到救援到达为止吧。"
+    ],
+    "body": "if(JPX_job_choice[tkz_z15]==52)then\ncall tkz_save_your_job(tkz_z15,\"|cffffcc00你是一位侦察特工，救援部队派出你出来确定幸存者们的位置，执行你的任务: 协助其他幸存者支持到救援到达为止吧。\")\ncall UnitAddItemByIdSwapped('I02D',tkz_000[tkz_z15])\ncall UnitAddItemByIdSwapped('I00H',tkz_000[tkz_z15])\ncall UnitAddItemByIdSwapped('fgun',tkz_000[tkz_z15])\ncall SetItemCharges(GetLastCreatedItem(),20)\ncall UnitAddItemByIdSwapped('I02O',tkz_000[tkz_z15])\ncall UnitAddItemByIdSwapped('I008',tkz_000[tkz_z15])\ncall SetPlayerTechResearchedSwap('R01M',1,Player(tkz_z15))\ncall tkz_your_job(tkz_z15)\nreturn\nendif",
+    "calls": [
+      "UnitAddItemByIdSwapped('I02D',tkz_000[tkz_z15])",
+      "UnitAddItemByIdSwapped('I00H',tkz_000[tkz_z15])",
+      "UnitAddItemByIdSwapped('fgun',tkz_000[tkz_z15])",
+      "SetItemCharges(GetLastCreatedItem(),20)",
+      "UnitAddItemByIdSwapped('I02O',tkz_000[tkz_z15])",
+      "UnitAddItemByIdSwapped('I008',tkz_000[tkz_z15])",
+      "SetPlayerTechResearchedSwap('R01M',1,Player(tkz_z15))"
+    ],
+    "set": [],
+    "line": 37039,
+    "issues": [],
+    "feature": "获得物品 进阶望远镜（I02D）；获得物品 进阶的隐身衣（I00H）；获得物品 未命名（fgun）；获得物品 跑鞋（I02O）；获得物品 夜视镜（I008）；获得科技 内功呼吸法（R01M） 等级 1",
+    "reviewStatus": "通过",
+    "reviewNote": "",
+    "randomStatus": "随机池可达"
+  },
+  {
+    "id": 53,
+    "random": true,
+    "preview": "你是一位的政府高层人物，你忠心耿耿的随行们将尽力保护你回到本国。",
+    "descriptions": [
+      "你是一位的政府高层人物，你忠心耿耿的随行们将尽力保护你回到本国。"
+    ],
+    "body": "if(JPX_job_choice[tkz_z15]==53)then\ncall tkz_save_your_job(tkz_z15,\"|cffffcc00你是一位的政府高层人物，你忠心耿耿的随行们将尽力保护你回到本国。\")\ncall tkz_CreateNUnitsAtLoc(GetRandomInt(7,11),'z004',Player(tkz_z15),GetUnitLoc(tkz_000[tkz_z15]),bj_UNIT_FACING)\ncall tkz_your_job(tkz_z15)\nreturn\nendif",
+    "calls": [
+      "tkz_CreateNUnitsAtLoc(GetRandomInt(7,11),'z004',Player(tkz_z15),GetUnitLoc(tkz_000[tkz_z15]),bj_UNIT_FACING)"
+    ],
+    "set": [],
+    "line": 37144,
+    "issues": [],
+    "feature": "生成单位 专业保镳（z004） × GetRandomInt(7,11)",
+    "reviewStatus": "通过",
+    "reviewNote": "",
+    "randomStatus": "随机池可达"
+  },
+  {
+    "id": 54,
+    "random": true,
+    "preview": "你是一位已经在这里活存一段时间的幸存者，你发现有其他幸存者的踪迹，究竟你决定继续留守还是寻找他们共同努力活存下去呢?",
+    "descriptions": [
+      "你是一位已经在这里活存一段时间的幸存者，你发现有其他幸存者的踪迹，究竟你决定继续留守还是寻找他们共同努力活存下去呢?"
+    ],
+    "body": "if(JPX_job_choice[tkz_z15]==54)then\ncall tkz_save_your_job(tkz_z15,\"|cffffcc00你是一位已经在这里活存一段时间的幸存者，你发现有其他幸存者的踪迹，究竟你决定继续留守还是寻找他们共同努力活存下去呢?\")\ncall UnitAddAbility(FirstOfGroup(tkz_CreateNUnitsAtLoc(1,'h002',Player(tkz_z15),GetUnitLoc(tkz_000[tkz_z15]),bj_UNIT_FACING)),'Argl')\ncall tkz_CreateNUnitsAtLoc(1,'h00I',Player(tkz_z15),GetUnitLoc(tkz_000[tkz_z15]),bj_UNIT_FACING)\ncall tkz_CreateNUnitsAtLoc(1,'h004',Player(tkz_z15),GetUnitLoc(tkz_000[tkz_z15]),bj_UNIT_FACING)\ncall tkz_CreateNUnitsAtLoc(1,'h00I',Player(tkz_z15),GetUnitLoc(tkz_000[tkz_z15]),bj_UNIT_FACING)\ncall tkz_CreateNUnitsAtLoc(1,'h003',Player(tkz_z15),GetUnitLoc(tkz_000[tkz_z15]),bj_UNIT_FACING)\ncall tkz_CreateNUnitsAtLoc(1,'h01D',Player(tkz_z15),GetUnitLoc(tkz_000[tkz_z15]),bj_UNIT_FACING)\ncall SetPlayerTechResearchedSwap('R00W',1,Player(tkz_z15))\ncall SetPlayerTechResearchedSwap('R00C',4,Player(tkz_z15))\ncall tkz_your_job(tkz_z15)\nreturn\nendif",
+    "calls": [
+      "UnitAddAbility(FirstOfGroup(tkz_CreateNUnitsAtLoc(1,'h002',Player(tkz_z15),GetUnitLoc(tkz_000[tkz_z15]),bj_UNIT_FACING)),'Argl')",
+      "tkz_CreateNUnitsAtLoc(1,'h00I',Player(tkz_z15),GetUnitLoc(tkz_000[tkz_z15]),bj_UNIT_FACING)",
+      "tkz_CreateNUnitsAtLoc(1,'h004',Player(tkz_z15),GetUnitLoc(tkz_000[tkz_z15]),bj_UNIT_FACING)",
+      "tkz_CreateNUnitsAtLoc(1,'h00I',Player(tkz_z15),GetUnitLoc(tkz_000[tkz_z15]),bj_UNIT_FACING)",
+      "tkz_CreateNUnitsAtLoc(1,'h003',Player(tkz_z15),GetUnitLoc(tkz_000[tkz_z15]),bj_UNIT_FACING)",
+      "tkz_CreateNUnitsAtLoc(1,'h01D',Player(tkz_z15),GetUnitLoc(tkz_000[tkz_z15]),bj_UNIT_FACING)",
+      "SetPlayerTechResearchedSwap('R00W',1,Player(tkz_z15))",
+      "SetPlayerTechResearchedSwap('R00C',4,Player(tkz_z15))"
+    ],
+    "set": [],
+    "line": 37150,
+    "issues": [],
+    "feature": "生成单位 步哨枪（h00I） × 1；生成单位 发电厂（h004） × 1；生成单位 步哨枪（h00I） × 1；生成单位 篝火（h003） × 1；生成单位 进阶实验室（h01D） × 1；获得科技 加入生物学会（R00W） 等级 1；获得科技 生物学研究: 恐龙习性研究 (1 / 4)（R00C） 等级 4",
+    "reviewStatus": "通过",
+    "reviewNote": "",
+    "randomStatus": "随机池可达"
+  },
+  {
+    "id": 55,
+    "random": true,
+    "preview": "你是一位拥有分身之术的忍者，使用忍术奥义活下去应该不成问题。",
+    "descriptions": [
+      "你是一位拥有分身之术的忍者，使用忍术奥义活下去应该不成问题。"
+    ],
+    "body": "if(JPX_job_choice[tkz_z15]==55)then\ncall tkz_save_your_job(tkz_z15,\"|cffffcc00你是一位拥有分身之术的忍者，使用忍术奥义活下去应该不成问题。\")\ncall UnitAddItemByIdSwapped('I03F',tkz_000[tkz_z15])\ncall UnitAddAbilityBJ('A071',tkz_000[tkz_z15])\ncall SetPlayerTechResearchedSwap('R01C',1,Player(tkz_z15))\ncall SetPlayerTechResearchedSwap('R01E',1,Player(tkz_z15))\ncall SetPlayerTechResearchedSwap('R01D',1,Player(tkz_z15))\ncall SetPlayerTechResearchedSwap('R01B',1,Player(tkz_z15))\ncall SetPlayerTechResearchedSwap('R01M',1,Player(tkz_z15))\ncall tkz_your_job(tkz_z15)\nreturn\nendif",
+    "calls": [
+      "UnitAddItemByIdSwapped('I03F',tkz_000[tkz_z15])",
+      "UnitAddAbilityBJ('A071',tkz_000[tkz_z15])",
+      "SetPlayerTechResearchedSwap('R01C',1,Player(tkz_z15))",
+      "SetPlayerTechResearchedSwap('R01E',1,Player(tkz_z15))",
+      "SetPlayerTechResearchedSwap('R01D',1,Player(tkz_z15))",
+      "SetPlayerTechResearchedSwap('R01B',1,Player(tkz_z15))",
+      "SetPlayerTechResearchedSwap('R01M',1,Player(tkz_z15))"
+    ],
+    "set": [],
+    "line": 37163,
+    "issues": [],
+    "feature": "获得物品 飞镖堆（I03F）；获得技能 分身之术（A071）；获得科技 基本战斗技巧（R01C） 等级 1；获得科技 空手道（R01E） 等级 1；获得科技 进阶战斗技巧（R01D） 等级 1；获得科技 加入武馆（R01B） 等级 1；获得科技 内功呼吸法（R01M） 等级 1",
+    "reviewStatus": "通过",
+    "reviewNote": "",
+    "randomStatus": "随机池可达"
+  },
+  {
+    "id": 56,
+    "random": true,
+    "preview": "你是一位拥有通天眼的奇人，运用通天眼能看到很远的事情，往往能让你避过各种危机。",
+    "descriptions": [
+      "你是一位拥有通天眼的奇人，运用通天眼能看到很远的事情，往往能让你避过各种危机。"
+    ],
+    "body": "if(JPX_job_choice[tkz_z15]==56)then\ncall tkz_save_your_job(tkz_z15,\"|cffffcc00你是一位拥有通天眼的奇人，运用通天眼能看到很远的事情，往往能让你避过各种危机。\")\ncall UnitAddAbilityBJ('A06L',tkz_000[tkz_z15])\ncall tkz_your_job(tkz_z15)\nreturn\nendif",
+    "calls": [
+      "UnitAddAbilityBJ('A06L',tkz_000[tkz_z15])"
+    ],
+    "set": [],
+    "line": 37175,
+    "issues": [],
+    "feature": "获得技能 see天眼通（A06L）",
+    "reviewStatus": "通过",
+    "reviewNote": "",
+    "randomStatus": "随机池可达"
+  },
+  {
+    "id": 57,
+    "random": true,
+    "preview": "你是四只异形化身而成的假人类，可以在危险时解体，但当逃脱的时候，还是保持人形比较好，要知道，要混在人类社群中并不容易啊",
+    "descriptions": [
+      "你是四只异形化身而成的假人类，可以在危险时解体，但当逃脱的时候，还是保持人形比较好，要知道，要混在人类社群中并不容易啊"
+    ],
+    "body": "if(JPX_job_choice[tkz_z15]==57)then\ncall tkz_save_your_job(tkz_z15,\"|cffffcc00你是四只异形化身而成的假人类，可以在危险时解体，但当逃脱的时候，还是保持人形比较好，要知道，要混在人类社群中并不容易啊\")\ncall UnitAddAbilityBJ('A06M',tkz_000[tkz_z15])\ncall SetUnitVertexColorBJ(tkz_000[tkz_z15],0.00,0.00,0.00,50.00)\ncall SetPlayerTechResearchedSwap('R00T',5,Player(tkz_z15))\ncall SetPlayerTechResearchedSwap('R01M',1,Player(tkz_z15))\ncall tkz_your_job(tkz_z15)\nreturn\nendif",
+    "calls": [
+      "UnitAddAbilityBJ('A06M',tkz_000[tkz_z15])",
+      "SetUnitVertexColorBJ(tkz_000[tkz_z15],0.00,0.00,0.00,50.00)",
+      "SetPlayerTechResearchedSwap('R00T',5,Player(tkz_z15))",
+      "SetPlayerTechResearchedSwap('R01M',1,Player(tkz_z15))"
+    ],
+    "set": [],
+    "line": 37181,
+    "issues": [],
+    "feature": "获得技能 3三位一体（A06M）；获得科技 生物学研究: 人类基因工程 I（R00T） 等级 5；获得科技 内功呼吸法（R01M） 等级 1",
+    "reviewStatus": "通过",
+    "reviewNote": "",
+    "randomStatus": "随机池可达"
+  },
+  {
+    "id": 58,
+    "random": true,
+    "preview": "你是一位科学怪人，在多年前你在实验室作为人体实验的样本，但实验失败後，你被放逐到这个失落的世界，然而，回归的时候到了，混在人群之中逃回属於你的世界吧!",
+    "descriptions": [
+      "你是一位科学怪人，在多年前你在实验室作为人体实验的样本，但实验失败後，你被放逐到这个失落的世界，然而，回归的时候到了，混在人群之中逃回属於你的世界吧!"
+    ],
+    "body": "if(JPX_job_choice[tkz_z15]==58)then\ncall tkz_save_your_job(tkz_z15,\"|cffffcc00你是一位科学怪人，在多年前你在实验室作为人体实验的样本，但实验失败後，你被放逐到这个失落的世界，然而，回归的时候到了，混在人群之中逃回属於你的世界吧!\")\ncall UnitAddAbilityBJ('A03I',tkz_000[tkz_z15])\ncall UnitAddAbilityBJ('Acht',tkz_000[tkz_z15])\ncall SetUnitVertexColorBJ(tkz_000[tkz_z15],0.00,100.00,0.00,50.00)\ncall SetUnitScalePercent(tkz_000[tkz_z15],150.00,140.00,130.00)\ncall SetPlayerTechResearchedSwap('R00T',5,Player(tkz_z15))\ncall SetPlayerTechResearchedSwap('R01L',1,Player(tkz_z15))\ncall SetPlayerTechResearchedSwap('R01M',1,Player(tkz_z15))\ncall tkz_your_job(tkz_z15)\nreturn\nendif",
+    "calls": [
+      "UnitAddAbilityBJ('A03I',tkz_000[tkz_z15])",
+      "UnitAddAbilityBJ('Acht',tkz_000[tkz_z15])",
+      "SetUnitVertexColorBJ(tkz_000[tkz_z15],0.00,100.00,0.00,50.00)",
+      "SetUnitScalePercent(tkz_000[tkz_z15],150.00,140.00,130.00)",
+      "SetPlayerTechResearchedSwap('R00T',5,Player(tkz_z15))",
+      "SetPlayerTechResearchedSwap('R01L',1,Player(tkz_z15))",
+      "SetPlayerTechResearchedSwap('R01M',1,Player(tkz_z15))"
+    ],
+    "set": [],
+    "line": 37190,
+    "issues": [],
+    "feature": "获得技能 good at destory building（A03I）；获得技能 未命名（Acht）；获得科技 生物学研究: 人类基因工程 I（R00T） 等级 5；获得科技 百家武术（R01L） 等级 1；获得科技 内功呼吸法（R01M） 等级 1",
+    "reviewStatus": "通过",
+    "reviewNote": "",
+    "randomStatus": "随机池可达"
+  },
+  {
+    "id": 59,
+    "random": true,
+    "preview": "你是一位计算机专家，你精通有关计算机设备的各项事宜，也许你在幸存者的团队中能发挥重大辅助的效果。",
+    "descriptions": [
+      "你是一位计算机专家，你精通有关计算机设备的各项事宜，也许你在幸存者的团队中能发挥重大辅助的效果。"
+    ],
+    "body": "if(JPX_job_choice[tkz_z15]==59)then\ncall tkz_save_your_job(tkz_z15,\"|cffffcc00你是一位计算机专家，你精通有关计算机设备的各项事宜，也许你在幸存者的团队中能发挥重大辅助的效果。\")\ncall UnitAddItemByIdSwapped('I00E',tkz_000[tkz_z15])\ncall UnitAddItemByIdSwapped('I04J',tkz_000[tkz_z15])\ncall SetPlayerTechResearchedSwap('R00Y',1,Player(tkz_z15))\ncall SetPlayerTechResearchedSwap('R010',1,Player(tkz_z15))\ncall SetPlayerTechResearchedSwap('R011',1,Player(tkz_z15))\ncall SetPlayerTechResearchedSwap('RBbr',1,Player(tkz_z15))\ncall SetPlayerTechResearchedSwap('RUAI',1,Player(tkz_z15))\ncall tkz_your_job(tkz_z15)\nreturn\nendif",
+    "calls": [
+      "UnitAddItemByIdSwapped('I00E',tkz_000[tkz_z15])",
+      "UnitAddItemByIdSwapped('I04J',tkz_000[tkz_z15])",
+      "SetPlayerTechResearchedSwap('R00Y',1,Player(tkz_z15))",
+      "SetPlayerTechResearchedSwap('R010',1,Player(tkz_z15))",
+      "SetPlayerTechResearchedSwap('R011',1,Player(tkz_z15))",
+      "SetPlayerTechResearchedSwap('RBbr',1,Player(tkz_z15))",
+      "SetPlayerTechResearchedSwap('RUAI',1,Player(tkz_z15))"
+    ],
+    "set": [],
+    "line": 37202,
+    "issues": [],
+    "feature": "获得物品 发电厂建造工具组（I00E）；获得物品 计算机设备建造工具组（I04J）；获得科技 加入物理学会（R00Y） 等级 1；获得科技 物理研究: 弹道计算（R010） 等级 1；获得科技 物理研究: 计算机技术共享（R011） 等级 1；获得科技 生物研究：生物养殖（RBbr） 等级 1；获得科技 物理研究:终极AI（RUAI） 等级 1",
+    "reviewStatus": "通过",
+    "reviewNote": "",
+    "randomStatus": "随机池可达"
+  },
+  {
+    "id": 60,
+    "random": true,
+    "preview": "你是一位核子学专家，你一直主修核子学，因此你深深知道核辐射会对环境和人类带来重大威胁，可是，迷失在这个危险之地的你，能否好好利用核子学解决这个困局呢?",
+    "descriptions": [
+      "你是一位核子学专家，你一直主修核子学，因此你深深知道核辐射会对环境和人类带来重大威胁，可是，迷失在这个危险之地的你，能否好好利用核子学解决这个困局呢?"
+    ],
+    "body": "if(JPX_job_choice[tkz_z15]==60)then\ncall tkz_save_your_job(tkz_z15,\"|cffffcc00你是一位核子学专家，你一直主修核子学，因此你深深知道核辐射会对环境和人类带来重大威胁，可是，迷失在这个危险之地的你，能否好好利用核子学解决这个困局呢?\")\ncall UnitAddItemByIdSwapped('I03X',tkz_000[tkz_z15])\ncall SetPlayerTechResearchedSwap('R01A',1,Player(tkz_z15))\ncall SetPlayerTechResearchedSwap('R00N',1,Player(tkz_z15))\ncall tkz_your_job(tkz_z15)\nreturn\nendif",
+    "calls": [
+      "UnitAddItemByIdSwapped('I03X',tkz_000[tkz_z15])",
+      "SetPlayerTechResearchedSwap('R01A',1,Player(tkz_z15))",
+      "SetPlayerTechResearchedSwap('R00N',1,Player(tkz_z15))"
+    ],
+    "set": [],
+    "line": 37214,
+    "issues": [],
+    "feature": "获得物品 装有核废料的箱子（I03X）；获得科技 物理研究: 核子学（R01A） 等级 1；获得科技 物理研究: 强力发电（R00N） 等级 1",
+    "reviewStatus": "通过",
+    "reviewNote": "",
+    "randomStatus": "随机池可达"
+  },
+  {
+    "id": 61,
+    "random": true,
+    "preview": "你是一位收藏家，你对恐龙的影片丶遗留物及化石特别有兴趣，在满足你的收藏欲後，才离开这个恐龙的世界吧",
+    "descriptions": [
+      "你是一位收藏家，你对恐龙的影片丶遗留物及化石特别有兴趣，在满足你的收藏欲後，才离开这个恐龙的世界吧"
+    ],
+    "body": "if(JPX_job_choice[tkz_z15]==61)then\ncall tkz_save_your_job(tkz_z15,\"|cffffcc00你是一位收藏家，你对恐龙的影片丶遗留物及化石特别有兴趣，在满足你的收藏欲後，才离开这个恐龙的世界吧\")\ncall UnitAddItemByIdSwapped('I02M',tkz_000[tkz_z15])\ncall UnitAddItemByIdSwapped('I031',tkz_000[tkz_z15])\ncall UnitAddItemByIdSwapped('I03H',tkz_000[tkz_z15])\ncall UnitAddItemByIdSwapped('I05I',tkz_000[tkz_z15])\ncall tkz_your_job(tkz_z15)\nreturn\nendif",
+    "calls": [
+      "UnitAddItemByIdSwapped('I02M',tkz_000[tkz_z15])",
+      "UnitAddItemByIdSwapped('I031',tkz_000[tkz_z15])",
+      "UnitAddItemByIdSwapped('I03H',tkz_000[tkz_z15])",
+      "UnitAddItemByIdSwapped('I05I',tkz_000[tkz_z15])"
+    ],
+    "set": [],
+    "line": 37222,
+    "issues": [],
+    "feature": "获得物品 摄影机（I02M）；获得物品 录影片段（I031）；获得物品 迅猛龙爪子（I03H）；获得物品 至高无上的迅猛龙爪子（I05I）",
+    "reviewStatus": "通过",
+    "reviewNote": "",
+    "randomStatus": "随机池可达"
+  },
+  {
+    "id": 62,
+    "random": true,
+    "preview": "你是一位侏罗纪公园的饲养员，在侏罗纪公园被破坏之际，你带走了部份已被驯服的恐龙及一些不同品种恐龙蛋，继续饲养恐龙以协助自己活下去吧",
+    "descriptions": [
+      "你是一位侏罗纪公园的饲养员，在侏罗纪公园被破坏之际，你带走了部份已被驯服的恐龙及一些不同品种恐龙蛋，继续饲养恐龙以协助自己活下去吧",
+      "提示：你同时俱备训练恐龙的能力，建立一间恐龙训练中心可以让你训练小型恐龙，训练过的恐龙亦有更好的能力，也可以协助你伐木。"
+    ],
+    "body": "if(JPX_job_choice[tkz_z15]==62)then\ncall tkz_save_your_job(tkz_z15,\"|cffffcc00你是一位侏罗纪公园的饲养员，在侏罗纪公园被破坏之际，你带走了部份已被驯服的恐龙及一些不同品种恐龙蛋，继续饲养恐龙以协助自己活下去吧\")\ncall UnitAddItemByIdSwapped('I049',tkz_000[tkz_z15])\ncall UnitAddItemByIdSwapped('I048',tkz_000[tkz_z15])\ncall tkz_CreateNUnitsAtLoc(1,'o009',Player(tkz_z15),GetUnitLoc(tkz_000[tkz_z15]),bj_UNIT_FACING)\ncall UnitAddItemByIdSwapped('I001',tkz_000[tkz_z15])\ncall SetPlayerTechResearchedSwap('R00B',3,Player(tkz_z15))\ncall SetPlayerTechResearchedSwap('R012',1,Player(tkz_z15))\ncall SetPlayerTechResearchedSwap('R00W',1,Player(tkz_z15))\ncall TriggerSleepAction(3.00)\ncall tkz_save_your_job(tkz_z15,\"|cffffcc00提示：你同时俱备训练恐龙的能力，建立一间恐龙训练中心可以让你训练小型恐龙，训练过的恐龙亦有更好的能力，也可以协助你伐木。\")\ncall tkz_your_job(tkz_z15)\nreturn\nendif",
+    "calls": [
+      "UnitAddItemByIdSwapped('I049',tkz_000[tkz_z15])",
+      "UnitAddItemByIdSwapped('I048',tkz_000[tkz_z15])",
+      "tkz_CreateNUnitsAtLoc(1,'o009',Player(tkz_z15),GetUnitLoc(tkz_000[tkz_z15]),bj_UNIT_FACING)",
+      "UnitAddItemByIdSwapped('I001',tkz_000[tkz_z15])",
+      "SetPlayerTechResearchedSwap('R00B',3,Player(tkz_z15))",
+      "SetPlayerTechResearchedSwap('R012',1,Player(tkz_z15))",
+      "SetPlayerTechResearchedSwap('R00W',1,Player(tkz_z15))",
+      "TriggerSleepAction(3.00)"
+    ],
+    "set": [],
+    "line": 37231,
+    "issues": [],
+    "feature": "获得物品 三角龙蛋（I049）；获得物品 迅猛龙蛋（I048）；生成单位 训练过的小雷克斯暴龙（o009） × 1；获得物品 网子 (2 个) (N)（I001）；获得科技 生物学研究: 恐龙饮食 Lv1（R00B） 等级 3；获得科技 生物学研究: 恐龙训练（R012） 等级 1；获得科技 加入生物学会（R00W） 等级 1；等待 3.00 秒后继续初始化",
+    "reviewStatus": "通过",
+    "reviewNote": "",
+    "randomStatus": "随机池可达"
+  },
+  {
+    "id": 63,
+    "random": true,
+    "preview": "你是一位专门研究激光的博士，所有与激光有关的技术你都十分精通，运用这方面知识让你支持到救援到达吧。",
+    "descriptions": [
+      "你是一位专门研究激光的博士，所有与激光有关的技术你都十分精通，运用这方面知识让你支持到救援到达吧。"
+    ],
+    "body": "if(JPX_job_choice[tkz_z15]==63)then\ncall tkz_save_your_job(tkz_z15,\"|cffffcc00你是一位专门研究激光的博士，所有与激光有关的技术你都十分精通，运用这方面知识让你支持到救援到达吧。\")\ncall UnitAddItemByIdSwapped('I01N',tkz_000[tkz_z15])\ncall UnitAddItemByIdSwapped('I00E',tkz_000[tkz_z15])\ncall UnitAddItemByIdSwapped('I04F',tkz_000[tkz_z15])\ncall SetPlayerTechResearchedSwap('R001',1,Player(tkz_z15))\ncall SetPlayerTechResearchedSwap('R000',1,Player(tkz_z15))\ncall SetPlayerTechResearchedSwap('R01P',1,Player(tkz_z15))\ncall tkz_your_job(tkz_z15)\nreturn\nendif",
+    "calls": [
+      "UnitAddItemByIdSwapped('I01N',tkz_000[tkz_z15])",
+      "UnitAddItemByIdSwapped('I00E',tkz_000[tkz_z15])",
+      "UnitAddItemByIdSwapped('I04F',tkz_000[tkz_z15])",
+      "SetPlayerTechResearchedSwap('R001',1,Player(tkz_z15))",
+      "SetPlayerTechResearchedSwap('R000',1,Player(tkz_z15))",
+      "SetPlayerTechResearchedSwap('R01P',1,Player(tkz_z15))"
+    ],
+    "set": [],
+    "line": 37245,
+    "issues": [],
+    "feature": "获得物品 启动 中型循环激光（I01N）；获得物品 发电厂建造工具组（I00E）；获得物品 激光哨塔建造工具组（I04F）；获得科技 物理研究: 粒子发射 II（R001） 等级 1；获得科技 物理研究: 粒子发射 I（R000） 等级 1；获得科技 火力研究: 机械兵防御罩（R01P） 等级 1",
+    "reviewStatus": "通过",
+    "reviewNote": "",
+    "randomStatus": "随机池可达"
+  },
+  {
+    "id": 64,
+    "random": true,
+    "preview": "你和你的家人做了一个严重错误的决定，选择了一个不合适的旅行团，客机还失事了，你决定要保护家人们一起离开并安全的回到家中!!",
+    "descriptions": [
+      "你和你的家人做了一个严重错误的决定，选择了一个不合适的旅行团，客机还失事了，你决定要保护家人们一起离开并安全的回到家中!!"
+    ],
+    "body": "if(JPX_job_choice[tkz_z15]==64)then\ncall tkz_save_your_job(tkz_z15,\"|cffffcc00你和你的家人做了一个严重错误的决定，选择了一个不合适的旅行团，客机还失事了，你决定要保护家人们一起离开并安全的回到家中!!\")\ncall tkz_CreateNUnitsAtLoc(1,'n00E',Player(tkz_z15),GetUnitLoc(tkz_000[tkz_z15]),bj_UNIT_FACING)\ncall tkz_CreateNUnitsAtLoc(GetRandomInt(1,3),'n00D',Player(tkz_z15),GetUnitLoc(tkz_000[tkz_z15]),bj_UNIT_FACING)\ncall JPX_SyncGeneAbilities(Player(tkz_z15),GetPlayerTechCountSimple('R00T',Player(tkz_z15))-1)\ncall tkz_your_job(tkz_z15)\nreturn\nendif",
+    "calls": [
+      "tkz_CreateNUnitsAtLoc(1,'n00E',Player(tkz_z15),GetUnitLoc(tkz_000[tkz_z15]),bj_UNIT_FACING)",
+      "tkz_CreateNUnitsAtLoc(GetRandomInt(1,3),'n00D',Player(tkz_z15),GetUnitLoc(tkz_000[tkz_z15]),bj_UNIT_FACING)",
+      "JPX_SyncGeneAbilities(Player(tkz_z15),GetPlayerTechCountSimple('R00T',Player(tkz_z15))-1)"
+    ],
+    "set": [],
+    "line": 37256,
+    "issues": [],
+    "feature": "生成单位 幸存者（n00E） × 1；生成单位 幸存者（n00D） × GetRandomInt(1,3)",
+    "reviewStatus": "通过",
+    "reviewNote": "",
+    "randomStatus": "随机池可达"
+  },
+  {
+    "id": 65,
+    "random": true,
+    "preview": "你突然感到一阵晕眩，当你醒来你才发现自己 已经身处这个迷失的世界...",
+    "descriptions": [
+      "你突然感到一阵晕眩，当你醒来你才发现自己 已经身处这个迷失的世界..."
+    ],
+    "body": "if(JPX_job_choice[tkz_z15]==65)then\ncall SetUnitAnimation(tkz_000[tkz_z15],\"death\")\ncall tkz_save_your_job(tkz_z15,\"|cffffcc00你突然感到一阵晕眩，当你醒来你才发现自己\\n已经身处这个迷失的世界...\")\ncall SetUnitLifePercentBJ(tkz_000[tkz_z15],90.00)\ncall SetUnitManaPercentBJ(tkz_000[tkz_z15],3.00)\ncall UnitAddItemByIdSwapped('I04C',tkz_000[tkz_z15])\ncall UnitAddItemByIdSwapped('I04C',tkz_000[tkz_z15])\ncall tkz_your_job(tkz_z15)\nreturn\nendif",
+    "calls": [
+      "SetUnitAnimation(tkz_000[tkz_z15],\"death\")",
+      "SetUnitLifePercentBJ(tkz_000[tkz_z15],90.00)",
+      "SetUnitManaPercentBJ(tkz_000[tkz_z15],3.00)",
+      "UnitAddItemByIdSwapped('I04C',tkz_000[tkz_z15])",
+      "UnitAddItemByIdSwapped('I04C',tkz_000[tkz_z15])"
+    ],
+    "set": [],
+    "line": 37264,
+    "issues": [],
+    "feature": "调整开局生命比例；获得物品 剑龙蛋（I04C）；获得物品 剑龙蛋（I04C）",
+    "reviewStatus": "描述含糊",
+    "reviewNote": "只说醒来身处迷失世界，未交代资源匮乏的职业特色。",
+    "randomStatus": "随机池可达"
+  },
+  {
+    "id": 66,
+    "random": true,
+    "preview": "你是一位演员，你的演技非凡，因此你懂得装死，这一本领也许可以骗过凶残的恐龙。",
+    "descriptions": [
+      "你是一位演员，你的演技非凡，因此你懂得装死，这一本领也许可以骗过凶残的恐龙。"
+    ],
+    "body": "if(JPX_job_choice[tkz_z15]==66)then\ncall tkz_save_your_job(tkz_z15,\"|cffffcc00你是一位演员，你的演技非凡，因此你懂得装死，这一本领也许可以骗过凶残的恐龙。\")\ncall UnitAddAbilityBJ('A06R',tkz_000[tkz_z15])\ncall tkz_your_job(tkz_z15)\nreturn\nendif",
+    "calls": [
+      "UnitAddAbilityBJ('A06R',tkz_000[tkz_z15])"
+    ],
+    "set": [],
+    "line": 37274,
+    "issues": [],
+    "feature": "获得技能 Z演技．装死（A06R）",
+    "reviewStatus": "通过",
+    "reviewNote": "",
+    "randomStatus": "随机池可达"
+  },
+  {
+    "id": 67,
+    "random": true,
+    "preview": "你是一位催眠师，你可以利用催眠术使恐龙暂时沉睡。",
+    "descriptions": [
+      "你是一位催眠师，你可以利用催眠术使恐龙暂时沉睡。"
+    ],
+    "body": "if(JPX_job_choice[tkz_z15]==67)then\ncall tkz_save_your_job(tkz_z15,\"|cffffcc00你是一位催眠师，你可以利用催眠术使恐龙暂时沉睡。\")\ncall UnitAddAbilityBJ('ACsl',tkz_000[tkz_z15])\ncall tkz_your_job(tkz_z15)\nreturn\nendif",
+    "calls": [
+      "UnitAddAbilityBJ('ACsl',tkz_000[tkz_z15])"
+    ],
+    "set": [],
+    "line": 37280,
+    "issues": [],
+    "feature": "获得技能 未命名（ACsl）",
+    "reviewStatus": "通过",
+    "reviewNote": "",
+    "randomStatus": "随机池可达"
+  },
+  {
+    "id": 68,
+    "random": true,
+    "preview": "你是一位炼金术士，你身怀绝世的炼金奇术，相信你是不会缺乏黄金的。",
+    "descriptions": [
+      "你是一位炼金术士，你身怀绝世的炼金奇术，相信你是不会缺乏黄金的。"
+    ],
+    "body": "if(JPX_job_choice[tkz_z15]==68)then\ncall tkz_save_your_job(tkz_z15,\"|cffffcc00你是一位炼金术士，你身怀绝世的炼金奇术，相信你是不会缺乏黄金的。\")\ncall UnitAddAbilityBJ('ANtm',tkz_000[tkz_z15])\ncall UnitAddItemByIdSwapped('I027',tkz_000[tkz_z15])\ncall UnitAddItemByIdSwapped('I027',tkz_000[tkz_z15])\ncall UnitAddItemByIdSwapped('I027',tkz_000[tkz_z15])\ncall UnitAddItemByIdSwapped('I027',tkz_000[tkz_z15])\ncall UnitAddItemByIdSwapped('I027',tkz_000[tkz_z15])\ncall tkz_your_job(tkz_z15)\nreturn\nendif",
+    "calls": [
+      "UnitAddAbilityBJ('ANtm',tkz_000[tkz_z15])",
+      "UnitAddItemByIdSwapped('I027',tkz_000[tkz_z15])",
+      "UnitAddItemByIdSwapped('I027',tkz_000[tkz_z15])",
+      "UnitAddItemByIdSwapped('I027',tkz_000[tkz_z15])",
+      "UnitAddItemByIdSwapped('I027',tkz_000[tkz_z15])",
+      "UnitAddItemByIdSwapped('I027',tkz_000[tkz_z15])"
+    ],
+    "set": [],
+    "line": 37286,
+    "issues": [],
+    "feature": "获得技能 未命名（ANtm）；获得物品 金蛋（I027）；获得物品 金蛋（I027）；获得物品 金蛋（I027）；获得物品 金蛋（I027）；获得物品 金蛋（I027）",
+    "reviewStatus": "通过",
+    "reviewNote": "",
+    "randomStatus": "随机池可达"
+  },
+  {
+    "id": 69,
+    "random": true,
+    "preview": "你的身体不知道为什麽一点一点地燃烧起来，设法地活下去!",
+    "descriptions": [
+      "你的身体不知道为什麽一点一点地燃烧起来，设法地活下去!"
+    ],
+    "body": "if(JPX_job_choice[tkz_z15]==69)then\ncall tkz_save_your_job(tkz_z15,\"|cffffcc00你的身体不知道为什麽一点一点地燃烧起来，设法地活下去!\")\ncall UnitAddAbilityBJ('A06S',tkz_000[tkz_z15])\ncall UnitAddAbilityBJ('A09W',tkz_000[tkz_z15])\ncall UnitAddItemByIdSwapped('I07J',tkz_000[tkz_z15])\ncall tkz_your_job(tkz_z15)\nreturn\nendif",
+    "calls": [
+      "UnitAddAbilityBJ('A06S',tkz_000[tkz_z15])",
+      "UnitAddAbilityBJ('A09W',tkz_000[tkz_z15])",
+      "UnitAddItemByIdSwapped('I07J',tkz_000[tkz_z15])"
+    ],
+    "set": [],
+    "line": 37297,
+    "issues": [],
+    "feature": "获得技能 a高热（A06S）；获得技能 sick自燃者（A09W）；获得物品 烈火神盾（I07J）",
+    "reviewStatus": "背景联系弱",
+    "reviewNote": "身体燃烧的原因和抵达公园的经过都未交代。",
+    "randomStatus": "随机池停用"
+  },
+  {
+    "id": 70,
+    "random": true,
+    "preview": "你是一位钢铁人，拥有坚固的身子，这是一种稀罕的先天性体内金属过量而造成的病症，但在这个随时受到袭击的世界中，拥有如此身体也许是一件好事，无论如何，你的身体实在过重以致於你无法跑步。",
+    "descriptions": [
+      "你是一位钢铁人，拥有坚固的身子，这是一种稀罕的先天性体内金属过量而造成的病症，但在这个随时受到袭击的世界中，拥有如此身体也许是一件好事，无论如何，你的身体实在过重以致於你无法跑步。"
+    ],
+    "body": "if(JPX_job_choice[tkz_z15]==70)then\ncall SetUnitScalePercent(tkz_000[tkz_z15],107.00,107.00,107.00)\ncall tkz_save_your_job(tkz_z15,\"|cffffcc00你是一位钢铁人，拥有坚固的身子，这是一种稀罕的先天性体内金属过量而造成的病症，但在这个随时受到袭击的世界中，拥有如此身体也许是一件好事，无论如何，你的身体实在过重以致於你无法跑步。\")\ncall UnitRemoveAbilityBJ('A001',tkz_000[tkz_z15])\ncall SetPlayerTechResearchedSwap('R01G',1,Player(tkz_z15))\ncall UnitAddAbilityBJ('A04H',tkz_000[tkz_z15])\ncall UnitAddAbilityBJ('ACrk',tkz_000[tkz_z15])\ncall tkz_your_job(tkz_z15)\nreturn\nendif",
+    "calls": [
+      "SetUnitScalePercent(tkz_000[tkz_z15],107.00,107.00,107.00)",
+      "UnitRemoveAbilityBJ('A001',tkz_000[tkz_z15])",
+      "SetPlayerTechResearchedSwap('R01G',1,Player(tkz_z15))",
+      "UnitAddAbilityBJ('A04H',tkz_000[tkz_z15])",
+      "UnitAddAbilityBJ('ACrk',tkz_000[tkz_z15])"
+    ],
+    "set": [],
+    "line": 37305,
+    "issues": [],
+    "feature": "移除技能 Run（A001）；获得科技 铁布衫（R01G） 等级 1；获得技能 坚固防御（A04H）；获得技能 未命名（ACrk）",
+    "reviewStatus": "通过",
+    "reviewNote": "",
+    "randomStatus": "随机池可达"
+  },
+  {
+    "id": 71,
+    "random": true,
+    "preview": "你是一位玩具商商人，你可以建造玩具店并售卖各式玩具。( 请使用你的道具建造玩具店 )",
+    "descriptions": [
+      "你是一位玩具商商人，你可以建造玩具店并售卖各式玩具。( 请使用你的道具建造玩具店 )"
+    ],
+    "body": "if(JPX_job_choice[tkz_z15]==71)then\ncall tkz_save_your_job(tkz_z15,\"|cffffcc00你是一位玩具商商人，你可以建造玩具店并售卖各式玩具。( 请使用你的道具建造玩具店 )\")\ncall UnitAddItemByIdSwapped('I04Q',tkz_000[tkz_z15])\ncall tkz_your_job(tkz_z15)\nreturn\nendif",
+    "calls": [
+      "UnitAddItemByIdSwapped('I04Q',tkz_000[tkz_z15])"
+    ],
+    "set": [],
+    "line": 37315,
+    "issues": [],
+    "feature": "获得物品 玩具店建造工具组（I04Q）",
+    "reviewStatus": "通过",
+    "reviewNote": "",
+    "randomStatus": "随机池可达"
+  },
+  {
+    "id": 72,
+    "random": true,
+    "preview": "你是一位武器店商人，你可以建造武器店并售卖各式武器。( 请使用你的道具建造武器店 )",
+    "descriptions": [
+      "你是一位武器店商人，你可以建造武器店并售卖各式武器。( 请使用你的道具建造武器店 )"
+    ],
+    "body": "if(JPX_job_choice[tkz_z15]==72)then\ncall tkz_save_your_job(tkz_z15,\"|cffffcc00你是一位武器店商人，你可以建造武器店并售卖各式武器。( 请使用你的道具建造武器店 )\")\ncall UnitAddItemByIdSwapped('I04R',tkz_000[tkz_z15])\ncall tkz_your_job(tkz_z15)\nreturn\nendif",
+    "calls": [
+      "UnitAddItemByIdSwapped('I04R',tkz_000[tkz_z15])"
+    ],
+    "set": [],
+    "line": 37321,
+    "issues": [],
+    "feature": "获得物品 武器店建造工具组（I04R）",
+    "reviewStatus": "通过",
+    "reviewNote": "",
+    "randomStatus": "随机池可达"
+  },
+  {
+    "id": 73,
+    "random": true,
+    "preview": "你是一位专门架设电墙的技工，你所建立的电墙特别坚固，不易被拥毁。",
+    "descriptions": [
+      "你是一位专门架设电墙的技工，你所建立的电墙特别坚固，不易被拥毁。"
+    ],
+    "body": "if(JPX_job_choice[tkz_z15]==73)then\ncall tkz_save_your_job(tkz_z15,\"|cffffcc00你是一位专门架设电墙的技工，你所建立的电墙特别坚固，不易被拥毁。\")\ncall UnitAddItemByIdSwapped('I04E',tkz_000[tkz_z15])\ncall SetPlayerTechResearchedSwap('R01R',1,Player(tkz_z15))\ncall tkz_your_job(tkz_z15)\nreturn\nendif",
+    "calls": [
+      "UnitAddItemByIdSwapped('I04E',tkz_000[tkz_z15])",
+      "SetPlayerTechResearchedSwap('R01R',1,Player(tkz_z15))"
+    ],
+    "set": [],
+    "line": 37327,
+    "issues": [],
+    "feature": "获得物品 电墙建造工具组 (15 组)（I04E）；获得科技 wall强化符号（R01R） 等级 1",
+    "reviewStatus": "通过",
+    "reviewNote": "",
+    "randomStatus": "随机池可达"
+  },
+  {
+    "id": 74,
+    "random": true,
+    "preview": "你是一位保险箱设计师，你所设计的保险箱坚固无比，十分适合放置贵重物品。",
+    "descriptions": [
+      "你是一位保险箱设计师，你所设计的保险箱坚固无比，十分适合放置贵重物品。"
+    ],
+    "body": "if(JPX_job_choice[tkz_z15]==74)then\ncall tkz_save_your_job(tkz_z15,\"|cffffcc00你是一位保险箱设计师，你所设计的保险箱坚固无比，十分适合放置贵重物品。\")\ncall UnitAddItemByIdSwapped('I04S',tkz_000[tkz_z15])\ncall SetPlayerTechResearchedSwap('R01S',1,Player(tkz_z15))\ncall tkz_your_job(tkz_z15)\nreturn\nendif",
+    "calls": [
+      "UnitAddItemByIdSwapped('I04S',tkz_000[tkz_z15])",
+      "SetPlayerTechResearchedSwap('R01S',1,Player(tkz_z15))"
+    ],
+    "set": [],
+    "line": 37334,
+    "issues": [],
+    "feature": "获得物品 保险箱建造工具组（I04S）；获得科技 box强化符号（R01S） 等级 1",
+    "reviewStatus": "通过",
+    "reviewNote": "",
+    "randomStatus": "随机池可达"
+  },
+  {
+    "id": 75,
+    "random": true,
+    "preview": "你是一位第二次世界时着名的地洞建筑师，你所建造的地洞当年能够抗御敌军的空袭。",
+    "descriptions": [
+      "你是一位第二次世界时着名的地洞建筑师，你所建造的地洞当年能够抗御敌军的空袭。"
+    ],
+    "body": "if(JPX_job_choice[tkz_z15]==75)then\ncall tkz_save_your_job(tkz_z15,\"|cffffcc00你是一位第二次世界时着名的地洞建筑师，你所建造的地洞当年能够抗御敌军的空袭。\")\ncall SetPlayerTechResearchedSwap('R01T',1,Player(tkz_z15))\ncall SetPlayerTechResearchedSwap('R00V',1,Player(tkz_z15))\ncall tkz_your_job(tkz_z15)\nreturn\nendif",
+    "calls": [
+      "SetPlayerTechResearchedSwap('R01T',1,Player(tkz_z15))",
+      "SetPlayerTechResearchedSwap('R00V',1,Player(tkz_z15))"
+    ],
+    "set": [],
+    "line": 37341,
+    "issues": [],
+    "feature": "获得科技 cave强化符号（R01T） 等级 1；获得科技 加入机械学会（R00V） 等级 1",
+    "reviewStatus": "通过",
+    "reviewNote": "",
+    "randomStatus": "随机池可达"
+  },
+  {
+    "id": 76,
+    "random": true,
+    "preview": "你是一位结界师， 拥有设立各种结界的物品。",
+    "descriptions": [
+      "你是一位结界师， 拥有设立各种结界的物品。"
+    ],
+    "body": "if(JPX_job_choice[tkz_z15]==76)then\ncall tkz_save_your_job(tkz_z15,\"|cffffcc00你是一位结界师，\\n拥有设立各种结界的物品。\")\ncall UnitAddAbilityBJ('A0E6',tkz_000[tkz_z15])\ncall UnitAddItemByIdSwapped('whwd',tkz_000[tkz_z15])\ncall UnitAddItemByIdSwapped('wswd',tkz_000[tkz_z15])\ncall tkz_your_job(tkz_z15)\nreturn\nendif",
+    "calls": [
+      "UnitAddAbilityBJ('A0E6',tkz_000[tkz_z15])",
+      "UnitAddItemByIdSwapped('whwd',tkz_000[tkz_z15])",
+      "UnitAddItemByIdSwapped('wswd',tkz_000[tkz_z15])"
+    ],
+    "set": [],
+    "line": 37348,
+    "issues": [],
+    "feature": "获得技能 T定身结界（A0E6）；获得物品 未命名（whwd）；获得物品 未命名（wswd）",
+    "reviewStatus": "通过",
+    "reviewNote": "",
+    "randomStatus": "随机池可达"
+  },
+  {
+    "id": 77,
+    "random": true,
+    "preview": "你是一位进阶医生， 懂得使用多项药品治疗其他伤者。 你更有比一般人好的身体能携带更多资源。",
+    "descriptions": [
+      "你是一位进阶医生， 懂得使用多项药品治疗其他伤者。 你更有比一般人好的身体能携带更多资源。"
+    ],
+    "body": "if(JPX_job_choice[tkz_z15]==77)then\ncall tkz_save_your_job(tkz_z15,\"|cffffcc00你是一位进阶医生，\\n懂得使用多项药品治疗其他伤者。\\n你更有比一般人好的身体能携带更多资源。\")\ncall UnitAddItemByIdSwapped('I051',tkz_000[tkz_z15])\ncall SetItemCharges(GetLastCreatedItem(),20)\ncall UnitAddItemByIdSwapped('I04U',tkz_000[tkz_z15])\ncall SetItemCharges(GetLastCreatedItem(),30)\ncall SetPlayerTechResearchedSwap('R00T',2,Player(tkz_z15))\ncall UnitRemoveAbilityBJ('Ahar',tkz_000[tkz_z15])\ncall UnitAddAbilityBJ('A01W',tkz_000[tkz_z15])\ncall UnitMakeAbilityPermanent(tkz_000[tkz_z15],true,'A01W')\nset udg_HarvestAmount[tkz_z15+1]=1\ncall tkz_your_job(tkz_z15)\nreturn\nendif",
+    "calls": [
+      "UnitAddItemByIdSwapped('I051',tkz_000[tkz_z15])",
+      "SetItemCharges(GetLastCreatedItem(),20)",
+      "UnitAddItemByIdSwapped('I04U',tkz_000[tkz_z15])",
+      "SetItemCharges(GetLastCreatedItem(),30)",
+      "SetPlayerTechResearchedSwap('R00T',2,Player(tkz_z15))",
+      "UnitRemoveAbilityBJ('Ahar',tkz_000[tkz_z15])",
+      "UnitAddAbilityBJ('A01W',tkz_000[tkz_z15])",
+      "UnitMakeAbilityPermanent(tkz_000[tkz_z15],true,'A01W')"
+    ],
+    "set": [
+      "udg_HarvestAmount[tkz_z15+1]=1"
+    ],
+    "line": 37356,
+    "issues": [],
+    "feature": "获得物品 急救喷雾（I051）；获得物品 治疗药膏（I04U）；获得科技 生物学研究: 人类基因工程 I（R00T） 等级 2；移除技能 未命名（Ahar）；获得技能 Harvest 2（A01W）",
+    "reviewStatus": "通过",
+    "reviewNote": "",
+    "randomStatus": "随机池可达"
+  },
+  {
+    "id": 78,
+    "random": true,
+    "preview": "你是一位虚无修行者， 你能够使用你的虚无之力将目标放逐到虚无之中， 从而无法进行实体攻击。",
+    "descriptions": [
+      "你是一位虚无修行者， 你能够使用你的虚无之力将目标放逐到虚无之中， 从而无法进行实体攻击。"
+    ],
+    "body": "if(JPX_job_choice[tkz_z15]==78)then\ncall tkz_save_your_job(tkz_z15,\"|cffffcc00你是一位虚无修行者，\\n你能够使用你的虚无之力将目标放逐到虚无之中，\\n从而无法进行实体攻击。\")\ncall UnitAddAbilityBJ('A07E',tkz_000[tkz_z15])\ncall tkz_your_job(tkz_z15)\nreturn\nendif",
+    "calls": [
+      "UnitAddAbilityBJ('A07E',tkz_000[tkz_z15])"
+    ],
+    "set": [],
+    "line": 37370,
+    "issues": [],
+    "feature": "获得技能 b虚无（A07E）",
+    "reviewStatus": "通过",
+    "reviewNote": "",
+    "randomStatus": "随机池停用"
+  },
+  {
+    "id": 79,
+    "random": true,
+    "preview": "你是一位伤者， 但你受伤的原因是自取的，皆因你修练了邪恶 的瘫痪之术，学习者自己也会受到相同的恶果， 双脚瘫痪，无法跑步。",
+    "descriptions": [
+      "你是一位伤者， 但你受伤的原因是自取的，皆因你修练了邪恶 的瘫痪之术，学习者自己也会受到相同的恶果， 双脚瘫痪，无法跑步。"
+    ],
+    "body": "if(JPX_job_choice[tkz_z15]==79)then\ncall tkz_save_your_job(tkz_z15,\"|cffffcc00你是一位伤者，\\n但你受伤的原因是自取的，皆因你修练了邪恶\\n的瘫痪之术，学习者自己也会受到相同的恶果，\\n双脚瘫痪，无法跑步。\")\ncall UnitAddAbilityBJ('A07N',tkz_000[tkz_z15])\ncall IssueTargetOrderBJ(tkz_000[tkz_z15],\"cripple\",tkz_000[tkz_z15])\ncall UnitRemoveAbilityBJ('A001',tkz_000[tkz_z15])\ncall tkz_your_job(tkz_z15)\nreturn\nendif",
+    "calls": [
+      "UnitAddAbilityBJ('A07N',tkz_000[tkz_z15])",
+      "IssueTargetOrderBJ(tkz_000[tkz_z15],\"cripple\",tkz_000[tkz_z15])",
+      "UnitRemoveAbilityBJ('A001',tkz_000[tkz_z15])"
+    ],
+    "set": [],
+    "line": 37376,
+    "issues": [],
+    "feature": "获得技能 c瘫痪术（A07N）；移除技能 Run（A001）",
+    "reviewStatus": "通过",
+    "reviewNote": "",
+    "randomStatus": "随机池停用"
+  },
+  {
+    "id": 80,
+    "random": true,
+    "preview": "你是一位死灵法师， 拥有从尸体中召唤骷髅的能力，有些时候为了自己 ，手段根本不重要！！",
+    "descriptions": [
+      "你是一位死灵法师， 拥有从尸体中召唤骷髅的能力，有些时候为了自己 ，手段根本不重要！！"
+    ],
+    "body": "if(JPX_job_choice[tkz_z15]==80)then\ncall tkz_save_your_job(tkz_z15,\"|cffffcc00你是一位死灵法师，\\n拥有从尸体中召唤骷髅的能力，有些时候为了自己\\n，手段根本不重要！！\")\ncall UnitAddAbilityBJ('Arai',tkz_000[tkz_z15])\ncall UnitAddItemByIdSwapped('fgsk',tkz_000[tkz_z15])\ncall tkz_your_job(tkz_z15)\nreturn\nendif",
+    "calls": [
+      "UnitAddAbilityBJ('Arai',tkz_000[tkz_z15])",
+      "UnitAddItemByIdSwapped('fgsk',tkz_000[tkz_z15])"
+    ],
+    "set": [],
+    "line": 37384,
+    "issues": [],
+    "feature": "获得技能 未命名（Arai）；获得物品 未命名（fgsk）",
+    "reviewStatus": "通过",
+    "reviewNote": "",
+    "randomStatus": "随机池可达"
+  },
+  {
+    "id": 81,
+    "random": true,
+    "preview": "你是一位咀咒师， 精通咀咒的技巧，看谁不顺，就咀咒他! 让他早 日归天吧。",
+    "descriptions": [
+      "你是一位咀咒师， 精通咀咒的技巧，看谁不顺，就咀咒他! 让他早 日归天吧。"
+    ],
+    "body": "if(JPX_job_choice[tkz_z15]==81)then\ncall tkz_save_your_job(tkz_z15,\"|cffffcc00你是一位咀咒师，\\n精通咀咒的技巧，看谁不顺，就咀咒他! 让他早\\n日归天吧。\")\ncall UnitAddAbilityBJ('Acrs',tkz_000[tkz_z15])\ncall tkz_your_job(tkz_z15)\nreturn\nendif",
+    "calls": [
+      "UnitAddAbilityBJ('Acrs',tkz_000[tkz_z15])"
+    ],
+    "set": [],
+    "line": 37391,
+    "issues": [],
+    "feature": "获得技能 未命名（Acrs）",
+    "reviewStatus": "通过",
+    "reviewNote": "",
+    "randomStatus": "随机池停用"
+  },
+  {
+    "id": 82,
+    "random": true,
+    "preview": "你是一位冰心派 教徒，在这片寒冷与死亡交集的绝地生存下去， 作为你收成正果的最後修行",
+    "descriptions": [
+      "你是一位冰心派 教徒，在这片寒冷与死亡交集的绝地生存下去， 作为你收成正果的最後修行"
+    ],
+    "body": "if(JPX_job_choice[tkz_z15]==82)then\ncall tkz_save_your_job(tkz_z15,\"|cffffcc00你是一位冰心派\\n教徒，在这片寒冷与死亡交集的绝地生存下去，\\n作为你收成正果的最後修行\")\ncall UnitAddAbilityBJ('A07H',tkz_000[tkz_z15])\ncall UnitAddItemByIdSwapped('I050',tkz_000[tkz_z15])\ncall tkz_your_job(tkz_z15)\nreturn\nendif",
+    "calls": [
+      "UnitAddAbilityBJ('A07H',tkz_000[tkz_z15])",
+      "UnitAddItemByIdSwapped('I050',tkz_000[tkz_z15])"
+    ],
+    "set": [],
+    "line": 37397,
+    "issues": [],
+    "feature": "获得技能 i冰心诀（A07H）；获得物品 寒冰之玉（I050）",
+    "reviewStatus": "通过",
+    "reviewNote": "",
+    "randomStatus": "随机池可达"
+  },
+  {
+    "id": 83,
+    "random": true,
+    "preview": "你是一位牧羊使徒， 带领你的绵羊，以及使用你们牧羊使徒的羊神奥义 活存下去吧。",
+    "descriptions": [
+      "你是一位牧羊使徒， 带领你的绵羊，以及使用你们牧羊使徒的羊神奥义 活存下去吧。"
+    ],
+    "body": "if(JPX_job_choice[tkz_z15]==83)then\ncall tkz_save_your_job(tkz_z15,\"|cffffcc00你是一位牧羊使徒，\\n带领你的绵羊，以及使用你们牧羊使徒的羊神奥义\\n活存下去吧。\")\ncall UnitAddAbilityBJ('ACpy',tkz_000[tkz_z15])\ncall tkz_CreateNUnitsAtLoc(GetRandomInt(1,8),'n00K',Player(tkz_z15),GetUnitLoc(tkz_000[tkz_z15]),bj_UNIT_FACING)\ncall tkz_your_job(tkz_z15)\nreturn\nendif",
+    "calls": [
+      "UnitAddAbilityBJ('ACpy',tkz_000[tkz_z15])",
+      "tkz_CreateNUnitsAtLoc(GetRandomInt(1,8),'n00K',Player(tkz_z15),GetUnitLoc(tkz_000[tkz_z15]),bj_UNIT_FACING)"
+    ],
+    "set": [],
+    "line": 37404,
+    "issues": [],
+    "feature": "获得技能 未命名（ACpy）；生成单位 未命名（n00K） × GetRandomInt(1,8)",
+    "reviewStatus": "通过",
+    "reviewNote": "",
+    "randomStatus": "随机池可达"
+  },
+  {
+    "id": 84,
+    "random": true,
+    "preview": "你是一位触手魔人， 能冒出的多节触手，袭击所有对你有威胁的生物!!",
+    "descriptions": [
+      "你是一位触手魔人， 能冒出的多节触手，袭击所有对你有威胁的生物!!"
+    ],
+    "body": "if(JPX_job_choice[tkz_z15]==84)then\ncall tkz_save_your_job(tkz_z15,\"|cffffcc00你是一位触手魔人，\\n能冒出的多节触手，袭击所有对你有威胁的生物!!\")\ncall UnitAddAbilityBJ('ACtn',tkz_000[tkz_z15])\ncall tkz_your_job(tkz_z15)\nreturn\nendif",
+    "calls": [
+      "UnitAddAbilityBJ('ACtn',tkz_000[tkz_z15])"
+    ],
+    "set": [],
+    "line": 37411,
+    "issues": [],
+    "feature": "获得技能 未命名（ACtn）",
+    "reviewStatus": "通过",
+    "reviewNote": "",
+    "randomStatus": "随机池可达"
+  },
+  {
+    "id": 85,
+    "random": true,
+    "preview": "你是一位掷铅球运动员 ，本来载撘客机往奥运会的你，因为客机失事而落入 这个远古公园，在运动场上掉掷铅球的你，在求生的 丛林之中，把此技能换成掉石头，至少是一种自卫能力。",
+    "descriptions": [
+      "你是一位掷铅球运动员 ，本来载撘客机往奥运会的你，因为客机失事而落入 这个远古公园，在运动场上掉掷铅球的你，在求生的 丛林之中，把此技能换成掉石头，至少是一种自卫能力。"
+    ],
+    "body": "if(JPX_job_choice[tkz_z15]==85)then\ncall tkz_save_your_job(tkz_z15,\"|cffffcc00你是一位掷铅球运动员\\n，本来载撘客机往奥运会的你，因为客机失事而落入\\n这个远古公园，在运动场上掉掷铅球的你，在求生的\\n丛林之中，把此技能换成掉石头，至少是一种自卫能力。\")\ncall UnitAddAbilityBJ('ACtb',tkz_000[tkz_z15])\ncall tkz_your_job(tkz_z15)\nreturn\nendif",
+    "calls": [
+      "UnitAddAbilityBJ('ACtb',tkz_000[tkz_z15])"
+    ],
+    "set": [],
+    "line": 37417,
+    "issues": [],
+    "feature": "获得技能 未命名（ACtb）",
+    "reviewStatus": "通过",
+    "reviewNote": "",
+    "randomStatus": "随机池可达"
+  },
+  {
+    "id": 86,
+    "random": true,
+    "preview": "你是一位布雷者， 於上次世界大事中，你布雷阻止敌人，为军方立下 巨大功劳，但战後，你的本领再也无法发挥，如今 船难而漂流到这个险境的你，再次施展你的拿手吧!",
+    "descriptions": [
+      "你是一位布雷者， 於上次世界大事中，你布雷阻止敌人，为军方立下 巨大功劳，但战後，你的本领再也无法发挥，如今 船难而漂流到这个险境的你，再次施展你的拿手吧!"
+    ],
+    "body": "if(JPX_job_choice[tkz_z15]==86)then\ncall tkz_save_your_job(tkz_z15,\"|cffffcc00你是一位布雷者，\\n於上次世界大事中，你布雷阻止敌人，为军方立下\\n巨大功劳，但战後，你的本领再也无法发挥，如今\\n船难而漂流到这个险境的你，再次施展你的拿手吧!\")\ncall UnitAddItemByIdSwapped('I03A',tkz_000[tkz_z15])\ncall UnitAddItemByIdSwapped('I02D',tkz_000[tkz_z15])\ncall UnitAddItemByIdSwapped('gobm',tkz_000[tkz_z15])\ncall SetItemCharges(GetLastCreatedItem(),30)\ncall tkz_your_job(tkz_z15)\nreturn\nendif",
+    "calls": [
+      "UnitAddItemByIdSwapped('I03A',tkz_000[tkz_z15])",
+      "UnitAddItemByIdSwapped('I02D',tkz_000[tkz_z15])",
+      "UnitAddItemByIdSwapped('gobm',tkz_000[tkz_z15])",
+      "SetItemCharges(GetLastCreatedItem(),30)"
+    ],
+    "set": [],
+    "line": 37423,
+    "issues": [],
+    "feature": "获得物品 防弹衣（I03A）；获得物品 进阶望远镜（I02D）；获得物品 未命名（gobm）",
+    "reviewStatus": "通过",
+    "reviewNote": "",
+    "randomStatus": "随机池可达"
+  },
+  {
+    "id": 87,
+    "random": true,
+    "preview": "你是一位再生者， 由於再生者的细胞再生极奇异常的快，被杀死并 不会马上死亡，并且会在原地再生，除非短时间 内再次被杀，那麽再生者才会真正死去。",
+    "descriptions": [
+      "你是一位再生者， 由於再生者的细胞再生极奇异常的快，被杀死并 不会马上死亡，并且会在原地再生，除非短时间 内再次被杀，那麽再生者才会真正死去。"
+    ],
+    "body": "if(JPX_job_choice[tkz_z15]==87)then\ncall tkz_save_your_job(tkz_z15,\"|cffffcc00你是一位再生者，\\n由於再生者的细胞再生极奇异常的快，被杀死并\\n不会马上死亡，并且会在原地再生，除非短时间\\n内再次被杀，那麽再生者才会真正死去。\")\ncall UnitAddAbilityBJ('A07D',tkz_000[tkz_z15])\ncall SetUnitVertexColorBJ(tkz_000[tkz_z15],100.00,0.00,100.00,50.00)\ncall tkz_your_job(tkz_z15)\nreturn\nendif",
+    "calls": [
+      "UnitAddAbilityBJ('A07D',tkz_000[tkz_z15])",
+      "SetUnitVertexColorBJ(tkz_000[tkz_z15],100.00,0.00,100.00,50.00)"
+    ],
+    "set": [],
+    "line": 37432,
+    "issues": [],
+    "feature": "获得技能 re重生者（A07D）",
+    "reviewStatus": "通过",
+    "reviewNote": "",
+    "randomStatus": "随机池可达"
+  },
+  {
+    "id": 88,
+    "random": true,
+    "preview": "你是一位天性具有治疗能力的特异功能者， 任何人和生物只要接近你，都会获得治疗 的效果。",
+    "descriptions": [
+      "你是一位天性具有治疗能力的特异功能者， 任何人和生物只要接近你，都会获得治疗 的效果。"
+    ],
+    "body": "if(JPX_job_choice[tkz_z15]==88)then\ncall tkz_save_your_job(tkz_z15,\"|cffffcc00你是一位天性具有治疗能力的特异功能者，\\n任何人和生物只要接近你，都会获得治疗\\n的效果。\")\ncall UnitAddAbilityBJ('A085',tkz_000[tkz_z15])\ncall SetUnitVertexColorBJ(tkz_000[tkz_z15],0.00,65.00,100.00,50.00)\ncall tkz_your_job(tkz_z15)\nreturn\nendif",
+    "calls": [
+      "UnitAddAbilityBJ('A085',tkz_000[tkz_z15])",
+      "SetUnitVertexColorBJ(tkz_000[tkz_z15],0.00,65.00,100.00,50.00)"
+    ],
+    "set": [],
+    "line": 37439,
+    "issues": [],
+    "feature": "获得技能 Life生命再生光气（A085）",
+    "reviewStatus": "通过",
+    "reviewNote": "",
+    "randomStatus": "随机池可达"
+  },
+  {
+    "id": 89,
+    "random": true,
+    "preview": "你是一位灵敏的侏儒，这个细小的体型反而让你能 容易回避外界的攻击，在逃亡中更轻易逃脱",
+    "descriptions": [
+      "你是一位灵敏的侏儒，这个细小的体型反而让你能 容易回避外界的攻击，在逃亡中更轻易逃脱"
+    ],
+    "body": "if(JPX_job_choice[tkz_z15]==89)then\ncall tkz_save_your_job(tkz_z15,\"|cffffcc00你是一位灵敏的侏儒，这个细小的体型反而让你能\\n容易回避外界的攻击，在逃亡中更轻易逃脱\")\ncall UnitAddAbilityBJ('A086',tkz_000[tkz_z15])\ncall SetUnitScalePercent(tkz_000[tkz_z15],50.00,50.00,50.00)\ncall tkz_your_job(tkz_z15)\nreturn\nendif",
+    "calls": [
+      "UnitAddAbilityBJ('A086',tkz_000[tkz_z15])",
+      "SetUnitScalePercent(tkz_000[tkz_z15],50.00,50.00,50.00)"
+    ],
+    "set": [],
+    "line": 37446,
+    "issues": [],
+    "feature": "获得技能 无想转生（A086）",
+    "reviewStatus": "通过",
+    "reviewNote": "",
+    "randomStatus": "随机池可达"
+  },
+  {
+    "id": 90,
+    "random": true,
+    "preview": "你是一位天性具有特殊磁场的特异功能者， 任何在自己身边的事物，都会因为磁场效果 而变得缓慢！",
+    "descriptions": [
+      "你是一位天性具有特殊磁场的特异功能者， 任何在自己身边的事物，都会因为磁场效果 而变得缓慢！"
+    ],
+    "body": "if(JPX_job_choice[tkz_z15]==90)then\ncall tkz_save_your_job(tkz_z15,\"|cffffcc00你是一位天性具有特殊磁场的特异功能者，\\n任何在自己身边的事物，都会因为磁场效果\\n而变得缓慢！\")\ncall UnitAddAbilityBJ('A087',tkz_000[tkz_z15])\ncall SetUnitVertexColorBJ(tkz_000[tkz_z15],50.00,50.00,50.00,50.00)\ncall tkz_your_job(tkz_z15)\nreturn\nendif",
+    "calls": [
+      "UnitAddAbilityBJ('A087',tkz_000[tkz_z15])",
+      "SetUnitVertexColorBJ(tkz_000[tkz_z15],50.00,50.00,50.00,50.00)"
+    ],
+    "set": [],
+    "line": 37453,
+    "issues": [],
+    "feature": "获得技能 I磁场（A087）",
+    "reviewStatus": "通过",
+    "reviewNote": "",
+    "randomStatus": "随机池可达"
+  },
+  {
+    "id": 91,
+    "random": true,
+    "preview": "你是一位经历过饥荒的幸存者，当时的你曾吃树皮 为生，如今再导陷入求生险景的你，必要时也可以 拿出当时的求生本领让自己存活下去。",
+    "descriptions": [
+      "你是一位经历过饥荒的幸存者，当时的你曾吃树皮 为生，如今再导陷入求生险景的你，必要时也可以 拿出当时的求生本领让自己存活下去。"
+    ],
+    "body": "if(JPX_job_choice[tkz_z15]==91)then\ncall tkz_save_your_job(tkz_z15,\"|cffffcc00你是一位经历过饥荒的幸存者，当时的你曾吃树皮\\n为生，如今再导陷入求生险景的你，必要时也可以\\n拿出当时的求生本领让自己存活下去。\")\ncall UnitAddAbilityBJ('A1E2',tkz_000[tkz_z15])\ncall UnitAddAbilityBJ('A0J1',tkz_000[tkz_z15])\ncall UnitMakeAbilityPermanent(tkz_000[tkz_z15],true,'A0J1')\ncall tkz_your_job(tkz_z15)\nreturn\nendif",
+    "calls": [
+      "UnitAddAbilityBJ('A1E2',tkz_000[tkz_z15])",
+      "UnitAddAbilityBJ('A0J1',tkz_000[tkz_z15])",
+      "UnitMakeAbilityPermanent(tkz_000[tkz_z15],true,'A0J1')"
+    ],
+    "set": [],
+    "line": 37460,
+    "issues": [],
+    "feature": "获得技能 e吞树（A1E2）；获得技能 护甲叠加（A0J1）",
+    "reviewStatus": "通过",
+    "reviewNote": "",
+    "randomStatus": "随机池可达"
+  },
+  {
+    "id": 92,
+    "random": true,
+    "preview": "你是一位弹药分配员，本来被奉名随军方来支援 侏罗纪事件中的幸存者，可是你和军队失散，空 有子弹但没有枪枝的你，持着这批子弹，究竟要 掉弃还是如何利用，就由你决定。",
+    "descriptions": [
+      "你是一位弹药分配员，本来被奉名随军方来支援 侏罗纪事件中的幸存者，可是你和军队失散，空 有子弹但没有枪枝的你，持着这批子弹，究竟要 掉弃还是如何利用，就由你决定。"
+    ],
+    "body": "if(JPX_job_choice[tkz_z15]==92)then\ncall tkz_save_your_job(tkz_z15,\"|cffffcc00你是一位弹药分配员，本来被奉名随军方来支援\\n侏罗纪事件中的幸存者，可是你和军队失散，空\\n有子弹但没有枪枝的你，持着这批子弹，究竟要\\n掉弃还是如何利用，就由你决定。\")\ncall UnitAddItemByIdSwapped('I05M',tkz_000[tkz_z15])\ncall UnitAddItemByIdSwapped('I00L',tkz_000[tkz_z15])\ncall SetItemCharges(GetLastCreatedItem(),GetRandomInt(7,210))\ncall UnitAddItemByIdSwapped('I00A',tkz_000[tkz_z15])\ncall SetItemCharges(GetLastCreatedItem(),GetRandomInt(2,120))\ncall UnitAddItemByIdSwapped('I00R',tkz_000[tkz_z15])\ncall SetItemCharges(GetLastCreatedItem(),GetRandomInt(30,240))\ncall tkz_your_job(tkz_z15)\nreturn\nendif",
+    "calls": [
+      "UnitAddItemByIdSwapped('I05M',tkz_000[tkz_z15])",
+      "UnitAddItemByIdSwapped('I00L',tkz_000[tkz_z15])",
+      "SetItemCharges(GetLastCreatedItem(),GetRandomInt(7,210))",
+      "UnitAddItemByIdSwapped('I00A',tkz_000[tkz_z15])",
+      "SetItemCharges(GetLastCreatedItem(),GetRandomInt(2,120))",
+      "UnitAddItemByIdSwapped('I00R',tkz_000[tkz_z15])",
+      "SetItemCharges(GetLastCreatedItem(),GetRandomInt(30,240))"
+    ],
+    "set": [],
+    "line": 37468,
+    "issues": [],
+    "feature": "获得物品 新型防弹衣（I05M）；获得物品 手枪子弹 (7 发)（I00L）；获得物品 散弹枪子弹 (2 发)（I00A）；获得物品 机枪子弹 (30 发)（I00R）",
+    "reviewStatus": "通过",
+    "reviewNote": "",
+    "randomStatus": "随机池可达"
+  },
+  {
+    "id": 93,
+    "random": true,
+    "preview": "你是一位防弹衣商人，认为这里有利可图的你， 决定来这个岛屿上行商，出售求生环境必备的 防弹衣给其他幸存者。",
+    "descriptions": [
+      "你是一位防弹衣商人，认为这里有利可图的你， 决定来这个岛屿上行商，出售求生环境必备的 防弹衣给其他幸存者。"
+    ],
+    "body": "if(JPX_job_choice[tkz_z15]==93)then\ncall tkz_save_your_job(tkz_z15,\"|cffffcc00你是一位防弹衣商人，认为这里有利可图的你，\\n决定来这个岛屿上行商，出售求生环境必备的\\n防弹衣给其他幸存者。\")\ncall UnitAddItemByIdSwapped('I05Q',tkz_000[tkz_z15])\ncall tkz_your_job(tkz_z15)\nreturn\nendif",
+    "calls": [
+      "UnitAddItemByIdSwapped('I05Q',tkz_000[tkz_z15])"
+    ],
+    "set": [],
+    "line": 37480,
+    "issues": [],
+    "feature": "获得物品 防弹衣出售店建造工具组（I05Q）",
+    "reviewStatus": "通过",
+    "reviewNote": "",
+    "randomStatus": "随机池可达"
+  },
+  {
+    "id": 94,
+    "random": true,
+    "preview": "你是一位探险公会人员，来这里提供各式冒险用品。",
+    "descriptions": [
+      "你是一位探险公会人员，来这里提供各式冒险用品。"
+    ],
+    "body": "if(JPX_job_choice[tkz_z15]==94)then\ncall tkz_save_your_job(tkz_z15,\"|cffffcc00你是一位探险公会人员，来这里提供各式冒险用品。\")\ncall UnitAddItemByIdSwapped('I05P',tkz_000[tkz_z15])\ncall tkz_your_job(tkz_z15)\nreturn\nendif",
+    "calls": [
+      "UnitAddItemByIdSwapped('I05P',tkz_000[tkz_z15])"
+    ],
+    "set": [],
+    "line": 37486,
+    "issues": [],
+    "feature": "获得物品 探险公会建造工具组（I05P）",
+    "reviewStatus": "通过",
+    "reviewNote": "",
+    "randomStatus": "随机池可达"
+  },
+  {
+    "id": 95,
+    "random": true,
+    "preview": "你是一位调酒师，除了自己本身喜欢喝酒之外， 也喜欢分享自己对酒精的快乐（基本上没有其他 人愿意接受）。",
+    "descriptions": [
+      "你是一位调酒师，除了自己本身喜欢喝酒之外， 也喜欢分享自己对酒精的快乐（基本上没有其他 人愿意接受）。"
+    ],
+    "body": "if(JPX_job_choice[tkz_z15]==95)then\ncall tkz_save_your_job(tkz_z15,\"|cffffcc00你是一位调酒师，除了自己本身喜欢喝酒之外，\\n也喜欢分享自己对酒精的快乐（基本上没有其他\\n人愿意接受）。\")\ncall UnitAddItemByIdSwapped('kgal',tkz_000[tkz_z15])\ncall UnitAddAbilityBJ('A08C',tkz_000[tkz_z15])\ncall tkz_your_job(tkz_z15)\nreturn\nendif",
+    "calls": [
+      "UnitAddItemByIdSwapped('kgal',tkz_000[tkz_z15])",
+      "UnitAddAbilityBJ('A08C',tkz_000[tkz_z15])"
+    ],
+    "set": [],
+    "line": 37492,
+    "issues": [],
+    "feature": "获得物品 未命名（kgal）；获得技能 b酒醉迷雾（A08C）",
+    "reviewStatus": "通过",
+    "reviewNote": "",
+    "randomStatus": "随机池可达"
+  },
+  {
+    "id": 96,
+    "random": true,
+    "preview": "你是一位甲虫爱好者，你懂得如何培养甲虫， 甲虫能在腐肉(如 尸体)中能轻易培养出来，尝试 饲养甲虫并和他们一同生活下去。",
+    "descriptions": [
+      "你是一位甲虫爱好者，你懂得如何培养甲虫， 甲虫能在腐肉(如 尸体)中能轻易培养出来，尝试 饲养甲虫并和他们一同生活下去。"
+    ],
+    "body": "if(JPX_job_choice[tkz_z15]==96)then\ncall tkz_save_your_job(tkz_z15,\"|cffffcc00你是一位甲虫爱好者，你懂得如何培养甲虫，\\n甲虫能在腐肉(如 尸体)中能轻易培养出来，尝试\\n饲养甲虫并和他们一同生活下去。\\n\")\ncall UnitAddAbilityBJ('A07K',tkz_000[tkz_z15])\nif(GetRandomInt(1,2)==1)then\ncall tkz_CreateNUnitsAtLoc(GetRandomInt(1,6),'u002',Player(tkz_z15),GetUnitLoc(tkz_000[tkz_z15]),bj_UNIT_FACING)\ncall tkz_CreateNUnitsAtLoc(GetRandomInt(1,3),'ucs1',Player(tkz_z15),GetUnitLoc(tkz_000[tkz_z15]),bj_UNIT_FACING)\nendif\ncall tkz_your_job(tkz_z15)\nreturn\nendif",
+    "calls": [
+      "UnitAddAbilityBJ('A07K',tkz_000[tkz_z15])",
+      "tkz_CreateNUnitsAtLoc(GetRandomInt(1,6),'u002',Player(tkz_z15),GetUnitLoc(tkz_000[tkz_z15]),bj_UNIT_FACING)",
+      "tkz_CreateNUnitsAtLoc(GetRandomInt(1,3),'ucs1',Player(tkz_z15),GetUnitLoc(tkz_000[tkz_z15]),bj_UNIT_FACING)"
+    ],
+    "set": [],
+    "line": 37499,
+    "issues": [],
+    "feature": "获得技能 甲虫饲养（A07K）；生成单位 小型腐肉甲虫（u002） × GetRandomInt(1,6)；生成单位 未命名（ucs1） × GetRandomInt(1,3)",
+    "reviewStatus": "通过",
+    "reviewNote": "",
+    "randomStatus": "随机池可达"
+  },
+  {
+    "id": 97,
+    "random": true,
+    "preview": "你是一位喷火表演者，平日用作表演的本能， 能当作一种求生技能也说不定。",
+    "descriptions": [
+      "你是一位喷火表演者，平日用作表演的本能， 能当作一种求生技能也说不定。"
+    ],
+    "body": "if(JPX_job_choice[tkz_z15]==97)then\ncall tkz_save_your_job(tkz_z15,\"|cffffcc00你是一位喷火表演者，平日用作表演的本能，\\n能当作一种求生技能也说不定。\\n\")\ncall UnitAddAbilityBJ('A08D',tkz_000[tkz_z15])\ncall tkz_your_job(tkz_z15)\nreturn\nendif",
+    "calls": [
+      "UnitAddAbilityBJ('A08D',tkz_000[tkz_z15])"
+    ],
+    "set": [],
+    "line": 37509,
+    "issues": [],
+    "feature": "获得技能 f吐火（A08D）",
+    "reviewStatus": "通过",
+    "reviewNote": "",
+    "randomStatus": "随机池可达"
+  },
+  {
+    "id": 98,
+    "random": true,
+    "preview": "你是一位着名英雄－－蜘蛛侠，数年前你被蜘蛛 所咬伤，意外地获得射出蜘蛛丝的能力，这项技能 可以让你封住敌人行动，从以对抗他们。",
+    "descriptions": [
+      "你是一位着名英雄－－蜘蛛侠，数年前你被蜘蛛 所咬伤，意外地获得射出蜘蛛丝的能力，这项技能 可以让你封住敌人行动，从以对抗他们。"
+    ],
+    "body": "if(JPX_job_choice[tkz_z15]==98)then\ncall tkz_save_your_job(tkz_z15,\"|cffffcc00你是一位着名英雄－－蜘蛛侠，数年前你被蜘蛛\\n所咬伤，意外地获得射出蜘蛛丝的能力，这项技能\\n可以让你封住敌人行动，从以对抗他们。\")\ncall UnitAddAbilityBJ('A07S',tkz_000[tkz_z15])\ncall JPX_GrantDojoFirstPage(Player(tkz_z15))\ncall tkz_your_job(tkz_z15)\nreturn\nendif",
+    "calls": [
+      "UnitAddAbilityBJ('A07S',tkz_000[tkz_z15])",
+      "JPX_GrantDojoFirstPage(Player(tkz_z15))"
+    ],
+    "set": [],
+    "line": 37515,
+    "issues": [],
+    "feature": "获得技能 web结网（A07S）；解锁武馆第一页科技",
+    "reviewStatus": "跨作品角色",
+    "reviewNote": "蜘蛛侠是明确跨作品角色；如需统一侏罗纪世界观，可改为受变异蜘蛛影响的幸存者。",
+    "randomStatus": "随机池可达"
+  },
+  {
+    "id": 99,
+    "random": true,
+    "preview": "你是一位元素召唤师，召唤元素力量让你活下去吧。",
+    "descriptions": [
+      "你是一位元素召唤师，召唤元素力量让你活下去吧。"
+    ],
+    "body": "if(JPX_job_choice[tkz_z15]==99)then\ncall tkz_save_your_job(tkz_z15,\"|cffffcc00你是一位元素召唤师，召唤元素力量让你活下去吧。\")\ncall UnitAddAbilityBJ('ACwe',tkz_000[tkz_z15])\ncall SetUnitAbilityLevel(tkz_000[tkz_z15],'ACwe',2)\ncall tkz_your_job(tkz_z15)\nreturn\nendif",
+    "calls": [
+      "UnitAddAbilityBJ('ACwe',tkz_000[tkz_z15])",
+      "SetUnitAbilityLevel(tkz_000[tkz_z15],'ACwe',2)"
+    ],
+    "set": [],
+    "line": 37522,
+    "issues": [],
+    "feature": "获得技能 未命名（ACwe）",
+    "reviewStatus": "通过",
+    "reviewNote": "",
+    "randomStatus": "随机池可达"
+  },
+  {
+    "id": 100,
+    "random": true,
+    "preview": "你是一位傀儡控制者，你一直控制傀儡以当作自己 的守卫，现在来证明这些傀儡究竟能否让你渡过难关。",
+    "descriptions": [
+      "你是一位傀儡控制者，你一直控制傀儡以当作自己 的守卫，现在来证明这些傀儡究竟能否让你渡过难关。"
+    ],
+    "body": "if(JPX_job_choice[tkz_z15]==100)then\ncall tkz_save_your_job(tkz_z15,\"|cffffcc00你是一位傀儡控制者，你一直控制傀儡以当作自己\\n的守卫，现在来证明这些傀儡究竟能否让你渡过难关。\")\ncall tkz_CreateNUnitsAtLoc(GetRandomInt(1,4),'narg',Player(tkz_z15),GetUnitLoc(tkz_000[tkz_z15]),bj_UNIT_FACING)\ncall tkz_your_job(tkz_z15)\nreturn\nendif",
+    "calls": [
+      "tkz_CreateNUnitsAtLoc(GetRandomInt(1,4),'narg',Player(tkz_z15),GetUnitLoc(tkz_000[tkz_z15]),bj_UNIT_FACING)"
+    ],
+    "set": [],
+    "line": 37529,
+    "issues": [],
+    "feature": "生成单位 未命名（narg） × GetRandomInt(1,4)",
+    "reviewStatus": "通过",
+    "reviewNote": "",
+    "randomStatus": "随机池可达"
+  },
+  {
+    "id": 101,
+    "random": true,
+    "preview": "你是一位恐龙治疗师，本来工作於侏罗纪公园， 後来侏罗纪公园中的恐龙作乱，结果你和其他 公司总部失去联络，直到现在，听闻会有救援 来临的你，决定尽自己才大努力活存下去。",
+    "descriptions": [
+      "你是一位恐龙治疗师，本来工作於侏罗纪公园， 後来侏罗纪公园中的恐龙作乱，结果你和其他 公司总部失去联络，直到现在，听闻会有救援 来临的你，决定尽自己才大努力活存下去。"
+    ],
+    "body": "if(JPX_job_choice[tkz_z15]==101)then\ncall tkz_save_your_job(tkz_z15,\"|cffffcc00你是一位恐龙治疗师，本来工作於侏罗纪公园，\\n後来侏罗纪公园中的恐龙作乱，结果你和其他\\n公司总部失去联络，直到现在，听闻会有救援\\n来临的你，决定尽自己才大努力活存下去。\")\ncall UnitAddItemByIdSwapped('I04U',tkz_000[tkz_z15])\ncall UnitAddItemByIdSwapped('I00N',tkz_000[tkz_z15])\ncall SetItemCharges(GetLastCreatedItem(),GetRandomInt(6,12))\ncall UnitAddItemByIdSwapped('I04D',tkz_000[tkz_z15])\ncall SetItemCharges(GetLastCreatedItem(),GetRandomInt(4,8))\ncall tkz_your_job(tkz_z15)\nreturn\nendif",
+    "calls": [
+      "UnitAddItemByIdSwapped('I04U',tkz_000[tkz_z15])",
+      "UnitAddItemByIdSwapped('I00N',tkz_000[tkz_z15])",
+      "SetItemCharges(GetLastCreatedItem(),GetRandomInt(6,12))",
+      "UnitAddItemByIdSwapped('I04D',tkz_000[tkz_z15])",
+      "SetItemCharges(GetLastCreatedItem(),GetRandomInt(4,8))"
+    ],
+    "set": [],
+    "line": 37535,
+    "issues": [],
+    "feature": "获得物品 治疗药膏（I04U）；获得物品 生物治疗药剂（I00N）；获得物品 进阶生物治疗药剂（I04D）",
+    "reviewStatus": "通过",
+    "reviewNote": "",
+    "randomStatus": "随机池可达"
+  },
+  {
+    "id": 102,
+    "random": true,
+    "preview": "你是侏罗纪规划局人员之一，自从发生侏罗纪事件後， 你一直设法支持直到救援的来临，你持有侏罗纪公园 的地图，对地形了若指掌，懂得地理环境也是建立防守 的有利因素。",
+    "descriptions": [
+      "你是侏罗纪规划局人员之一，自从发生侏罗纪事件後， 你一直设法支持直到救援的来临，你持有侏罗纪公园 的地图，对地形了若指掌，懂得地理环境也是建立防守 的有利因素。"
+    ],
+    "body": "if(JPX_job_choice[tkz_z15]==102)then\ncall tkz_save_your_job(tkz_z15,\"|cffffcc00你是侏罗纪规划局人员之一，自从发生侏罗纪事件後，\\n你一直设法支持直到救援的来临，你持有侏罗纪公园\\n的地图，对地形了若指掌，懂得地理环境也是建立防守\\n的有利因素。\")\ncall UnitAddItemByIdSwapped('I052',tkz_000[tkz_z15])\ncall UnitAddItemByIdSwapped('I04J',tkz_000[tkz_z15])\ncall UnitAddAbilityBJ('A0J6',tkz_000[tkz_z15])\ncall UnitMakeAbilityPermanent(tkz_000[tkz_z15],true,'A0J6')\ncall tkz_your_job(tkz_z15)\nreturn\nendif",
+    "calls": [
+      "UnitAddItemByIdSwapped('I052',tkz_000[tkz_z15])",
+      "UnitAddItemByIdSwapped('I04J',tkz_000[tkz_z15])",
+      "UnitAddAbilityBJ('A0J6',tkz_000[tkz_z15])",
+      "UnitMakeAbilityPermanent(tkz_000[tkz_z15],true,'A0J6')"
+    ],
+    "set": [],
+    "line": 37545,
+    "issues": [],
+    "feature": "获得物品 侏罗纪公园地图（I052）；获得物品 计算机设备建造工具组（I04J）；获得技能 规划局护甲光环（A0J6）",
+    "reviewStatus": "通过",
+    "reviewNote": "",
+    "randomStatus": "随机池可达"
+  },
+  {
+    "id": 103,
+    "random": true,
+    "preview": "你是着名乐团的鼓手，陷入如此窘局的你不但 不害怕，反而决定以音乐感动其他幸存者活下去！",
+    "descriptions": [
+      "你是着名乐团的鼓手，陷入如此窘局的你不但 不害怕，反而决定以音乐感动其他幸存者活下去！"
+    ],
+    "body": "if(JPX_job_choice[tkz_z15]==103)then\ncall tkz_save_your_job(tkz_z15,\"|cffffcc00你是着名乐团的鼓手，陷入如此窘局的你不但\\n不害怕，反而决定以音乐感动其他幸存者活下去！\")\ncall UnitAddItemByIdSwapped('I039',tkz_000[tkz_z15])\ncall tkz_your_job(tkz_z15)\nreturn\nendif",
+    "calls": [
+      "UnitAddItemByIdSwapped('I039',tkz_000[tkz_z15])"
+    ],
+    "set": [],
+    "line": 37554,
+    "issues": [],
+    "feature": "获得物品 摇滚乐之鼓（I039）",
+    "reviewStatus": "通过",
+    "reviewNote": "",
+    "randomStatus": "随机池可达"
+  },
+  {
+    "id": 104,
+    "random": true,
+    "preview": "你是一位月之教徒，这一个神秘教派的教徒都曾经 喝酒拥有神秘力量的月湖之水，从而让他们可以在 晚间有惊人的视力。",
+    "descriptions": [
+      "你是一位月之教徒，这一个神秘教派的教徒都曾经 喝酒拥有神秘力量的月湖之水，从而让他们可以在 晚间有惊人的视力。"
+    ],
+    "body": "if(JPX_job_choice[tkz_z15]==104)then\ncall tkz_save_your_job(tkz_z15,\"|cffffcc00你是一位月之教徒，这一个神秘教派的教徒都曾经\\n喝酒拥有神秘力量的月湖之水，从而让他们可以在\\n晚间有惊人的视力。\")\ncall UnitAddItemByIdSwapped('I02L',tkz_000[tkz_z15])\ncall SetPlayerTechResearchedSwap('Reuv',1,Player(tkz_z15))\nset tkz_jpx_moon[tkz_z15]=true\ncall tkz_your_job(tkz_z15)\nreturn\nendif",
+    "calls": [
+      "UnitAddItemByIdSwapped('I02L',tkz_000[tkz_z15])",
+      "SetPlayerTechResearchedSwap('Reuv',1,Player(tkz_z15))"
+    ],
+    "set": [
+      "tkz_jpx_moon[tkz_z15]=true"
+    ],
+    "line": 37560,
+    "issues": [],
+    "feature": "获得物品 月亮碎片（I02L）；获得科技 未命名（Reuv） 等级 1",
+    "reviewStatus": "通过",
+    "reviewNote": "",
+    "randomStatus": "随机池可达"
+  },
+  {
+    "id": 105,
+    "random": true,
+    "preview": "你是一位懂得利用科技的医师，你不但懂得利用药品 治疗伤者，也会使用机械治疗师。",
+    "descriptions": [
+      "你是一位懂得利用科技的医师，你不但懂得利用药品 治疗伤者，也会使用机械治疗师。"
+    ],
+    "body": "if(JPX_job_choice[tkz_z15]==105)then\ncall tkz_save_your_job(tkz_z15,\"|cffffcc00你是一位懂得利用科技的医师，你不但懂得利用药品\\n治疗伤者，也会使用机械治疗师。\")\ncall UnitAddItemByIdSwapped('I051',tkz_000[tkz_z15])\ncall SetItemCharges(GetLastCreatedItem(),GetRandomInt(10,16))\ncall SetPlayerTechResearchedSwap('R013',1,Player(tkz_z15))\ncall tkz_CreateNUnitsAtLoc(GetRandomInt(1,2),'h01J',Player(tkz_z15),GetUnitLoc(tkz_000[tkz_z15]),bj_UNIT_FACING)\ncall tkz_your_job(tkz_z15)\nreturn\nendif",
+    "calls": [
+      "UnitAddItemByIdSwapped('I051',tkz_000[tkz_z15])",
+      "SetItemCharges(GetLastCreatedItem(),GetRandomInt(10,16))",
+      "SetPlayerTechResearchedSwap('R013',1,Player(tkz_z15))",
+      "tkz_CreateNUnitsAtLoc(GetRandomInt(1,2),'h01J',Player(tkz_z15),GetUnitLoc(tkz_000[tkz_z15]),bj_UNIT_FACING)"
+    ],
+    "set": [],
+    "line": 37568,
+    "issues": [],
+    "feature": "获得物品 急救喷雾（I051）；获得科技 生物学研究: 机械治疗师（R013） 等级 1；生成单位 机械医疗师（h01J） × GetRandomInt(1,2)",
+    "reviewStatus": "通过",
+    "reviewNote": "",
+    "randomStatus": "随机池可达"
+  },
+  {
+    "id": 106,
+    "random": true,
+    "preview": "你是一位遥控车好手，你操纵遥控车技术一流， 利用摇控车探索似乎是个好主意。",
+    "descriptions": [
+      "你是一位遥控车好手，你操纵遥控车技术一流， 利用摇控车探索似乎是个好主意。"
+    ],
+    "body": "if(JPX_job_choice[tkz_z15]==106)then\ncall tkz_save_your_job(tkz_z15,\"|cffffcc00你是一位遥控车好手，你操纵遥控车技术一流，\\n利用摇控车探索似乎是个好主意。\")\ncall UnitAddItemByIdSwapped('I022',tkz_000[tkz_z15])\ncall UnitAddItemByIdSwapped('I018',tkz_000[tkz_z15])\ncall UnitAddItemByIdSwapped('I024',tkz_000[tkz_z15])\ncall SetPlayerTechResearchedSwap('R01V',1,Player(tkz_z15))\ncall tkz_your_job(tkz_z15)\nreturn\nendif",
+    "calls": [
+      "UnitAddItemByIdSwapped('I022',tkz_000[tkz_z15])",
+      "UnitAddItemByIdSwapped('I018',tkz_000[tkz_z15])",
+      "UnitAddItemByIdSwapped('I024',tkz_000[tkz_z15])",
+      "SetPlayerTechResearchedSwap('R01V',1,Player(tkz_z15))"
+    ],
+    "set": [],
+    "line": 37577,
+    "issues": [],
+    "feature": "获得物品 进阶遥控吉普车（I022）；获得物品 遥控吉普车（I018）；获得物品 遥控陆军吉普车（I024）；获得科技 摇控车技术（R01V） 等级 1",
+    "reviewStatus": "通过",
+    "reviewNote": "",
+    "randomStatus": "随机池停用"
+  },
+  {
+    "id": 107,
+    "random": true,
+    "preview": "你是一位遥控飞机好手，你操纵遥控飞机技术一流， 利用摇控飞机探索似乎是个好主意。",
+    "descriptions": [
+      "你是一位遥控飞机好手，你操纵遥控飞机技术一流， 利用摇控飞机探索似乎是个好主意。"
+    ],
+    "body": "if(JPX_job_choice[tkz_z15]==107)then\ncall tkz_save_your_job(tkz_z15,\"|cffffcc00你是一位遥控飞机好手，你操纵遥控飞机技术一流，\\n利用摇控飞机探索似乎是个好主意。\")\ncall UnitAddItemByIdSwapped('I05R',tkz_000[tkz_z15])\ncall tkz_CreateItemLoc('I05S',GetRandomLocInRect(GetPlayableMapRect()))\ncall tkz_CreateItemLoc('I05S',GetRandomLocInRect(GetPlayableMapRect()))\ncall tkz_CreateItemLoc('I05S',GetRandomLocInRect(GetPlayableMapRect()))\ncall tkz_your_job(tkz_z15)\nreturn\nendif",
+    "calls": [
+      "UnitAddItemByIdSwapped('I05R',tkz_000[tkz_z15])",
+      "tkz_CreateItemLoc('I05S',GetRandomLocInRect(GetPlayableMapRect()))",
+      "tkz_CreateItemLoc('I05S',GetRandomLocInRect(GetPlayableMapRect()))",
+      "tkz_CreateItemLoc('I05S',GetRandomLocInRect(GetPlayableMapRect()))"
+    ],
+    "set": [],
+    "line": 37586,
+    "issues": [],
+    "feature": "获得物品 遥控飞机（I05R）",
+    "reviewStatus": "通过",
+    "reviewNote": "",
+    "randomStatus": "随机池停用"
+  },
+  {
+    "id": 108,
+    "random": true,
+    "preview": "你是专门替车辆改装的技师，改造後的车辆性能会 更强大，不过你的改装部件有限。",
+    "descriptions": [
+      "你是专门替车辆改装的技师，改造後的车辆性能会 更强大，不过你的改装部件有限。"
+    ],
+    "body": "if(JPX_job_choice[tkz_z15]==108)then\ncall tkz_save_your_job(tkz_z15,\"|cffffcc00你是专门替车辆改装的技师，改造後的车辆性能会\\n更强大，不过你的改装部件有限。\")\ncall UnitAddItemByIdSwapped('I05U',tkz_000[tkz_z15])\ncall UnitAddItemByIdSwapped('I05T',tkz_000[tkz_z15])\ncall tkz_your_job(tkz_z15)\nreturn\nendif",
+    "calls": [
+      "UnitAddItemByIdSwapped('I05U',tkz_000[tkz_z15])",
+      "UnitAddItemByIdSwapped('I05T',tkz_000[tkz_z15])"
+    ],
+    "set": [],
+    "line": 37595,
+    "issues": [],
+    "feature": "获得物品 车辆能源改装部件（I05U）；获得物品 车辆防御改装部件（I05T）",
+    "reviewStatus": "通过",
+    "reviewNote": "",
+    "randomStatus": "随机池停用"
+  },
+  {
+    "id": 109,
+    "random": true,
+    "preview": "你是一位游历各地，收集不同药品的药剂师， 但由於你之前收集禁令药品，你的行医牌照 已被吊销。",
+    "descriptions": [
+      "你是一位游历各地，收集不同药品的药剂师， 但由於你之前收集禁令药品，你的行医牌照 已被吊销。"
+    ],
+    "body": "if(JPX_job_choice[tkz_z15]==109)then\ncall tkz_save_your_job(tkz_z15,\"|cffffcc00你是一位游历各地，收集不同药品的药剂师，\\n但由於你之前收集禁令药品，你的行医牌照\\n已被吊销。\")\ncall UnitAddItemByIdSwapped('I04U',tkz_000[tkz_z15])\ncall SetItemCharges(GetLastCreatedItem(),99)\ncall UnitAddItemByIdSwapped('vamp',tkz_000[tkz_z15])\ncall UnitAddItemByIdSwapped('I03U',tkz_000[tkz_z15])\ncall UnitAddItemByIdSwapped('I03L',tkz_000[tkz_z15])\ncall tkz_your_job(tkz_z15)\nreturn\nendif",
+    "calls": [
+      "UnitAddItemByIdSwapped('I04U',tkz_000[tkz_z15])",
+      "SetItemCharges(GetLastCreatedItem(),99)",
+      "UnitAddItemByIdSwapped('vamp',tkz_000[tkz_z15])",
+      "UnitAddItemByIdSwapped('I03U',tkz_000[tkz_z15])",
+      "UnitAddItemByIdSwapped('I03L',tkz_000[tkz_z15])"
+    ],
+    "set": [],
+    "line": 37602,
+    "issues": [],
+    "feature": "获得物品 治疗药膏（I04U）；获得物品 未命名（vamp）；获得物品 不明药品（I03U）；获得物品 万能药剂（I03L）",
+    "reviewStatus": "通过",
+    "reviewNote": "",
+    "randomStatus": "随机池可达"
+  },
+  {
+    "id": 110,
+    "random": true,
+    "preview": "你是一位急冻人， 由於受到强大的撞击力，你身上的能量反弹到了自己，使你不能跑步，但你还是能施展你的能力。",
+    "descriptions": [
+      "你是一位急冻人， 由於受到强大的撞击力，你身上的能量反弹到了自己，使你不能跑步，但你还是能施展你的能力。"
+    ],
+    "body": "if(JPX_job_choice[tkz_z15]==110)then\ncall tkz_save_your_job(tkz_z15,\"|cffffcc00你是一位急冻人，\\n由於受到强大的撞击力，你身上的能量反弹到了自己，使你不能跑步，但你还是能施展你的能力。\")\ncall UnitAddAbilityBJ('A0BT',tkz_000[tkz_z15])\ncall IssueTargetOrderBJ(tkz_000[tkz_z15],\"frostnova\",tkz_000[tkz_z15])\ncall UnitRemoveAbilityBJ('A001',tkz_000[tkz_z15])\ncall tkz_your_job(tkz_z15)\nreturn\nendif",
+    "calls": [
+      "UnitAddAbilityBJ('A0BT',tkz_000[tkz_z15])",
+      "IssueTargetOrderBJ(tkz_000[tkz_z15],\"frostnova\",tkz_000[tkz_z15])",
+      "UnitRemoveAbilityBJ('A001',tkz_000[tkz_z15])"
+    ],
+    "set": [],
+    "line": 37612,
+    "issues": [],
+    "feature": "获得技能 ice冻伤（A0BT）；移除技能 Run（A001）",
+    "reviewStatus": "通过",
+    "reviewNote": "",
+    "randomStatus": "随机池可达"
+  },
+  {
+    "id": 111,
+    "random": true,
+    "preview": "你是一位职业杀手， 你本是来刺杀侏罗纪公园的企业总裁，但由於 搭乘的直升机因不明原因墬毁了，你现在只有寻找 其他幸存者并与他们一同等待救援。",
+    "descriptions": [
+      "你是一位职业杀手， 你本是来刺杀侏罗纪公园的企业总裁，但由於 搭乘的直升机因不明原因墬毁了，你现在只有寻找 其他幸存者并与他们一同等待救援。"
+    ],
+    "body": "if(JPX_job_choice[tkz_z15]==111)then\ncall tkz_save_your_job(tkz_z15,\"|cffffcc00你是一位职业杀手，\\n你本是来刺杀侏罗纪公园的企业总裁，但由於\\n搭乘的直升机因不明原因墬毁了，你现在只有寻找\\n其他幸存者并与他们一同等待救援。\")\ncall UnitAddItemByIdSwapped('I00M',tkz_000[tkz_z15])\ncall UnitAddItemByIdSwapped('I00L',tkz_000[tkz_z15])\ncall UnitAddItemByIdSwapped('ratc',tkz_000[tkz_z15])\ncall SetPlayerTechResearchedSwap('R01C',1,Player(tkz_z15))\ncall SetPlayerTechResearchedSwap('R01D',1,Player(tkz_z15))\ncall SetPlayerTechResearchedSwap('R00E',1,Player(tkz_z15))\nset udg_GunCare[GetConvertedPlayerId(GetTriggerPlayer())]=true\ncall UnitAddAbilityBJ('AEev',tkz_000[tkz_z15])\ncall tkz_your_job(tkz_z15)\nreturn\nendif",
+    "calls": [
+      "UnitAddItemByIdSwapped('I00M',tkz_000[tkz_z15])",
+      "UnitAddItemByIdSwapped('I00L',tkz_000[tkz_z15])",
+      "UnitAddItemByIdSwapped('ratc',tkz_000[tkz_z15])",
+      "SetPlayerTechResearchedSwap('R01C',1,Player(tkz_z15))",
+      "SetPlayerTechResearchedSwap('R01D',1,Player(tkz_z15))",
+      "SetPlayerTechResearchedSwap('R00E',1,Player(tkz_z15))",
+      "UnitAddAbilityBJ('AEev',tkz_000[tkz_z15])"
+    ],
+    "set": [
+      "udg_GunCare[GetConvertedPlayerId(GetTriggerPlayer())]=true"
+    ],
+    "line": 37620,
+    "issues": [],
+    "feature": "获得物品 手枪 (L)（I00M）；获得物品 手枪子弹 (7 发)（I00L）；获得物品 未命名（ratc）；获得科技 基本战斗技巧（R01C） 等级 1；获得科技 进阶战斗技巧（R01D） 等级 1；获得科技 火力研究: 枪枝保养技术（R00E） 等级 1；获得技能 未命名（AEev）",
+    "reviewStatus": "通过",
+    "reviewNote": "",
+    "randomStatus": "随机池可达"
+  },
+  {
+    "id": 112,
+    "random": true,
+    "preview": "你是一位从未来来的绝地武士， 你本是太空中执行任务，但在途中受到不明的干扰物质波击，而交错了时空来到了这里。",
+    "descriptions": [
+      "你是一位从未来来的绝地武士， 你本是太空中执行任务，但在途中受到不明的干扰物质波击，而交错了时空来到了这里。"
+    ],
+    "body": "if(JPX_job_choice[tkz_z15]==112)then\ncall tkz_save_your_job(tkz_z15,\"|cffffcc00你是一位从未来来的绝地武士，\\n你本是太空中执行任务，但在途中受到不明的干扰物质波击，而交错了时空来到了这里。\")\ncall UnitAddItemByIdSwapped('I063',tkz_000[tkz_z15])\ncall JPX_GrantDojoFirstPage(Player(tkz_z15))\ncall SetPlayerTechResearchedSwap('R01M',1,Player(tkz_z15))\ncall UnitAddAbilityBJ('AEev',tkz_000[tkz_z15])\ncall UnitAddAbilityBJ('A09K',tkz_000[tkz_z15])\ncall tkz_your_job(tkz_z15)\nreturn\nendif",
+    "calls": [
+      "UnitAddItemByIdSwapped('I063',tkz_000[tkz_z15])",
+      "JPX_GrantDojoFirstPage(Player(tkz_z15))",
+      "SetPlayerTechResearchedSwap('R01M',1,Player(tkz_z15))",
+      "UnitAddAbilityBJ('AEev',tkz_000[tkz_z15])",
+      "UnitAddAbilityBJ('A09K',tkz_000[tkz_z15])"
+    ],
+    "set": [],
+    "line": 37633,
+    "issues": [],
+    "feature": "获得物品 光剑（I063）；解锁武馆第一页科技；获得科技 内功呼吸法（R01M） 等级 1；获得技能 未命名（AEev）；获得技能 原力（A09K）",
+    "reviewStatus": "跨作品角色",
+    "reviewNote": "绝地武士是明确跨作品角色；当前文本已有时空错位入园的解释。",
+    "randomStatus": "随机池可达"
+  },
+  {
+    "id": 113,
+    "random": true,
+    "preview": "你是一位能够施展巨人之术的巫师，使你能抵御更多的攻击",
+    "descriptions": [
+      "你是一位能够施展巨人之术的巫师，使你能抵御更多的攻击"
+    ],
+    "body": "if(JPX_job_choice[tkz_z15]==113)then\ncall tkz_save_your_job(tkz_z15,\"|cffffcc00你是一位能够施展巨人之术的巫师，使你能抵御更多的攻击\")\ncall UnitAddAbilityBJ('A0A9',tkz_000[tkz_z15])\ncall tkz_your_job(tkz_z15)\nreturn\nendif",
+    "calls": [
+      "UnitAddAbilityBJ('A0A9',tkz_000[tkz_z15])"
+    ],
+    "set": [],
+    "line": 37643,
+    "issues": [],
+    "feature": "获得技能 A巨人之术（A0A9）",
+    "reviewStatus": "通过",
+    "reviewNote": "",
+    "randomStatus": "随机池可达"
+  },
+  {
+    "id": 114,
+    "random": true,
+    "preview": "你是一位操魂者，你所操纵的鬼魂能够藉由杀死敌人来强化自身能力，且拥有良好的视野",
+    "descriptions": [
+      "你是一位操魂者，你所操纵的鬼魂能够藉由杀死敌人来强化自身能力，且拥有良好的视野"
+    ],
+    "body": "if(JPX_job_choice[tkz_z15]==114)then\ncall tkz_save_your_job(tkz_z15,\"|cffffcc00你是一位操魂者，你所操纵的鬼魂能够藉由杀死敌人来强化自身能力，且拥有良好的视野\")\ncall tkz_CreateNUnitsAtLoc(1,'nvdw',Player(tkz_z15),GetUnitLoc(tkz_000[tkz_z15]),bj_UNIT_FACING)\ncall SetUnitPathing(GetLastCreatedUnit(),false)\ncall IssueTargetOrderBJ(GetLastCreatedUnit(),\"move\",tkz_000[tkz_z15])\ncall tkz_your_job(tkz_z15)\nreturn\nendif",
+    "calls": [
+      "tkz_CreateNUnitsAtLoc(1,'nvdw',Player(tkz_z15),GetUnitLoc(tkz_000[tkz_z15]),bj_UNIT_FACING)",
+      "SetUnitPathing(GetLastCreatedUnit(),false)",
+      "IssueTargetOrderBJ(GetLastCreatedUnit(),\"move\",tkz_000[tkz_z15])"
+    ],
+    "set": [],
+    "line": 37649,
+    "issues": [],
+    "feature": "生成单位 未命名（nvdw） × 1",
+    "reviewStatus": "通过",
+    "reviewNote": "",
+    "randomStatus": "随机池可达"
+  },
+  {
+    "id": 115,
+    "random": true,
+    "preview": "你是一位化学家，或许你能够利用你的化学知识来脱离这场浩劫",
+    "descriptions": [
+      "你是一位化学家，或许你能够利用你的化学知识来脱离这场浩劫"
+    ],
+    "body": "if(JPX_job_choice[tkz_z15]==115)then\ncall tkz_save_your_job(tkz_z15,\"|cffffcc00你是一位化学家，或许你能够利用你的化学知识来脱离这场浩劫\")\ncall UnitAddAbilityBJ('A0AD',tkz_000[tkz_z15])\ncall UnitAddAbilityBJ('A0AE',tkz_000[tkz_z15])\ncall SetPlayerTechResearchedSwap('R00T',3,Player(tkz_z15))\ncall UnitRemoveAbilityBJ('Ahar',tkz_000[tkz_z15])\ncall UnitAddAbilityBJ('A01X',tkz_000[tkz_z15])\ncall UnitMakeAbilityPermanent(tkz_000[tkz_z15],true,'A01X')\nset udg_HarvestAmount[tkz_z15+1]=2\ncall tkz_your_job(tkz_z15)\nreturn\nendif",
+    "calls": [
+      "UnitAddAbilityBJ('A0AD',tkz_000[tkz_z15])",
+      "UnitAddAbilityBJ('A0AE',tkz_000[tkz_z15])",
+      "SetPlayerTechResearchedSwap('R00T',3,Player(tkz_z15))",
+      "UnitRemoveAbilityBJ('Ahar',tkz_000[tkz_z15])",
+      "UnitAddAbilityBJ('A01X',tkz_000[tkz_z15])",
+      "UnitMakeAbilityPermanent(tkz_000[tkz_z15],true,'A01X')"
+    ],
+    "set": [
+      "udg_HarvestAmount[tkz_z15+1]=2"
+    ],
+    "line": 37657,
+    "issues": [],
+    "feature": "获得技能 L酸爆弹（A0AD）；获得技能 L医疗喷雾（A0AE）；获得科技 生物学研究: 人类基因工程 I（R00T） 等级 3；移除技能 未命名（Ahar）；获得技能 Harvest 3（A01X）",
+    "reviewStatus": "通过",
+    "reviewNote": "",
+    "randomStatus": "随机池可达"
+  },
+  {
+    "id": 116,
+    "random": true,
+    "preview": "你是一位可以与树木还有动物进行连结的灵视者，运用灵视能看到各处的情况，往往能让你避过各种危机。",
+    "descriptions": [
+      "你是一位可以与树木还有动物进行连结的灵视者，运用灵视能看到各处的情况，往往能让你避过各种危机。"
+    ],
+    "body": "if(JPX_job_choice[tkz_z15]==116)then\ncall tkz_save_your_job(tkz_z15,\"|cffffcc00你是一位可以与树木还有动物进行连结的灵视者，运用灵视能看到各处的情况，往往能让你避过各种危机。\")\ncall UnitAddAbilityBJ('Aesn',tkz_000[tkz_z15])\ncall UnitAddAbilityBJ('Afae',tkz_000[tkz_z15])\ncall tkz_your_job(tkz_z15)\nreturn\nendif",
+    "calls": [
+      "UnitAddAbilityBJ('Aesn',tkz_000[tkz_z15])",
+      "UnitAddAbilityBJ('Afae',tkz_000[tkz_z15])"
+    ],
+    "set": [],
+    "line": 37669,
+    "issues": [],
+    "feature": "获得技能 未命名（Aesn）；获得技能 未命名（Afae）",
+    "reviewStatus": "通过",
+    "reviewNote": "",
+    "randomStatus": "随机池可达"
+  },
+  {
+    "id": 117,
+    "random": true,
+    "preview": "你是一位懂得在武器上涂毒的猎人，靠着你强大的本领在这座岛上生存下去吧。",
+    "descriptions": [
+      "你是一位懂得在武器上涂毒的猎人，靠着你强大的本领在这座岛上生存下去吧。"
+    ],
+    "body": "if(JPX_job_choice[tkz_z15]==117)then\ncall tkz_save_your_job(tkz_z15,\"|cffffcc00你是一位懂得在武器上涂毒的猎人，靠着你强大的本领在这座岛上生存下去吧。\")\ncall UnitAddAbilityBJ('ACvs',tkz_000[tkz_z15])\ncall UnitAddItemByIdSwapped('afac',tkz_000[tkz_z15])\ncall tkz_your_job(tkz_z15)\nreturn\nendif",
+    "calls": [
+      "UnitAddAbilityBJ('ACvs',tkz_000[tkz_z15])",
+      "UnitAddItemByIdSwapped('afac',tkz_000[tkz_z15])"
+    ],
+    "set": [],
+    "line": 37676,
+    "issues": [],
+    "feature": "获得技能 未命名（ACvs）；获得物品 未命名（afac）",
+    "reviewStatus": "通过",
+    "reviewNote": "",
+    "randomStatus": "随机池可达"
+  },
+  {
+    "id": 118,
+    "random": true,
+    "preview": "你是一位火焰猎手，你的特殊能力绝对能够烧伤任何想攻击你的恐龙",
+    "descriptions": [
+      "你是一位火焰猎手，你的特殊能力绝对能够烧伤任何想攻击你的恐龙"
+    ],
+    "body": "if(JPX_job_choice[tkz_z15]==118)then\ncall tkz_save_your_job(tkz_z15,\"|cffffcc00你是一位火焰猎手，你的特殊能力绝对能够烧伤任何想攻击你的恐龙\")\ncall SetUnitVertexColorBJ(tkz_000[tkz_z15],100,60.00,60.00,0)\ncall UnitAddAbilityBJ('ANpi',tkz_000[tkz_z15])\ncall UnitAddAbilityBJ('A0AO',tkz_000[tkz_z15])\ncall tkz_your_job(tkz_z15)\nreturn\nendif",
+    "calls": [
+      "SetUnitVertexColorBJ(tkz_000[tkz_z15],100,60.00,60.00,0)",
+      "UnitAddAbilityBJ('ANpi',tkz_000[tkz_z15])",
+      "UnitAddAbilityBJ('A0AO',tkz_000[tkz_z15])"
+    ],
+    "set": [],
+    "line": 37683,
+    "issues": [],
+    "feature": "获得技能 未命名（ANpi）；获得技能 L燃烧锁炼（A0AO）",
+    "reviewStatus": "通过",
+    "reviewNote": "",
+    "randomStatus": "随机池可达"
+  },
+  {
+    "id": 119,
+    "random": true,
+    "preview": "你是一位骑士，你原本是在骑士竞赛的擂台上冲刺，但前方突然出现了迷雾，让你交错了时空来到了这里。显然你的马在冲刺时与你分离了，你必须找到它才能施展你的本领离开这鬼地方。",
+    "descriptions": [
+      "你是一位骑士，你原本是在骑士竞赛的擂台上冲刺，但前方突然出现了迷雾，让你交错了时空来到了这里。显然你的马在冲刺时与你分离了，你必须找到它才能施展你的本领离开这鬼地方。"
+    ],
+    "body": "if(JPX_job_choice[tkz_z15]==119)then\ncall tkz_save_your_job(tkz_z15,\"|cffffcc00你是一位骑士，你原本是在骑士竞赛的擂台上冲刺，但前方突然出现了迷雾，让你交错了时空来到了这里。显然你的马在冲刺时与你分离了，你必须找到它才能施展你的本领离开这鬼地方。\")\ncall UnitAddAbilityBJ('A0BJ',tkz_000[tkz_z15])\ncall tkz_CreateNUnitsAtLoc(1,'hhdl',Player(tkz_z15),JPX_PathableLocInRect(gg_rct_Rain),bj_UNIT_FACING)\ncall tkz_your_job(tkz_z15)\nreturn\nendif",
+    "calls": [
+      "UnitAddAbilityBJ('A0BJ',tkz_000[tkz_z15])",
+      "tkz_CreateNUnitsAtLoc(1,'hhdl',Player(tkz_z15),JPX_PathableLocInRect(gg_rct_Rain),bj_UNIT_FACING)"
+    ],
+    "set": [],
+    "line": 37691,
+    "issues": [],
+    "feature": "获得技能 C骑上战马（A0BJ）；生成单位 未命名（hhdl） × 1",
+    "reviewStatus": "通过",
+    "reviewNote": "",
+    "randomStatus": "随机池可达"
+  },
+  {
+    "id": 120,
+    "random": true,
+    "preview": "你是一位狡诈的幻术师，你的幻术本领绝对能够迷惑住你的敌人，藉此逃出一线生机。",
+    "descriptions": [
+      "你是一位狡诈的幻术师，你的幻术本领绝对能够迷惑住你的敌人，藉此逃出一线生机。"
+    ],
+    "body": "if(JPX_job_choice[tkz_z15]==120)then\ncall tkz_save_your_job(tkz_z15,\"|cffffcc00你是一位狡诈的幻术师，你的幻术本领绝对能够迷惑住你的敌人，藉此逃出一线生机。\")\ncall UnitAddAbilityBJ('A0BO',tkz_000[tkz_z15])\ncall UnitAddAbilityBJ('A012',tkz_000[tkz_z15])\ncall tkz_your_job(tkz_z15)\nreturn\nendif",
+    "calls": [
+      "UnitAddAbilityBJ('A0BO',tkz_000[tkz_z15])",
+      "UnitAddAbilityBJ('A012',tkz_000[tkz_z15])"
+    ],
+    "set": [],
+    "line": 37698,
+    "issues": [],
+    "feature": "获得技能 C残像术（A0BO）；获得技能 C幻术（A012）",
+    "reviewStatus": "通过",
+    "reviewNote": "",
+    "randomStatus": "随机池可达"
+  },
+  {
+    "id": 121,
+    "random": true,
+    "preview": "你是一位古代占星术世家的後代，在你刚获得众星赋予的力量後就随即被传送到此地，众星告诉了你他们给予你的挑战正是如何离开这座岛屿，所以靠着所获得的力量逃离此地吧!",
+    "descriptions": [
+      "你是一位古代占星术世家的後代，在你刚获得众星赋予的力量後就随即被传送到此地，众星告诉了你他们给予你的挑战正是如何离开这座岛屿，所以靠着所获得的力量逃离此地吧!"
+    ],
+    "body": "if(JPX_job_choice[tkz_z15]==121)then\ncall tkz_save_your_job(tkz_z15,\"|cffffcc00你是一位古代占星术世家的後代，在你刚获得众星赋予的力量後就随即被传送到此地，众星告诉了你他们给予你的挑战正是如何离开这座岛屿，所以靠着所获得的力量逃离此地吧!\")\ncall UnitAddAbilityBJ('A0BQ',tkz_000[tkz_z15])\ncall UnitAddAbilityBJ('Apsh',tkz_000[tkz_z15])\ncall tkz_your_job(tkz_z15)\nreturn\nendif",
+    "calls": [
+      "UnitAddAbilityBJ('A0BQ',tkz_000[tkz_z15])",
+      "UnitAddAbilityBJ('Apsh',tkz_000[tkz_z15])"
+    ],
+    "set": [],
+    "line": 37705,
+    "issues": [],
+    "feature": "获得技能 L流星祈祷（A0BQ）；获得技能 未命名（Apsh）",
+    "reviewStatus": "通过",
+    "reviewNote": "",
+    "randomStatus": "随机池可达"
+  },
+  {
+    "id": 122,
+    "random": true,
+    "preview": "你是一位乌鸦魔人，但你因为多年前弄伤了左腿而失去了跑步的能力，幸好你有最可靠的乌鸦夥伴来协助你度过难关。",
+    "descriptions": [
+      "你是一位乌鸦魔人，但你因为多年前弄伤了左腿而失去了跑步的能力，幸好你有最可靠的乌鸦夥伴来协助你度过难关。",
+      "你的乌鸦能通过吞食尸体渐渐长大"
+    ],
+    "body": "if(JPX_job_choice[tkz_z15]==122)then\ncall tkz_save_your_job(tkz_z15,\"|cffffcc00你是一位乌鸦魔人，但你因为多年前弄伤了左腿而失去了跑步的能力，幸好你有最可靠的乌鸦夥伴来协助你度过难关。\")\ncall UnitRemoveAbilityBJ('A001',tkz_000[tkz_z15])\ncall tkz_CreateNUnitsAtLoc(1,'o03K',Player(tkz_z15),GetUnitLoc(tkz_000[tkz_z15]),bj_UNIT_FACING)\ncall UnitAddAbilityBJ('A0BV',tkz_000[tkz_z15])\ncall TriggerSleepAction(3.00)\ncall tkz_save_your_job(tkz_z15,\"|cffffcc00你的乌鸦能通过吞食尸体渐渐长大\")\ncall tkz_your_job(tkz_z15)\nreturn\nendif",
+    "calls": [
+      "UnitRemoveAbilityBJ('A001',tkz_000[tkz_z15])",
+      "tkz_CreateNUnitsAtLoc(1,'o03K',Player(tkz_z15),GetUnitLoc(tkz_000[tkz_z15]),bj_UNIT_FACING)",
+      "UnitAddAbilityBJ('A0BV',tkz_000[tkz_z15])",
+      "TriggerSleepAction(3.00)"
+    ],
+    "set": [],
+    "line": 37712,
+    "issues": [],
+    "feature": "移除技能 Run（A001）；生成单位 小乌鸦（o03K） × 1；获得技能 C群鸦盛宴（A0BV）；等待 3.00 秒后继续初始化",
+    "reviewStatus": "通过",
+    "reviewNote": "",
+    "randomStatus": "随机池可达"
+  },
+  {
+    "id": 123,
+    "random": true,
+    "preview": "你是一位最高机密研究员，你在赶往成果发表的途中不幸遇难於此地，你所拥有的最高发明正是传说中的贤者之石，有效的利用石头来度过难关吧!",
+    "descriptions": [
+      "你是一位最高机密研究员，你在赶往成果发表的途中不幸遇难於此地，你所拥有的最高发明正是传说中的贤者之石，有效的利用石头来度过难关吧!"
+    ],
+    "body": "if(JPX_job_choice[tkz_z15]==123)then\ncall tkz_save_your_job(tkz_z15,\"|cffffcc00你是一位最高机密研究员，你在赶往成果发表的途中不幸遇难於此地，你所拥有的最高发明正是传说中的贤者之石，有效的利用石头来度过难关吧!\")\ncall UnitAddAbilityBJ('A0BY',tkz_000[tkz_z15])\ncall UnitAddItemByIdSwapped('rde2',tkz_000[tkz_z15])\ncall tkz_your_job(tkz_z15)\nreturn\nendif",
+    "calls": [
+      "UnitAddAbilityBJ('A0BY',tkz_000[tkz_z15])",
+      "UnitAddItemByIdSwapped('rde2',tkz_000[tkz_z15])"
+    ],
+    "set": [],
+    "line": 37722,
+    "issues": [],
+    "feature": "获得技能 L贤者之石（A0BY）；获得物品 未命名（rde2）",
+    "reviewStatus": "通过",
+    "reviewNote": "",
+    "randomStatus": "随机池可达"
+  },
+  {
+    "id": 124,
+    "random": true,
+    "preview": "你是一位天气研究员，你所研发的小雷云为你捡回了一条命，为了让世人知晓自己的发明你决定要活着把研究成果带离此地!",
+    "descriptions": [
+      "你是一位天气研究员，你所研发的小雷云为你捡回了一条命，为了让世人知晓自己的发明你决定要活着把研究成果带离此地!"
+    ],
+    "body": "if(JPX_job_choice[tkz_z15]==124)then\ncall tkz_save_your_job(tkz_z15,\"|cffffcc00你是一位天气研究员，你所研发的小雷云为你捡回了一条命，为了让世人知晓自己的发明你决定要活着把研究成果带离此地!\")\ncall tkz_CreateNUnitsAtLoc(1,'echm',Player(tkz_z15),GetUnitLoc(tkz_000[tkz_z15]),GetRandomDirectionDeg())\ncall IssueTargetOrderBJ(GetLastCreatedUnit(),\"smart\",tkz_000[tkz_z15])\nset udg_Power_Unit[109]=GetLastCreatedUnit()\ncall TriggerRegisterUnitEvent(gg_trg_S40,tkz_000[tkz_z15],EVENT_UNIT_ISSUED_POINT_ORDER)\ncall tkz_your_job(tkz_z15)\nreturn\nendif",
+    "calls": [
+      "tkz_CreateNUnitsAtLoc(1,'echm',Player(tkz_z15),GetUnitLoc(tkz_000[tkz_z15]),GetRandomDirectionDeg())",
+      "IssueTargetOrderBJ(GetLastCreatedUnit(),\"smart\",tkz_000[tkz_z15])",
+      "TriggerRegisterUnitEvent(gg_trg_S40,tkz_000[tkz_z15],EVENT_UNIT_ISSUED_POINT_ORDER)"
+    ],
+    "set": [
+      "udg_Power_Unit[109]=GetLastCreatedUnit()"
+    ],
+    "line": 37729,
+    "issues": [],
+    "feature": "生成单位 未命名（echm） × 1",
+    "reviewStatus": "通过",
+    "reviewNote": "",
+    "randomStatus": "随机池可达"
+  },
+  {
+    "id": 125,
+    "random": true,
+    "preview": "你是一位物理学专家，你在过去一次试验中，为了拯救同事，遭到了致命剂量的伽玛射线的照射，但是却奇迹般的生存了下来，而这次的灾难是否也能够存活下来呢?",
+    "descriptions": [
+      "你是一位物理学专家，你在过去一次试验中，为了拯救同事，遭到了致命剂量的伽玛射线的照射，但是却奇迹般的生存了下来，而这次的灾难是否也能够存活下来呢?"
+    ],
+    "body": "if(JPX_job_choice[tkz_z15]==125)then\ncall tkz_save_your_job(tkz_z15,\"|cffffcc00你是一位物理学专家，你在过去一次试验中，为了拯救同事，遭到了致命剂量的伽玛射线的照射，但是却奇迹般的生存了下来，而这次的灾难是否也能够存活下来呢?\")\ncall SetPlayerTechResearchedSwap('R01A',1,Player(tkz_z15))\ncall UnitAddAbilityBJ('A0C9',tkz_000[tkz_z15])\ncall tkz_your_job(tkz_z15)\nreturn\nendif",
+    "calls": [
+      "SetPlayerTechResearchedSwap('R01A',1,Player(tkz_z15))",
+      "UnitAddAbilityBJ('A0C9',tkz_000[tkz_z15])"
+    ],
+    "set": [],
+    "line": 37738,
+    "issues": [],
+    "feature": "获得科技 物理研究: 核子学（R01A） 等级 1；获得技能 B疯狂浩克（A0C9）",
+    "reviewStatus": "通过",
+    "reviewNote": "",
+    "randomStatus": "随机池可达"
+  },
+  {
+    "id": 126,
+    "random": true,
+    "preview": "当你醒来的时候你发现你已经没有心跳了，你是一名虚无飘渺的幽灵，你打算混入这批幸存者以找出自己为何还游荡於这世上。",
+    "descriptions": [
+      "当你醒来的时候你发现你已经没有心跳了，你是一名虚无飘渺的幽灵，你打算混入这批幸存者以找出自己为何还游荡於这世上。"
+    ],
+    "body": "if(JPX_job_choice[tkz_z15]==126)then\ncall tkz_save_your_job(tkz_z15,\"|cffffcc00当你醒来的时候你发现你已经没有心跳了，你是一名虚无飘渺的幽灵，你打算混入这批幸存者以找出自己为何还游荡於这世上。\")\ncall UnitAddAbilityBJ('A0AA',tkz_000[tkz_z15])\ncall SetUnitVertexColorBJ(tkz_000[tkz_z15],100,100,100,60.00)\ncall tkz_your_job(tkz_z15)\nreturn\nendif",
+    "calls": [
+      "UnitAddAbilityBJ('A0AA',tkz_000[tkz_z15])",
+      "SetUnitVertexColorBJ(tkz_000[tkz_z15],100,100,100,60.00)"
+    ],
+    "set": [],
+    "line": 37745,
+    "issues": [],
+    "feature": "获得技能 A灵体（A0AA）",
+    "reviewStatus": "通过",
+    "reviewNote": "",
+    "randomStatus": "随机池停用"
+  },
+  {
+    "id": 127,
+    "random": true,
+    "preview": "你是一位远古祭司，你为了发掘远古之谜而来到此地。",
+    "descriptions": [
+      "你是一位远古祭司，你为了发掘远古之谜而来到此地。"
+    ],
+    "body": "if(JPX_job_choice[tkz_z15]==127)then\ncall tkz_save_your_job(tkz_z15,\"|cffffcc00你是一位远古祭司，你为了发掘远古之谜而来到此地。\")\ncall UnitAddAbilityBJ('A07W',tkz_000[tkz_z15])\ncall tkz_your_job(tkz_z15)\nreturn\nendif",
+    "calls": [
+      "UnitAddAbilityBJ('A07W',tkz_000[tkz_z15])"
+    ],
+    "set": [],
+    "line": 37752,
+    "issues": [],
+    "feature": "获得技能 C远古召唤（A07W）",
+    "reviewStatus": "通过",
+    "reviewNote": "",
+    "randomStatus": "随机池可达"
+  },
+  {
+    "id": 128,
+    "random": true,
+    "preview": "你是一位受到病毒感染死掉的幸存者，你似乎成了活尸，庆幸的是你还保有原来的意识。",
+    "descriptions": [
+      "你是一位受到病毒感染死掉的幸存者，你似乎成了活尸，庆幸的是你还保有原来的意识。",
+      "病毒正慢慢地侵蚀你的身体，你的身体开始慢慢散发出恶臭，刚才接触过你的小恐龙已经倒在地上了。"
+    ],
+    "body": "if(JPX_job_choice[tkz_z15]==128)then\ncall tkz_save_your_job(tkz_z15,\"|cffffcc00你是一位受到病毒感染死掉的幸存者，你似乎成了活尸，庆幸的是你还保有原来的意识。\")\ncall tkz_save_your_job(tkz_z15,\"|cffffcc00病毒正慢慢地侵蚀你的身体，你的身体开始慢慢散发出恶臭，刚才接触过你的小恐龙已经倒在地上了。\")\ncall tkz_your_job(tkz_z15)\ncall SetUnitVertexColorBJ(tkz_000[tkz_z15],40.00,100.00,40.00,0)\ncall TriggerSleepAction(90.)\ncall UnitAddAbilityBJ('A0DZ',tkz_000[tkz_z15])\nreturn\nendif",
+    "calls": [
+      "SetUnitVertexColorBJ(tkz_000[tkz_z15],40.00,100.00,40.00,0)",
+      "TriggerSleepAction(90.)",
+      "UnitAddAbilityBJ('A0DZ',tkz_000[tkz_z15])"
+    ],
+    "set": [],
+    "line": 37758,
+    "issues": [],
+    "feature": "等待 90. 秒后继续初始化；获得技能 G病毒扩散（A0DZ）",
+    "reviewStatus": "通过",
+    "reviewNote": "",
+    "randomStatus": "随机池可达"
+  },
+  {
+    "id": 129,
+    "random": true,
+    "preview": "你是一位黑暗法师，你精通可怕的毁灭魔法并且能运用自如，利用这股力量逃离这座岛屿吧!!",
+    "descriptions": [
+      "你是一位黑暗法师，你精通可怕的毁灭魔法并且能运用自如，利用这股力量逃离这座岛屿吧!!"
+    ],
+    "body": "if(JPX_job_choice[tkz_z15]==129)then\ncall tkz_save_your_job(tkz_z15,\"|cffffcc00你是一位黑暗法师，你精通可怕的毁灭魔法并且能运用自如，利用这股力量逃离这座岛屿吧!!\")\ncall UnitAddAbilityBJ('A0DW',tkz_000[tkz_z15])\ncall tkz_your_job(tkz_z15)\nreturn\nendif",
+    "calls": [
+      "UnitAddAbilityBJ('A0DW',tkz_000[tkz_z15])"
+    ],
+    "set": [],
+    "line": 37767,
+    "issues": [],
+    "feature": "获得技能 A灾难降临（A0DW）",
+    "reviewStatus": "通过",
+    "reviewNote": "",
+    "randomStatus": "随机池可达"
+  },
+  {
+    "id": 130,
+    "random": true,
+    "preview": "你是一位吸魂者，你能随心所欲吞噬生物的灵魂能量，好好享受汲取灵魂的乐趣吧!!",
+    "descriptions": [
+      "你是一位吸魂者，你能随心所欲吞噬生物的灵魂能量，好好享受汲取灵魂的乐趣吧!!"
+    ],
+    "body": "if(JPX_job_choice[tkz_z15]==130)then\ncall tkz_save_your_job(tkz_z15,\"|cffffcc00你是一位吸魂者，你能随心所欲吞噬生物的灵魂能量，好好享受汲取灵魂的乐趣吧!!\")\ncall UnitAddAbilityBJ('A0DN',tkz_000[tkz_z15])\ncall tkz_your_job(tkz_z15)\nreturn\nendif",
+    "calls": [
+      "UnitAddAbilityBJ('A0DN',tkz_000[tkz_z15])"
+    ],
+    "set": [],
+    "line": 37773,
+    "issues": [],
+    "feature": "获得技能 A汲取灵魂（A0DN）",
+    "reviewStatus": "通过",
+    "reviewNote": "",
+    "randomStatus": "随机池可达"
+  },
+  {
+    "id": 131,
+    "random": true,
+    "preview": "你是一位自然之子，你能倾听大自然的声音并且求助於他们，在无助之际树木将会成为你最好的夥伴。",
+    "descriptions": [
+      "你是一位自然之子，你能倾听大自然的声音并且求助於他们，在无助之际树木将会成为你最好的夥伴。"
+    ],
+    "body": "if(JPX_job_choice[tkz_z15]==131)then\ncall tkz_save_your_job(tkz_z15,\"|cffffcc00你是一位自然之子，你能倾听大自然的声音并且求助於他们，在无助之际树木将会成为你最好的夥伴。\")\ncall UnitAddAbilityBJ('A0DY',tkz_000[tkz_z15])\ncall tkz_your_job(tkz_z15)\nreturn\nendif",
+    "calls": [
+      "UnitAddAbilityBJ('A0DY',tkz_000[tkz_z15])"
+    ],
+    "set": [],
+    "line": 37779,
+    "issues": [],
+    "feature": "获得技能 A自然之力（A0DY）",
+    "reviewStatus": "通过",
+    "reviewNote": "",
+    "randomStatus": "随机池可达"
+  },
+  {
+    "id": 132,
+    "random": true,
+    "preview": "你是一位大力士，你力大无穷并能保护其他的幸存者，在这危急的时刻你的蛮力或许能派上用场。",
+    "descriptions": [
+      "你是一位大力士，你力大无穷并能保护其他的幸存者，在这危急的时刻你的蛮力或许能派上用场。"
+    ],
+    "body": "if(JPX_job_choice[tkz_z15]==132)then\ncall tkz_save_your_job(tkz_z15,\"|cffffcc00你是一位大力士，你力大无穷并能保护其他的幸存者，在这危急的时刻你的蛮力或许能派上用场。\")\ncall SetPlayerTechResearchedSwap('R01B',1,Player(tkz_z15))\ncall SetPlayerTechResearchedSwap('R01C',1,Player(tkz_z15))\ncall SetPlayerTechResearchedSwap('R01D',1,Player(tkz_z15))\ncall UnitAddAbilityBJ('A0E0',tkz_000[tkz_z15])\ncall tkz_your_job(tkz_z15)\nreturn\nendif",
+    "calls": [
+      "SetPlayerTechResearchedSwap('R01B',1,Player(tkz_z15))",
+      "SetPlayerTechResearchedSwap('R01C',1,Player(tkz_z15))",
+      "SetPlayerTechResearchedSwap('R01D',1,Player(tkz_z15))",
+      "UnitAddAbilityBJ('A0E0',tkz_000[tkz_z15])"
+    ],
+    "set": [],
+    "line": 37785,
+    "issues": [],
+    "feature": "获得科技 加入武馆（R01B） 等级 1；获得科技 基本战斗技巧（R01C） 等级 1；获得科技 进阶战斗技巧（R01D） 等级 1；获得技能 A沉重打击（A0E0）",
+    "reviewStatus": "通过",
+    "reviewNote": "",
+    "randomStatus": "随机池可达"
+  },
+  {
+    "id": 133,
+    "random": true,
+    "preview": "你是一位狙击手，你原本是来此地狙杀重要高层，没想到被自己的长官背叛而受困於此，你拥有良好的观察力与藏匿能力且对各种枪枝都有一定的熟练度，利用这些优势生存下去吧!",
+    "descriptions": [
+      "你是一位狙击手，你原本是来此地狙杀重要高层，没想到被自己的长官背叛而受困於此，你拥有良好的观察力与藏匿能力且对各种枪枝都有一定的熟练度，利用这些优势生存下去吧!"
+    ],
+    "body": "if(JPX_job_choice[tkz_z15]==133)then\ncall tkz_save_your_job(tkz_z15,\"|cffffcc00你是一位狙击手，你原本是来此地狙杀重要高层，没想到被自己的长官背叛而受困於此，你拥有良好的观察力与藏匿能力且对各种枪枝都有一定的熟练度，利用这些优势生存下去吧!\")\ncall SetPlayerTechResearchedSwap('R018',1,Player(tkz_z15))\ncall UnitAddItemByIdSwapped('I069',tkz_000[tkz_z15])\ncall UnitAddItemByIdSwapped('I06A',tkz_000[tkz_z15])\ncall SetItemCharges(GetLastCreatedItem(),50)\ncall UnitAddItemByIdSwapped('I06Q',tkz_000[tkz_z15])\ncall SetItemCharges(GetLastCreatedItem(),50)\ncall UnitAddItemByIdSwapped('I02D',tkz_000[tkz_z15])\ncall UnitAddAbilityBJ('A005',tkz_000[tkz_z15])\ncall tkz_your_job(tkz_z15)\nreturn\nendif",
+    "calls": [
+      "SetPlayerTechResearchedSwap('R018',1,Player(tkz_z15))",
+      "UnitAddItemByIdSwapped('I069',tkz_000[tkz_z15])",
+      "UnitAddItemByIdSwapped('I06A',tkz_000[tkz_z15])",
+      "SetItemCharges(GetLastCreatedItem(),50)",
+      "UnitAddItemByIdSwapped('I06Q',tkz_000[tkz_z15])",
+      "SetItemCharges(GetLastCreatedItem(),50)",
+      "UnitAddItemByIdSwapped('I02D',tkz_000[tkz_z15])",
+      "UnitAddAbilityBJ('A005',tkz_000[tkz_z15])"
+    ],
+    "set": [],
+    "line": 37794,
+    "issues": [],
+    "feature": "获得科技 火力研究: 精准射击训练 (熟练级)（R018） 等级 1；获得物品 狙击枪 (I)（I069）；获得物品 狙击枪子弹 (5 发)（I06A）；获得物品 消音管（I06Q）；获得物品 进阶望远镜（I02D）；获得技能 Hide（A005）",
+    "reviewStatus": "通过",
+    "reviewNote": "",
+    "randomStatus": "随机池可达"
+  },
+  {
+    "id": 134,
+    "random": true,
+    "preview": "你是一位炸弹魔，你拥有与众不同的能力而且享受着残杀的乐趣，利用自己强大的能力生存下去吧!",
+    "descriptions": [
+      "你是一位炸弹魔，你拥有与众不同的能力而且享受着残杀的乐趣，利用自己强大的能力生存下去吧!"
+    ],
+    "body": "if(JPX_job_choice[tkz_z15]==134)then\ncall tkz_save_your_job(tkz_z15,\"|cffffcc00你是一位炸弹魔，你拥有与众不同的能力而且享受着残杀的乐趣，利用自己强大的能力生存下去吧!\")\ncall UnitAddAbilityBJ('A0EB',tkz_000[tkz_z15])\ncall UnitAddAbilityBJ('A0EC',tkz_000[tkz_z15])\ncall tkz_your_job(tkz_z15)\nreturn\nendif",
+    "calls": [
+      "UnitAddAbilityBJ('A0EB',tkz_000[tkz_z15])",
+      "UnitAddAbilityBJ('A0EC',tkz_000[tkz_z15])"
+    ],
+    "set": [],
+    "line": 37807,
+    "issues": [],
+    "feature": "获得技能 B一搓火药（A0EB）；获得技能 B定时炸弹（A0EC）",
+    "reviewStatus": "通过",
+    "reviewNote": "",
+    "randomStatus": "随机池可达"
+  },
+  {
+    "id": 135,
+    "random": true,
+    "preview": "你是一位身份特殊的幸存者，你是一头神狼，但你受到诅咒强制被化身为人类的样貌，为了能继续生存下去你还是能耗费残存的力量暂时性的打破诅咒。",
+    "descriptions": [
+      "你是一位身份特殊的幸存者，你是一头神狼，但你受到诅咒强制被化身为人类的样貌，为了能继续生存下去你还是能耗费残存的力量暂时性的打破诅咒。"
+    ],
+    "body": "if(JPX_job_choice[tkz_z15]==135)then\ncall tkz_save_your_job(tkz_z15,\"|cffffcc00你是一位身份特殊的幸存者，你是一头神狼，但你受到诅咒强制被化身为人类的样貌，为了能继续生存下去你还是能耗费残存的力量暂时性的打破诅咒。\")\ncall UnitAddAbilityBJ('A0EE',tkz_000[tkz_z15])\ncall tkz_your_job(tkz_z15)\nreturn\nendif",
+    "calls": [
+      "UnitAddAbilityBJ('A0EE',tkz_000[tkz_z15])"
+    ],
+    "set": [],
+    "line": 37814,
+    "issues": [],
+    "feature": "获得技能 C神狼（A0EE）",
+    "reviewStatus": "通过",
+    "reviewNote": "",
+    "randomStatus": "随机池可达"
+  },
+  {
+    "id": 136,
+    "random": true,
+    "preview": "你陷入了昏迷，不快点急救将会有生命危险。",
+    "descriptions": [
+      "你陷入了昏迷，不快点急救将会有生命危险。"
+    ],
+    "body": "if(JPX_job_choice[tkz_z15]==136)then\ncall tkz_save_your_job(tkz_z15,\"|cffffcc00你陷入了昏迷，不快点急救将会有生命危险。\")\ncall SetUnitLifePercentBJ(tkz_000[tkz_z15],100.00)\ncall SetPlayerState(Player(tkz_z15),PLAYER_STATE_RESOURCE_GOLD,GetPlayerState(Player(tkz_z15),PLAYER_STATE_RESOURCE_GOLD)+300)\ncall JPX_give_rand_item(tkz_000[tkz_z15])\ncall tkz_your_job(tkz_z15)\nreturn\nendif",
+    "calls": [
+      "SetUnitLifePercentBJ(tkz_000[tkz_z15],100.00)",
+      "SetPlayerState(Player(tkz_z15),PLAYER_STATE_RESOURCE_GOLD,GetPlayerState(Player(tkz_z15),PLAYER_STATE_RESOURCE_GOLD)+300)",
+      "JPX_give_rand_item(tkz_000[tkz_z15])"
+    ],
+    "set": [],
+    "line": 37820,
+    "issues": [],
+    "feature": "调整开局生命比例；调整开局资源；随机获得物品",
+    "reviewStatus": "描述与效果不符",
+    "reviewNote": "描述称昏迷需急救，开局脚本却将生命设为 100%，并给 300 金和随机物品。",
+    "randomStatus": "随机池停用"
+  },
+  {
+    "id": 137,
+    "random": true,
+    "preview": "你是一位丢失了背包的幸存者，你只能携带极少量的物品在身上。",
+    "descriptions": [
+      "你是一位丢失了背包的幸存者，你只能携带极少量的物品在身上。"
+    ],
+    "body": "if(JPX_job_choice[tkz_z15]==137)then\ncall tkz_save_your_job(tkz_z15,\"|cffffcc00你是一位丢失了背包的幸存者，你只能携带极少量的物品在身上。\")\ncall UnitRemoveAbilityBJ('A00M',tkz_000[tkz_z15])\ncall UnitAddAbilityBJ('A00N',tkz_000[tkz_z15])\ncall UnitAddItemByIdSwapped('I045',tkz_000[tkz_z15])\ncall tkz_your_job(tkz_z15)\nreturn\nendif",
+    "calls": [
+      "UnitRemoveAbilityBJ('A00M',tkz_000[tkz_z15])",
+      "UnitAddAbilityBJ('A00N',tkz_000[tkz_z15])",
+      "UnitAddItemByIdSwapped('I045',tkz_000[tkz_z15])"
+    ],
+    "set": [],
+    "line": 37828,
+    "issues": [],
+    "feature": "移除技能 1物品栏（A00M）；获得技能 1物品栏（A00N）；获得物品 恐龙背包（I045）",
+    "reviewStatus": "通过",
+    "reviewNote": "",
+    "randomStatus": "随机池停用"
+  },
+  {
+    "id": 138,
+    "random": true,
+    "preview": "你是一位内功大师，你能运用身上的气场去抵挡外在的攻击，相对的使用这项能力将会消耗大量的体力。",
+    "descriptions": [
+      "你是一位内功大师，你能运用身上的气场去抵挡外在的攻击，相对的使用这项能力将会消耗大量的体力。"
+    ],
+    "body": "if(JPX_job_choice[tkz_z15]==138)then\ncall tkz_save_your_job(tkz_z15,\"|cffffcc00你是一位内功大师，你能运用身上的气场去抵挡外在的攻击，相对的使用这项能力将会消耗大量的体力。\")\ncall SetPlayerTechResearchedSwap('R01B',1,Player(tkz_z15))\ncall SetPlayerTechResearchedSwap('R01C',1,Player(tkz_z15))\ncall SetPlayerTechResearchedSwap('R01D',1,Player(tkz_z15))\ncall UnitAddAbilityBJ('ACmf',tkz_000[tkz_z15])\ncall tkz_your_job(tkz_z15)\nreturn\nendif",
+    "calls": [
+      "SetPlayerTechResearchedSwap('R01B',1,Player(tkz_z15))",
+      "SetPlayerTechResearchedSwap('R01C',1,Player(tkz_z15))",
+      "SetPlayerTechResearchedSwap('R01D',1,Player(tkz_z15))",
+      "UnitAddAbilityBJ('ACmf',tkz_000[tkz_z15])"
+    ],
+    "set": [],
+    "line": 37836,
+    "issues": [],
+    "feature": "获得科技 加入武馆（R01B） 等级 1；获得科技 基本战斗技巧（R01C） 等级 1；获得科技 进阶战斗技巧（R01D） 等级 1；获得技能 未命名（ACmf）",
+    "reviewStatus": "通过",
+    "reviewNote": "",
+    "randomStatus": "随机池可达"
+  },
+  {
+    "id": 139,
+    "random": true,
+    "preview": "你是一位不惧死亡的幸存者，你全心全意地鼓励其他幸存者，你的勇气能扭转自己与其他幸存者的命运吗?",
+    "descriptions": [
+      "你是一位不惧死亡的幸存者，你全心全意地鼓励其他幸存者，你的勇气能扭转自己与其他幸存者的命运吗?"
+    ],
+    "body": "if(JPX_job_choice[tkz_z15]==139)then\ncall tkz_save_your_job(tkz_z15,\"|cffffcc00你是一位不惧死亡的幸存者，你全心全意地鼓励其他幸存者，你的勇气能扭转自己与其他幸存者的命运吗?\")\ncall UnitAddAbilityBJ('ACav',tkz_000[tkz_z15])\ncall tkz_your_job(tkz_z15)\nreturn\nendif",
+    "calls": [
+      "UnitAddAbilityBJ('ACav',tkz_000[tkz_z15])"
+    ],
+    "set": [],
+    "line": 37845,
+    "issues": [],
+    "feature": "获得技能 未命名（ACav）",
+    "reviewStatus": "通过",
+    "reviewNote": "",
+    "randomStatus": "随机池可达"
+  },
+  {
+    "id": 140,
+    "random": true,
+    "preview": "你是一位侏罗纪公园的导游，你遗失了地图与通讯设备，但你相信你还是能带领所有人逃出这可怕的地方。",
+    "descriptions": [
+      "你是一位侏罗纪公园的导游，你遗失了地图与通讯设备，但你相信你还是能带领所有人逃出这可怕的地方。"
+    ],
+    "body": "if(JPX_job_choice[tkz_z15]==140)then\ncall tkz_save_your_job(tkz_z15,\"|cffffcc00你是一位侏罗纪公园的导游，你遗失了地图与通讯设备，但你相信你还是能带领所有人逃出这可怕的地方。\")\ncall UnitAddAbilityBJ('SCae',tkz_000[tkz_z15])\ncall tkz_your_job(tkz_z15)\nreturn\nendif",
+    "calls": [
+      "UnitAddAbilityBJ('SCae',tkz_000[tkz_z15])"
+    ],
+    "set": [],
+    "line": 37851,
+    "issues": [],
+    "feature": "获得技能 未命名（SCae）",
+    "reviewStatus": "通过",
+    "reviewNote": "",
+    "randomStatus": "随机池可达"
+  },
+  {
+    "id": 141,
+    "random": true,
+    "preview": "你是一位捡骨师，你能完整的捡取地上的死尸并且知道如何保存尸体，谁知道保存可怕的尸体能有什麽用处呢?",
+    "descriptions": [
+      "你是一位捡骨师，你能完整的捡取地上的死尸并且知道如何保存尸体，谁知道保存可怕的尸体能有什麽用处呢?"
+    ],
+    "body": "if(JPX_job_choice[tkz_z15]==141)then\ncall tkz_save_your_job(tkz_z15,\"|cffffcc00你是一位捡骨师，你能完整的捡取地上的死尸并且知道如何保存尸体，谁知道保存可怕的尸体能有什麽用处呢?\")\ncall UnitAddAbilityBJ('Amel',tkz_000[tkz_z15])\ncall UnitAddAbilityBJ('Amed',tkz_000[tkz_z15])\ncall UnitAddAbilityBJ('Sch2',tkz_000[tkz_z15])\ncall tkz_your_job(tkz_z15)\nreturn\nendif",
+    "calls": [
+      "UnitAddAbilityBJ('Amel',tkz_000[tkz_z15])",
+      "UnitAddAbilityBJ('Amed',tkz_000[tkz_z15])",
+      "UnitAddAbilityBJ('Sch2',tkz_000[tkz_z15])"
+    ],
+    "set": [],
+    "line": 37857,
+    "issues": [],
+    "feature": "获得技能 未命名（Amel）；获得技能 未命名（Amed）；获得技能 未命名（Sch2）",
+    "reviewStatus": "通过",
+    "reviewNote": "",
+    "randomStatus": "随机池停用"
+  },
+  {
+    "id": 142,
+    "random": true,
+    "preview": "你是一位身上有体味的幸存者，不知道什麽原因昆虫非常害怕你身上的体味甚至能杀死他们，这项能力说不定还能救自己一命呢。",
+    "descriptions": [
+      "你是一位身上有体味的幸存者，不知道什麽原因昆虫非常害怕你身上的体味甚至能杀死他们，这项能力说不定还能救自己一命呢。"
+    ],
+    "body": "if(JPX_job_choice[tkz_z15]==142)then\ncall tkz_save_your_job(tkz_z15,\"|cffffcc00你是一位身上有体味的幸存者，不知道什麽原因昆虫非常害怕你身上的体味甚至能杀死他们，这项能力说不定还能救自己一命呢。\")\ncall UnitAddAbilityBJ('A0EG',tkz_000[tkz_z15])\ncall tkz_your_job(tkz_z15)\nreturn\nendif",
+    "calls": [
+      "UnitAddAbilityBJ('A0EG',tkz_000[tkz_z15])"
+    ],
+    "set": [],
+    "line": 37865,
+    "issues": [],
+    "feature": "获得技能 G体味（A0EG）",
+    "reviewStatus": "通过",
+    "reviewNote": "",
+    "randomStatus": "随机池停用"
+  },
+  {
+    "id": 143,
+    "random": true,
+    "preview": "你是一位异次元操纵者，你能把你看不顺眼的敌人束缚在可怕的异次元，任其在异次元等待死亡，必须注意的是使用这项能力时会受到其他恐龙的注意。",
+    "descriptions": [
+      "你是一位异次元操纵者，你能把你看不顺眼的敌人束缚在可怕的异次元，任其在异次元等待死亡，必须注意的是使用这项能力时会受到其他恐龙的注意。"
+    ],
+    "body": "if(JPX_job_choice[tkz_z15]==143)then\ncall tkz_save_your_job(tkz_z15,\"|cffffcc00你是一位异次元操纵者，你能把你看不顺眼的敌人束缚在可怕的异次元，任其在异次元等待死亡，必须注意的是使用这项能力时会受到其他恐龙的注意。\")\ncall UnitAddAbilityBJ('A0EI',tkz_000[tkz_z15])\ncall UnitAddAbilityBJ('A0EH',tkz_000[tkz_z15])\ncall tkz_your_job(tkz_z15)\nreturn\nendif",
+    "calls": [
+      "UnitAddAbilityBJ('A0EI',tkz_000[tkz_z15])",
+      "UnitAddAbilityBJ('A0EH',tkz_000[tkz_z15])"
+    ],
+    "set": [],
+    "line": 37871,
+    "issues": [],
+    "feature": "获得技能 E异次元束缚（A0EI）；获得技能 E异空间（A0EH）",
+    "reviewStatus": "通过",
+    "reviewNote": "",
+    "randomStatus": "随机池可达"
+  },
+  {
+    "id": 144,
+    "random": true,
+    "preview": "你是一位森林妖精，你的小精灵助手能够协助你获得木材，你还能乘着夜色来躲避敌人的攻击。",
+    "descriptions": [
+      "你是一位森林妖精，你的小精灵助手能够协助你获得木材，你还能乘着夜色来躲避敌人的攻击。"
+    ],
+    "body": "if(JPX_job_choice[tkz_z15]==144)then\ncall tkz_save_your_job(tkz_z15,\"|cffffcc00你是一位森林妖精，你的小精灵助手能够协助你获得木材，你还能乘着夜色来躲避敌人的攻击。\")\ncall UnitAddAbilityBJ('A005',tkz_000[tkz_z15])\ncall tkz_CreateNUnitsAtLoc(GetRandomInt(2,5),'ewsp',Player(tkz_z15),GetUnitLoc(tkz_000[tkz_z15]),bj_UNIT_FACING)\ncall tkz_your_job(tkz_z15)\nreturn\nendif",
+    "calls": [
+      "UnitAddAbilityBJ('A005',tkz_000[tkz_z15])",
+      "tkz_CreateNUnitsAtLoc(GetRandomInt(2,5),'ewsp',Player(tkz_z15),GetUnitLoc(tkz_000[tkz_z15]),bj_UNIT_FACING)"
+    ],
+    "set": [],
+    "line": 37878,
+    "issues": [],
+    "feature": "获得技能 Hide（A005）；生成单位 未命名（ewsp） × GetRandomInt(2,5)",
+    "reviewStatus": "通过",
+    "reviewNote": "",
+    "randomStatus": "随机池可达"
+  },
+  {
+    "id": 145,
+    "random": true,
+    "preview": "你是一位史前生物研究员，受邀来到侏罗纪公园调查古生物。营地失联后，你只能带着亲手照料的幼年猛犸象，在这片险地寻找归路。",
+    "descriptions": [
+      "你是一位史前生物研究员，受邀来到侏罗纪公园调查古生物。营地失联后，你只能带着亲手照料的幼年猛犸象，在这片险地寻找归路。"
+    ],
+    "body": "if(JPX_job_choice[tkz_z15]==145)then\ncall JPX_NineInit()\ncall tkz_save_your_job(tkz_z15,\"|cffffcc00你是一位史前生物研究员，受邀来到侏罗纪公园调查古生物。营地失联后，你只能带着亲手照料的幼年猛犸象，在这片险地寻找归路。\")\ncall CreateUnit(Player(tkz_z15),'n00S',GetUnitX(tkz_000[tkz_z15]),GetUnitY(tkz_000[tkz_z15]),270.)\ncall tkz_your_job(tkz_z15)\nreturn\nendif",
+    "calls": [
+      "JPX_NineInit()",
+      "CreateUnit(Player(tkz_z15),'n00S',GetUnitX(tkz_000[tkz_z15]),GetUnitY(tkz_000[tkz_z15]),270.)"
+    ],
+    "set": [],
+    "line": 37051,
+    "issues": [],
+    "feature": "生成单位 小长毛象（n00S）",
+    "reviewStatus": "通过",
+    "reviewNote": "",
+    "randomStatus": "随机池可达"
+  },
+  {
+    "id": 146,
+    "random": true,
+    "preview": "你是一位北极科考队成员，追踪异常气候来到这座岛屿。与你一同幸存的幼年北极熊，或许能帮你们熬过公园里的第一个夜晚。",
+    "descriptions": [
+      "你是一位北极科考队成员，追踪异常气候来到这座岛屿。与你一同幸存的幼年北极熊，或许能帮你们熬过公园里的第一个夜晚。"
+    ],
+    "body": "if(JPX_job_choice[tkz_z15]==146)then\ncall JPX_NineInit()\ncall tkz_save_your_job(tkz_z15,\"|cffffcc00你是一位北极科考队成员，追踪异常气候来到这座岛屿。与你一同幸存的幼年北极熊，或许能帮你们熬过公园里的第一个夜晚。\")\ncall CreateUnit(Player(tkz_z15),'n00I',GetUnitX(tkz_000[tkz_z15]),GetUnitY(tkz_000[tkz_z15]),270.)\ncall tkz_your_job(tkz_z15)\nreturn\nendif",
+    "calls": [
+      "JPX_NineInit()",
+      "CreateUnit(Player(tkz_z15),'n00I',GetUnitX(tkz_000[tkz_z15]),GetUnitY(tkz_000[tkz_z15]),270.)"
+    ],
+    "set": [],
+    "line": 37058,
+    "issues": [],
+    "feature": "生成单位 小北极熊（n00I）",
+    "reviewStatus": "通过",
+    "reviewNote": "",
+    "randomStatus": "随机池可达"
+  },
+  {
+    "id": 147,
+    "random": true,
+    "preview": "你是一个路过的光头。来到侏罗纪公园后，你仍坚持每天的训练：俯卧撑、仰卧起坐、深蹲和长跑。只要不断重复，强大的力量终会成为你的生存本领。",
+    "descriptions": [
+      "你是一个路过的光头。来到侏罗纪公园后，你仍坚持每天的训练：俯卧撑、仰卧起坐、深蹲和长跑。只要不断重复，强大的力量终会成为你的生存本领。"
+    ],
+    "body": "if(JPX_job_choice[tkz_z15]==147)then\ncall JPX_NineInit()\ncall tkz_save_your_job(tkz_z15,\"|cffffcc00你是一个路过的光头。来到侏罗纪公园后，你仍坚持每天的训练：俯卧撑、仰卧起坐、深蹲和长跑。只要不断重复，强大的力量终会成为你的生存本领。\")\ncall JPX_NineApply(tkz_z15)\ncall tkz_your_job(tkz_z15)\nreturn\nendif",
+    "calls": [
+      "JPX_NineInit()",
+      "JPX_NineApply(tkz_z15)"
+    ],
+    "set": [],
+    "line": 37065,
+    "issues": [],
+    "feature": "应用专属九系职业能力",
+    "reviewStatus": "通过",
+    "reviewNote": "",
+    "randomStatus": "随机池可达"
+  },
+  {
+    "id": 148,
+    "random": true,
+    "preview": "你是一位铁甲战士，流落到侏罗纪公园时只剩一身战甲。你能以生命为代价，将手中的物资烙印为自身的力量。",
+    "descriptions": [
+      "你是一位铁甲战士，流落到侏罗纪公园时只剩一身战甲。你能以生命为代价，将手中的物资烙印为自身的力量。"
+    ],
+    "body": "if(JPX_job_choice[tkz_z15]==148)then\ncall JPX_NineInit()\ncall tkz_save_your_job(tkz_z15,\"|cffffcc00你是一位铁甲战士，流落到侏罗纪公园时只剩一身战甲。你能以生命为代价，将手中的物资烙印为自身的力量。\")\ncall JPX_NineApply(tkz_z15)\ncall tkz_your_job(tkz_z15)\nreturn\nendif",
+    "calls": [
+      "JPX_NineInit()",
+      "JPX_NineApply(tkz_z15)"
+    ],
+    "set": [],
+    "line": 37072,
+    "issues": [],
+    "feature": "应用专属九系职业能力",
+    "reviewStatus": "通过",
+    "reviewNote": "",
+    "randomStatus": "随机池可达"
+  },
+  {
+    "id": 149,
+    "random": true,
+    "preview": "持续追踪黑夜王下落的青年。 具备优异的第六感，借此走过无数生死关头的剑士。 一族遭杀害；为了平复族人的不甘，动身追杀黑夜。",
+    "descriptions": [
+      "持续追踪黑夜王下落的青年。 具备优异的第六感，借此走过无数生死关头的剑士。 一族遭杀害；为了平复族人的不甘，动身追杀黑夜。"
+    ],
+    "body": "if(JPX_job_choice[tkz_z15]==149)then\ncall JPX_NineInit()\ncall tkz_save_your_job(tkz_z15,\"|cffffcc00持续追踪黑夜王下落的青年。\\n具备优异的第六感，借此走过无数生死关头的剑士。\\n一族遭杀害；为了平复族人的不甘，动身追杀黑夜。\")\ncall JPX_NineApply(tkz_z15)\ncall JPX_GrantDojoFirstPage(Player(tkz_z15))\ncall SetPlayerTechResearchedSwap('R01Y',1,Player(tkz_z15))\ncall tkz_your_job(tkz_z15)\nreturn\nendif",
+    "calls": [
+      "JPX_NineInit()",
+      "JPX_NineApply(tkz_z15)",
+      "JPX_GrantDojoFirstPage(Player(tkz_z15))",
+      "SetPlayerTechResearchedSwap('R01Y',1,Player(tkz_z15))"
+    ],
+    "set": [],
+    "line": 37079,
+    "issues": [],
+    "feature": "应用专属九系职业能力；解锁武馆第一页科技；获得科技 轻功（R01Y） 等级 1",
+    "reviewStatus": "背景联系弱",
+    "reviewNote": "描述只涉及追踪黑夜王，未交代来到侏罗纪公园。",
+    "randomStatus": "随机池可达"
+  },
+  {
+    "id": 150,
+    "random": true,
+    "preview": "你是一位阿斯塔特。即使迷失在史前巨兽横行的公园，你仍牢记誓言：为了帝皇！武道极境是你迎敌的根基。",
+    "descriptions": [
+      "你是一位阿斯塔特。即使迷失在史前巨兽横行的公园，你仍牢记誓言：为了帝皇！武道极境是你迎敌的根基。"
+    ],
+    "body": "if(JPX_job_choice[tkz_z15]==150)then\ncall JPX_NineInit()\ncall tkz_save_your_job(tkz_z15,\"|cffffcc00你是一位阿斯塔特。即使迷失在史前巨兽横行的公园，你仍牢记誓言：为了帝皇！武道极境是你迎敌的根基。\")\ncall SetPlayerTechResearchedSwap('R02N',1,Player(tkz_z15))\ncall JPX_DojoMagicImmune(tkz_000[tkz_z15],true)\ncall tkz_your_job(tkz_z15)\nreturn\nendif",
+    "calls": [
+      "JPX_NineInit()",
+      "SetPlayerTechResearchedSwap('R02N',1,Player(tkz_z15))",
+      "JPX_DojoMagicImmune(tkz_000[tkz_z15],true)"
+    ],
+    "set": [],
+    "line": 37088,
+    "issues": [],
+    "feature": "获得科技 武道极境（R02N） 等级 1；武道法术免疫",
+    "reviewStatus": "通过",
+    "reviewNote": "",
+    "randomStatus": "随机池可达"
+  },
+  {
+    "id": 151,
+    "random": true,
+    "preview": "你是一名资深游戏玩家，来到侏罗纪公园后，感觉自己获得了一点点游戏内的特性。你无法建造学院，却熟悉赏金与武馆的基本功；每十次狩猎都会带来新的突破。",
+    "descriptions": [
+      "你是一名资深游戏玩家，来到侏罗纪公园后，感觉自己获得了一点点游戏内的特性。你无法建造学院，却熟悉赏金与武馆的基本功；每十次狩猎都会带来新的突破。"
+    ],
+    "body": "if(JPX_job_choice[tkz_z15]==151)then\ncall JPX_NineInit()\ncall tkz_save_your_job(tkz_z15,\"|cffffcc00你是一名资深游戏玩家，来到侏罗纪公园后，感觉自己获得了一点点游戏内的特性。你无法建造学院，却熟悉赏金与武馆的基本功；每十次狩猎都会带来新的突破。\")\ncall SetPlayerTechMaxAllowedSwap('h00Y',0,Player(tkz_z15))\ncall SetPlayerTechResearchedSwap('R00Q',1,Player(tkz_z15))\ncall SetPlayerTechResearchedSwap('R00S',1,Player(tkz_z15))\nset udg_BountyBonusResearch[tkz_z15+1]=2\ncall SetPlayerTechResearchedSwap('R01B',1,Player(tkz_z15))\ncall SetPlayerTechResearchedSwap('R01C',1,Player(tkz_z15))\ncall SetPlayerTechResearchedSwap('R01D',1,Player(tkz_z15))\ncall SetPlayerTechResearchedSwap('R01E',1,Player(tkz_z15))\ncall SetPlayerTechResearchedSwap('R01F',1,Player(tkz_z15))\ncall SetPlayerTechResearchedSwap('R01G',1,Player(tkz_z15))\ncall SetPlayerTechResearchedSwap('R01H',1,Player(tkz_z15))\ncall tkz_your_job(tkz_z15)\nreturn\nendif",
+    "calls": [
+      "JPX_NineInit()",
+      "SetPlayerTechMaxAllowedSwap('h00Y',0,Player(tkz_z15))",
+      "SetPlayerTechResearchedSwap('R00Q',1,Player(tkz_z15))",
+      "SetPlayerTechResearchedSwap('R00S',1,Player(tkz_z15))",
+      "SetPlayerTechResearchedSwap('R01B',1,Player(tkz_z15))",
+      "SetPlayerTechResearchedSwap('R01C',1,Player(tkz_z15))",
+      "SetPlayerTechResearchedSwap('R01D',1,Player(tkz_z15))",
+      "SetPlayerTechResearchedSwap('R01E',1,Player(tkz_z15))",
+      "SetPlayerTechResearchedSwap('R01F',1,Player(tkz_z15))",
+      "SetPlayerTechResearchedSwap('R01G',1,Player(tkz_z15))",
+      "SetPlayerTechResearchedSwap('R01H',1,Player(tkz_z15))"
+    ],
+    "set": [
+      "udg_BountyBonusResearch[tkz_z15+1]=2"
+    ],
+    "line": 37096,
+    "issues": [],
+    "feature": "限制科技或单位 h00Y 上限 0；获得科技 火力研究: 额外利润 I（R00Q） 等级 1；获得科技 火力研究: 额外利润 II（R00S） 等级 1；获得科技 加入武馆（R01B） 等级 1；获得科技 基本战斗技巧（R01C） 等级 1；获得科技 进阶战斗技巧（R01D） 等级 1；获得科技 空手道（R01E） 等级 1；获得科技 中国功夫（R01F） 等级 1；获得科技 铁布衫（R01G） 等级 1；获得科技 连击（R01H） 等级 1",
+    "reviewStatus": "通过",
+    "reviewNote": "",
+    "randomStatus": "随机池可达"
+  },
+  {
+    "id": 152,
+    "random": true,
+    "preview": "你是一名资深游戏玩家，来到侏罗纪公园后，感觉自己获得了一点点游戏内的特性。你能施展利刃华尔兹，在短暂的无敌身姿中以最快速度穿过险地。",
+    "descriptions": [
+      "你是一名资深游戏玩家，来到侏罗纪公园后，感觉自己获得了一点点游戏内的特性。你能施展利刃华尔兹，在短暂的无敌身姿中以最快速度穿过险地。"
+    ],
+    "body": "if(JPX_job_choice[tkz_z15]==152)then\ncall JPX_NineInit()\ncall tkz_save_your_job(tkz_z15,\"|cffffcc00你是一名资深游戏玩家，来到侏罗纪公园后，感觉自己获得了一点点游戏内的特性。你能施展利刃华尔兹，在短暂的无敌身姿中以最快速度穿过险地。\")\ncall JPX_NineApply(tkz_z15)\ncall tkz_your_job(tkz_z15)\nreturn\nendif",
+    "calls": [
+      "JPX_NineInit()",
+      "JPX_NineApply(tkz_z15)"
+    ],
+    "set": [],
+    "line": 37113,
+    "issues": [],
+    "feature": "应用专属九系职业能力",
+    "reviewStatus": "通过",
+    "reviewNote": "",
+    "randomStatus": "随机池可达"
+  },
+  {
+    "id": 153,
+    "random": true,
+    "preview": "你是一名资深游戏玩家，来到侏罗纪公园后，感觉自己获得了一点点游戏内的特性。你带着专为猎杀巨兽打造的利刃，越庞大的恐龙越难抵挡你的攻击。",
+    "descriptions": [
+      "你是一名资深游戏玩家，来到侏罗纪公园后，感觉自己获得了一点点游戏内的特性。你带着专为猎杀巨兽打造的利刃，越庞大的恐龙越难抵挡你的攻击。"
+    ],
+    "body": "if(JPX_job_choice[tkz_z15]==153)then\ncall JPX_NineInit()\ncall tkz_save_your_job(tkz_z15,\"|cffffcc00你是一名资深游戏玩家，来到侏罗纪公园后，感觉自己获得了一点点游戏内的特性。你带着专为猎杀巨兽打造的利刃，越庞大的恐龙越难抵挡你的攻击。\")\nset JPX_nine_giantActive=true\ncall UnitAddItemByIdSwapped('I4J0',tkz_000[tkz_z15])\ncall tkz_your_job(tkz_z15)\nreturn\nendif",
+    "calls": [
+      "JPX_NineInit()",
+      "UnitAddItemByIdSwapped('I4J0',tkz_000[tkz_z15])"
+    ],
+    "set": [
+      "JPX_nine_giantActive=true"
+    ],
+    "line": 37120,
+    "issues": [],
+    "feature": "获得物品 巨人杀手（I4J0）",
+    "reviewStatus": "通过",
+    "reviewNote": "",
+    "randomStatus": "随机池可达"
+  },
+  {
+    "id": 154,
+    "random": true,
+    "preview": "你是护廷十三队五番队队长蓝染惣右介。误入侏罗纪公园后，你以斩魄刀「镜花水月」扰乱恐龙的五感，让凶兽在虚假的猎物前露出破绽。",
+    "descriptions": [
+      "你是护廷十三队五番队队长蓝染惣右介。误入侏罗纪公园后，你以斩魄刀「镜花水月」扰乱恐龙的五感，让凶兽在虚假的猎物前露出破绽。"
+    ],
+    "body": "if(JPX_job_choice[tkz_z15]==154)then\ncall JPX_NineInit()\ncall JPX_AYInit()\ncall tkz_save_your_job(tkz_z15,\"|cffffcc00你是护廷十三队五番队队长蓝染惣右介。误入侏罗纪公园后，你以斩魄刀「镜花水月」扰乱恐龙的五感，让凶兽在虚假的猎物前露出破绽。\")\ncall JPX_NineApply(tkz_z15)\ncall tkz_your_job(tkz_z15)\nreturn\nendif",
+    "calls": [
+      "JPX_NineInit()",
+      "JPX_AYInit()",
+      "JPX_NineApply(tkz_z15)"
+    ],
+    "set": [],
+    "line": 37128,
+    "issues": [],
+    "feature": "应用专属九系职业能力",
+    "reviewStatus": "通过",
+    "reviewNote": "",
+    "randomStatus": "随机池可达"
+  },
+  {
+    "id": 155,
+    "random": true,
+    "preview": "你是苏联心灵控制专家尤里。侏罗纪公园失控后，你把心灵技术用于驯服恐龙，让史前猛兽听命于你。",
+    "descriptions": [
+      "你是苏联心灵控制专家尤里。侏罗纪公园失控后，你把心灵技术用于驯服恐龙，让史前猛兽听命于你。"
+    ],
+    "body": "if(JPX_job_choice[tkz_z15]==155)then\ncall JPX_NineInit()\ncall JPX_AYInit()\ncall tkz_save_your_job(tkz_z15,\"|cffffcc00你是苏联心灵控制专家尤里。侏罗纪公园失控后，你把心灵技术用于驯服恐龙，让史前猛兽听命于你。\")\ncall JPX_NineApply(tkz_z15)\ncall tkz_your_job(tkz_z15)\nreturn\nendif",
+    "calls": [
+      "JPX_NineInit()",
+      "JPX_AYInit()",
+      "JPX_NineApply(tkz_z15)"
+    ],
+    "set": [],
+    "line": 37136,
+    "issues": [],
+    "feature": "应用专属九系职业能力",
+    "reviewStatus": "通过",
+    "reviewNote": "",
+    "randomStatus": "随机池可达"
+  }
+]
