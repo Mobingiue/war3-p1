@@ -1,0 +1,69 @@
+{
+  "before": "7b0a77161fa2d110fc8ad28728533db084f95be6b8aa0cae67b99d10ebdc2f09",
+  "after": "6cf719b85fe608a2819657b5f03093c0ae6ab2009523bbce98c69fe07154a2b9",
+  "applied": true,
+  "removedUnusedPassiveAbilities": 24,
+  "skill": "A0ZX",
+  "directUnitState": {
+    "attack": "0x12",
+    "attackSpeed": "0x51",
+    "maxLife": "UNIT_STATE_MAX_LIFE"
+  },
+  "regen": "timed direct heal",
+  "levels": [
+    {
+      "level": 0,
+      "attack": 0,
+      "attackSpeed": 0,
+      "maxLife": 0,
+      "regenPerSecond": 0
+    },
+    {
+      "level": 1,
+      "attack": 50,
+      "attackSpeed": 0.5,
+      "maxLife": 167,
+      "regenPerSecond": 5
+    },
+    {
+      "level": 2,
+      "attack": 100,
+      "attackSpeed": 1,
+      "maxLife": 333,
+      "regenPerSecond": 10
+    },
+    {
+      "level": 3,
+      "attack": 150,
+      "attackSpeed": 1.5,
+      "maxLife": 500,
+      "regenPerSecond": 15
+    },
+    {
+      "level": 4,
+      "attack": 200,
+      "attackSpeed": 2,
+      "maxLife": 667,
+      "regenPerSecond": 20
+    },
+    {
+      "level": 5,
+      "attack": 250,
+      "attackSpeed": 2.5,
+      "maxLife": 833,
+      "regenPerSecond": 25
+    },
+    {
+      "level": 6,
+      "attack": 300,
+      "attackSpeed": 3,
+      "maxLife": 1000,
+      "regenPerSecond": 30
+    }
+  ],
+  "martialArtsScenarioFinalAttack": 25,
+  "jass": "[warning] war3map.j:41999 ERROR_REDEFINE_GLOBAL | local destructable tkz_destructable=GetSpellTargetDestructable()\r\n[warning] war3map.j:42011 ERROR_REDEFINE_GLOBAL | local destructable tkz_destructable=GetSpellTargetDestructable()\r\nRESULT errors=0 warnings=2",
+  "pjass": "Parse successful:     2418 lines: C:\\Users\\Mobingiue\\Desktop\\Games\\War3_1.27a\\YDWE_1.32.13\\YDWE_1.32.13\\compiler\\jass\\24\\common.j\r\nParse successful:     6539 lines: C:\\Users\\Mobingiue\\Desktop\\war3_p1\\outputs\\dark_monster_item_fix_20261206\\blizzard.j\r\nParse successful:   103223 lines: C:\\Users\\Mobingiue\\Desktop\\war3_p1\\outputs\\dark_monster_item_fix_20261206\\direct_patched.j\r\nParse successful:   112180 lines: <total>",
+  "archiveDiff": "DIFF\t(attributes)\t11712\t11712\r\nDIFF\twar3map.j\t4107963\t4107120\r\nDIFF\twar3map.w3a\t489119\t485591\r\nRESULT entries=417 content_diffs=3 added=0 removed=0",
+  "inGameTested": false
+}
