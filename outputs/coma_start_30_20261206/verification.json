@@ -1,0 +1,14 @@
+{
+  "before": "6245707d7b668c27c5e024bd531ffbaeb0f21a1d96f402702ef113b266c05f42",
+  "after": "33969e0504d08f21c06b9f35709047dab9289d88d216706bc847ff6b80fc0be0",
+  "applied": true,
+  "career": 136,
+  "lifePercentBefore": 100,
+  "lifePercentAfter": 30,
+  "goldBonus": 300,
+  "randomItemKept": true,
+  "jass": "[warning] war3map.j:41924 ERROR_REDEFINE_GLOBAL | local destructable tkz_destructable=GetSpellTargetDestructable()\r\n[warning] war3map.j:41936 ERROR_REDEFINE_GLOBAL | local destructable tkz_destructable=GetSpellTargetDestructable()\r\nRESULT errors=0 warnings=2",
+  "pjass": "Parse successful:     2418 lines: C:\\Users\\Mobingiue\\Desktop\\Games\\War3_1.27a\\YDWE_1.32.13\\YDWE_1.32.13\\compiler\\jass\\24\\common.j\r\nParse successful:     6539 lines: C:\\Users\\Mobingiue\\Desktop\\war3_p1\\outputs\\coma_start_30_20261206\\blizzard.j\r\nParse successful:   103148 lines: C:\\Users\\Mobingiue\\Desktop\\war3_p1\\outputs\\coma_start_30_20261206\\patched.j\r\nParse successful:   112105 lines: <total>",
+  "archiveDiff": "DIFF\t(attributes)\t11712\t11712\r\nDIFF\twar3map.j\t4105048\t4105047\r\nRESULT entries=417 content_diffs=2 added=0 removed=0",
+  "inGameTested": false
+}
