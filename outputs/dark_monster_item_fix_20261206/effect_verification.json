@@ -1,0 +1,124 @@
+{
+  "before": "cdfff606c11fe5192257d572e6ad9b149a758b6e49f209465ee89ecc10a12a9e",
+  "after": "9b4b5e3b59a3e395214ff600e216f96ad75b63474befbf7e0c853d8b24c6595c",
+  "applied": true,
+  "changedAbilityFlags": [
+    {
+      "id": "A806",
+      "group": "attack",
+      "value": 50,
+      "itemFlag": 0
+    },
+    {
+      "id": "A807",
+      "group": "attack",
+      "value": 100,
+      "itemFlag": 0
+    },
+    {
+      "id": "A808",
+      "group": "attack",
+      "value": 150,
+      "itemFlag": 0
+    },
+    {
+      "id": "A809",
+      "group": "attack",
+      "value": 200,
+      "itemFlag": 0
+    },
+    {
+      "id": "A80A",
+      "group": "attack",
+      "value": 250,
+      "itemFlag": 0
+    },
+    {
+      "id": "A80B",
+      "group": "attack",
+      "value": 300,
+      "itemFlag": 0
+    },
+    {
+      "id": "A80C",
+      "group": "life",
+      "value": 167,
+      "itemFlag": "inherited"
+    },
+    {
+      "id": "A80D",
+      "group": "life",
+      "value": 333,
+      "itemFlag": "inherited"
+    },
+    {
+      "id": "A80E",
+      "group": "life",
+      "value": 500,
+      "itemFlag": "inherited"
+    },
+    {
+      "id": "A80F",
+      "group": "life",
+      "value": 667,
+      "itemFlag": "inherited"
+    },
+    {
+      "id": "A80G",
+      "group": "life",
+      "value": 833,
+      "itemFlag": "inherited"
+    },
+    {
+      "id": "A80H",
+      "group": "life",
+      "value": 1000,
+      "itemFlag": "inherited"
+    },
+    {
+      "id": "A80I",
+      "group": "regen",
+      "value": 5,
+      "itemFlag": "inherited"
+    },
+    {
+      "id": "A80J",
+      "group": "regen",
+      "value": 10,
+      "itemFlag": "inherited"
+    },
+    {
+      "id": "A80K",
+      "group": "regen",
+      "value": 15,
+      "itemFlag": "inherited"
+    },
+    {
+      "id": "A80L",
+      "group": "regen",
+      "value": 20,
+      "itemFlag": "inherited"
+    },
+    {
+      "id": "A80M",
+      "group": "regen",
+      "value": 25,
+      "itemFlag": "inherited"
+    },
+    {
+      "id": "A80N",
+      "group": "regen",
+      "value": 30,
+      "itemFlag": "inherited"
+    }
+  ],
+  "moonShardItemEventImmediate": true,
+  "moonShardSpellEventImmediate": true,
+  "hourlyLevelsKept": true,
+  "midnightAttackAbility": "A80B",
+  "midnightLifeAbility": "A80H",
+  "jass": "[warning] war3map.j:42058 ERROR_REDEFINE_GLOBAL | local destructable tkz_destructable=GetSpellTargetDestructable()\r\n[warning] war3map.j:42070 ERROR_REDEFINE_GLOBAL | local destructable tkz_destructable=GetSpellTargetDestructable()\r\nRESULT errors=0 warnings=2",
+  "pjass": "Parse successful:     2418 lines: C:\\Users\\Mobingiue\\Desktop\\Games\\War3_1.27a\\YDWE_1.32.13\\YDWE_1.32.13\\compiler\\jass\\24\\common.j\r\nParse successful:     6539 lines: C:\\Users\\Mobingiue\\Desktop\\war3_p1\\outputs\\dark_monster_item_fix_20261206\\blizzard.j\r\nParse successful:   103282 lines: C:\\Users\\Mobingiue\\Desktop\\war3_p1\\outputs\\dark_monster_item_fix_20261206\\effect_patched.j\r\nParse successful:   112239 lines: <total>",
+  "archiveDiff": "DIFF\t(attributes)\t11712\t11712\r\nDIFF\twar3map.j\t4107142\t4107428\r\nDIFF\twar3map.w3a\t489407\t489119\r\nRESULT entries=417 content_diffs=3 added=0 removed=0",
+  "inGameTested": false
+}
