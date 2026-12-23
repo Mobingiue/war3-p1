@@ -1,0 +1,12 @@
+{
+  "before": "13812c3da1197c2a4d811e2e8512db2c5821c197037af756810ceec4c3f7c67a",
+  "after": "aad513c545988d1e386fedf8784f77a866ec5d3e46a7102675767c7f64220e76",
+  "job": "两仪式",
+  "attackIncreasePerBounty": 1,
+  "jumpSlashAttackMultiplier": 20,
+  "jumpSlashTargetCurrentLifeFraction": 0.2,
+  "jass": "RESULT errors=0 warnings=2",
+  "classic": "passed",
+  "archive": "DIFF\t(attributes)\t15324\t15324\r\nDIFF\twar3map.j\t4287073\t4287074\r\nRESULT entries=546 content_diffs=2 added=0 removed=0",
+  "inGameTested": false
+}
