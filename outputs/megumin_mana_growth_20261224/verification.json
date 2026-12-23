@@ -1,0 +1,12 @@
+{
+  "before": "aad513c545988d1e386fedf8784f77a866ec5d3e46a7102675767c7f64220e76",
+  "after": "70d6c69a3137b40c779c2c121381c2c490620ce449ee7fecd936d706a5cdf62c",
+  "maxManaPerBlastKill": 50,
+  "testCommand": "-mo ll50",
+  "testCommandRestoresMana": false,
+  "multiKillSimulation": "passed",
+  "jass": "RESULT errors=0 warnings=2",
+  "classic": "passed",
+  "archive": "DIFF\t(attributes)\t15324\t15324\r\nDIFF\twar3map.j\t4287074\t4289822\r\nDIFF\twar3map.w3a\t520114\t520114\r\nRESULT entries=546 content_diffs=3 added=0 removed=0",
+  "inGameTested": false
+}
