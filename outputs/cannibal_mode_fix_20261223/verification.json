@@ -1,0 +1,26 @@
+{
+  "baseline": "f41864bc873d1ebfe852b719eed035bfd374646d0ae350fd66149a2530db099b",
+  "after": "d67c99d1e7a8d320f0b13d801513abfed5a812b7ea838bfc18b3943aad658758",
+  "nightmareCanSelectCannibal": true,
+  "wushengCanSelectCannibal": true,
+  "structuresGetCannibalAbilityOrGrowth": false,
+  "bountyShopUpgradeChain": [
+    [
+      "h04N",
+      "h04M"
+    ],
+    [
+      "h04M",
+      "h04L"
+    ],
+    [
+      "h04L",
+      null
+    ]
+  ],
+  "mockedHandlerChecks": "passed",
+  "jass": "RESULT errors=0 warnings=2",
+  "classic": "passed",
+  "archive": "DIFF\t(attributes)\t14344\t14344\r\nDIFF\twar3map.j\t4282163\t4282383\r\nRESULT entries=511 content_diffs=2 added=0 removed=0",
+  "inGameTested": false
+}
