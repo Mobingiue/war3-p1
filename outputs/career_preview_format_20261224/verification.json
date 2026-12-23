@@ -1,0 +1,51 @@
+{
+  "before": "2ca404fc239b88dace2fc0aed70c95f5bed1e44f15fddbab678543158fa055a4",
+  "after": "a64c208cceb6ee299331e46d3b31c1ee19bf645085452646ed07b06cf50536b6",
+  "previews": [
+    {
+      "id": 156,
+      "name": "两仪式",
+      "text": "你是两仪式。兽群逼近时，你握紧短刀，看见死线从坚硬的鳞片上一直延伸到脚下。"
+    },
+    {
+      "id": 157,
+      "name": "五河琴里",
+      "text": "你是五河琴里。你系紧黑发带，领着幸存者撤过林地。伤口再深，你也认得从身体里升起的火。"
+    },
+    {
+      "id": 158,
+      "name": "温蒂",
+      "text": "你是天空之灭龙魔导士温蒂。你循着伤员的呼吸找到了营地，也渐渐听得出驯龙何时在忍痛。"
+    },
+    {
+      "id": 159,
+      "name": "拉克萨斯",
+      "text": "你是雷之灭龙魔导士拉克萨斯。林子里的脚步越来越重，你站到营地入口，等那只大家伙先露头。"
+    },
+    {
+      "id": 160,
+      "name": "御坂美琴",
+      "text": "你是常盘台的御坂美琴。你沿着营地断电的线路往外走，潮湿的空气里浮着静电，身后的灌木突然晃了起来。"
+    },
+    {
+      "id": 161,
+      "name": "惠惠",
+      "text": "你是红魔族的魔法师惠惠。你沿着山脊寻找开阔地，打算用最拿手的魔法赶走追到营地的恐龙。"
+    }
+  ],
+  "confirmedCareerDescriptionsPreservedExceptLaxus": true,
+  "oldCareerPreviewsPreserved": true,
+  "laxus": {
+    "reference": "幻想风华录 A04Y / ffhl_full/triggers/T01522.lua / ffhl_full/instant82.lua",
+    "target": "point aiming, caster-centered sector",
+    "castRange": 1200,
+    "damageRadius": 2400,
+    "sectorHalfAngle": 30,
+    "damage": "caster max life",
+    "simulatedHits": "passed"
+  },
+  "jass": "RESULT errors=0 warnings=2",
+  "classic": "passed",
+  "archive": "DIFF\t(attributes)\t14876\t14876\r\nDIFF\twar3map.j\t4284838\t4286339\r\nDIFF\twar3map.w3a\t520144\t520077\r\nRESULT entries=530 content_diffs=3 added=0 removed=0",
+  "inGameTested": false
+}
