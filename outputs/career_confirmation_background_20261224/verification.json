@@ -1,0 +1,39 @@
+{
+  "before": "075f64a7f212c3050ddbf6ed2d299a68e6b25c82d898f3c866c7f9c6316dcb4c",
+  "after": "dcf8eb9d54b637e7126d5e073246345eb9f546fb0ca6d5cd6e6f50718afad3cf",
+  "examples": [
+    7,
+    154,
+    155
+  ],
+  "confirmations": [
+    {
+      "id": 156,
+      "text": "|cffffcc00你是两仪式。兽群逼近时，你握紧短刀，看见死线从坚硬的鳞片上一直延伸到脚下。|r"
+    },
+    {
+      "id": 157,
+      "text": "|cffffcc00你是五河琴里。你系紧黑发带，领着幸存者撤过林地。伤口再深，你也认得从身体里升起的火。|r"
+    },
+    {
+      "id": 158,
+      "text": "|cffffcc00你是天空之灭龙魔导士温蒂。你循着伤员的呼吸找到了营地，也渐渐听得出驯龙何时在忍痛。|r"
+    },
+    {
+      "id": 159,
+      "text": "|cffffcc00你是雷之灭龙魔导士拉克萨斯。林子里的脚步越来越重，你站到营地入口，等那只大家伙先露头。|r"
+    },
+    {
+      "id": 160,
+      "text": "|cffffcc00你是常盘台的御坂美琴。你沿着营地断电的线路往外走，潮湿的空气里浮着静电，身后的灌木突然晃了起来。|r"
+    },
+    {
+      "id": 161,
+      "text": "|cffffcc00你是红魔族的魔法师惠惠。你沿着山脊寻找开阔地，打算用最拿手的魔法赶走追到营地的恐龙。|r"
+    }
+  ],
+  "jass": "RESULT errors=0 warnings=2",
+  "classic": "passed",
+  "archive": "DIFF\t(attributes)\t14876\t14876\r\nDIFF\twar3map.j\t4285532\t4283914\r\nRESULT entries=530 content_diffs=2 added=0 removed=0",
+  "inGameTested": false
+}
