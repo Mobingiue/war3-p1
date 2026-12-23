@@ -15,7 +15,6 @@ const maps = [
 ];
 const baseline = 'dcf8eb9d54b637e7126d5e073246345eb9f546fb0ca6d5cd6e6f50718afad3cf';
 const models = [
-    ['s6J0', 'Ryougi Shiki-1.mdx', 'ShikiAfterimage.mdx'],
     ['s6J1', 'Ryougi Shiki-3.mdx', 'ShikiLandingSlash.mdx'],
     ['s6J2', 'Tsubaki-33.mdx', 'ShikiLandingImpact.mdx'],
 ];
@@ -59,6 +58,7 @@ function editScript(source) {
     edit('JP6_JumpSlash', body => once(body,
         '    call DestroyEffect(AddSpecialEffect("Abilities\\\\Spells\\\\NightElf\\\\Blink\\\\BlinkTarget.mdl",x,y))\n', ''));
     const motion = fs.readFileSync(path.join(__dirname, 'shiki.j'), 'utf8').trimEnd().replace(/\r\n/g, '\n');
+    assert(!/ShikiGhost|s6J0|oA75|Aizen/i.test(motion));
     text = once(text, fn(text, 'JP6_JumpTick'), motion);
     edit('JP6_Tick', body => once(body, [
         '            if JP6_Jump[id]!=null then',
@@ -111,7 +111,6 @@ function editObjects() {
     assert.equal(shiki.mods.find(m => m.id === 'aart').value, icon);
     const template = units.model.custom.find(row => row.newId === 'u6J4');
     assert.equal(template.oldId, 'hfoo');
-    assert(units.model.custom.some(row => row.newId === 'oA75' && row.mods.some(m => m.id === 'umdl' && m.value === 'Aizen-75.mdx')));
     for (const [id, , target] of models) {
         assert(!units.model.custom.some(row => row.newId === id), id);
         const mods = template.mods.map(m => ({
@@ -205,9 +204,17 @@ function assets() {
 }
 
 function main() {
-    for (const map of maps) assert.equal(hash(map), baseline, map);
+    const expected = process.argv.find(arg => arg.startsWith('--replace='))?.slice(10) ?? baseline;
+    for (const map of maps) assert.equal(hash(map), expected, map);
     fs.mkdirSync(build, { recursive: true });
-    for (const ext of ['j', 'w3a', 'w3u']) w2l(['mpqget', maps[0], 'war3map.' + ext, file('before.' + ext)]);
+    let baseMap = maps[0];
+    if (expected !== baseline) {
+        const saved = path.join(root, '.git/lfs/objects', baseline.slice(0, 2), baseline.slice(2, 4), baseline);
+        baseMap = file('baseline.w3x');
+        fs.copyFileSync(saved, baseMap);
+        assert.equal(hash(baseMap), baseline);
+    }
+    for (const ext of ['j', 'w3a', 'w3u']) w2l(['mpqget', baseMap, 'war3map.' + ext, file('before.' + ext)]);
     const entries = assets();
     const jass = editScript(fs.readFileSync(file('before.j'), 'utf8'));
     fs.writeFileSync(file('war3map.j'), jass);
@@ -223,14 +230,14 @@ function main() {
     assert.match(compiler, /Parse successful:/);
     const writes = [['war3map.j', 'war3map.j'], ['war3map.w3a', 'war3map.w3a'], ['war3map.w3u', 'war3map.w3u'], ...entries];
     const candidate = file('candidate.w3x');
-    fs.copyFileSync(maps[0], candidate);
+    fs.copyFileSync(baseMap, candidate);
     for (const [index, [name, local]] of writes.entries()) {
         w2l(['putfile', candidate, name, file(local), file('put-' + index + '.log')]);
         w2l(['mpqget', candidate, name, file('readback-' + index)]);
         assert.equal(hash(file('readback-' + index)), hash(file(local)), name);
     }
     const diff = run(path.join(ydwe, 'bin/lua.exe'), [
-        path.join(root, 'outputs/safe_corpse_cleanup_20261120/compare_maps.lua'), maps[0], candidate,
+        path.join(root, 'outputs/safe_corpse_cleanup_20261120/compare_maps.lua'), baseMap, candidate,
     ]).trim();
     const added = new Set(entries.slice(2).map(([name]) => name.toLowerCase()));
     const changed = new Set([...writes.slice(0, 3).map(([name]) => name.toLowerCase()), icon.toLowerCase(), disabledIcon.toLowerCase()]);
@@ -242,14 +249,24 @@ function main() {
     }
     assert.equal(added.size, 0);
     assert.equal(changed.size, 0);
+    if (expected !== baseline) {
+        const previous = run(path.join(ydwe, 'bin/lua.exe'), [
+            path.join(root, 'outputs/safe_corpse_cleanup_20261120/compare_maps.lua'), maps[0], candidate,
+        ]).trim();
+        const removed = previous.split(/\r?\n/).filter(line => line.startsWith('REMOVED\t'))
+            .map(line => line.split('\t')[1].toLowerCase()).sort();
+        assert.deepEqual(removed, ['jpshiki\\!th_daof!.blp', 'jpshiki\\b15.blp', 'jpshiki\\shikiafterimage.mdx']);
+        assert(!previous.split(/\r?\n/).some(line => /^(?:DIFF|REMOVED)\tAizen-75\.mdx\t?/i.test(line)));
+    }
     const result = {
-        before: baseline, after: hash(candidate),
+        before: baseline, replaced: expected, after: hash(candidate),
         reference: '幻想风华录 A0AB / ffhl_full/triggers/T01887.lua', title: '五景崩落', hotkey: 'T',
         previewStart: '你叫两仪式。', newResources: entries.length-2,
+        shikiAfterimages: false, shikiUsesAizenEffects: false,
         jass: check.trim().split(/\r?\n/).at(-1), classic: 'passed', archive: diff, inGameTested: false,
     };
     if (process.argv.includes('--deploy')) {
-        for (const map of maps) assert.equal(hash(map), baseline, map);
+        for (const map of maps) assert.equal(hash(map), expected, map);
         const replicas = maps.map((_, i) => {
             const staged = file('deploy-' + i + '.w3x');
             fs.copyFileSync(candidate, staged);

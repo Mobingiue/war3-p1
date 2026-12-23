@@ -9,18 +9,6 @@ function JP6_ShikiVisual takes integer model,real x,real y,real facing,real heig
     set fx=null
 endfunction
 
-function JP6_ShikiGhost takes unit caster,real facing,integer animation returns nothing
-    local unit ghost=CreateUnit(Player(PLAYER_NEUTRAL_PASSIVE),'s6J0',GetUnitX(caster),GetUnitY(caster),facing)
-    call UnitAddAbility(ghost,'Amrf')
-    call UnitRemoveAbility(ghost,'Amrf')
-    call SetUnitFlyHeight(ghost,GetUnitFlyHeight(caster),0.0)
-    call SetUnitAnimationByIndex(ghost,animation)
-    call SetUnitTimeScale(ghost,0.0)
-    call SetUnitVertexColor(ghost,255,255,255,140)
-    call UnitApplyTimedLife(ghost,'BTLF',0.65)
-    set ghost=null
-endfunction
-
 function JP6_ShikiFinishTimer takes timer motion,unit caster returns nothing
     if caster!=null and GetUnitTypeId(caster)!=0 then
         call SetUnitFlyHeight(caster,0.0,0.0)
@@ -54,9 +42,6 @@ function JP6_ShikiTick takes nothing returns nothing
         call SetUnitX(caster,startX+fraction*(backX-startX))
         call SetUnitY(caster,startY+fraction*(backY-startY))
     endif
-    if step<=21 and ModuloInteger(step,3)==0 then
-        call JP6_ShikiGhost(caster,facing,4)
-    endif
     if step>=45 then
         set fraction=RMinBJ(1.0,I2R(step-45)/50.0)
         if step==45 then
@@ -67,16 +52,12 @@ function JP6_ShikiTick takes nothing returns nothing
             call SetUnitX(caster,backX+fraction*(goalX-backX))
             call SetUnitY(caster,backY+fraction*(goalY-backY))
             call SetUnitFlyHeight(caster,1420.0*fraction*(1.0-fraction),0.0)
-            if ModuloInteger(step-45,4)==0 then
-                call JP6_ShikiGhost(caster,facing,15)
-            endif
         else
             call JP6_ShikiFinishTimer(motion,caster)
             call SetUnitPosition(caster,goalX,goalY)
             call SetUnitFacingTimed(caster,facing,0.0)
             set goalX=GetUnitX(caster)
             set goalY=GetUnitY(caster)
-            call JP6_ShikiVisual('oA75',goalX,goalY,facing,25.0,1.5,2.05)
             call JP6_ShikiVisual('s6J1',goalX,goalY,facing,25.0,4.5,2.0)
             call JP6_ShikiVisual('s6J2',goalX,goalY,facing,25.0,2.0,7.0)
             call JP6_PlayVoice(caster,8)

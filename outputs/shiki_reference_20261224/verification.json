@@ -1,13 +1,16 @@
 {
   "before": "dcf8eb9d54b637e7126d5e073246345eb9f546fb0ca6d5cd6e6f50718afad3cf",
-  "after": "c79afeea496ad30affbf088356c5602bb56bb498cf5804fe7f4458b1ca7b4519",
+  "replaced": "c79afeea496ad30affbf088356c5602bb56bb498cf5804fe7f4458b1ca7b4519",
+  "after": "2076cee8a63d60471073e9bc91cd16be451f079781ad5007e631064bf2f27df9",
   "reference": "幻想风华录 A0AB / ffhl_full/triggers/T01887.lua",
   "title": "五景崩落",
   "hotkey": "T",
   "previewStart": "你叫两仪式。",
-  "newResources": 19,
+  "newResources": 16,
+  "shikiAfterimages": false,
+  "shikiUsesAizenEffects": false,
   "jass": "RESULT errors=0 warnings=2",
   "classic": "passed",
-  "archive": "DIFF\t(attributes)\t14876\t15408\r\nDIFF\t(listfile)\t20057\t20883\r\nADDED\tJPShiki\\!th_daof!.blp\r\nADDED\tJPShiki\\ShikiAfterimage.mdx\r\nADDED\tJPShiki\\ShikiLandingImpact.mdx\r\nADDED\tJPShiki\\ShikiLandingSlash.mdx\r\nADDED\tJPShiki\\b15.blp\r\nADDED\tJPShiki\\by_wood_effect_order_integration_slash_1.blp\r\nADDED\tJPShiki\\by_wood_effect_order_integration_slash_2.blp\r\nADDED\tJPShiki\\by_wood_effect_order_sequence_petal_1_4x4.blp\r\nADDED\tJPShiki\\by_wood_effect_texture_frame_glow_5.blp\r\nADDED\tJPShiki\\by_wood_effect_texture_frame_ring_4.blp\r\nADDED\tJPShiki\\by_wood_effect_texture_sequence_earth_3_8x8.blp\r\nADDED\tJPShiki\\by_wood_effect_texture_sequence_fog_1_8x8.blp\r\nADDED\tJPShiki\\by_wood_effect_texture_sequence_fog_2_4x2.blp\r\nADDED\tJPShiki\\by_wood_effect_texture_unusual_airflow_currency_2.blp\r\nADDED\tJPShiki\\by_wood_effect_texture_unusual_kof_integration_glow_2.blp\r\nADDED\tJPVoice\\Ryougi Shiki-EWR-YX1.mp3\r\nADDED\tJPVoice\\Ryougi Shiki-WER-YX1.mp3\r\nADDED\tJPVoice\\Ryougi Shiki-WER-YX2.mp3\r\nADDED\tJPVoice\\Ryougi Shiki-WER-YY1.mp3\r\nDIFF\tReplaceableTextures\\CommandButtonsDisabled\\DISBTNJPShiki.blp\t5276\t5276\r\nDIFF\tReplaceableTextures\\CommandButtons\\BTNJPShiki.blp\t7345\t5263\r\nDIFF\twar3map.j\t4283914\t4287935\r\nDIFF\twar3map.w3a\t520098\t520114\r\nDIFF\twar3map.w3u\t1534862\t1535547\r\nRESULT entries=549 content_diffs=7 added=19 removed=0",
+  "archive": "DIFF\t(attributes)\t14876\t15324\r\nDIFF\t(listfile)\t20057\t20814\r\nADDED\tJPShiki\\ShikiLandingImpact.mdx\r\nADDED\tJPShiki\\ShikiLandingSlash.mdx\r\nADDED\tJPShiki\\by_wood_effect_order_integration_slash_1.blp\r\nADDED\tJPShiki\\by_wood_effect_order_integration_slash_2.blp\r\nADDED\tJPShiki\\by_wood_effect_order_sequence_petal_1_4x4.blp\r\nADDED\tJPShiki\\by_wood_effect_texture_frame_glow_5.blp\r\nADDED\tJPShiki\\by_wood_effect_texture_frame_ring_4.blp\r\nADDED\tJPShiki\\by_wood_effect_texture_sequence_earth_3_8x8.blp\r\nADDED\tJPShiki\\by_wood_effect_texture_sequence_fog_1_8x8.blp\r\nADDED\tJPShiki\\by_wood_effect_texture_sequence_fog_2_4x2.blp\r\nADDED\tJPShiki\\by_wood_effect_texture_unusual_airflow_currency_2.blp\r\nADDED\tJPShiki\\by_wood_effect_texture_unusual_kof_integration_glow_2.blp\r\nADDED\tJPVoice\\Ryougi Shiki-EWR-YX1.mp3\r\nADDED\tJPVoice\\Ryougi Shiki-WER-YX1.mp3\r\nADDED\tJPVoice\\Ryougi Shiki-WER-YX2.mp3\r\nADDED\tJPVoice\\Ryougi Shiki-WER-YY1.mp3\r\nDIFF\tReplaceableTextures\\CommandButtonsDisabled\\DISBTNJPShiki.blp\t5276\t5276\r\nDIFF\tReplaceableTextures\\CommandButtons\\BTNJPShiki.blp\t7345\t5263\r\nDIFF\twar3map.j\t4283914\t4287078\r\nDIFF\twar3map.w3a\t520098\t520114\r\nDIFF\twar3map.w3u\t1534862\t1535322\r\nRESULT entries=546 content_diffs=7 added=16 removed=0",
   "inGameTested": false
 }
