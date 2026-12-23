@@ -68,7 +68,7 @@ fmt(f,'E7:G168',pct);fmt(f,'F169',pct);right(f,'E7:G169')
 R(f,'B157:I157').format.fill='#FCE9D9';R(f,'B162:D167').format.fill='#DCEBF1'
 const tbl=f.tables.add('B6:I167',true,'JobList');tbl.style='TableStyleLight1';tbl.showBandedRows=false;tbl.showFilterButton=true
 f.freezePanes.freezeRows(6)
-setup(b,'每人一招，成长融入原有玩法',[77,116,159,132,284,231,202,260],'本局属性一直累加。平常接悬赏、吃草药、养龙、升塔或清怪就能成长，无需额外按键。详见「成长试算」。',35)
+setup(b,'六项角色技能与成长数值',[77,116,159,132,284,231,202,260],'本局属性一直累加。平常接悬赏、吃草药、养龙、升塔或清怪就能成长，无需额外按键。详见「成长试算」。',35)
 tab(b,6,['编号','角色','唯一技能','冷却（秒）','职业预览','成长方式','每次增加','技能如何变强'],newJobs.map(x=>[x[0],x[1],x[2],x[9],x[3],x[17].slice(0,-1),x[18],x[5]+x[15]]),99)
 R(b,'C7:C12').format.font={...font,bold:true}
 R(b,'E7:E12').format.fill='#E0EEF2'
@@ -295,7 +295,7 @@ wb.recalculate()
 console.log((await wb.inspect({kind:'region',sheetId:a.name,range:'B6:D9',maxChars:650})).ndjson)
 console.log((await wb.inspect({kind:'match',searchTerm:'#REF!|#DIV/0!|#VALUE!|#NAME\\?|#N/A|#NUM!|#NULL!',options:{useRegex:true,maxResults:4}})).ndjson)
 console.log(R(a,'C7:D9').values,R(f,'E168:G168').values)
-await (await SpreadsheetFile.exportXlsx(wb)).save('始祖复苏职业更新提案-持续成长版.xlsx')
+await (await SpreadsheetFile.exportXlsx(wb)).save('始祖复苏职业更新提案-角色数值版.xlsx')
 for(let [i,s] of [a,b,c,d,e,f,g,b,h,h,q,q,q].entries()){ if([2,3,6,7].includes(i)) continue
 let range=['A1:F22','A1:I23','A1:G14','A1:N17','A1:E13','A161:I167','A1:J12','A25:I35','A1:I25','A26:I45','A1:J22','A23:J33','A35:J52'][i]
 fs.writeFileSync('preview'+i+'.png',new Uint8Array(await (await wb.render({sheetName:s.name,range,scale:.85,format:'png'})).arrayBuffer()))

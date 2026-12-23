@@ -3,7 +3,7 @@ import json,zipfile,struct,os,re
 from xml.sax.saxutils import quoteattr
 import xml.etree.ElementTree as ET
 p=Path(__file__).parent
-book=p/'始祖复苏职业更新提案-持续成长版.xlsx'
+book=p/'始祖复苏职业更新提案-角色数值版.xlsx'
 roles=json.loads((p/'characters.json').read_text(encoding='utf8'))
 ns='http://schemas.openxmlformats.org/officeDocument/2006/relationships'
 rels='<Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships">'
