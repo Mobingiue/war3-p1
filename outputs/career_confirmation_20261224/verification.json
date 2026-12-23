@@ -1,0 +1,36 @@
+{
+  "before": "a64c208cceb6ee299331e46d3b31c1ee19bf645085452646ed07b06cf50536b6",
+  "after": "075f64a7f212c3050ddbf6ed2d299a68e6b25c82d898f3c866c7f9c6316dcb4c",
+  "laxusManaCost": 20,
+  "confirmations": [
+    {
+      "id": 156,
+      "confirmation": "|cffffcc00你是两仪式。兽群逼近时，你握紧短刀，看见死线从坚硬的鳞片上一直延伸到脚下。|r\n|cffffcc00【直死之魔眼】|r 选择可落脚的位置跃出，落地时斩击周围敌人。敌人剩余生命越多，斩击越重。完成悬赏会永久提高基础攻击，并增强斩击。"
+    },
+    {
+      "id": 157,
+      "confirmation": "|cffffcc00你是五河琴里。你系紧黑发带，领着幸存者撤过林地。伤口再深，你也认得从身体里升起的火。|r\n|cffffcc00【火焰羽衣】|r 生命过低时自动燃起炎魔之火，永久提高生命上限，并持续恢复生命。回复期间再次受伤，火焰会熄灭。"
+    },
+    {
+      "id": 158,
+      "confirmation": "|cffffcc00你是天空之灭龙魔导士温蒂。你循着伤员的呼吸找到了营地，也渐渐听得出驯龙何时在忍痛。|r\n|cffffcc00【天空魔法「治愈」】|r 选择友方幸存者或驯龙，持续为其恢复生命。恐龙饮食研究越深入，治疗越强。自己的驯龙进食后，温蒂的法力上限永久提高。"
+    },
+    {
+      "id": 159,
+      "confirmation": "|cffffcc00你是雷之灭龙魔导士拉克萨斯。林子里的脚步越来越重，你站到营地入口，等那只大家伙先露头。|r\n|cffffcc00【雷龙的铁拳】|r 选定方向挥出雷拳，对前方扇形中的敌人造成伤害。施放消耗法力。自身生命上限越高，雷拳越重。获得悬赏积分会永久提高生命上限。"
+    },
+    {
+      "id": 160,
+      "confirmation": "|cffffcc00你是常盘台的御坂美琴。你沿着营地断电的线路往外走，潮湿的空气里浮着静电，身后的灌木突然晃了起来。|r\n|cffffcc00【超电磁炮】|r 选定方向，将硬币加速射出，从近到远贯穿沿途敌人。每次贯穿的目标数有限。施放消耗法力，伤害固定。"
+    },
+    {
+      "id": 161,
+      "confirmation": "|cffffcc00你是红魔族的魔法师惠惠。你沿着山脊寻找开阔地，打算用最拿手的魔法赶走追到营地的恐龙。|r\n|cffffcc00【爆裂魔法】|r 选定落点吟唱，完成后耗尽剩余法力，引爆法阵。耗去的法力越多，爆炸越强、范围越大。爆裂魔法直接击杀目标会永久提高法力上限。施放后陷入低血量并短暂倒地，正午恢复施放机会。"
+    }
+  ],
+  "originalPreviewHandlersPreserved": true,
+  "jass": "RESULT errors=0 warnings=2",
+  "classic": "passed",
+  "archive": "DIFF\t(attributes)\t14876\t14876\r\nDIFF\twar3map.j\t4286339\t4285532\r\nDIFF\twar3map.w3a\t520077\t520098\r\nRESULT entries=530 content_diffs=3 added=0 removed=0",
+  "inGameTested": false
+}
