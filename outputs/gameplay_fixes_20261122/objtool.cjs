@@ -35,8 +35,7 @@ function parse(buf, levelBytes) {
         else if (type === 3) { const s = readCString(buf, pos); value = s.value; pos = s.next; }
         else throw new Error(`bad type ${type} at ${pos}`);
         const end = i32();
-        if (end !== 0) throw new Error(`bad end token ${end} at ${pos}`);
-        mods.push({ id, type, level, levelRaw, value });
+        mods.push({ id, type, level, levelRaw, value, end });
       }
       arr.push({ oldId, newId, mods });
     }
@@ -74,7 +73,7 @@ function serialize(model) {
         else if (m.type === 1 || m.type === 2) parts.push(f32(m.value));
         else if (m.type === 3) parts.push(writeCString(m.value));
         else throw new Error('bad type');
-        parts.push(i32(0));
+        parts.push(i32(m.end ?? 0));
       }
     }
   }
