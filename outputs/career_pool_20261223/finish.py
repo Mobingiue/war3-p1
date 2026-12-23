@@ -3,7 +3,7 @@ import json,zipfile,struct,os,re
 from xml.sax.saxutils import quoteattr
 import xml.etree.ElementTree as ET
 p=Path(__file__).parent
-book=p/'始祖复苏职业更新提案-角色成长版.xlsx'
+book=p/'始祖复苏职业更新提案-面板联动版.xlsx'
 roles=json.loads((p/'characters.json').read_text(encoding='utf8'))
 ns='http://schemas.openxmlformats.org/officeDocument/2006/relationships'
 rels='<Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships">'
@@ -42,10 +42,11 @@ for item in index:
     paths.add(item['model'])
     paths.update(item['assets'])
 target=p/'六人职业特效素材.zip'
-with zipfile.ZipFile(target,'w',zipfile.ZIP_DEFLATED) as z:
-    z.write(folder/'资源清单.json','资源清单.json')
-    for fn in sorted(paths):
-        z.write(folder/'JPFX'/fn,'JPFX/'+fn)
+if not target.exists():
+    with zipfile.ZipFile(target,'w',zipfile.ZIP_DEFLATED) as z:
+        z.write(folder/'资源清单.json','资源清单.json')
+        for fn in sorted(paths):
+            z.write(folder/'JPFX'/fn,'JPFX/'+fn)
 with zipfile.ZipFile(target) as z:
     assert z.testzip()==None
     refs=set()

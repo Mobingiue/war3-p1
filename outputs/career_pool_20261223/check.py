@@ -4,7 +4,7 @@ p=Path(__file__).parent
 data=json.loads((p/'snapshot.json').read_text(encoding='utf8'))
 data['newJobs']=json.loads((p/'characters.json').read_text(encoding='utf8'))
 def check():
-    z=zipfile.ZipFile(p/'始祖复苏职业更新提案-角色成长版.xlsx')
+    z=zipfile.ZipFile(p/'始祖复苏职业更新提案-面板联动版.xlsx')
     assert z.testzip()==None
     def parse(part):return ET.fromstring(z.read('xl/'+part+'.xml'))
     ss=[''.join(i.itertext()) for i in parse('sharedStrings')]
@@ -15,7 +15,7 @@ def check():
             assert c.get('t')!='e', c.attrib
             if v!=None:r[c.get('r')]=ss[int(v)] if c.get('t')=='s' else v if c.get('t')=='str' else float(v)
         return r
-    a,b,c,d,e,f,g=map(cells, range(1,8))
+    a,b,c,d,e,f,g,h=map(cells, range(1,9))
     miss=1
     probs={}
     for idx,limit,hit in data['rolls']:
@@ -37,8 +37,21 @@ def check():
     for i,r in enumerate(data['newJobs']):
         assert b['C'+str(i+7)]==r[1] and b['D'+str(i+7)]==r[2]
         assert f['I'+str(i+162)]==r[3] and b['F'+str(i+7)]==r[3]
-        assert b['F'+str(i+17)]==r[13] and b['F'+str(i+28)]==r[10]
-        assert len(r[15])==3 and len(r[16])==4
-        assert all(l<h for seq in [r[15],r[16]] for l,h in zip(seq,seq[1:]))
-    print('PASS 7 sheets, 161 job IDs and rates, 31 attack estimates, 6 new roles')
+        assert b['F'+str(i+17)]==r[9] and b['F'+str(i+28)]==r[10]
+        assert b['E'+str(i+7)]==r[9] and (r[13] is None or r[9]>r[13])
+        assert b['E'+str(i+17)]==(r[13] or '每天一发')
+        assert r[5] in f['H'+str(i+162)] and r[8] in f['H'+str(i+162)]
+        for t in ('空之境界','约会大作战','妖精的尾巴','某科学','为美好的世界','《','侏罗纪','刷点','累计施法','技能等级','成长任务'):
+            assert all(t not in x for x in r if isinstance(x,str))
+    for k,(hp,atk,mana,frac,target) in zip('CDEF',[(200,0,100,1,200),(1200,24,300,1,1200),(1350,534,300,1,2500),(5000,1000,500,.5,25000)]):
+        def verify(row,seq):
+            for n,v in enumerate(seq,row):
+                assert math.isclose(h[k+str(n)],v),(k,n,h[k+str(n)],v)
+        verify(7,[hp,atk,mana,frac,mana*frac,target,.5])
+        heal=min(.08*hp,.4*mana)
+        ray=min(.8*mana+1.5*atk,4*mana)
+        verify(18,[min(.35*hp+1.6*atk,1.1*hp),heal,min(.06*hp+.30*mana,.08*target,.5*target),
+                   min(.2*hp+1.2*atk,.8*hp),ray,ray*.7,min(5*mana*frac,2*hp)])
+        verify(29,[hp*.5,heal,heal/4,0])
+    print('PASS 8 sheets, 161 job IDs and rates, 31 attack estimates, 6 roles, 4 panel cases and 44 effect results')
 check()
